@@ -1,0 +1,14 @@
+#tonkinOperation{display:none}
+body.tonkin-operation{background:radial-gradient(ellipse at 30% 0%,#244455,#091823 65%)}
+.tonkin-operation .container{border-color:#6e9da0;background:#0b1b25}
+.tonkin-operation .game-area{border-color:#91b8b4;box-shadow:0 0 25px #377e8b30}
+.tonkin-operation .side-panel{background:linear-gradient(165deg,#203e47,#10252e);border-color:#6a9698}
+.tonkin-operation .panel-title{font-size:22px;color:#e9eee0;border-color:#73b5bc}
+.tonkin-operation .panel-title,.tonkin-operation .panel-subtitle{display:none}
+.tonkin-operation #tonkinOperation{display:block;background:linear-gradient(140deg,#29434b,#172a34);border:1px solid #8ba8a2;border-top:3px solid #ebc876;border-radius:8px;padding:14px}
+.tonkin-kicker{font-size:10px;color:#b0d4d2;letter-spacing:2px;font-weight:700}.tonkin-heading{font-size:22px;color:#fff0c7;margin:5px 0 8px}
+.tonkin-brief{font-size:12px;line-height:1.7;color:#d6e4dc}
+.tonkin-metrics{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.tonkin-metrics>div{padding:9px;background:#0f2530;border:1px solid #436774;border-radius:5px}.tonkin-metrics small{display:block;color:#a7c5c6;font-size:10px}.tonkin-metrics strong{display:block;color:#f0e4c1;font-size:17px;margin-top:4px}
+.tonkin-objective-meter{width:100%;height:10px;accent-color:#79c7b8}.tonkin-loss-warning{border-left:3px solid #e99c6b;padding:8px;background:#462d2633;color:#f5c7a0;font-size:12px;line-height:1.6;margin:9px 0}
+.tonkin-focus{display:flex;gap:5px;margin-top:10px}.tonkin-focus button{flex:1;padding:8px 4px;border:1px solid #729c9d;border-radius:5px;background:#24434d;color:#e6f0de;font:inherit;font-size:11px;cursor:pointer}.tonkin-focus button:hover{background:#3b5f64}
+.tonkin-operation .legend{display:none}.tonkin-key{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}.tonkin-key span{padding:4px 6px;background:#112a34;color:#c9ddd0;border:1px solid #456a70;border-radius:4px;font-size:10px}

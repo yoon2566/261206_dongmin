@@ -1,0 +1,64 @@
+.korean-campaign-entry .campaign-card { position:relative; padding:0; text-align:left; }
+.korean-campaign-art { position:relative; height:245px; overflow:hidden; background:linear-gradient(#07101540,#07101565),#253b43 url('korean-campaign-cover.svg') center/cover; }
+.korean-era-tag { position:absolute; left:22px; top:23px; padding:8px 10px; border:1px solid #a3986b; color:#f4ddb0; background:#17282cdd; font-size:10px; letter-spacing:2px; }
+.korean-cover-word { position:absolute; top:52px; right:27px; font:900 58px Georgia,serif; letter-spacing:7px; color:#e1d4a534; }
+.korean-campaign-entry .campaign-card-shade { padding-top:65px; }
+#koreanWarCampaignMissions { grid-template-columns:repeat(5,minmax(0,1fr)); }
+#koreanWarCampaignMissions button { font-family:inherit; text-align:center; }
+.korean-campaign-entry [role=button]:focus-visible, #koreanWarCampaignMissions button:focus-visible { outline:2px solid #fff0bd; outline-offset:4px; }
+@media(max-width:540px) { .korean-era-tag { font-size:8px; letter-spacing:1px; left:14px; } .korean-cover-word { font-size:42px; } }
+
+/* 사진 중심의 HOI4식 슈퍼 이벤트. */
+.hangang-event-backdrop[hidden],.hangang-event-frame [hidden]{display:none!important}
+.hangang-event-backdrop{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:16px;background:#000c;overflow-y:auto;backdrop-filter:blur(3px)}
+.hangang-event-frame{width:min(760px,100%);max-height:calc(100dvh - 32px);overflow:auto;padding:8px;background:linear-gradient(130deg,#303434,#101414 40%,#272b2a);border:1px solid #62696a;border-radius:2px;box-shadow:0 0 0 3px #0b0d0d,0 20px 70px #000;color:#eee;font-family:'Malgun Gothic','Segoe UI',sans-serif}
+.hangang-event-title{width:72%;margin:-5px auto 7px;padding:7px 12px;background:#060808;border:2px solid #111;border-bottom-color:#48504b;text-align:center;font-size:clamp(15px,2.4vw,22px);line-height:1.3;color:#f2f1e8;letter-spacing:1px}
+.hangang-event-photo{position:relative;aspect-ratio:16/11;background:#1b2020;border:1px solid #111;overflow:hidden}
+.hangang-event-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;filter:grayscale(1) contrast(1.18)}
+.hangang-event-photo::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(transparent 50%,#0005)}
+.hangang-event-quote{position:absolute;right:0;bottom:14%;z-index:1;width:70%;margin:0;padding:12px 16px;text-align:right;font-size:clamp(12px,2vw,18px);font-weight:700;line-height:1.6;background:#000b;text-shadow:1px 1px #000}
+.hangang-event-quote cite{display:block;font-size:.75em;font-style:normal;font-weight:400;color:#e4e4dc}
+.hangang-decision-text{position:absolute;inset:auto 0 0;z-index:1;margin:0;padding:18px;background:#000c;color:#ece8d9;font-size:14px;line-height:1.75;text-align:center}
+.hangang-event-actions{display:flex;justify-content:center;gap:10px;padding:9px 0 2px;flex-wrap:wrap}
+.hangang-event-actions button{min-height:34px;max-width:100%;padding:6px 20px;background:linear-gradient(#1b201e,#090c0b);border:2px solid #050706;box-shadow:inset 0 0 0 1px #444c43;color:#e9e7dc;font:700 14px 'Malgun Gothic',sans-serif;cursor:pointer;line-height:1.4}
+.hangang-event-actions button:hover{background:#384036;color:#fff3cc}.hangang-event-actions button:focus-visible{outline:2px solid #e1ca84;outline-offset:3px}
+.hangang-event-sources{margin:7px 3px 0;color:#969e99;font-size:10px;line-height:1.6}.hangang-event-sources summary{cursor:pointer;text-align:right}.hangang-event-sources p{margin:4px 0}.hangang-event-sources a{color:#bfccbd}
+@media(max-width:540px){.hangang-event-backdrop{padding:10px}.hangang-event-title{width:90%;font-size:16px}.hangang-event-quote{width:90%;bottom:8%;padding:10px;font-size:13px}.hangang-decision-text{padding:10px;font-size:12px}.hangang-event-actions button{font-size:12px;padding:8px 12px}}
+
+.hangang-event-frame{padding:10px;background:linear-gradient(125deg,#39403d,#121816 45%,#272e29);border-color:#7c8276;box-shadow:0 0 0 3px #080c0a,inset 0 0 0 1px #41483e,0 20px 70px #000}
+.hangang-event-title{width:76%;padding:9px 14px;border-top-color:#4e5649;letter-spacing:2px;text-shadow:0 2px 2px #000}
+.hangang-event-photo{border:2px solid #a7aaa0;box-shadow:0 0 0 2px #070b08}
+.hangang-event-photo img{filter:grayscale(1) contrast(1.12) brightness(.96)}
+.hangang-event-quote{right:0;bottom:12%;padding:14px 18px;background:linear-gradient(90deg,#0007,#000d);border-left:2px solid #a3a68d;line-height:1.7}
+.hangang-event-actions{padding-top:12px}.hangang-event-actions button{min-height:38px;background:linear-gradient(#293127,#10170f);border-color:#070d07;color:#e8e0cb;box-shadow:inset 0 0 0 1px #646d56,0 2px 3px #0008}
+.korean-engineer-hint{padding:8px 0;font-size:12px;line-height:1.6;color:#d7ceac}
+@media(max-width:540px){.hangang-event-frame{padding:7px}.hangang-event-title{width:94%;letter-spacing:1px}.hangang-event-quote{padding:10px 12px;bottom:10%;font-size:12px}}
+
+/* 새 참고 이미지: 돌출된 제목판과 청록빛 기록 화면. */
+.hangang-event-backdrop{background:#000f;backdrop-filter:none;padding:58px 14px 20px}
+.hangang-event-frame{position:relative;overflow:visible;width:min(590px,100%);max-height:none;margin-top:36px;padding:7px 7px 12px;background:#303231;border:2px solid #545957;box-shadow:inset 0 1px 2px #9a9e99,0 0 0 2px #101412;border-radius:3px}
+.hangang-event-title{position:absolute;left:8px;right:8px;top:-43px;z-index:-1;width:auto;min-height:42px;margin:0;padding:10px 12px;background:linear-gradient(#0e1a1b,#041011);border:4px solid #494f4c;border-bottom:0;border-radius:4px 4px 0 0;box-shadow:inset 0 1px 2px #838e85,0 0 0 2px #111;font-size:18px;font-weight:500;letter-spacing:0;color:#d9e1da;text-shadow:0 1px #000}
+.hangang-event-photo{aspect-ratio:1.4;border:2px solid #89958b;border-radius:3px;background:#273e3b;isolation:isolate}
+.hangang-event-photo img{filter:grayscale(1) contrast(1.08);mix-blend-mode:luminosity;opacity:.86}
+.hangang-event-photo::after{z-index:2;background:repeating-linear-gradient(0deg,#c5e1d316 0,#c5e1d316 1px,#03100a16 2px,transparent 4px);box-shadow:inset 0 0 24px #0b191e44}
+.hangang-event-quote{right:0;left:4%;bottom:0;width:auto;padding:12px 12px 18%;border:0;background:linear-gradient(90deg,#03181570,#031815a8);font-size:15px;line-height:1.6;text-shadow:-1px -1px #132119,1px 1px 2px #000}
+.hangang-event-quote cite{font-size:13px;font-weight:600;color:#e5ebe6}
+.hangang-event-actions{padding-top:10px}.hangang-event-actions button{min-height:29px;padding:4px 20px;background:linear-gradient(#757d71,#424e42);border:3px solid #464d44;border-top-color:#909889;border-radius:2px;color:#f4f5e9;font-size:13px;box-shadow:inset 0 0 0 1px #7f8877,0 1px 3px #000;text-shadow:1px 1px 2px #000}
+.hangang-event-sources{margin-top:5px;font-size:9px;color:#a8aea4}
+@media(max-width:540px){.hangang-event-title{font-size:15px;top:-40px;min-height:40px;padding:9px}.hangang-event-quote{font-size:12px;padding:10px 9px 15%}.hangang-event-quote cite{font-size:10px}.hangang-event-actions button{font-size:11px;padding:6px 9px}}
+@media(max-height:620px) and (min-width:541px){.hangang-event-frame{width:min(500px,100%)}.hangang-event-photo{aspect-ratio:1.55}}
+
+/* 사용자가 지정한 세로 자료사진의 전체 구도를 유지한다. */
+.hangang-event-photo img{object-fit:contain;object-position:center;background:#13211f}
+
+.hangang-event-music{font-size:11px;color:#c9d2c9;margin:7px 5px 0;text-align:center}
+.hangang-event-music[hidden]{display:none}
+.hangang-event-music summary{cursor:pointer}
+.hangang-event-music iframe{display:block;margin:6px auto;max-width:100%}
+.hangang-event-music a{color:#c4d9c7}
+.hangang-event-music button{margin:5px 8px;padding:4px 9px;cursor:pointer}
+.hangang-event-music[open]{max-height:260px;overflow:auto}
+/* 배신 이벤트도 한강 방어선의 제목판·액자·버튼 규격을 그대로 사용한다. */
+.nanjing-event-frame{isolation:isolate;text-align:center;box-sizing:border-box}
+.nanjing-event-frame .hangang-event-quote{left:0;height:42%;box-sizing:border-box;padding:14px 14px 0;background:linear-gradient(90deg,#09201be8,#09201bf5)}
+#koreanWarCampaignMissions{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;grid-auto-flow:row;overflow-x:visible}#koreanWarCampaignMissions>.campaign-mission{min-width:0}

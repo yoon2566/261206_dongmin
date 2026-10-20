@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="234" viewBox="0 0 360 234" role="img" aria-label="소련의 경화기 지원 · DP-28 원반 탄창, 양각대와 탄약"><title>소련의 경화기 지원 · DP-28 원반 탄창, 양각대와 탄약</title><defs>
+<linearGradient id="bg" x2="0" y2="1"><stop stop-color="#29424b"/><stop offset="1" stop-color="#112932"/></linearGradient>
+<linearGradient id="metal" x2="0" y2="1"><stop stop-color="#c4d0bb"/><stop offset=".3" stop-color="#8fa696"/><stop offset=".6" stop-color="#577668"/><stop offset="1" stop-color="#29473e"/></linearGradient>
+<linearGradient id="olive" x2=".7" y2="1"><stop stop-color="#afbb88"/><stop offset=".4" stop-color="#809763"/><stop offset="1" stop-color="#3c5940"/></linearGradient>
+<linearGradient id="wood" x2=".5" y2="1"><stop stop-color="#c3a77a"/><stop offset=".5" stop-color="#9c7d52"/><stop offset="1" stop-color="#675139"/></linearGradient>
+<linearGradient id="paper" x2=".8" y2="1"><stop stop-color="#eee5bf"/><stop offset="1" stop-color="#b6af8a"/></linearGradient>
+<linearGradient id="cloth" x2="1" y2="1"><stop stop-color="#c3c7a0"/><stop offset=".4" stop-color="#9ba87c"/><stop offset="1" stop-color="#687d58"/></linearGradient>
+<linearGradient id="glass" x2="1" y2="0"><stop stop-color="#3e736a"/><stop offset=".25" stop-color="#c8d7b9"/><stop offset=".5" stop-color="#749c88"/><stop offset="1" stop-color="#284c43"/></linearGradient>
+<radialGradient id="pan"><stop stop-color="#c9d2b3"/><stop offset=".65" stop-color="#889e7e"/><stop offset="1" stop-color="#3b5745"/></radialGradient>
+<pattern id="deck" width="28" height="15" patternUnits="userSpaceOnUse"><path d="M0 15h28M0 0l28 15" fill="none" stroke="#b6c4b0" stroke-width=".5" opacity=".15"/></pattern>
+<g id="rifle" stroke="#253e32" stroke-width="1.2" stroke-linejoin="round">
+ <path d="m0 3 37-5 15 7-5 9-20 10L0 19Z" fill="url(#wood)"/><path d="M3 6 26 3m-21 8 24-5M8 17l18-6" stroke="#debd88" stroke-width=".7"/>
+ <path d="M38-1h53v10H41Z" fill="url(#metal)"/><path d="M90 1h46v5H90Z" fill="#92a895"/><path d="M136 0h9v7h-9Z" fill="#425e4d"/><path d="M122 1v-7h4v7" fill="#aebda5"/>
+ <path d="M51 9h16l-3 11H52Z" fill="none"/><path d="m60 10-2 6m15-18v-5h3v5m9 5h7" fill="none" stroke="#d1d8b9"/>
+</g>
+<g id="smg" stroke="#253e32" stroke-width="1.3" stroke-linejoin="round"><path d="M0 3h27v8L0 20Z" fill="url(#wood)"/><path d="M24 0h46v10H24Z" fill="url(#metal)"/><path d="M68 2h29v5H68Z" fill="#a3b39b"/><path d="M43 9h9v26h-9Z" fill="#4f6955"/><path d="M29 10h6l-3 10h-6Z" fill="url(#wood)"/><path d="M37 10v9h6m42-17v-6h3v6" fill="none"/><path d="M28 3h33" stroke="#d0d8bf" stroke-width=".7"/></g>
+<g id="crate" stroke="#344933" stroke-width="1.3" stroke-linejoin="round"><path d="m0 0 74-11 27 18-76 15Z" fill="#c1b082"/><path d="m0 0 25 22v46L0 45Z" fill="#756c45"/><path d="m25 22 76-15v46L25 68Z" fill="url(#wood)"/><path d="m30 32 66-13m-66 25 66-13m-66 26 66-13M5 12l15 14M5 25l15 14" stroke="#d5bd8b" stroke-width=".9"/><path d="m43 18 2 45m39-54 1 45" stroke="#56684a" stroke-width="7"/><g fill="#d5d2a6" stroke="none"><circle cx="44" cy="24" r="1"/><circle cx="45" cy="56" r="1"/><circle cx="85" cy="16" r="1"/><circle cx="85" cy="46" r="1"/></g></g>
+<g id="ammo" stroke="#304b35" stroke-width="1.1"><path d="m0 0 35-5 13 8-35 7Z" fill="#bec595"/><path d="m0 0 13 10v29L0 31Z" fill="#536e46"/><path d="m13 10 35-7v29l-35 7Z" fill="url(#olive)"/><path d="m18 17 24-5m-24 13 24-5m-24 13 18-4" stroke="#d0cf99" stroke-width=".8"/><path d="m21 7 12-2v5l-12 3Z" fill="#2e4a34"/></g>
+<g id="soldier" stroke="#2c4433" stroke-width="1.2" stroke-linejoin="round">
+ <path d="M-12 22h10l-4 32-12 5-5-5Zm15 0h10l12 29-5 7-12-5Z" fill="#536f4d"/><path d="m-19 52-2 8h13v-8m23 1 1 8h13l-4-9" fill="#263b30"/>
+ <rect x="-15" y="-14" width="30" height="40" fill="url(#olive)"/><path d="M-10-12v36m19-36v36" stroke="#c4c998" stroke-width="1.3"/><path d="M-15 17h30" stroke="#5b6040" stroke-width="4"/>
+ <rect x="-11" y="0" width="8" height="10" rx="1" fill="#b2b58a"/><rect x="3" y="0" width="8" height="10" rx="1" fill="#b2b58a"/><path d="M-10 3h6M4 3h6" stroke="#6c7a52" stroke-width=".7"/>
+ <path d="m-15-11-8 5-6 20 7 4 10-18m27-12 9 8 4 19-7 3-10-17" fill="url(#olive)"/><path d="m-26 13 6 2-1 7-5 1-3-4Zm48 4 6-1 2 6-3 4-5-3Z" fill="#c2b18c"/>
+ <path d="M-8-24h16v14l-8 6-8-6Z" fill="#c2b18c"/><path d="m-6-19 4-1m4 0 4 1m-9 7h6" fill="none" stroke="#5b664a" stroke-width=".8"/>
+ <path d="M-14-24q-1-21 14-22 17 0 15 22Z" fill="url(#olive)"/><path d="M-15-24h31M-10-36q8-7 17-3" fill="none" stroke="#c0c79c" stroke-width="1"/>
+ <path d="m-18 16 39-29 4 5-39 29Z" fill="url(#wood)"/><path d="m20-12 20-15" stroke="#a8bda8" stroke-width="3"/><path d="m28-19 8-7" stroke="#d6dcc1" stroke-width=".8"/>
+</g>
+<g id="tank" stroke="#263d31" stroke-width="1.1" stroke-linejoin="round">
+ <path d="m-62 11 27-20 77-1 22 18-2 19-124 2Z" fill="url(#olive)"/><path d="m-60 17 117-4 8 11-7 19-116 2-10-14Z" fill="#263b2e"/>
+ <circle cx="-48" cy="29" r="10" fill="url(#metal)"/><circle cx="-48" cy="29" r="5" fill="#617c53"/><circle cx="-48" cy="29" r="1.7" fill="#c6cdae"/><circle cx="-26" cy="29" r="10" fill="url(#metal)"/><circle cx="-26" cy="29" r="5" fill="#617c53"/><circle cx="-26" cy="29" r="1.7" fill="#c6cdae"/><circle cx="-4" cy="29" r="10" fill="url(#metal)"/><circle cx="-4" cy="29" r="5" fill="#617c53"/><circle cx="-4" cy="29" r="1.7" fill="#c6cdae"/><circle cx="18" cy="29" r="10" fill="url(#metal)"/><circle cx="18" cy="29" r="5" fill="#617c53"/><circle cx="18" cy="29" r="1.7" fill="#c6cdae"/><circle cx="40" cy="29" r="10" fill="url(#metal)"/><circle cx="40" cy="29" r="5" fill="#617c53"/><circle cx="40" cy="29" r="1.7" fill="#c6cdae"/>
+ <path d="m-61 18 116-3 6 9-6 16-112 3-9-14Z" fill="none" stroke="#a4b088" stroke-dasharray="3 2" stroke-width="2"/>
+ <path d="m-31-8 9-21 36-4 18 13-2 17Z" fill="url(#metal)"/><path d="m-21-29 30-2 10 7-27 2Z" fill="#c0c99b"/><path d="m19-20 66-13 1 6-65 14Z" fill="url(#metal)"/><path d="m82-34 8-1 2 9-7 1Z" fill="#5d795b"/>
+ <ellipse cx="-5" cy="-31" rx="9" ry="3" fill="#9bae85"/><path d="m-49-3 13-7 9 6-15 9Z" fill="#adba8d"/><path d="M37-3 52 1m-91 7 69-2" stroke="#d5d8af" stroke-width=".8"/>
+</g></defs>
+<rect x="4" y="5" width="352" height="224" rx="16" fill="url(#bg)" stroke="#779793" stroke-width="1.6"/><rect x="9" y="10" width="342" height="214" rx="12" fill="none" stroke="#b9c9b3" stroke-width=".45" opacity=".22"/>
+<text x="180" y="28" text-anchor="middle" fill="#dee4ca" font-family="Consolas,monospace" font-size="10" letter-spacing="1.8">SOVIET SMALL ARMS · DP-28</text>
+
+<ellipse cx="182" cy="170" rx="151" ry="9" fill="#0a2225"/>
+<use href="#crate" transform="translate(188 156) scale(.7)"/><use href="#ammo" transform="translate(54 157) scale(.84)"/>
+<g transform="translate(20 26) scale(1.8)" stroke="#2c4335" stroke-width="1.1" stroke-linejoin="round">
+<path d="M0 46 27 41l15 6-4 12-18 10L1 64Z" fill="url(#wood)"/><path d="m4 49 20-4m-17 10 17-6m-11 14 11-6" stroke="#d4b884" stroke-width=".65"/><path d="M0 47v16" stroke="#b8c0a1" stroke-width="2"/>
+<path d="M32 41h50v14H35Z" fill="url(#metal)"/><path d="M42 55h15l-3 8H42Z" fill="none"/><path d="m49 55-1 5M38 45h40" stroke="#c3cfb3" stroke-width=".7"/>
+<path d="M82 42h52v9H82Z" fill="url(#metal)"/><path d="M134 44h28v5h-28Z" fill="#a5b9a4"/><path d="M160 42h7v9h-7Z" fill="#6c8974"/><path d="M166 44h3v5h-3Z" fill="#18352b"/>
+<rect x="90" y="45" width="4" height="3" rx="1" fill="#233e31" stroke="none"/><rect x="99" y="45" width="4" height="3" rx="1" fill="#233e31" stroke="none"/><rect x="108" y="45" width="4" height="3" rx="1" fill="#233e31" stroke="none"/><rect x="117" y="45" width="4" height="3" rx="1" fill="#233e31" stroke="none"/><rect x="126" y="45" width="4" height="3" rx="1" fill="#233e31" stroke="none"/>
+<path d="M130 42v-9h4v9m-49 0v-5h4v5" fill="#a2b397"/>
+<path d="m128 51-17 31m17-31 19 31" fill="none" stroke="#9dae94" stroke-width="2.6"/><path d="m107 82 8 1m29-1 9 1" stroke="#526f53" stroke-width="2"/>
+<ellipse cx="65" cy="39" rx="28" ry="7" fill="#2d4838"/><ellipse cx="65" cy="34" rx="28" ry="10" fill="url(#pan)"/><ellipse cx="65" cy="34" rx="22" ry="7" fill="none" stroke="#c1caaa" stroke-width=".7"/><ellipse cx="65" cy="34" rx="6" ry="2.5" fill="#d1d7b9"/>
+<path d="m42 30 15 3m-14 7 13-3m32-8-16 4m14 8-14-4m-7-13v6m0 8v6" stroke="#dee0bd" stroke-width=".65"/>
+<path d="m78 47 6 2-1 4-6-2Z" fill="#d0d4ae"/>
+</g><g stroke="#516b45" stroke-width="1"><ellipse cx="150" cy="185" rx="23" ry="7" fill="#334f3e"/><ellipse cx="150" cy="181" rx="23" ry="8" fill="url(#pan)"/><ellipse cx="150" cy="180" rx="16" ry="5" fill="none" stroke="#bdc6a2"/></g>
+
+<path d="M21 212h14m-14 0v-14m318 14h-14m14 0v-14" fill="none" stroke="#b2bfa2" stroke-width=".6" opacity=".5"/></svg>

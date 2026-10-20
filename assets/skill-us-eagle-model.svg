@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="234" viewBox="0 0 360 234" role="img" aria-label="미합중국의 강력한 지원: 검정 선글라스를 쓴 흰머리수리의 입체 장비 도해풍 모델">
+<defs>
+ <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#203946"/><stop offset="1" stop-color="#142b37"/></linearGradient>
+ <radialGradient id="halo"><stop stop-color="#a7baa0" stop-opacity=".13"/><stop offset="1" stop-color="#a7baa0" stop-opacity="0"/></radialGradient>
+ <linearGradient id="head" x2=".8" y2="1"><stop stop-color="#f3f1d9"/><stop offset=".38" stop-color="#d3ddc9"/><stop offset=".7" stop-color="#a6baa9"/><stop offset="1" stop-color="#617e71"/></linearGradient>
+ <linearGradient id="breast" x2="1" y2="1"><stop stop-color="#8b8c60"/><stop offset=".4" stop-color="#586c4e"/><stop offset="1" stop-color="#263f36"/></linearGradient>
+ <linearGradient id="gold" x2="1" y2=".4"><stop stop-color="#897349"/><stop offset=".28" stop-color="#d0b671"/><stop offset=".49" stop-color="#f0d594"/><stop offset=".7" stop-color="#c4a464"/><stop offset="1" stop-color="#7d6740"/></linearGradient>
+ <linearGradient id="lens" x2=".2" y2="1"><stop stop-color="#243536"/><stop offset=".27" stop-color="#0e1b1e"/><stop offset=".7" stop-color="#050d12"/><stop offset="1" stop-color="#122526"/></linearGradient>
+ <linearGradient id="rim" x2="0" y2="1"><stop stop-color="#d3d5b1"/><stop offset=".4" stop-color="#748c7a"/><stop offset="1" stop-color="#293e35"/></linearGradient>
+ <g id="leftShoulder">
+  <path d="m136 140-29 11-27 22-18 29 39-8-7 18 30-12-1 18 37-12 19-32Z" fill="url(#breast)" stroke="#203b32" stroke-width="1.4"/>
+  <path d="m121 153-24 18-19 26 22-12 14-20m9-4-18 27-6 16 22-20 13-25m-3 20-11 24 18-14 14-23" fill="#84916a" opacity=".7"/>
+  <path d="m94 175 17-17m-21 25 15-13m16 15 13-18m-10 28 15-19m-1 21 15-15" fill="none" stroke="#bfbd8e" stroke-width=".7" opacity=".6"/>
+ </g>
+ <g id="leftFeathers">
+  <path d="m143 54-18 5 7 3-21 10 11 1-20 15 13-2-19 20 13-4-17 25 14-7-15 29 17-12-11 30 17-16-6 29 17-18-2 26 16-17 4 23 14-16 8 21 16-21V71Z" fill="url(#head)" stroke="#324c42" stroke-width="1.1"/>
+  <path d="m132 64-14 12 11-2-16 17 10-3-15 20 14-6-13 24 16-10-11 27 15-12-4 26 14-18-1 25 16-20 3 25 16-19-5-33-6-44Z" fill="#7f9a8b" opacity=".62"/>
+  <path d="m139 66-10 20 12-9-12 25 13-12-9 29 13-15-5 30 14-21-2 29 13-18-1 30 12-18-3-38-11-34Z" fill="#e4e8d0"/>
+  <path d="m110 127 17-19m-9 34 15-21m-4 32 12-22m-1 34 10-22m3 28 6-21" fill="none" stroke="#f0efda" stroke-width=".8" opacity=".75"/>
+ </g>
+</defs>
+<rect x="4" y="5" width="352" height="224" rx="17" fill="url(#bg)" stroke="#668b96" stroke-width="1.7"/>
+<rect x="8" y="9" width="344" height="216" rx="14" fill="none" stroke="#b2c4ad" stroke-width=".45" opacity=".25"/>
+<ellipse cx="180" cy="126" rx="146" ry="103" fill="url(#halo)"/>
+<ellipse cx="181" cy="207" rx="111" ry="7" fill="#06191e" opacity=".65"/>
+<text x="180" y="27" fill="#dce3cc" font-family="Consolas,monospace" font-size="11" letter-spacing="3.2" text-anchor="middle">UNITED STATES</text>
+<use href="#leftShoulder"/><use href="#leftShoulder" transform="translate(360 0) scale(-1 1)"/>
+<use href="#leftFeathers"/><use href="#leftFeathers" transform="translate(360 0) scale(-1 1)"/>
+<!-- 정면의 머리: 밝은 윗면과 각진 깃털 명암. -->
+<path d="m120 74 15-17 14-6-5-6 21 3-4-7 21 5 7-5 12 10 21 3-7 5 19 9-6 2 15 14-14 20-31 21h-38l-31-21Z" fill="url(#head)" stroke="#324a40" stroke-width="1.1"/>
+<path d="m139 65 19-10-5 9 23-9-4 9 15-9 8 13 2-10 14 13-1-7 16 12-25-4-14 8-9-11-6 11-13-9-7 10-11-7-10 7Z" fill="#f3f2dd"/>
+<path d="m142 76 14-7 5 12 7-8 12 15 8-12 8 8 7-11 16 6-6 10-19 6-17-3-16 3-18-6Z" fill="#97ac99"/>
+<path d="m111 89 23-9 22 3 15 12-13 6-27-3-20 5Zm138 0-23-9-22 3-15 12 13 6 27-3 20 5Z" fill="#e6e8cf" stroke="#6e8876" stroke-width=".8"/>
+<!-- 검정 렌즈, 두꺼운 프레임과 얇은 금속 테두리. -->
+<path d="m106 94 3-7 5 3 9 24-6 4Zm148 0-3-7-5 3-9 24 6 4Z" fill="url(#rim)" stroke="#223c34" stroke-width="1.5"/>
+<path d="M114 91q25-10 51 1l14 8h2l14-8q26-11 51-1l-2 25q-3 21-22 23-22 2-33-23l-5-8h-8l-5 8q-11 25-33 23-19-2-22-23Z" fill="#152823" stroke="#b0bda2" stroke-width="1.6"/>
+<path d="M120 96q22-8 43 1l7 7q-5 28-27 29-19 0-22-19Z" fill="url(#lens)" stroke="#526e61" stroke-width="1.1"/>
+<path d="M240 96q-22-8-43 1l-7 7q5 28 27 29 19 0 22-19Z" fill="url(#lens)" stroke="#526e61" stroke-width="1.1"/>
+<path d="M123 97q18-6 34-1m-32 5 13-3m99-1q-18-6-34-1m32 5-13-3" fill="none" stroke="#acbeb5" stroke-width=".8" opacity=".36"/>
+<path d="M172 99q8-5 16 0m-16 4h16" fill="none" stroke="url(#rim)" stroke-width="1.7"/>
+<circle cx="117" cy="96" r="1" fill="#d6d8b9"/><circle cx="243" cy="96" r="1" fill="#d6d8b9"/>
+<!-- 렌즈 아래의 뺨과 목 깃털. -->
+<path d="m120 135 15 4-5 7 14-1-5 9 16-4-2 12 15-9-1 17 13-14 13 14-1-17 15 9-2-12 16 4-5-9 14 1-5-7 15-4-5 18-8 16-14 18-12-4-11 17-13-10-13 10-11-17-12 4-14-18-8-16Z" fill="url(#head)" stroke="#3a5547" stroke-width=".8"/>
+<path d="m133 151 17 14-5 1 14 15 2-12 13 14 6-18 6 18 13-14 2 12 14-15-5-1 17-14-11 22-9 4-9 13-9-6-9 10-9-10-9 6-9-13-9-4Z" fill="#8fa694"/>
+<path d="m145 153 11 7-1-10 13 9 12-5 12 5 13-9-1 10 11-7-14 21-12-10-9 15-9-15-12 10Z" fill="#e4e9d0"/>
+<!-- 앞을 향한 부리를 좌우 면과 밝은 능선으로 표현한다. -->
+<path d="M180 111q-14 0-20 13l-12 14 12 22 20 29 20-29 12-22-12-14q-6-13-20-13Z" fill="url(#gold)" stroke="#39453a" stroke-width="1.7"/>
+<path d="m180 117-10 9-9 17 19 40-5-43Z" fill="#f1d99e"/>
+<path d="m180 117 10 9 9 17-19 40 5-43Z" fill="#ae8d51"/>
+<path d="m180 117-5 23 5 43 5-43Z" fill="#edd4a0"/>
+<path d="m160 127-7 12 10 6m37-18 7 12-10 6" fill="none" stroke="#7b663f" stroke-width="1.3"/>
+<ellipse cx="165" cy="131" rx="2" ry="3.6" transform="rotate(27 165 131)" fill="#4a4d39"/><ellipse cx="195" cy="131" rx="2" ry="3.6" transform="rotate(-27 195 131)" fill="#4a4d39"/>
+<path d="M177 119q3-3 6 0m-31 20 6 3m50-3-6 3" fill="none" stroke="#f4e5b4" stroke-width=".8"/>
+<path d="M24 51h12m-6-6v12m294-6h12m-6-6v12" stroke="#8fa994" stroke-width=".8" opacity=".4"/>
+<text x="180" y="220" fill="#a5b9a5" font-family="Consolas,monospace" font-size="8" letter-spacing="2.3" text-anchor="middle">STRONG SUPPORT</text>
+</svg>
+

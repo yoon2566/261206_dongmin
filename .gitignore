@@ -1,0 +1,13 @@
+.venv/
+node_modules/
+.opencode/
+.codex/
+.netlify/
+.wrangler/
+.env
+.env.*
+!.env.example
+*.log
+*.lnk
+Thumbs.db
+.DS_Store

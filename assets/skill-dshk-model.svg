@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="130" viewBox="0 0 200 130" role="img" aria-label="DShK 중기관총 모델: 방열 총열, 탄띠, 방탄판, 바퀴 총가">
+<defs><linearGradient id="gun" x2="0" y2="1"><stop stop-color="#bcc7ba"/><stop offset=".4" stop-color="#6c8176"/><stop offset="1" stop-color="#2d423b"/></linearGradient><linearGradient id="armor" x2="1" y2="1"><stop stop-color="#9ea97b"/><stop offset=".5" stop-color="#677c52"/><stop offset="1" stop-color="#374c37"/></linearGradient><linearGradient id="rubber" x2="1" y2="1"><stop stop-color="#536053"/><stop offset="1" stop-color="#182a25"/></linearGradient></defs>
+<rect x="3" y="5" width="194" height="120" rx="12" fill="#192e3b" stroke="#547d89"/>
+<ellipse cx="103" cy="114" rx="79" ry="6" fill="#07171e" opacity=".65"/>
+<g stroke="#243b31" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">
+<path d="m94 79-51 27-20 5 4 4 24-4 56-25m-7-8 42 26 36 8-1 4-38-7-48-24" fill="url(#armor)"/>
+<path d="M98 63v29l-16 8m16-8 17 8" fill="none" stroke="#889a76" stroke-width="5"/>
+<circle cx="67" cy="99" r="16" fill="url(#rubber)"/><circle cx="67" cy="99" r="11" fill="#6f8260"/><circle cx="67" cy="99" r="4" fill="#b7bea2"/>
+<circle cx="133" cy="99" r="16" fill="url(#rubber)"/><circle cx="133" cy="99" r="11" fill="#6f8260"/><circle cx="133" cy="99" r="4" fill="#b7bea2"/>
+<g stroke="#afba97" stroke-width="1"><path d="m67 88v22m-11-11h22m-19-8 16 16m0-16-16 16m74-19v22m-11-11h22m-19-8 16 16m0-16-16 16"/></g>
+<path d="M81 47h37l8 9v29h-18V67H92v18H73V57Z" fill="url(#armor)"/><path d="m81 48-7 10v22m8-25h34" fill="none" stroke="#c3caa6" stroke-width="1"/>
+<path d="M46 37h58v15H50Z" fill="url(#gun)"/><path d="M57 34h26v5H57Z" fill="#71857a"/><path d="M52 36v-5h5v6m29-1v-5h4v5" fill="#a1b29c"/>
+<path d="M103 39h63v8h-63Z" fill="url(#gun)"/><path d="M167 40h15v6h-15Z" fill="#8b9e92"/><path d="m181 38 7 2v6l-7 3Z" fill="#b1bfb0"/><path d="M185 41h4v4h-4Z" fill="#122a23"/>
+<g stroke="#c0cabb" stroke-width="1"><path d="M110 39v8m5-8v8m5-8v8m5-8v8m5-8v8m5-8v8m5-8v8m5-8v8m5-8v8m5-8v8m5-8v8"/></g>
+<path d="M169 39v-9h5v10m-48 0v-6h5v5" fill="#7e9486"/>
+<path d="M39 39h10v10H39Z" fill="#6c7c59"/><path d="M39 39v15m-7-17 7 2m-7-2v17m-3-1h7" fill="none" stroke="#a39b6b" stroke-width="3"/>
+<path d="M60 49c-5 5-9 9-15 11" fill="none" stroke="#9d9668" stroke-width="5"/>
+<g stroke="#e0cf87" stroke-width="2"><path d="m55 53 3 5m-8-1 3 5m-8-2 3 5"/></g>
+<path d="M31 54h16v20H31Z" fill="#697951"/><path d="M32 53h14v5H32Z" fill="#b2b88c"/><path d="m35 60 8 0m-8 5h8" stroke="#b6c09a" stroke-width=".8"/>
+<path d="M52 52h35m1-11h12" stroke="#d4ddca" stroke-width=".7"/>
+<circle cx="91" cy="56" r="3" fill="#bbcaab"/><path d="m92 57-8 6m10-7 5 5" stroke="#506d4b" stroke-width="2"/>
+<g fill="#c1c9a5" stroke="none"><circle cx="79" cy="61" r="1"/><circle cx="120" cy="61" r="1"/><circle cx="77" cy="80" r="1"/><circle cx="122" cy="80" r="1"/></g>
+</g><text x="100" y="22" fill="#d5dec8" font-family="Arial,sans-serif" font-size="10" letter-spacing="2" text-anchor="middle">DShK · 12.7 mm</text></svg>
