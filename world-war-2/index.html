@@ -500,7 +500,7 @@ canvas { display: block; cursor: crosshair; }
 @media (max-width:560px) { .share-actions { grid-template-columns:1fr; } }
 #factionMusicPanel, #factionMusicButton, #factionYoutubeLink, #factionMusicLabel { display:none !important; }
 </style>
-<link rel="stylesheet" href="assets/game-ui.css?v=20261020-qr-rebuild">
+<link rel="stylesheet" href="assets/game-ui.css?v=20261022-quick-guide">
 </head>
 <body>
 
@@ -516,7 +516,7 @@ canvas { display: block; cursor: crosshair; }
                 <div class="home-front soviet">★ 소련군</div>
             </div>
             <div class="home-actions">
-                <button class="home-play-btn" onclick="openPlayTypeMenu()">▶ 플레이</button>
+                <div class="home-play-row"><button class="home-play-btn" onclick="openPlayTypeMenu()">▶ 플레이</button><button type="button" class="home-encyclopedia-btn" onclick="document.getElementById('quickGameGuide').showModal()">ⓘ 게임 방법</button></div>
                 <button class="home-campaign-btn" onclick="openCampaignMenu()">▣ 캠페인</button>
                 <button class="home-encyclopedia-btn" onclick="openUnitEncyclopedia()">▤ 백과사전</button>
             </div>
@@ -525,6 +525,29 @@ canvas { display: block; cursor: crosshair; }
         </div>
     </div>
 </div>
+
+
+<dialog id="quickGameGuide" aria-labelledby="quickGameGuideTitle">
+ <div class="quick-guide-heading"><h2 id="quickGameGuideTitle">게임 방법</h2><form method="dialog"><button type="submit" aria-label="게임 방법 닫기">닫기 ✕</button></form></div>
+ <h3>어떻게 플레이하나요?</h3>
+ <ol><li><strong>전투 선택:</strong> 플레이에서 전투 방식·진영을 고르거나, 캠페인에서 임무를 선택하세요. 스킬은 제시된 목록에서 하나를 고릅니다.</li><li><strong>병력 구매:</strong> 병과 버튼으로 목록을 바꾸고, 자금으로 부대를 구매해 표시된 배치 가능 칸에 놓으세요.</li><li><strong>이동과 공격:</strong> 아군을 선택한 뒤 표시된 이동 칸이나 공격 가능한 적을 누르세요. 남은 행동과 사거리를 확인하세요.</li><li><strong>턴 종료:</strong> 명령을 마쳤으면 ‘턴 종료’를 누르세요. 적의 차례가 끝나면 다시 지휘할 수 있습니다.</li></ol>
+ <h3>목표와 기본 규칙</h3>
+ <p><strong>본부전:</strong> 아군 본부를 지키며 적 본부를 파괴하세요. <strong>방어전·캠페인:</strong> 화면의 방어·점령·생존 등 해당 임무 목표를 확인하세요.</p>
+ <p>도로·숲·언덕·교량에 따라 이동과 교전 조건이 달라집니다. 스킬은 선택한 하나만 사용하며, 다시 쓰려면 표시된 대기 턴이 지나야 합니다. 일반 보병으로 제트 전투기를 공격할 수 없으니 대공 부대를 준비하세요.</p>
+ <h3>병과는 무슨 역할인가요?</h3>
+ <dl><dt>보병</dt><dd>전선을 지키고 지형을 활용합니다. 정찰·대전차·의무·공병 등 부대마다 역할이 다릅니다. 공병의 참호·교량·지뢰 기능은 해당 부대와 임무에서 확인하세요.</dd>
+ <dt>전차·장갑차</dt><dd>기동과 화력으로 돌파합니다. 수송 가능한 장갑차는 보병을 태울 수 있으며, 적 대전차 화기를 주의하세요.</dd>
+ <dt>포병·대공포</dt><dd>포병은 멀리서 지원 사격하고, 대공포는 항공기를 견제합니다. 각 장비의 최소·최대 사거리가 다릅니다.</dd>
+ <dt>항공기</dt><dd>빠르게 전장에 개입합니다. 적 대공포를 피하고 기체마다 공격 가능한 대상을 확인하세요.</dd>
+ <dt>보급 차량</dt><dd>아군 본부 중심 3×3칸에 들어오면 3회분 자동 적재(남은 행동 소모). 전선에서 ‘주변 부대 보급’을 누르면 1회분으로 범위 안 아군을 보급합니다. 지상 차량은 통행 가능한 길로 2칸. 소진하면 본부로 돌아오세요.</dd></dl>
+ <p class="quick-guide-note">싱글플레이 지상 전투부대는 보급이 2턴 끊기면 공격·이동이 약해지고, 4턴부터 더 약해집니다. 부대를 선택하면 탄약·보급·숙련도를 확인할 수 있습니다. 상세 장비와 스킬은 백과사전을 참고하세요.</p>
+ <h3>포위 전술과 보급선</h3>
+   <p class="tactics-guide-lead">정면에서 적을 붙잡고, 양옆으로 돌아 보급길을 끊은 뒤 약해진 적을 격파하세요.</p>
+   <figure class="tactics-guide-map"><svg viewBox="0 0 600 195" role="img" aria-labelledby="encirclementDiagramTitle"><title id="encirclementDiagramTitle">우회로가 없는 교량을 아군이 차단하여 적 본부와 전방 부대의 보급 연결이 끊긴 예시</title><rect x="1" y="1" width="598" height="193" rx="8" fill="#14261e"/><path d="M118 123H474" stroke="#a6986b" stroke-width="22"/><path d="M118 123H474" stroke="#d4c7a0" stroke-width="2" stroke-dasharray="9 8"/><path d="M289 73V174" stroke="#477d8c" stroke-width="38"/><path d="M272 111H306V135H272Z" fill="#bdac83" stroke="#e4d6af" stroke-width="2"/><rect x="27" y="94" width="115" height="58" rx="5" fill="#503331" stroke="#b38170"/><text x="84" y="129" text-anchor="middle" fill="#f3e3cd" font-size="19">적 본부</text><rect x="448" y="94" width="125" height="58" rx="5" fill="#503331" stroke="#dc9c78"/><text x="510" y="129" text-anchor="middle" fill="#f3e3cd" font-size="18">고립된 적</text><rect x="209" y="16" width="162" height="43" rx="5" fill="#2a4566" stroke="#8fb5d7"/><text x="290" y="43" text-anchor="middle" fill="#e2eef4" font-size="17">아군 차단부대</text><path d="M289 62V94" stroke="#a9c9e3" stroke-width="3"/><circle cx="289" cy="123" r="23" fill="#673e34" stroke="#e7ae82" stroke-width="2"/><path d="M278 112L300 134M300 112L278 134" stroke="#f3c9a3" stroke-width="4"/><text x="192" y="170" text-anchor="middle" fill="#bdc9b1" font-size="14">교량·좁은 통로</text><text x="475" y="180" text-anchor="middle" fill="#efb18b" font-size="14">보급 차단</text></svg><figcaption>우회로가 없는 경우의 예시입니다. 다른 육지 길이 열려 있으면 보급은 계속 이어집니다.</figcaption></figure>
+   <ol class="tactics-guide-steps"><li><strong>정면을 유지한다</strong><p>보병으로 적 주력을 붙잡고 포병으로 압박합니다. 정면 병력을 모두 빼서 아군 본부가 노출되지 않게 하세요.</p></li><li><strong>양쪽으로 우회한다</strong><p>정찰대·전차·기계화부대를 적 후방으로 보냅니다. 아군도 자기 본부와 연결되는 길을 남겨 두세요.</p></li><li><strong>보급 통로를 닫는다</strong><p>교량·고갯길을 막고 다른 우회로도 차단합니다. 아군 지상부대가 있는 칸과 상하좌우 1칸은 적 보급이 지나가지 못합니다.</p></li><li><strong>포위망을 유지하며 격파한다</strong><p>돌파하려는 적을 막으면서 포병과 보병으로 공격합니다. 남은 탄약을 쓰게 만들고 약해진 부대를 차례로 격파하세요.</p></li></ol>
+   <h3>이동 보급과 장기 고립</h3><p class="tactics-guide-lead">보급 차량 탭에서 경 보급 차량·무장 보급차량을 구매할 수 있습니다. 냉전에서는 보급 헬기도 사용할 수 있습니다. 차량을 구매하면 빈 상태입니다. 아군 본부를 중심으로 한 3×3칸(대각선 포함)에 들어오면 자동으로 3회분을 받습니다. 전방으로 이동한 뒤 주변 부대 보급 버튼을 누르면 범위 안의 부대들을 보급하면서 1회를 사용합니다. 3회를 소진하면 본부로 돌아가 자동 재적재해야 합니다. 적재와 보급은 이동 후에도 가능하지만 남은 행동을 소모합니다. 지상 차량은 2칸 이내 통행 가능한 길이 필요하고, 헬기는 지형을 넘어 3칸까지 전달합니다. 차량을 선택하면 적재 상태의 실제 보급 범위는 초록색, 보급이 끊긴 아군은 주황색으로 표시됩니다. 빈 차량은 회색 범위로 표시됩니다. 헬기도 아군 본부의 3×3칸에서 자동 재적재합니다. 보급을 2턴 받지 못하면 공격 −15%·이동 −1, 4턴부터 공격 −30%·이동 −2입니다. 이동 가능한 부대의 최소 이동력은 1입니다.</p><h3>실제 적용되는 규칙</h3><ul class="tactics-guide-rules"><li>보급은 본부·무기고·비행장에서 <strong>상하좌우로 이어진 통행 가능한 육지</strong>를 따라 전달됩니다. 이런 시설이 없는 임무는 후방 배치 구역이 보급 입구입니다.</li><li><strong>도로만 끊으면 부족합니다.</strong> 평야·숲·언덕도 통과할 수 있습니다. 강·절벽처럼 통행 불가인 지형은 보급도 막으며, 교량을 설치하면 다시 이어질 수 있습니다.</li><li>연결된 지상부대는 자기 턴 시작에 <strong>탄약 3/3</strong>을 보충합니다. 일반 공격 1회에 탄약 1을 사용하고, 0이면 일반 공격을 할 수 없습니다.</li><li>고립되면 <strong>탄약 재보급이 중단되고 회복량이 평소의 25%</strong>로 줄어듭니다. 포위되어도 이동과 탈출은 가능합니다. 길이 다시 열리면 회복 제한이 풀리고 다음 자기 턴 시작에 탄약이 보충됩니다.</li><li>아군 상태는 부대를 선택하거나 <strong>부대 진척도 확인</strong> 목록에서 선택해 보급선·탄약 표시로 확인하세요.</li><li>이 보급 규칙은 <strong>싱글플레이 지상부대</strong>에 적용됩니다. 항공기·함선·구조물에는 같은 탄약·회복 제한이 적용되지 않습니다. 포위만으로 자동 항복하거나 소멸하지 않으므로 직접 격파해야 합니다.</li></ul>
+<form method="dialog"><button type="submit" class="home-back-btn">확인 · 게임으로 돌아가기</button></form>
+</dialog>
 
 <div class="overlay home-overlay" id="playTypeOverlay">
     <div class="overlay-box" style="max-width:620px;border-color:#657894;">
@@ -3938,9 +3961,10 @@ function renderUnitEncyclopedia() {
     const container = document.getElementById('encyclopediaEntries'); container.replaceChildren();
     let count = 0;
     for (const [type,def] of Object.entries(UNITS)) {
+        if (def.purchaseCategory === 'supply') continue;
         if(gameEra==='ww2'&&!['nato','soviet'].some(faction=>getWW2Roster(faction).includes(type)))continue;
         const names = [...new Set([def.name,FACTION_UNIT_NAMES.nato?.[type],FACTION_UNIT_NAMES.soviet?.[type]].filter(Boolean))];
-        if (category !== 'all' && def.category !== category) continue;
+        if (category !== 'all' && (def.purchaseCategory || def.category) !== category) continue;
         if (query && ![type,...names,def.sym].join(' ').toLowerCase().includes(query)) continue;
         count++;
         const card = document.createElement('article'); card.className = 'encyclopedia-card';
@@ -3952,7 +3976,7 @@ function renderUnitEncyclopedia() {
         if(type.startsWith('ww2_')&&def.category==='infantry'){
             const model=document.createElement('canvas');model.width=320;model.height=220;model.style.cssText='display:block;width:100%;height:180px;object-fit:contain;background:#142326;border-radius:5px;margin:8px 0';model.setAttribute('aria-label',def.name+' 제2차 세계대전 모델');drawWW2NationalInfantry(model.getContext('2d'),160,105,70,type,'up');card.appendChild(model);
         }
-        const stats = document.createElement('div'); stats.className = 'encyclopedia-stats'; stats.textContent = `${labels[def.category]} · ${def.cost}G · HP ${def.hp} · 공격 ${def.atk} · 이동 ${def.move} · 사거리 ${def.minRange ?? 1}~${def.range ?? 1}`; card.appendChild(stats);
+        const stats = document.createElement('div'); stats.className = 'encyclopedia-stats'; stats.textContent = `${def.purchaseCategory === 'supply' ? '보급 차량' : labels[def.purchaseCategory || def.category]} · ${def.cost}G · HP ${def.hp} · 공격 ${def.atk} · 이동 ${def.move} · 사거리 ${def.minRange ?? 1}~${def.range ?? 1}`; card.appendChild(stats);
         for (const text of [def.description || roles[type] || defaults[def.category],def.atkNote,names.length > 1 ? `진영별 명칭: ${names.slice(1).join(' / ')}` : '']) {
             if (!text) continue; const paragraph = document.createElement('p'); paragraph.textContent = text; card.appendChild(paragraph);
         }
@@ -8280,7 +8304,9 @@ function drawUnit(ctx, unit) {
         ctx.fillText('M46 증원', cx, cy - s - 9);
     }
 
-    if (unit.type.startsWith('pz')) {
+    if (typeof drawRestoredCampaignModel==='function'&&drawRestoredCampaignModel(ctx,cx,cy,s,unit)) {
+    } else if (def.purchaseCategory==='supply'&&typeof drawFieldSupplyVehicle==='function') {drawFieldSupplyVehicle(ctx,cx,cy,s,unit);
+    } else if (unit.type.startsWith('pz')) {
         drawWW2GermanTank(ctx,cx,cy,s,unit.type,unit.owner==='player'?'down':'up');
     } else if(WW2_NATIONAL_UNITS[unit.type]) {
         if(unit.category==='tank')drawWW2LightTank(ctx,cx,cy,s,unit.type,unit.facing||'up');
@@ -14215,6 +14241,7 @@ function render() {
     drawValidMoves(ctx);
     drawValidAttacks(ctx);
     drawGrid(ctx);
+    if(window.fieldSupply)window.fieldSupply.drawOverlay(ctx);
 
     const allUnits = units.filter(unit => !unit.transportId && !isUnitHiddenFromObserver(unit, 'player')).sort((a, b) => {
         if (a.owner === b.owner) return b.hp - a.hp;
@@ -14250,7 +14277,7 @@ function organizePurchaseButtons() {
         const tabs = document.createElement('div');
         tabs.className = 'buy-tabs'; tabs.setAttribute('role', 'tablist'); tabs.setAttribute('aria-label', '구매 병과');
         container.prepend(tabs);
-        for (const [category, label, tabLabel] of [['infantry','보병 · 지원','보병'], ['tank','전차 · 장갑차','전차'], ['artillery','포병','포병'], ['air','항공기','항공기'], ['naval','함선','함선'], ['structure','시설','시설']]) {
+        for (const [category, label, tabLabel] of [['infantry','보병 · 지원','보병'], ['tank','전차 · 장갑차','전차'], ['artillery','포병','포병'], ['air','항공기','항공기'], ['supply','보급 차량 · 항공 보급','보급 차량'], ['naval','함선','함선'], ['structure','시설','시설']]) {
             const tab = document.createElement('button');
             tab.type = 'button'; tab.className = 'buy-tab'; tab.dataset.category = category;
             tab.id = `purchase-tab-${category}`; tab.textContent = tabLabel;
@@ -14263,7 +14290,7 @@ function organizePurchaseButtons() {
             const heading = document.createElement('h4');
             heading.className = 'buy-category-title'; heading.textContent = label;
             group.appendChild(heading);
-            buttons.filter(button => UNITS[button.dataset.unitType]?.category === category).forEach(button => group.appendChild(button));
+            buttons.filter(button => (UNITS[button.dataset.unitType]?.purchaseCategory || UNITS[button.dataset.unitType]?.category) === category).forEach(button => group.appendChild(button));
             container.appendChild(group);
         }
         container.dataset.grouped = '1';
@@ -14514,7 +14541,7 @@ function updateUI() {
                 atkHtml = `<div class="stat-row"><span>공격력</span><span class="stat-val stat-atk">${def.atk}</span></div>`;
             }
             const categoryLabels = { infantry:'보병', artillery:'포병', tank:'전차', air:'항공', naval:'해군', structure:'시설' };
-            const catLabel = u.type === 'apc' ? '장갑차' : (u.type === 'tank_destroyer' ? '구축전차' : categoryLabels[def.category]);
+            const catLabel = def.purchaseCategory === 'supply' ? '보급 차량' : u.type === 'apc' ? '장갑차' : (u.type === 'tank_destroyer' ? '구축전차' : categoryLabels[def.purchaseCategory || def.category]);
             const rangeHtml = u.range > 1
                 ? `<div class="stat-row"><span>사거리</span><span class="stat-val">${u.minRange}~${u.range}</span></div>`
                 : '';
@@ -15005,6 +15032,9 @@ drawTerrain=function(ctx){
  for(let y=0;y<GRID_HEIGHT;y++)for(let x=0;x<GRID_WIDTH;x++)drawRemodeledTerrainTile(ctx,x,y,CELL,map[y][x].terrain,getTerrainDefinition(map[y][x].terrain),map);
 };
 </script>
-<script src="assets/battle-progression.js?v=20261019-progression-1"></script>
+<script src="assets/supply-vehicles.js?v=20261022-unified-guide"></script>
+<script src="assets/battle-progression.js?v=20261022-unified-guide"></script>
+<script src="assets/precise-field-models.js?v=20261024-vietnam-guns-2"></script>
+<script src="assets/purchase-branch-layout.js?v=20261024-1"></script>
 </body>
 </html>

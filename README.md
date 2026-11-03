@@ -12,6 +12,8 @@ node cold-war-tank-server.js
 
 브라우저: http://127.0.0.1:8765/cold-war-tank-game.html
 
+최신 베타: http://127.0.0.1:8765/cold-war-beta.html
+
 제2차 세계대전은 별도 터미널에서 실행합니다.
 
 ```powershell
@@ -42,3 +44,12 @@ node check-korean-late-skills.cjs
 ```
 
 게임 본체는 `cold-war-tank-game.html`, 공통 자산은 `assets/`, 제2차 세계대전 앱은 `world-war-2/`에 있습니다. 이미지 출처·표기는 게임과 자산 파일에 포함되어 있습니다.
+
+## 최신 유럽전쟁 업데이트
+
+- 베저강 교두보의 강변 참호, 경찰 대대·시민 여단과 동독 소총병 초기 배치
+- 패배 후 계속하기와 진영별 디버프
+- NATO T57의 턴당 2회 공격, 소련 오비옉트 279와 전투 전차 사거리 확대
+- 중동·유럽 캠페인, 병과별 모델과 이벤트 연출 개선
+
+추가 검사: `node check-europe-prototype-tanks.cjs`

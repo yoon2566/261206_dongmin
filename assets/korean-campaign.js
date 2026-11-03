@@ -214,7 +214,7 @@ for(let mission=1;mission<=3;mission++){
 }
 const koreanMenu=document.createElement('div');koreanMenu.className='korean-campaign-entry';
 koreanMenu.innerHTML=`<div class="campaign-card" id="koreanWarCampaign" role="button" tabindex="0" aria-label="한국전쟁 캠페인 선택" onclick="selectCampaignMission(1,'korean_war')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectCampaignMission(1,'korean_war')}">
- <div class="korean-campaign-art" role="img" aria-label="산악 능선과 한강 교량을 형상화한 한국전쟁 표지"><span class="korean-era-tag">1950 · PENINSULA WAR · HAN RIVER</span><span class="korean-cover-word">KOREA</span></div>
+ <img src="assets/campaign-korea-cover.png" alt="사용자 제공 한국전쟁 피란민과 전차 사진">
  <div class="campaign-card-shade"><div class="campaign-number">CAMPAIGN 04 · HOLD THE LINE</div><div class="campaign-name">한국전쟁</div><div class="campaign-desc">남침·한강·대구 방어전에서 평양 점령전과 장진호 전투까지. 국군·UN군과 인민군·중공군을 지휘한다.</div></div>
  </div><div class="campaign-missions" id="koreanWarCampaignMissions" aria-label="한국전쟁 임무 목록">${[1,2,3,4,5].map(n=>`<button type="button" class="campaign-mission available" data-campaign-id="korean_war" data-campaign-mission="${n}" onclick="selectCampaignMission(${n},'korean_war')"><strong>0${n}</strong>${KOREAN_TITLES[n]}</button>`).join('')}</div>`;
 document.getElementById('campaignStatus').before(koreanMenu);

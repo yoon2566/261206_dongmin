@@ -67,7 +67,7 @@ renderUnitEncyclopedia=function(){
  document.getElementById('encyclopediaCount').textContent=entries.length?entries.length+'개 스킬 · 선택한 전역·임무·진영 기준':'선택한 조건에 맞는 스킬이 없습니다.';
 };
 const encyclopediaOpen=openUnitEncyclopedia;
-openUnitEncyclopedia=function(){encyclopediaSelectedSection='skills';return encyclopediaOpen();};
+openUnitEncyclopedia=function(){encyclopediaSelectedSection='units';return encyclopediaOpen();};
 function openEncyclopediaSkillDescription(skill){
  let overlay=document.getElementById('encyclopediaSkillDescription');
  if(!overlay){overlay=document.createElement('div');overlay.id='encyclopediaSkillDescription';overlay.className='overlay';overlay.style.zIndex='1100';overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');overlay.setAttribute('aria-label','스킬 상세 설명');document.body.appendChild(overlay);}
@@ -95,7 +95,7 @@ function collectCampaignArchiveUnits(){
    const roster=[...getCampaignRoster(side,mission)];
    if(campaign==='new_order'&&mission===3&&side==='people')roster.push('tno_nanjing_guard','tno_nanjing_61kai');
    for(const type of new Set(roster)){
-    const def=UNITS[type];if(!def||type==='dux')continue;
+    const def=UNITS[type];if(!def||type==='dux'||def.purchaseCategory==='supply')continue;
     const name=getUnitDisplayName(type,'player'),sideName=getCampaignSideName(side),eventOnly=!!def.eventOnly;
     const key=[campaign,side,type,name,sideName,eventOnly].join('|'),old=entries.get(key);
     if(old){old.missions.push(mission);continue;}
@@ -104,7 +104,7 @@ function collectCampaignArchiveUnits(){
     const czechNote=campaign==='slovak_spring'&&['infantry','tank'].includes(def.category)&&typeof getCzechCampaignModelDescription==='function'?getCzechCampaignModelDescription(type,side):'';
     const aaProfile=typeof getCampaignAirDefenseProfile==='function'?getCampaignAirDefenseProfile({type,owner:'player'}):null;
     const aaNote=aaProfile?aaProfile.role+' · '+aaProfile.trait:'';
-    entries.set(key,{campaign,side,sideName,type,name,missions:[mission],category:def.category,eventOnly,description:aaNote||czechNote||chineseNote||japaneseNote||def.description||def.atkNote||'지형과 다른 병과의 지원을 활용하는 전역 편성입니다.'});
+    entries.set(key,{campaign,side,sideName,type,name,missions:[mission],category:def.purchaseCategory||def.category,eventOnly,description:aaNote||czechNote||chineseNote||japaneseNote||def.description||def.atkNote||'지형과 다른 병과의 지원을 활용하는 전역 편성입니다.'});
    }
   });
  }

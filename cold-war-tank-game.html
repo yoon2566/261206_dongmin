@@ -497,7 +497,7 @@ canvas { display: block; cursor: crosshair; }
 .encyclopedia-stats { color:#e4c886; font-size:11px; }
 @media (max-width:560px) { .share-actions { grid-template-columns:1fr; } }
 </style>
-<link rel="stylesheet" href="assets/game-ui.css?v=20261020-qr-rebuild">
+<link rel="stylesheet" href="assets/game-ui.css?v=20261022-quick-guide">
 <link rel="stylesheet" href="assets/tonkin-ui.css?v=20261019-mobile-assets">
 <link rel="stylesheet" href="assets/korean-campaign.css?v=20261019-mobile-assets">
 <link rel="stylesheet" href="assets/new-order-lore.css?v=20261019-mobile-assets">
@@ -518,16 +518,39 @@ canvas { display: block; cursor: crosshair; }
                 <div class="home-front soviet">★ 바르샤바 조약군</div>
             </div>
             <div class="home-actions">
-                <button class="home-play-btn" onclick="openPlayTypeMenu()">▶ 플레이</button>
+                <div class="home-play-row"><button class="home-play-btn" onclick="openPlayTypeMenu()">▶ 플레이</button><button type="button" class="home-encyclopedia-btn" onclick="document.getElementById('quickGameGuide').showModal()">ⓘ 게임 방법</button></div>
                 <button class="home-campaign-btn" onclick="openCampaignMenu()">▣ 캠페인</button>
+                <button class="home-encyclopedia-btn" onclick="window.location.href='cold-war-beta.html'">⚑ 베타 캠페인 열기</button>
                 <button class="home-encyclopedia-btn" onclick="openUnitEncyclopedia()">▤ 백과사전</button>
                 <button class="home-encyclopedia-btn" onclick="openCampaignUnitEncyclopedia()">▤ 캠페인 특수 백과사전</button>
-                <button class="home-encyclopedia-btn" onclick="openSkirmishSkillSet()">▦ 스킬 셋</button>
             </div>
             <div class="home-version">SINGLE & MULTIPLAYER · TURN-BASED STRATEGY</div>
         </div>
     </div>
 </div>
+
+
+<dialog id="quickGameGuide" aria-labelledby="quickGameGuideTitle">
+ <div class="quick-guide-heading"><h2 id="quickGameGuideTitle">게임 방법</h2><form method="dialog"><button type="submit" aria-label="게임 방법 닫기">닫기 ✕</button></form></div>
+ <h3>어떻게 플레이하나요?</h3>
+ <ol><li><strong>전투 선택:</strong> 플레이에서 전투 방식·진영을 고르거나, 캠페인에서 임무를 선택하세요. 스킬은 제시된 목록에서 하나를 고릅니다.</li><li><strong>병력 구매:</strong> 병과 버튼으로 목록을 바꾸고, 자금으로 부대를 구매해 표시된 배치 가능 칸에 놓으세요.</li><li><strong>이동과 공격:</strong> 아군을 선택한 뒤 표시된 이동 칸이나 공격 가능한 적을 누르세요. 남은 행동과 사거리를 확인하세요.</li><li><strong>턴 종료:</strong> 명령을 마쳤으면 ‘턴 종료’를 누르세요. 적의 차례가 끝나면 다시 지휘할 수 있습니다.</li></ol>
+ <h3>목표와 기본 규칙</h3>
+ <p><strong>본부전:</strong> 아군 본부를 지키며 적 본부를 파괴하세요. <strong>방어전·캠페인:</strong> 화면의 방어·점령·생존 등 해당 임무 목표를 확인하세요.</p>
+ <p>도로·숲·언덕·교량에 따라 이동과 교전 조건이 달라집니다. 스킬은 선택한 하나만 사용하며, 다시 쓰려면 표시된 대기 턴이 지나야 합니다. 일반 보병으로 제트 전투기를 공격할 수 없으니 대공 부대를 준비하세요.</p>
+ <h3>병과는 무슨 역할인가요?</h3>
+ <dl><dt>보병</dt><dd>전선을 지키고 지형을 활용합니다. 정찰·대전차·의무·공병 등 부대마다 역할이 다릅니다. 공병의 참호·교량·지뢰 기능은 해당 부대와 임무에서 확인하세요.</dd>
+ <dt>전차·장갑차</dt><dd>기동과 화력으로 돌파합니다. 수송 가능한 장갑차는 보병을 태울 수 있으며, 적 대전차 화기를 주의하세요.</dd>
+ <dt>포병·대공포</dt><dd>포병은 멀리서 지원 사격하고, 대공포는 항공기를 견제합니다. 각 장비의 최소·최대 사거리가 다릅니다.</dd>
+ <dt>항공기</dt><dd>빠르게 전장에 개입합니다. 적 대공포를 피하고 기체마다 공격 가능한 대상을 확인하세요.</dd>
+ <dt>보급 차량</dt><dd>아군 본부 중심 3×3칸에 들어오면 3회분 자동 적재(남은 행동 소모). 전선에서 ‘주변 부대 보급’을 누르면 1회분으로 범위 안 아군을 보급합니다. 지상 차량은 통행 가능한 길로 2칸 · 보급 헬기는 지형을 넘어 3칸. 소진하면 본부로 돌아오세요.</dd></dl>
+ <p class="quick-guide-note">싱글플레이 지상 전투부대는 보급이 2턴 끊기면 공격·이동이 약해지고, 4턴부터 더 약해집니다. 부대를 선택하면 탄약·보급·숙련도를 확인할 수 있습니다. 상세 장비와 스킬은 백과사전을 참고하세요.</p>
+ <h3>포위 전술과 보급선</h3>
+   <p class="tactics-guide-lead">정면에서 적을 붙잡고, 양옆으로 돌아 보급길을 끊은 뒤 약해진 적을 격파하세요.</p>
+   <figure class="tactics-guide-map"><svg viewBox="0 0 600 195" role="img" aria-labelledby="encirclementDiagramTitle"><title id="encirclementDiagramTitle">우회로가 없는 교량을 아군이 차단하여 적 본부와 전방 부대의 보급 연결이 끊긴 예시</title><rect x="1" y="1" width="598" height="193" rx="8" fill="#14261e"/><path d="M118 123H474" stroke="#a6986b" stroke-width="22"/><path d="M118 123H474" stroke="#d4c7a0" stroke-width="2" stroke-dasharray="9 8"/><path d="M289 73V174" stroke="#477d8c" stroke-width="38"/><path d="M272 111H306V135H272Z" fill="#bdac83" stroke="#e4d6af" stroke-width="2"/><rect x="27" y="94" width="115" height="58" rx="5" fill="#503331" stroke="#b38170"/><text x="84" y="129" text-anchor="middle" fill="#f3e3cd" font-size="19">적 본부</text><rect x="448" y="94" width="125" height="58" rx="5" fill="#503331" stroke="#dc9c78"/><text x="510" y="129" text-anchor="middle" fill="#f3e3cd" font-size="18">고립된 적</text><rect x="209" y="16" width="162" height="43" rx="5" fill="#2a4566" stroke="#8fb5d7"/><text x="290" y="43" text-anchor="middle" fill="#e2eef4" font-size="17">아군 차단부대</text><path d="M289 62V94" stroke="#a9c9e3" stroke-width="3"/><circle cx="289" cy="123" r="23" fill="#673e34" stroke="#e7ae82" stroke-width="2"/><path d="M278 112L300 134M300 112L278 134" stroke="#f3c9a3" stroke-width="4"/><text x="192" y="170" text-anchor="middle" fill="#bdc9b1" font-size="14">교량·좁은 통로</text><text x="475" y="180" text-anchor="middle" fill="#efb18b" font-size="14">보급 차단</text></svg><figcaption>우회로가 없는 경우의 예시입니다. 다른 육지 길이 열려 있으면 보급은 계속 이어집니다.</figcaption></figure>
+   <ol class="tactics-guide-steps"><li><strong>정면을 유지한다</strong><p>보병으로 적 주력을 붙잡고 포병으로 압박합니다. 정면 병력을 모두 빼서 아군 본부가 노출되지 않게 하세요.</p></li><li><strong>양쪽으로 우회한다</strong><p>정찰대·전차·기계화부대를 적 후방으로 보냅니다. 아군도 자기 본부와 연결되는 길을 남겨 두세요.</p></li><li><strong>보급 통로를 닫는다</strong><p>교량·고갯길을 막고 다른 우회로도 차단합니다. 아군 지상부대가 있는 칸과 상하좌우 1칸은 적 보급이 지나가지 못합니다.</p></li><li><strong>포위망을 유지하며 격파한다</strong><p>돌파하려는 적을 막으면서 포병과 보병으로 공격합니다. 남은 탄약을 쓰게 만들고 약해진 부대를 차례로 격파하세요.</p></li></ol>
+   <h3>이동 보급과 장기 고립</h3><p class="tactics-guide-lead">보급 차량 탭에서 경 보급 차량·무장 보급차량을 구매할 수 있습니다. 냉전에서는 보급 헬기도 사용할 수 있습니다. 차량을 구매하면 빈 상태입니다. 아군 본부를 중심으로 한 3×3칸(대각선 포함)에 들어오면 자동으로 3회분을 받습니다. 전방으로 이동한 뒤 주변 부대 보급 버튼을 누르면 범위 안의 부대들을 보급하면서 1회를 사용합니다. 3회를 소진하면 본부로 돌아가 자동 재적재해야 합니다. 적재와 보급은 이동 후에도 가능하지만 남은 행동을 소모합니다. 지상 차량은 2칸 이내 통행 가능한 길이 필요하고, 헬기는 지형을 넘어 3칸까지 전달합니다. 차량을 선택하면 적재 상태의 실제 보급 범위는 초록색, 보급이 끊긴 아군은 주황색으로 표시됩니다. 빈 차량은 회색 범위로 표시됩니다. 헬기도 아군 본부의 3×3칸에서 자동 재적재합니다. 보급을 2턴 받지 못하면 공격 −15%·이동 −1, 4턴부터 공격 −30%·이동 −2입니다. 이동 가능한 부대의 최소 이동력은 1입니다.</p><h3>실제 적용되는 규칙</h3><ul class="tactics-guide-rules"><li>보급은 본부·무기고·비행장에서 <strong>상하좌우로 이어진 통행 가능한 육지</strong>를 따라 전달됩니다. 이런 시설이 없는 임무는 후방 배치 구역이 보급 입구입니다.</li><li><strong>도로만 끊으면 부족합니다.</strong> 평야·숲·언덕도 통과할 수 있습니다. 강·절벽처럼 통행 불가인 지형은 보급도 막으며, 교량을 설치하면 다시 이어질 수 있습니다.</li><li>연결된 지상부대는 자기 턴 시작에 <strong>탄약 3/3</strong>을 보충합니다. 일반 공격 1회에 탄약 1을 사용하고, 0이면 일반 공격을 할 수 없습니다.</li><li>고립되면 <strong>탄약 재보급이 중단되고 회복량이 평소의 25%</strong>로 줄어듭니다. 포위되어도 이동과 탈출은 가능합니다. 길이 다시 열리면 회복 제한이 풀리고 다음 자기 턴 시작에 탄약이 보충됩니다.</li><li>아군 상태는 부대를 선택하거나 <strong>부대 진척도 확인</strong> 목록에서 선택해 보급선·탄약 표시로 확인하세요.</li><li>이 보급 규칙은 <strong>싱글플레이 지상부대</strong>에 적용됩니다. 항공기·함선·구조물에는 같은 탄약·회복 제한이 적용되지 않습니다. 포위만으로 자동 항복하거나 소멸하지 않으므로 직접 격파해야 합니다.</li></ul>
+<form method="dialog"><button type="submit" class="home-back-btn">확인 · 게임으로 돌아가기</button></form>
+</dialog>
 
 <div class="overlay home-overlay" id="playTypeOverlay">
     <div class="overlay-box" style="max-width:620px;border-color:#657894;">
@@ -655,7 +678,7 @@ canvas { display: block; cursor: crosshair; }
         <div class="result" style="font-size:24px;color:#ead5aa;">캠페인 선택</div>
         <div class="detail">역사적 전역을 선택하세요</div>
         <div class="campaign-card" id="chineseCivilWarCampaign" onclick="selectCampaign('chinese_civil_war')">
-            <img src="assets/chinese-civil-war-campaign.png" alt="국공 내전 캠페인 대표 이미지">
+            <img src="assets/campaign-china-cover.png" alt="국공 내전 캠페인 대표 이미지">
             <div class="campaign-card-shade">
                 <div class="campaign-number">CAMPAIGN 01</div>
                 <div class="campaign-name">국공 내전</div>
@@ -670,7 +693,7 @@ canvas { display: block; cursor: crosshair; }
             <div class="campaign-mission available" data-campaign-id="chinese_civil_war" data-campaign-mission="5" onclick="selectCampaignMission(5, 'chinese_civil_war')"><strong>05</strong>양쯔강 도하전</div>
         </div>
         <div class="campaign-card" id="slovakSpringCampaign" onclick="selectCampaign('slovak_spring')">
-            <div class="slovak-campaign-art" role="img" aria-label="1968년 프라하와 브라티슬라바를 형상화한 캠페인 표지"></div>
+            <img src="assets/campaign-prague-cover.png" alt="사용자 제공 프라하 전차와 시민 사진">
             <div class="campaign-card-shade">
                 <div class="campaign-number">CAMPAIGN 02</div>
                 <div class="campaign-name">체코슬로바키아의 봄</div>
@@ -685,7 +708,7 @@ canvas { display: block; cursor: crosshair; }
             <div class="campaign-mission available" data-campaign-id="slovak_spring" data-campaign-mission="5" onclick="selectCampaignMission(5, 'slovak_spring')"><strong>05</strong>마지막 새벽</div>
         </div>
         <div class="campaign-card" id="newOrderCampaign" onclick="selectCampaign('new_order')">
-            <div class="new-order-campaign-art" role="img" aria-label="전승한 독일이 내전에 빠진 비역사 캠페인 표지"></div>
+            <img src="assets/campaign-tno-cover.png" alt="사용자 제공 TNO 신질서 로고">
             <div class="campaign-card-shade">
                 <div class="campaign-number">ALTERNATE CAMPAIGN 01</div>
                 <div class="campaign-name">신질서</div>
@@ -700,7 +723,7 @@ canvas { display: block; cursor: crosshair; }
             <div class="campaign-mission available" data-campaign-id="new_order" data-campaign-mission="5" onclick="selectCampaignMission(5, 'new_order')"><strong>05</strong>게르마니아 최종전</div>
         </div>
         <div class="campaign-card" id="vietnamWarCampaign" onclick="selectCampaign('vietnam_war')">
-            <div class="vietnam-campaign-art" role="img" aria-label="정글과 항공전을 형상화한 베트남 전쟁 캠페인 표지"></div>
+            <img src="assets/campaign-vietnam-cover.png" alt="사용자 제공 베트남 전쟁 민간인 피해 기록사진">
             <div class="campaign-card-shade">
                 <div class="campaign-number">CAMPAIGN 03 · FOUNDATION</div>
                 <div class="campaign-name">베트남 전쟁</div>
@@ -1336,7 +1359,7 @@ canvas { display: block; cursor: crosshair; }
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js"></script>
-<script src="assets/unit-models.js?v=20261019-mobile-assets"></script>
+<script src="assets/unit-models.js?v=20261023-recon"></script>
 <script src="assets/korean-unit-models.js?v=20261020-front-reference"></script>
 <script src="assets/tonkin-scene.js?v=20261019-mobile-assets"></script>
 <script>
@@ -4254,19 +4277,20 @@ function renderUnitEncyclopedia() {
     const container = document.getElementById('encyclopediaEntries'); container.replaceChildren();
     let count = 0;
     for (const [type,def] of Object.entries(UNITS)) {
+        if (def.purchaseCategory === 'supply') continue;
         if (type === 'dux' ? query !== 'dux' : !isEncyclopediaFactionUnit(type, encyclopediaSelectedFaction)) continue;
         const displayName = FACTION_UNIT_NAMES[encyclopediaSelectedFaction]?.[type] || def.name;
         const names = [...new Set([displayName,def.name].filter(Boolean))];
-        if (category !== 'all' && def.category !== category) continue;
+        if (category !== 'all' && (def.purchaseCategory || def.category) !== category) continue;
         if (query && ![type,...names,def.sym].join(' ').toLowerCase().includes(query)) continue;
         count++;
-        const card = document.createElement('article'); card.className = 'encyclopedia-card';
+        const card = document.createElement('article'); card.className = 'encyclopedia-card';card.dataset.unitType=type;
         card.tabIndex = 0; card.setAttribute('role','button'); card.setAttribute('aria-label', `${displayName} 확대 이미지 보기`);
         const showDetail = () => openUnitDetail(type, Array.from(card.children).map(child => child.textContent).join('\n\n'));
         card.addEventListener('click', showDetail);
         card.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault();showDetail(); } });
         const title = document.createElement('h3'); title.textContent = displayName; card.appendChild(title);
-        const stats = document.createElement('div'); stats.className = 'encyclopedia-stats'; stats.textContent = `${labels[def.category]} · ${def.cost}G · HP ${def.hp} · 공격 ${def.atk} · 이동 ${def.move} · 사거리 ${def.minRange ?? 1}~${def.range ?? 1}`; card.appendChild(stats);
+        const stats = document.createElement('div'); stats.className = 'encyclopedia-stats'; stats.textContent = `${def.purchaseCategory === 'supply' ? '보급 차량' : labels[def.purchaseCategory || def.category]} · ${def.cost}G · HP ${def.hp} · 공격 ${def.atk} · 이동 ${def.move} · 사거리 ${def.minRange ?? 1}~${def.range ?? 1}`; card.appendChild(stats);
         for (const text of [def.description || roles[type] || defaults[def.category],def.atkNote,names.length > 1 ? `진영별 명칭: ${names.slice(1).join(' / ')}` : '']) {
             if (!text) continue; const paragraph = document.createElement('p'); paragraph.textContent = text; card.appendChild(paragraph);
         }
@@ -4575,7 +4599,7 @@ function backToCampaignMenu() {
 
 function startCampaignMission(side) {
     if (side !== 'nationalist' && side !== 'people') return;
-    if (!['chinese_civil_war', 'slovak_spring', 'new_order', 'vietnam_war', 'soviet_afghan'].includes(campaignId)) return;
+    if (!['chinese_civil_war', 'slovak_spring', 'new_order', 'vietnam_war', 'soviet_afghan', 'europe_total_war', 'middle_east_1973'].includes(campaignId)) return;
     campaignMission = selectedCampaignMission || 1;
     campaignSide = side;
     campaignTurnsElapsed = 0;
@@ -4859,13 +4883,14 @@ function resetToFactionSelect() {
 
 function initCampaignGame() {
     selectedPurchaseCategory = 'infantry';
+    const validExtendedCampaign = ['europe_total_war','middle_east_1973'].includes(campaignId) && [1,2,3,4,5].includes(campaignMission);
     const validAfghanCampaign = campaignId === 'soviet_afghan' && [1,2,3,4,5].includes(campaignMission);
     const validKoreanCampaign = campaignId === 'korean_war' && [1,2,3,4,5].includes(campaignMission);
     const validChineseCampaign = campaignId === 'chinese_civil_war' && [1, 2, 3, 4, 5].includes(campaignMission);
     const validSlovakCampaign = campaignId === 'slovak_spring' && [1, 2, 3, 4, 5].includes(campaignMission);
     const validNewOrderCampaign = campaignId === 'new_order' && [1, 2, 3, 4, 5].includes(campaignMission);
     const validVietnamCampaign = campaignId === 'vietnam_war' && [1, 2, 3, 4, 5].includes(campaignMission);
-    if (gameMode !== 'campaign' || (!validAfghanCampaign && !validKoreanCampaign && !validChineseCampaign && !validSlovakCampaign && !validNewOrderCampaign && !validVietnamCampaign) || !campaignSide) return;
+    if (gameMode !== 'campaign' || (!validExtendedCampaign && !validAfghanCampaign && !validKoreanCampaign && !validChineseCampaign && !validSlovakCampaign && !validNewOrderCampaign && !validVietnamCampaign) || !campaignSide) return;
     campaignLandlordOutcome = loadCampaignLandlordResult() || campaignLandlordOutcome;
     campaignAirfieldOutcome = loadCampaignAirfieldResult() || campaignAirfieldOutcome;
     stopFactionMusic();
@@ -4878,10 +4903,10 @@ function initCampaignGame() {
     const coreHeight = validKoreanCampaign || validVietnamCampaign || (validChineseCampaign && [4, 5].includes(campaignMission)) || slovakTallMission || largeNewOrderBattle ? 15 : CAMPAIGN_GRID_SIZE;
     const widenCampaign = validChineseCampaign || validSlovakCampaign || validNewOrderCampaign;
     const afghanSize = validAfghanCampaign ? ({1:19,2:23,3:25,4:25,5:27}[campaignMission]) : null;
-    configureBattlefieldSize(validAfghanCampaign?afghanSize:coreWidth + (widenCampaign ? 6 : 0), validAfghanCampaign?afghanSize:coreHeight + (widenCampaign ? 4 : 0));
+    configureBattlefieldSize(validExtendedCampaign?23:validAfghanCampaign?afghanSize:coreWidth + (widenCampaign ? 6 : 0), validExtendedCampaign?23:validAfghanCampaign?afghanSize:coreHeight + (widenCampaign ? 4 : 0));
     configureCampaignDeploymentZones();
 
-    const missionMapKey = validAfghanCampaign ? (typeof getAfghanMissionMapKey==='function'?getAfghanMissionMapKey(campaignMission):'afghan_kabul') : validKoreanCampaign ? ('korea' + campaignMission) : validVietnamCampaign
+    const missionMapKey = validExtendedCampaign ? campaignId+'_'+campaignMission : validAfghanCampaign ? (typeof getAfghanMissionMapKey==='function'?getAfghanMissionMapKey(campaignMission):'afghan_kabul') : validKoreanCampaign ? ('korea' + campaignMission) : validVietnamCampaign
         ? (VIETNAM_WAR_MISSION_MAPS[campaignMission] || 'vietnam1_khe_sanh')
         : validNewOrderCampaign
         ? (NEW_ORDER_MISSION_MAPS[campaignMission] || 'slovak3_prague_maze')
@@ -4950,7 +4975,9 @@ function initCampaignGame() {
     gameOver = false;
     logEntries = [];
 
-    if (validAfghanCampaign) {
+    if (validExtendedCampaign) {
+        setupExtendedCampaignForces();
+    } else if (validAfghanCampaign) {
         setupAfghanForces();
     } else if (validKoreanCampaign) {
         setupKoreanForces();
@@ -8789,7 +8816,10 @@ function drawUnit(ctx, unit) {
         ctx.fillText('M46 증원', cx, cy - s - 9);
     }
 
-    if (gameMode==='campaign'&&campaignId==='vietnam_war'&&typeof drawVietnamCampaignModel==='function'&&drawVietnamCampaignModel(ctx,cx,cy,s,unit.id===-999?'up':unit.facing||(unit.owner==='player'?'down':'up'),unit,getCampaignSideForOwner(unit.owner))) {
+    if (typeof drawRestoredCampaignModel==='function'&&drawRestoredCampaignModel(ctx,cx,cy,s,unit)) {
+    } else if (def.purchaseCategory==='supply'&&typeof drawFieldSupplyVehicle==='function') {drawFieldSupplyVehicle(ctx,cx,cy,s,unit);
+    } else if (typeof drawExtendedCampaignUnit==='function'&&drawExtendedCampaignUnit(ctx,cx,cy,s,unit)) {
+    } else if (gameMode==='campaign'&&campaignId==='vietnam_war'&&typeof drawVietnamCampaignModel==='function'&&drawVietnamCampaignModel(ctx,cx,cy,s,unit.id===-999?'up':unit.facing||(unit.owner==='player'?'down':'up'),unit,getCampaignSideForOwner(unit.owner))) {
         // 베트남전 전 편성의 모델은 위 공통 렌더러에서 그린다.
     } else if (typeof getCampaignAirDefenseProfile === 'function' && getCampaignAirDefenseProfile(unit)) {
         drawCampaignAirDefenseModel(ctx,cx,cy,s,unit.id===-999?'up':unit.facing||(unit.owner==='player'?'down':'up'),getCampaignAirDefenseProfile(unit));
@@ -8826,7 +8856,7 @@ function drawUnit(ctx, unit) {
     } else if (typeof TNO_ASIA_ADDITIONS !== 'undefined' && (TNO_ASIA_ADDITIONS[unit.type] || (gameMode === 'campaign' && campaignId === 'new_order' && [3,4].includes(campaignMission) && (['chi_ha','t38'].includes(unit.type) || (unit.type === 'people_engineer' && getCampaignSideForOwner(unit.owner) === 'people'))))) {
         drawTnoAsiaAddition(ctx,cx,cy,s,unit.owner === 'player' ? 'down' : 'up',unit.type);
     } else if (unit.type.startsWith('kr_') || unit.type.startsWith('kp_') || unit.type.startsWith('cp_')) {
-        drawKoreanUnitModel(ctx,cx,cy,s,unit.owner === 'player' ? 'down' : 'up',unit.type);
+        drawKoreanUnitModel(ctx,cx,cy,s,unit.id===-999?'up':unit.facing||(unit.owner==='player'?'down':'up'),unit.type);
         drawKoreanSkillEffect(ctx,cx,cy,s,unit);
     } else if (unit.koreanObjective) {
         drawWorkbenchHeadquarters(ctx,cx,cy,s,'nato');
@@ -11173,76 +11203,8 @@ function drawArmoredPersonnelCarrier(ctx, cx, cy, s, fc, factionKey, facing, car
     ctx.restore();
 }
 
-function drawAirborneTank(ctx, cx, cy, s, fc, facing) {
-    ctx.save();
-    ctx.translate(cx, cy);
-    if (facing === 'up') ctx.rotate(Math.PI);
-
-    // M551 셰리든의 가볍고 좁은 궤도 차체
-    ctx.fillStyle = '#29261e';
-    ctx.fillRect(-15, -14, 5, 29);
-    ctx.fillRect(10, -14, 5, 29);
-    ctx.fillStyle = '#15140f';
-    for (const side of [-12.5, 12.5]) {
-        for (let y = -10; y <= 10; y += 7) {
-            ctx.beginPath();
-            ctx.arc(side, y, 2.1, 0, Math.PI * 2);
-            ctx.fill();
-        }
-    }
-
-    ctx.fillStyle = fc.dark;
-    ctx.beginPath();
-    ctx.moveTo(-10, -13);
-    ctx.lineTo(10, -13);
-    ctx.lineTo(12, 11);
-    ctx.lineTo(8, 15);
-    ctx.lineTo(-8, 15);
-    ctx.lineTo(-12, 11);
-    ctx.closePath();
-    ctx.fill();
-    ctx.strokeStyle = '#332819';
-    ctx.lineWidth = 1.2;
-    ctx.stroke();
-
-    // 둥근 포탑과 대구경 단포신
-    ctx.fillStyle = fc.inner;
-    ctx.beginPath();
-    ctx.ellipse(0, 1, 9, 7, 0, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.strokeStyle = fc.light;
-    ctx.lineWidth = 1;
-    ctx.stroke();
-    ctx.strokeStyle = '#3b3022';
-    ctx.lineWidth = 4;
-    ctx.beginPath();
-    ctx.moveTo(0, 5);
-    ctx.lineTo(0, 23);
-    ctx.stroke();
-    ctx.strokeStyle = fc.light;
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(0, 6);
-    ctx.lineTo(0, 22);
-    ctx.stroke();
-    ctx.fillStyle = '#1c1b17';
-    ctx.fillRect(-2.5, 21, 5, 3);
-
-    // 공수부대 낙하산 표식과 차량 약호
-    ctx.strokeStyle = '#f0e0b4';
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.arc(0, -6, 4, Math.PI, Math.PI * 2);
-    ctx.moveTo(-4, -6);
-    ctx.lineTo(0, -1);
-    ctx.lineTo(4, -6);
-    ctx.stroke();
-    ctx.fillStyle = '#f5e5bb';
-    ctx.font = 'bold 4.5px Consolas, monospace';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText('M551', 0, 11);
-    ctx.restore();
+function drawAirborneTank(ctx,cx,cy,s,fc,facing){
+ ctx.save();ctx.translate(cx,cy);ctx.rotate(({up:0,right:Math.PI/2,down:Math.PI,left:-Math.PI/2})[facing]||0);drawLightArmor2026(ctx,s,'sheridan');ctx.restore();
 }
 
 function drawTankDestroyer(ctx, cx, cy, s, fc, factionKey, facing, entrenched) {
@@ -11283,211 +11245,7 @@ function drawTankDestroyerPosition(ctx, scale) {
     }
 }
 
-function drawFV101ScorpionTop(ctx, scale, fc) {
-    const hull = '#59654d';
-    const hullLight = '#768164';
-    const hullDark = '#2b3428';
-    const blackCamo = '#30372d';
-
-    // 매우 낮은 차체의 지면 그림자
-    ctx.fillStyle = 'rgba(0,0,0,0.28)';
-    ctx.beginPath();
-    ctx.ellipse(scale * 0.025, scale * 0.05, scale * 0.67, scale * 0.66, 0, 0, Math.PI * 2);
-    ctx.fill();
-
-    // CVR(T)의 좁은 궤도, 전방 구동륜과 5쌍 대형 보기륜
-    for (const side of [-1, 1]) {
-        const trackX = side * scale * 0.52;
-        ctx.fillStyle = '#141714';
-        ctx.beginPath();
-        ctx.roundRect(trackX - scale * 0.09, -scale * 0.55, scale * 0.18, scale * 1.14, scale * 0.05);
-        ctx.fill();
-        ctx.strokeStyle = '#070907';
-        ctx.lineWidth = scale * 0.035;
-        ctx.stroke();
-
-        // 궤도 패드 분할선
-        ctx.strokeStyle = '#4c5149';
-        ctx.lineWidth = scale * 0.018;
-        for (let y = -0.49; y <= 0.52; y += 0.105) {
-            ctx.beginPath();
-            ctx.moveTo(trackX - scale * 0.075, scale * y);
-            ctx.lineTo(trackX + scale * 0.075, scale * (y + 0.018));
-            ctx.stroke();
-        }
-
-        for (let i = 0; i < 5; i++) {
-            const wheelY = scale * (-0.39 + i * 0.205);
-            ctx.fillStyle = '#6c745f';
-            ctx.beginPath();
-            ctx.arc(trackX, wheelY, scale * 0.073, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.strokeStyle = '#252c24';
-            ctx.lineWidth = scale * 0.025;
-            ctx.stroke();
-            ctx.fillStyle = '#384137';
-            ctx.beginPath();
-            ctx.arc(trackX, wheelY, scale * 0.026, 0, Math.PI * 2);
-            ctx.fill();
-        }
-
-        // 전방 톱니형 구동륜과 후방 유도륜
-        for (const [wheelY, radius] of [[-0.49,0.082],[0.49,0.072]]) {
-            ctx.fillStyle = '#525b4c';
-            ctx.beginPath(); ctx.arc(trackX, scale * wheelY, scale * radius, 0, Math.PI * 2); ctx.fill();
-            ctx.strokeStyle = '#929986'; ctx.lineWidth = scale * 0.018; ctx.stroke();
-        }
-    }
-
-    // 용접 알루미늄 차체와 크게 경사진 전면 글라시스
-    const hullPath = new Path2D();
-    hullPath.moveTo(-scale * 0.29, -scale * 0.59);
-    hullPath.lineTo(scale * 0.29, -scale * 0.59);
-    hullPath.lineTo(scale * 0.44, -scale * 0.34);
-    hullPath.lineTo(scale * 0.42, scale * 0.5);
-    hullPath.lineTo(-scale * 0.42, scale * 0.5);
-    hullPath.lineTo(-scale * 0.44, -scale * 0.34);
-    hullPath.closePath();
-    ctx.fillStyle = hull;
-    ctx.fill(hullPath);
-    ctx.strokeStyle = hullDark;
-    ctx.lineWidth = scale * 0.045;
-    ctx.stroke(hullPath);
-
-    ctx.fillStyle = hullLight;
-    ctx.beginPath();
-    ctx.moveTo(-scale * 0.28, -scale * 0.57);
-    ctx.lineTo(scale * 0.28, -scale * 0.57);
-    ctx.lineTo(scale * 0.39, -scale * 0.34);
-    ctx.lineTo(-scale * 0.39, -scale * 0.34);
-    ctx.closePath();
-    ctx.fill();
-    ctx.strokeStyle = '#9ca58f';
-    ctx.lineWidth = scale * 0.018;
-    ctx.beginPath();
-    ctx.moveTo(-scale * 0.36, -scale * 0.34);
-    ctx.lineTo(scale * 0.36, -scale * 0.34);
-    ctx.stroke();
-
-    // 영국식 녹색·흑색 위장 띠
-    ctx.save();
-    ctx.clip(hullPath);
-    ctx.strokeStyle = blackCamo;
-    ctx.lineWidth = scale * 0.17;
-    ctx.beginPath();
-    ctx.moveTo(-scale * 0.46, -scale * 0.12);
-    ctx.bezierCurveTo(-scale * 0.12, -scale * 0.02, scale * 0.08, -scale * 0.18, scale * 0.46, -scale * 0.05);
-    ctx.moveTo(-scale * 0.46, scale * 0.34);
-    ctx.bezierCurveTo(-scale * 0.15, scale * 0.23, scale * 0.13, scale * 0.43, scale * 0.46, scale * 0.28);
-    ctx.stroke();
-    ctx.restore();
-
-    // 전방 좌측 운전수 해치와 우측 Jaguar 엔진 흡배기 그릴
-    ctx.fillStyle = '#303a31';
-    ctx.beginPath();
-    ctx.roundRect(-scale * 0.31, -scale * 0.46, scale * 0.23, scale * 0.2, scale * 0.035);
-    ctx.fill();
-    ctx.strokeStyle = '#899386';
-    ctx.lineWidth = scale * 0.018;
-    ctx.stroke();
-    ctx.fillStyle = '#1f2929';
-    ctx.fillRect(-scale * 0.275, -scale * 0.455, scale * 0.16, scale * 0.04);
-    ctx.fillStyle = '#30372f';
-    ctx.fillRect(scale * 0.08, -scale * 0.51, scale * 0.27, scale * 0.2);
-    ctx.strokeStyle = '#838b7d';
-    ctx.lineWidth = scale * 0.017;
-    for (let x = 0.11; x <= 0.32; x += 0.042) {
-        ctx.beginPath();
-        ctx.moveTo(scale * x, -scale * 0.49);
-        ctx.lineTo(scale * x, -scale * 0.33);
-        ctx.stroke();
-    }
-
-    // 차체 후반에 위치한 낮고 비대칭인 2인 포탑
-    const turret = new Path2D();
-    turret.moveTo(-scale * 0.28, -scale * 0.13);
-    turret.lineTo(scale * 0.23, -scale * 0.16);
-    turret.lineTo(scale * 0.34, scale * 0.18);
-    turret.lineTo(scale * 0.22, scale * 0.35);
-    turret.lineTo(-scale * 0.27, scale * 0.31);
-    turret.lineTo(-scale * 0.35, scale * 0.08);
-    turret.closePath();
-    ctx.fillStyle = '#647257';
-    ctx.fill(turret);
-    ctx.strokeStyle = hullDark;
-    ctx.lineWidth = scale * 0.04;
-    ctx.stroke(turret);
-    ctx.fillStyle = '#7f8b6e';
-    ctx.beginPath();
-    ctx.moveTo(-scale * 0.24, -scale * 0.11);
-    ctx.lineTo(scale * 0.19, -scale * 0.13);
-    ctx.lineTo(scale * 0.26, scale * 0.02);
-    ctx.lineTo(-scale * 0.28, scale * 0.05);
-    ctx.closePath();
-    ctx.fill();
-
-    // 포수·차장 해치, 잠망경과 후방 적재 바스켓
-    for (const [x,y,r] of [[-0.15,0.08,0.1],[0.15,0.1,0.105]]) {
-        ctx.fillStyle = '#2b342c';
-        ctx.beginPath(); ctx.arc(scale*x, scale*y, scale*r, 0, Math.PI*2); ctx.fill();
-        ctx.strokeStyle = '#899184'; ctx.lineWidth = scale*0.018; ctx.stroke();
-    }
-    ctx.fillStyle = '#a9b5ac';
-    ctx.fillRect(-scale * 0.2, -scale * 0.015, scale * 0.07, scale * 0.035);
-    ctx.fillRect(scale * 0.1, -scale * 0.01, scale * 0.07, scale * 0.035);
-    ctx.strokeStyle = '#343b33';
-    ctx.lineWidth = scale * 0.025;
-    ctx.strokeRect(-scale * 0.29, scale * 0.29, scale * 0.56, scale * 0.13);
-    for (let x=-0.23;x<=0.23;x+=0.115) {
-        ctx.beginPath(); ctx.moveTo(scale*x,scale*0.3); ctx.lineTo(scale*x,scale*0.41); ctx.stroke();
-    }
-
-    // 짧고 굵은 76mm L23A1 저속포, 포방패와 포구
-    ctx.fillStyle = '#30372f';
-    ctx.beginPath(); ctx.ellipse(0, -scale * 0.13, scale * 0.14, scale * 0.12, 0, 0, Math.PI * 2); ctx.fill();
-    ctx.strokeStyle = '#566052';
-    ctx.lineWidth = scale * 0.12;
-    ctx.lineCap = 'round';
-    ctx.beginPath(); ctx.moveTo(0, -scale * 0.17); ctx.lineTo(0, -scale * 0.88); ctx.stroke();
-    ctx.strokeStyle = '#8c9487';
-    ctx.lineWidth = scale * 0.025;
-    ctx.beginPath(); ctx.moveTo(-scale * 0.025, -scale * 0.2); ctx.lineTo(-scale * 0.025, -scale * 0.86); ctx.stroke();
-    ctx.fillStyle = '#171a16';
-    ctx.beginPath(); ctx.ellipse(0, -scale * 0.91, scale * 0.075, scale * 0.055, 0, 0, Math.PI * 2); ctx.fill();
-    ctx.lineCap = 'butt';
-
-    // 포탑 양측 4연장 연막탄 발사기
-    for (const side of [-1, 1]) {
-        for (let i = 0; i < 4; i++) {
-            const x = side * scale * (0.31 + (i % 2) * 0.035);
-            const y = scale * (-0.02 + Math.floor(i / 2) * 0.09);
-            ctx.fillStyle = '#222821';
-            ctx.beginPath(); ctx.ellipse(x, y, scale * 0.035, scale * 0.065, side * 0.25, 0, Math.PI * 2); ctx.fill();
-            ctx.strokeStyle = '#8b9286'; ctx.lineWidth = scale * 0.012; ctx.stroke();
-        }
-    }
-
-    // 무전 안테나, 영국 식별판과 차량 번호
-    ctx.strokeStyle = '#30362f';
-    ctx.lineWidth = scale * 0.022;
-    ctx.beginPath();
-    ctx.moveTo(-scale * 0.27, scale * 0.2);
-    ctx.lineTo(-scale * 0.44, -scale * 0.55);
-    ctx.moveTo(scale * 0.25, scale * 0.2);
-    ctx.lineTo(scale * 0.39, -scale * 0.5);
-    ctx.stroke();
-    ctx.fillStyle = '#eee9da';
-    ctx.fillRect(-scale * 0.35, scale * 0.4, scale * 0.23, scale * 0.065);
-    ctx.fillStyle = '#c33d3d';
-    ctx.fillRect(-scale * 0.35, scale * 0.4, scale * 0.077, scale * 0.065);
-    ctx.fillStyle = '#315a99';
-    ctx.fillRect(-scale * 0.196, scale * 0.4, scale * 0.077, scale * 0.065);
-    ctx.fillStyle = '#f3efdc';
-    ctx.font = `bold ${Math.max(3.8, scale * 0.2)}px Consolas, monospace`;
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText('FV101', scale * 0.14, scale * 0.44);
-}
+function drawFV101ScorpionTop(ctx,scale,fc){drawLightArmor2026(ctx,scale/0.95,'scorpion');}
 
 function drawASU85Top(ctx, scale) {
     const hull = '#4a573d';
@@ -12992,7 +12750,7 @@ function drawShockInfantry(ctx, cx, cy, s, fc, facing, factionKey) { drawWorkben
 function drawTrenchInfantry(ctx, cx, cy, s, fc, facing, factionKey) { drawWorkbenchInfantry(ctx, cx, cy, s, facing, "trench", fc, factionKey); }
 
 function drawReconBattalion(ctx, cx, cy, s, fc, facing, usDismountPatrol = false) {
- drawDetailedSupportSquad(ctx, cx, cy, s, fc, facing, 'recon', false);
+ drawReconSquad2026(ctx,cx,cy,s,fc,facing,usDismountPatrol);
 }
 
 function drawUSDMZReconPatrol(ctx, cx, cy, s, facing) {
@@ -14246,6 +14004,7 @@ function render() {
     drawValidMoves(ctx);
     drawValidAttacks(ctx);
     drawGrid(ctx);
+    if(window.fieldSupply)window.fieldSupply.drawOverlay(ctx);
     drawVietnamTraps(ctx);
 
     const allUnits = units.filter(unit => !unit.transportId && !isUnitHiddenFromObserver(unit, 'player')).sort((a, b) => {
@@ -14283,7 +14042,7 @@ function organizePurchaseButtons() {
         const tabs = document.createElement('div');
         tabs.className = 'buy-tabs'; tabs.setAttribute('role', 'tablist'); tabs.setAttribute('aria-label', '구매 병과');
         container.prepend(tabs);
-        for (const [category, label, tabLabel] of [['infantry','보병 · 지원','보병'], ['tank','전차 · 장갑차','전차'], ['artillery','포병','포병'], ['air','항공기','항공기'], ['naval','함선','함선'], ['structure','시설','시설']]) {
+        for (const [category, label, tabLabel] of [['infantry','보병 · 지원','보병'], ['tank','전차 · 장갑차','전차'], ['artillery','포병','포병'], ['air','항공기','항공기'], ['supply','보급 차량 · 항공 보급','보급 차량'], ['naval','함선','함선'], ['structure','시설','시설']]) {
             const tab = document.createElement('button');
             tab.type = 'button'; tab.className = 'buy-tab'; tab.dataset.category = category;
             tab.id = `purchase-tab-${category}`; tab.textContent = tabLabel;
@@ -14296,7 +14055,7 @@ function organizePurchaseButtons() {
             const heading = document.createElement('h4');
             heading.className = 'buy-category-title'; heading.textContent = label;
             group.appendChild(heading);
-            buttons.filter(button => UNITS[button.dataset.unitType]?.category === category).forEach(button => group.appendChild(button));
+            buttons.filter(button => (UNITS[button.dataset.unitType]?.purchaseCategory || UNITS[button.dataset.unitType]?.category) === category).forEach(button => group.appendChild(button));
             container.appendChild(group);
         }
         container.dataset.grouped = '1';
@@ -14587,7 +14346,7 @@ function updateUI() {
                 atkHtml = `<div class="stat-row"><span>공격력</span><span class="stat-val stat-atk">${def.atk}</span></div>`;
             }
             const categoryLabels = { infantry:'보병', artillery:'포병', tank:'전차', air:'항공', naval:'해군', structure:'시설' };
-            const catLabel = u.type === 'ox_cart' ? '포병 수송 달구지' : u.type === 'apc' ? '장갑차' : (u.type === 'tank_destroyer' ? '구축전차' : categoryLabels[def.category]);
+            const catLabel = def.purchaseCategory === 'supply' ? '보급 차량' : u.type === 'ox_cart' ? '포병 수송 달구지' : u.type === 'apc' ? '장갑차' : (u.type === 'tank_destroyer' ? '구축전차' : categoryLabels[def.purchaseCategory || def.category]);
             const rangeHtml = u.range > 1
                 ? `<div class="stat-row"><span>사거리</span><span class="stat-val">${u.minRange}~${u.range}</span></div>`
                 : '';
@@ -15068,8 +14827,11 @@ canvas.addEventListener('mousemove', (e) => {
 });
 
 let animFrame;
+let lastSelectionPaint = 0;
 function animateSelection() {
-    if ((selectedUnitId || Date.now() < (window.hangangBlastActiveUntil || 0)) && !gameOver) {
+    const now = Date.now(), blast = now < (window.hangangBlastActiveUntil || 0);
+    if (!document.hidden && !gameOver && (selectedUnitId || blast) && now - lastSelectionPaint >= 50 && (blast || !document.querySelector('dialog[open], .overlay.show'))) {
+        lastSelectionPaint = now;
         render();
     }
     animFrame = requestAnimationFrame(animateSelection);
@@ -15081,7 +14843,7 @@ organizePurchaseButtons();
 render();
 animateSelection();
 </script>
-<script src="assets/korean-campaign.js?v=20261019-mobile-assets"></script>
+<script src="assets/korean-campaign.js?v=20261024-user-cover"></script>
 <script src="assets/hangang-event-music.js?v=20261019-mobile-assets"></script>
 <script src="assets/tno-asia-units.js?v=20261017-betrayal-9"></script>
 <script src="assets/new-order-lore.js?v=20261019-mobile-assets"></script>
@@ -15098,14 +14860,14 @@ animateSelection();
 <script src="assets/regional-campaign-balance.js?v=20261018-china-infantry"></script>
 <script src="assets/tno-internal-friction.js?v=20261019-mobile-assets"></script>
 <script src="assets/tno-mission-unique-skills.js?v=20261019-mobile-assets"></script>
-<script src="assets/korean-early-skills.js?v=20261019-mobile-assets"></script>
+<script src="assets/korean-early-skills.js?v=20261024-adviser-jeep-v2"></script>
 <script src="assets/korean-late-skills.js?v=20261019-mobile-assets"></script>
 <script src="assets/warsaw-army-groups.js?v=20261019-mobile-assets"></script>
 <script src="assets/auxiliary-support-units.js?v=20261019-mobile-assets"></script>
 <script src="assets/coalition-aircraft.js?v=20261019-mobile-assets"></script>
-<script src="assets/coalition-national-models.js?v=20261019-mobile-assets"></script>
+<script src="assets/coalition-national-models.js?v=20261021-soviet-armor-1"></script>
 <script src="assets/romanian-royal-guard-model.js?v=20261019-mobile-assets"></script>
-<script src="assets/encyclopedia.js?v=20261017-campaign-archive-2"></script>
+<script src="assets/encyclopedia.js?v=20261024-hide-supply"></script>
 <script src="assets/river-village-and-air-defense.js?v=20261018-aa-models"></script>
 <script src="assets/skirmish-skill-sets.js?v=20261019-mobile-assets"></script>
 <script src="assets/artillery-model-upgrade.js?v=20261019-mobile-assets"></script>
@@ -15118,10 +14880,10 @@ animateSelection();
 <script src="assets/tactical-ai.js?v=20261019-mobile-assets"></script>
 <script src="assets/skill-art-corrections.js?v=20261019-mobile-assets"></script>
 <script src="assets/mountain-rework.js?v=20261019-mobile-assets"></script>
-<script src="assets/afghan-kabul-campaign.js?v=20261019-mobile-assets"></script>
+<script src="assets/afghan-kabul-campaign.js?v=20261024-user-cover"></script>
 <script src="assets/afghan-soviet-strategies.js?v=20261019-mobile-assets"></script>
 <script src="assets/battle-periodic-events.js?v=20261019-mobile-assets"></script>
-<script src="assets/campaign-chronology.js?v=20261019-mobile-assets"></script>
+<script src="assets/campaign-chronology.js?v=20261024-time-order"></script>
 <script src="assets/afghan-missions-23.js?v=20261019-mobile-assets"></script>
 <script src="assets/afghan-topdown-armor.js?v=20261019-mobile-assets"></script>
 <script src="assets/skirmish-infantry-data.js?v=20261019-mobile-assets"></script>
@@ -15143,7 +14905,50 @@ drawTerrain=function(ctx){
  for(let y=0;y<GRID_HEIGHT;y++)for(let x=0;x<GRID_WIDTH;x++)drawRemodeledTerrainTile(ctx,x,y,CELL,map[y][x].terrain,getTerrainDefinition(map[y][x].terrain),map);
 };
 </script>
-<script src="assets/battle-progression.js?v=20261019-progression-1"></script>
+<script src="assets/extended-campaign-models.js?v=20261024-air-6"></script>
+<script src="assets/extended-campaigns.js?v=20261031-hold-the-line-7"></script>
+<script src="assets/extended-combat-rework.js?v=20261024-1"></script>
+<script src="assets/supply-vehicles.js?v=20261024-campaign-paint"></script>
+<script src="assets/battle-progression.js?v=20261022-unified-guide"></script>
+<script src="assets/israel-mission-supply.js?v=20261024-1"></script>
+<script src="assets/korean-armor-remodel.js?v=20261024-restore-topdown"></script>
+<script src="assets/campaign-supply-restrictions.js?v=20261024-1"></script>
+<script src="assets/precise-field-models.js?v=20261025-aa-no-crew"></script>
+<script src="assets/vietnam-complete-models.js?v=20261024-1"></script>
+<script>if(typeof arrangeCampaignChronology==='function')arrangeCampaignChronology();</script>
+<script src="assets/campaign-art-remodel.js?v=20261025-original-skills"></script>
+<script src="assets/purchase-branch-layout.js?v=20261024-1"></script>
+<script src="assets/middle-east-skill-remodel.js?v=20261025-original-skills"></script>
+<script src="assets/campaign-edition.js?v=20261024-1"></script>
+<script src="assets/campaign-artillery-reference.js?v=20261025-aa-no-crew"></script>
+<script src="assets/beta-regional-polish.js?v=20261024-centered-super-event-2"></script>
+<script src="assets/campaign-infantry-unified.js?v=20261025-1"></script>
+<script src="assets/campaign-artillery-legacy-style.js?v=20261025-original-upright-2"></script>
+<script src="assets/middle-east-reference-models.js?v=20261028-reserve-9"></script>
+<script src="assets/dshk-air-defense-remodel.js?v=20261025-1"></script>
+<script src="assets/beta-objective-panel.js?v=20261025-1"></script>
+<script src="assets/suez-israel-expansion.js?v=20261031-roads-3"></script>
+<script src="assets/middle-east-later-maps.js?v=20261031-1"></script>
+<script src="assets/early-campaign-artillery.js?v=20261031-field-remodel-2"></script>
+<script src="assets/valley-event-polish.js?v=20261031-photo-fit-4"></script>
+<script src="assets/field-command-camp.js?v=20261031-1"></script>
+<script src="assets/europe-faction-artwork.js?v=20261031-1"></script>
+<script src="assets/nato-reference-skill-images.js?v=20261031-depth-2"></script>
+<script src="assets/fulda-urban-map.js?v=20261031-1"></script>
+<script src="assets/fulda-cathedral.js?v=20261031-1"></script>
+<script src="assets/fulda-tragedy-event.js?v=20261101-bells-quote-5"></script>
+<script src="assets/fulda-lacrimosa-spotify.js?v=20261101-1"></script>
+<script src="assets/europe-air-wings.js?v=20261101-1"></script>
+<script src="assets/europe-reserve-armor.js?v=20261101-1"></script>
+<script src="assets/armor-directional-combat.js?v=20261101-1"></script>
+<script src="assets/battle-render-tuning.js?v=20261101-1"></script>
+<script src="assets/fulda-grand-fountain.js?v=20261101-1"></script>
+<script src="assets/middle-east-additive-maps.js?v=20261101-1"></script>
+<script src="assets/armored-echelon-skill-art.js?v=20261101-1"></script>
+<script src="assets/breakthrough-barrage-skill-art.js?v=20261101-1"></script>
+<script src="assets/weser-initial-forces.js?v=20261101-5"></script>
+<script src="assets/weser-defeat-continuation.js?v=20261101-2"></script>
+<script src="assets/europe-prototype-tanks.js?v=20261102-1"></script>
 </body>
 </html>
 

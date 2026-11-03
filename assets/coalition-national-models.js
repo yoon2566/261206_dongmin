@@ -131,6 +131,11 @@ function drawPolishMountedSKOT(ctx){
  poly([p(14,-23,8),p(14,24,8),p(10,30,8),p(10,30,0),p(14,24,0),p(14,-23,0)],'#344e35');
  poly([p(-9,-31,8),p(9,-31,8),p(14,-23,8),p(14,-23,0),p(9,-31,0),p(-9,-31,0),p(-14,-23,0),p(-14,-23,8)],'#70885e');
  panel(roof,8,'#6e875b');
+ // Flush armor seams and restrained camouflage keep the silhouette legible at game size.
+ panel([[-10,-14],[-3,-17],[3,-12],[1,-5],[-9,-3]],8.12,'#526c47');
+ panel([[5,6],[12,3],[12,17],[7,21],[3,15]],8.12,'#596d46');
+ line(p(-12,-22,8.3),p(-12,24,8.3),'#c0caa1',.45);
+ line(p(12,-22,8.3),p(12,24,8.3),'#2b442f',.7);
  panel([[-9,-30],[9,-30],[13,-23],[-13,-23]],8.2,'#a8b98b');
  panel([[-13,-22],[-10,-18],[-10,23],[-13,25]],8.2,'#99ad7f');
  panel([[13,-22],[10,-18],[10,23],[13,25]],8.2,'#455f40');
@@ -156,6 +161,11 @@ function drawPolishMountedSKOT(ctx){
   line(p(x-3.7,24,9),p(x+3.7,24,9),'#c2cba3',.8);
  }
  for(const z of [-23,-11,11,23])wheel(17,z,true);
+ // Four distinct axles, with hub bolts rather than a continuous tracked silhouette.
+ for(const z of [-23,-11,11,23]){
+  const [wx,wy]=p(17,z,.5);
+  for(let i=0;i<5;i++){const a=i*Math.PI*2/5;oval(wx+.25+Math.cos(a)*1.05,wy+Math.sin(a)*1.8,.22,.28,'#d0d4af');}
+ }
  // Overhanging wheel guards tie each axle into the hull.
  for(const side of [-1,1]){
   line(p(side*15,-25,5),p(side*15,26,5),'#adb994',1.1);
@@ -166,6 +176,11 @@ function drawPolishMountedSKOT(ctx){
  }
  panel([[-3,25],[3,25],[3,26.8],[-3,26.8]],8.6,'#e5e5ca');panel([[-3,26.8],[3,26.8],[3,28.5],[-3,28.5]],8.6,'#af5147');
  line(p(-9,29,7),p(9,29,7),'#b7c39a',.9);line(p(-10,30,2),p(10,30,2),ink,1.4);
+ // Polish recognition panel and rear split doors; no floating labels over the unit.
+ poly([p(14,7,6),p(14,15,6),p(14,15,4.5),p(14,7,4.5)],'#e6e5d5',ink,.25);
+ poly([p(14,7,4.5),p(14,15,4.5),p(14,15,3),p(14,7,3)],'#ad413b',ink,.25);
+ line(p(0,30,1),p(0,30,7),'#30472f',.65);
+ for(const x of [-7,5])line(p(x,30,5),p(x+2,30,5),'#c2c9a4',.7);
  line(p(11,-7,9),p(13,-24,21),'#cfdbb8',.45);const [ax,ay]=p(11,-7,9);oval(ax,ay,1,1,'#304b34');
  for(const [x,z]of [[-12,-15],[12,-15],[-10,24],[10,24]]){const [a,b]=p(x,z,9);oval(a,b,.45,.45,'#c7d1ac');}
 }
@@ -189,4 +204,24 @@ chooseAIProduction=function(){
   if(force.length<18)for(const [type,cap] of [['wp_pl_rifle',3],['wp_pl_mech',2],['wp_pl_t72',2]])if(force.filter(u=>u.type===type).length<cap&&gold.enemy>=getUnitPurchaseCost(type,'enemy'))return type;
  }
  return nationalPolishAI();
+};
+
+// Use the same remodel in battle and the encyclopedia; NATO variants retain their own models.
+const armorPreviousAPC=drawArmoredPersonnelCarrier;
+drawArmoredPersonnelCarrier=function(ctx,x,y,s,fc,faction,facing,cargo){
+ if(!['soviet','ussr'].includes(faction))return armorPreviousAPC(ctx,x,y,s,fc,faction,facing,cargo);
+ drawSovietArmorRemodel(ctx,x,y,s,'btr80',facing);
+ if(cargo>0){ctx.save();ctx.fillStyle='#b7c990';ctx.beginPath();ctx.arc(x+s*.7,y+s*.6,4,0,Math.PI*2);ctx.fill();ctx.restore();}
+};
+const armorPreviousDestroyer=drawTankDestroyer;
+drawTankDestroyer=function(ctx,x,y,s,fc,faction,facing,entrenched){
+ if(faction==='nato')return armorPreviousDestroyer(ctx,x,y,s,fc,faction,facing,entrenched);
+ drawSovietArmorRemodel(ctx,x,y,s,'asu85',facing,{entrenched});
+ ctx.save();ctx.translate(x,y);ctx.rotate(({up:0,right:Math.PI/2,down:Math.PI,left:-Math.PI/2})[facing]||0);drawTankDestroyerDirectionAndFlanks(ctx,s*.95);ctx.restore();
+};
+drawBRM1K=function(ctx,x,y,s,fc,facing){drawSovietArmorRemodel(ctx,x,y,s,'brm1k',facing);};
+const armorPreviousBMP2=drawBMP2Guards;
+drawBMP2Guards=function(ctx,x,y,s,fc,facing,label='BMP-2',marking='soviet'){
+ if(marking!=='soviet')return armorPreviousBMP2(ctx,x,y,s,fc,facing,label,marking);
+ drawSovietArmorRemodel(ctx,x,y,s,label==='BMP-1'?'bmp1':'bmp2',facing);
 };

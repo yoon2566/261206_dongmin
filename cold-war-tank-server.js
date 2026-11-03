@@ -41,7 +41,7 @@ function buildPortableGameHtml(entry) {
     html=html.replace(/\b(src|href)=(['"])(assets\/[^'"]+)\2/g,(all,attr,q,value)=>resources[value.split('?')[0]]?attr+'='+q+resources[value.split('?')[0]]+q:all);
     html=html.replace(/url\((['"]?)(assets\/[^)'"?]+)(?:\?[^)'" ]*)?\1\)/g,(all,q,value)=>resources[value]?'url('+q+resources[value]+q+')':all);
     const shareAddress=Object.values(os.networkInterfaces()).flat().find(a=>a&&a.family==='IPv4'&&!a.internal&&!a.address.startsWith('169.254.'));
-    const shareMeta=shareAddress?'<meta name="game-share-url" content="http://'+shareAddress.address+':8765/cold-war-tank-game.html">':'';
+    const shareMeta=shareAddress?'<meta name="game-share-url" content="http://'+shareAddress.address+':8765/'+path.basename(entry)+'">':'';
     return html.replace('<head>','<head>'+shareMeta+'<script>'+bootstrap+'</script>');
 }
 

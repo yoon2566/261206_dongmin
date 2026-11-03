@@ -30,8 +30,9 @@
   }
   supplyCache[owner]=reached;return reached;
  }
- function connected(u){if(!enabled()||!eligible(u))return true;if(u.transportId){const carrier=units.find(t=>t.id===u.transportId);return carrier?connected(carrier):false;}return supply(u.owner).has(u.y*GRID_WIDTH+u.x);}
+ function connected(u){if(!enabled()||!eligible(u))return true;if(u.transportId){const carrier=units.find(t=>t.id===u.transportId);return carrier?connected(carrier):false;}return u.mobileSupplyRound===turnNum||supply(u.owner).has(u.y*GRID_WIDTH+u.x);}
  function attach(u){
+  if(window.fieldSupply?.isProvider(u))window.fieldSupply.normalize(u);
   if(!eligible(u))return;
   if(!Number.isFinite(u.supplyAmmo))u.supplyAmmo=3;
   if(!Number.isFinite(u.veteranXp))u.veteranXp=0;
@@ -61,14 +62,18 @@
  const aiAttack=performAIAttack;
  performAIAttack=function(a,d,...args){const hp=d.hp,used=a.attacksUsed||0;const result=aiAttack(a,d,...args);recordCombat(a,d,hp,used);return result;};
  const rawAttack=getRawAttack;
- getRawAttack=function(a,d){return rawAttack(a,d)*(enabled()?1+level(a)*.05:1);};
+ getRawAttack=function(a,d){return rawAttack(a,d)*(enabled()?(1+level(a)*.05)*((a.unsuppliedTurns||0)>=4?.7:(a.unsuppliedTurns||0)>=2?.85:1):1);};
  const defense=getDefenseBonus;
  getDefenseBonus=function(u){return defense(u)+(enabled()?level(u)*2:0);};
+ const movement=getEffectiveMoveRange;
+ getEffectiveMoveRange=function(u){const value=movement(u),penalty=enabled()&&eligible(u)?(u.unsuppliedTurns||0)>=4?2:(u.unsuppliedTurns||0)>=2?1:0:0;return value<=0?value:Math.max(1,value-penalty);};
  const reset=resetTurnState;
  resetTurnState=function(...args){
+  if(enabled()&&window.fieldSupply)window.fieldSupply.prepareTurn(turn,u=>supply(u.owner).has(u.y*GRID_WIDTH+u.x));
   if(enabled())for(const u of units){attach(u);if(u.owner!==turn||!eligible(u))continue;
    if(u.veteranFought){award(u,1);u.veteranFought=false;}
-   if(connected(u))u.supplyAmmo=3;
+   if(u.lastSupplyTick!==turnNum){u.unsuppliedTurns=connected(u)?0:(u.unsuppliedTurns||0)+1;u.lastSupplyTick=turnNum;}
+   if(connected(u)){u.supplyAmmo=3;u.unsuppliedTurns=0;}
   }
   return reset(...args);
  };
@@ -103,15 +108,20 @@
   }catch(e){notice('전투를 불러오지 못했습니다. '+e.message);return false;}finally{loading=false;}
  }
  function progressUI(){
-  const u=getUnitById(selectedUnitId),box=document.getElementById('unitInfo');if(!box||!u||!eligible(u))return;
+  const u=getUnitById(selectedUnitId),box=document.getElementById('unitInfo');if(!box||!u)return;
+  if(u.category==='air'&&window.fieldSupply?.isProvider(u)){const old=document.getElementById('veteranProgress');if(old)old.remove();const panel=document.createElement('div');panel.id='veteranProgress';panel.style.cssText='margin-top:10px;padding:10px;border:1px solid #6e8763;border-radius:6px;font-size:13px;line-height:1.8';panel.textContent='항공 보급 · 남은 보급 '+(u.supplyStock??UNITS[u.type].capacity)+'/'+UNITS[u.type].capacity+' · 범위 '+UNITS[u.type].supplyRadius+'칸 · 아군 본부 중심 3×3칸에서 자동 적재';box.appendChild(panel);window.fieldSupply.decoratePanel(u,box);return;}
+  if(!eligible(u))return;
   const old=document.getElementById('veteranProgress');if(old)old.remove();attach(u);
   const rank=level(u),xp=u.veteranXp||0,next=levels[rank+1],percent=next?Math.round((xp-levels[rank])/(next-levels[rank])*100):100;
   const panel=document.createElement('div');panel.id='veteranProgress';panel.style.cssText='margin-top:10px;padding:10px;border:1px solid #6e8763;border-radius:6px;font-size:12px;line-height:1.7';
   const supplied=connected(u);
   panel.innerHTML='<strong>부대 진척도 · '+names[rank]+'</strong><div>'+(next?xp+' / '+next+' 경험치 · 승급까지 '+(next-xp):'12 / 12 경험치 · 최고 등급')+'</div><progress max="100" value="'+percent+'" style="width:100%;height:14px;accent-color:#b5c77d" aria-label="다음 숙련 단계 진행률"></progress><div>공격 +'+rank*5+'% · 방어 +'+rank*2+'</div><div style="color:'+(supplied?'#b9dca2':'#efb08b')+'">보급선 '+(supplied?'연결':'차단')+' · 탄약 '+(u.supplyAmmo??3)+'/3</div><small>전투 참여 +1(턴당 1회), 격파 +2, 전투 후 생존 +1<br>고립 시 탄약 재보급 중단 · 회복량 25%</small>';
-  box.appendChild(panel);
+  const shortage=u.unsuppliedTurns||0;const warning=document.createElement('div');warning.style.color=shortage>=2?'#edb08b':'#bccbad';warning.textContent='보급 미수령 '+shortage+'턴 · '+(shortage>=4?'공격 −30% · 이동 −2':shortage>=2?'공격 −15% · 이동 −1':'보급 부족 디버프 없음');panel.appendChild(warning);if(window.fieldSupply?.isProvider(u)){const stock=document.createElement('div');stock.textContent='남은 보급 '+(u.supplyStock??UNITS[u.type].capacity)+'/'+UNITS[u.type].capacity+' · 보급 범위 '+UNITS[u.type].supplyRadius+'칸';panel.appendChild(stock);}
+  box.appendChild(panel);if(window.fieldSupply?.isProvider(u))window.fieldSupply.decoratePanel(u,box);
  }
+ function openEncirclementGuide(){const dialog=document.getElementById('quickGameGuide');if(dialog&&!dialog.open)dialog.showModal();}
  function installUI(){
+  if(!document.getElementById('encirclementGuideBattleButton')){const panel=document.querySelector('.side-panel');if(panel){const button=document.createElement('button');button.id='encirclementGuideBattleButton';button.type='button';button.className='action-btn';button.textContent='게임 방법';button.onclick=openEncirclementGuide;panel.appendChild(button);}}
   const controls=document.getElementById('battleSaveControls');
   if(controls){let chooser=document.getElementById('veteranUnitPicker');if(!chooser){chooser=document.createElement('select');chooser.id='veteranUnitPicker';chooser.setAttribute('aria-label','부대 진척도 확인');chooser.style.cssText='grid-column:1/-1;max-width:100%;padding:9px;background:#18281e;color:#e4ebdc;border:1px solid #6e8763;border-radius:5px';chooser.onchange=()=>{const u=getUnitById(Number(chooser.value));if(u&&u.owner==='player'&&!u.transportId){selectUnit(u);focusBattlefieldOnTile(u.x,u.y);}};controls.appendChild(chooser);}chooser.replaceChildren();const placeholder=document.createElement('option');placeholder.value='';placeholder.textContent='부대 진척도 확인';chooser.appendChild(placeholder);for(const u of units.filter(u=>u.owner==='player'&&eligible(u)&&!u.transportId)){const option=document.createElement('option');option.value=String(u.id);option.textContent=getUnitDisplayName(u.type,u.owner)+' · '+names[level(u)]+' '+(u.veteranXp||0)+'/'+(levels[level(u)+1]||12);chooser.appendChild(option);}chooser.value=selectedUnitId?String(selectedUnitId):'';}
 

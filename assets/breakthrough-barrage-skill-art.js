@@ -1,0 +1,2 @@
+// Only the breakthrough-barrage skill image is changed here.
+(function(){const image='assets/beta-skill-reference-rhine_artillery.svg?v=20261101-battery-reference-2';const get=getCampaignStrategies;getCampaignStrategies=function(...args){return get(...args).map(s=>s.id==='rhine_artillery'?{...s,image,imageSize:'detailed'}:s);};for(const s of CAMPAIGN_STRATEGIES.europe_total_war.people)if(s.id==='rhine_artillery'){s.image=image;s.imageSize='detailed';}})();
