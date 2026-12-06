@@ -1,7 +1,7 @@
 // Historical setting, composite maps and game balance; Europe is entirely fictional.
 const EXTENDED_CAMPAIGNS={
  europe_total_war:{name:'라인 강을 넘어라',sides:['NATO 연합군','바르샤바 조약군'],missions:['국경 경보','교량 쟁탈전','시가지 돌파','보급로 사수','최후의 전선'],note:'1980년대 가상 전쟁 · 실제 발생한 전쟁이 아닙니다.'},
- middle_east_1973:{name:'1973년 중동 전쟁',sides:['이스라엘군','이집트·시리아군'],missions:['수에즈 운하 전선','시나이 보급로','전방 사수','운하 교두보','사막의 마지막 전선'],note:'1973년 전쟁 배경 · 지도·병력·승리 조건은 게임용 각색입니다.'}
+ middle_east_1973:{name:'1973년 중동 전쟁',sides:['이스라엘군','이집트·시리아군'],missions:['수에즈 운하 전선','시나이 보급로','전방 사수','운하 교두보','사막의 마지막 전선'],note:'1973년 전쟁을 배경으로 한 각색 캠페인입니다. 가상 개량 공격헬기·노획 개조 헬기를 포함하며, 당시 실제 장비 편성의 재현은 아닙니다. 지도·승리 조건도 게임용입니다.'}
 };
 function isExtendedCampaign(){return gameMode==='campaign'&&!!EXTENDED_CAMPAIGNS[campaignId];}
 function extendedMap(id,mission){const n=23,d=Array.from({length:n},()=>Array(n).fill(0)),desert=id==='middle_east_1973';
@@ -58,12 +58,14 @@ for(const [id,c]of Object.entries(EXTENDED_CAMPAIGNS)){
 const extendedLimit=getCampaignTurnLimit;getCampaignTurnLimit=function(m=campaignMission){return isExtendedCampaign()?30:extendedLimit(m);};
 const extendedNames=getUnitDisplayName;getUnitDisplayName=function(type,owner){if(isExtendedCampaign()&&type==='hq')return getCampaignSideName(owner==='player'?campaignSide:campaignSide==='nationalist'?'people':'nationalist')+' 전선 본부';return extendedNames(type,owner);};
 // A 1946 historical recollection inside the third 1973 game mission; no gameplay bridge demolition.
-function openNightOfBridgesEvent(){
+function openNightOfBridgesEvent(preload=false){
  let dialog=document.getElementById('nightOfBridgesEvent');
  if(!dialog){dialog=document.createElement('dialog');dialog.id='nightOfBridgesEvent';dialog.setAttribute('aria-labelledby','nightOfBridgesTitle');
  dialog.innerHTML='<article class="hangang-event-frame"><h2 id="nightOfBridgesTitle" class="hangang-event-title">눈물의 계곡</h2><div class="hangang-event-photo"><img src="assets/valley-bridge-event.png" alt="사용자가 제공한 파괴된 교량 사진"><blockquote class="hangang-event-quote">현실주의자가 되기 위해서,<br>기적을 믿어야 한다.<cite>— 다비드 벤구리온</cite></blockquote></div><div class="hangang-event-actions"><button type="button" id="nightOfBridgesConfirm">이곳에서 물러설 수 없다.</button></div><details id="valleyMusicPanel" class="hangang-event-sources"><summary>♪ Spotify · העיר באפור</summary><div id="valleySpotifyEmbed"></div><div class="valley-music-controls"><button type="button" id="valleySpotifyPlay">▶ 재생</button><button type="button" id="valleySpotifyPause">Ⅱ 정지</button><a href="https://open.spotify.com/track/4FK9sSwoU0yHOamSlpf6kb" target="_blank" rel="noopener">Spotify에서 열기</a></div><p id="valleySpotifyStatus" role="status">Spotify 연결 중…</p></details></article>';
  document.body.appendChild(dialog);dialog.querySelector('#nightOfBridgesConfirm').onclick=()=>{stopValleySpotify();dialog.close();render();updateUI();};dialog.querySelector('#valleySpotifyPlay').onclick=()=>playValleySpotify();dialog.querySelector('#valleySpotifyPause').onclick=()=>stopValleySpotify();dialog.addEventListener('close',stopValleySpotify);}
- if(!dialog.open){dialog.showModal();playValleySpotify();}return dialog;
+ dialog.querySelector('#valleyMusicPanel').open=false;
+ if(preload){playValleySpotify(false);return dialog;}
+ if(!dialog.open){dialog.showModal();if(window.superEventFlow)window.superEventFlow.startMusic(()=>playValleySpotify());else playValleySpotify();}return dialog;
 }
 function maybeNightOfBridgesEvent(){
  if(!isExtendedCampaign()||campaignId!=='middle_east_1973'||campaignMission!==3||gameOver||turn!=='player'||turnNum<4)return false;
@@ -136,8 +138,9 @@ function createValleySpotifyController(){
  controller.addListener('playback_update',event=>{const d=event.data;if(!valleySpotifyWanted){if(!d.isPaused)controller.pause();return;}valleySpotifyStatus(d.isBuffering?'불러오는 중…':d.isPaused?'정지 · 재생 버튼을 누르세요.':'재생 중 · '+Math.floor((d.position||0)/1000)+'초');});
  });
 }
-function playValleySpotify(){
- valleySpotifyWanted=true;if(valleySpotifyController){valleySpotifyController.play();return;}
+function playValleySpotify(wanted=true){
+ valleySpotifyWanted=wanted;if(valleySpotifyController){if(wanted)valleySpotifyController.play();return;}
+ if(!valleySpotifyApi&&window.eventSpotifyApi)valleySpotifyApi=window.eventSpotifyApi;
  if(!valleySpotifyApi&&typeof hangangSpotifyApi!=='undefined'&&hangangSpotifyApi)valleySpotifyApi=hangangSpotifyApi;
  if(valleySpotifyApi){createValleySpotifyController();return;}if(valleySpotifyLoading)return;valleySpotifyLoading=true;
  const previous=window.onSpotifyIframeApiReady;window.onSpotifyIframeApiReady=api=>{if(typeof previous==='function')previous(api);valleySpotifyApi=api;valleySpotifyLoading=false;createValleySpotifyController();};
@@ -154,3 +157,12 @@ extendedCardStyle.textContent+=`
 #valleyMusicPanel summary{text-align:right;cursor:pointer}#valleySpotifyEmbed{margin:8px 0;min-height:0}.valley-music-controls{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}.valley-music-controls button{background:#30432f;color:#e8ebda;border:1px solid #7e8d70;border-radius:4px;padding:7px 12px;cursor:pointer}
 @media(max-width:540px){#nightOfBridgesEvent .hangang-event-quote{width:90%;padding:9px;font-size:13px}#nightOfBridgesEvent #nightOfBridgesTitle{width:90%}}
 `;
+
+// Prepare the third-mission music during setup so the event can start it immediately.
+const valleyPreloadInit=initCampaignGame;
+initCampaignGame=function(...args){
+ const before=gameSessionToken;
+ const result=valleyPreloadInit(...args);
+ if(gameSessionToken!==before&&gameMode==='campaign'&&campaignId==='middle_east_1973'&&campaignMission===3)openNightOfBridgesEvent(true);
+ return result;
+};

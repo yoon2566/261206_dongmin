@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>COLD WAR · 보병 모델 확인</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#102326;color:#e2e6d3;font:15px system-ui,sans-serif}header{padding:28px 32px 20px;border-bottom:1px solid #405652}h1{font-size:26px;margin:0 0 9px}p{color:#b2bfab;line-height:1.6;margin:5px 0}nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}button,a{font:inherit;color:#e2e6d3;background:#29423c;border:1px solid #60765e;padding:9px 14px;border-radius:5px;cursor:pointer;text-decoration:none}button.active{background:#737a4c;color:#fff}main{padding:24px 32px}.section-title{font-size:21px;margin:24px 0 16px}.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}.card{border:1px solid #3b5350;border-radius:8px;padding:12px;background:#193236;min-height:300px}.card h3{font-size:15px;line-height:1.45;margin:8px 0 4px}.card p{font-size:12px;min-height:38px}.card canvas{display:block;width:100%;height:210px;background:radial-gradient(ellipse at center,#294440,#172e31);border-radius:4px}.tag{font-size:11px;color:#d2c68f}#status{margin-top:12px}iframe{position:absolute;left:-10000px;width:1280px;height:900px;border:0}
+</style>
+<header><h1>COLD WAR · 본부전 / 방어전 보병</h1><p>M60 사수는 기관총을 등에 메고, 부사수는 탄약 상자를 운반합니다. AGS-17은 총 운반 사수·탄약수·접은 거치대 운반병 3명입니다.</p><nav><button id="hq" class="active">본부전</button><button id="def">방어전</button><button id="trench">참호 안 보기</button><a href="cold-war-tank-game.html?v=20261129-bands16">게임으로</a></nav><p id="status">실제 게임의 모델을 불러오는 중…</p></header>
+<main id="gallery"></main><iframe id="game" src="cold-war-tank-game.html?v=20261129-bands16" title="보병 렌더러"></iframe>
+<script>
+let mode='headquarters',dug=false,roster=[];const frame=document.getElementById('game');
+function description(type){if(type==='inf_us_m60_team')return '사수: 등에 M60 · 부사수: 탄약 상자';if(type==='inf_su_ags17')return '사수: 총 · 부사수: 탄약 · 운반병: 접은 거치대';if(/band_/.test(type))return '앞: 소북 · 뒤: 트럼펫 · 허리 권총집';if(/medic/.test(type))return '구급가방 · 의무 완장 · 의료 물자';if(/engineer/.test(type))return '권총집 · 은색 삽날 · 공병 군장';if(type==='spetsnaz')return '전술 헬멧 · 고글 · 정예 군장 · 엄호 자세';if(type==='flamethrower')return '쌍연료통 · 연결 호스 · 분사기';if(type==='logistics')return '대형 군수 배낭 · 운반 상자';if(/guard|capital/.test(type))return '정모 · 근위 제복 · 파우치 제외';if(/recon|svd/.test(type))return '관측·저격 장비 · 위장 군복';if(/airborne/.test(type))return '베레모 · 공수 군장 · 엄호 자세';if(/mountain|alpini/.test(type))return '배낭 · 침낭 · 등반 로프';return '국가별 군복·머리 장비 · 역할별 화기';}
+function draw(){
+ const w=frame.contentWindow;w.eval('gameMode='+JSON.stringify(mode)+';playerFaction="nato";fieldTrenches='+JSON.stringify(dug?[{x:4,y:4,owner:'player',hp:100}]:[])+';');
+ document.getElementById('hq').classList.toggle('active',mode==='headquarters');document.getElementById('def').classList.toggle('active',mode==='defense');document.getElementById('trench').classList.toggle('active',dug);
+ const gallery=document.getElementById('gallery');gallery.replaceChildren();
+ for(const faction of ['nato','soviet']){
+  const title=document.createElement('h2');title.className='section-title';title.textContent=faction==='nato'?'NATO 연합군':'바르샤바 조약군';gallery.appendChild(title);const grid=document.createElement('div');grid.className='cards';gallery.appendChild(grid);
+  for(const row of roster.filter(r=>r.faction===faction)){
+   const card=document.createElement('article');card.className='card';card.dataset.type=row.type;grid.appendChild(card);const c=document.createElement('canvas');c.width=460;c.height=420;card.appendChild(c);
+   const u={type:row.type,owner:faction==='nato'?'player':'enemy',category:'infantry',hp:row.hp,maxHp:row.hp,facing:'up',x:dug?4:undefined,y:dug?4:undefined};
+   const ctx=c.getContext('2d');w.drawHeadquartersOverheadInfantry(ctx,230,row.type==='inf_su_ags17'?215:row.type.startsWith('band_')?220:245,row.type==='inf_su_ags17'?125:row.type.startsWith('band_')?128:135,u);
+   const h=document.createElement('h3');h.textContent=row.name;card.appendChild(h);const p=document.createElement('p');p.textContent=description(row.type);card.appendChild(p);const t=document.createElement('span');t.className='tag';t.textContent=(row.country||faction)+' · '+(row.army==='general'?'다목적군':'자국군');card.appendChild(t);
+  }
+ }
+ document.getElementById('status').textContent='총 '+roster.length+'개 진영별 편성 · '+(mode==='headquarters'?'본부전':'방어전')+' · '+(dug?'참호 자세':'지상 자세')+' · 실제 게임 렌더러';
+}
+frame.onload=()=>{try{roster=frame.contentWindow.eval(`(()=>{gameMode='headquarters';const rows=[],seen=new Set();for(const faction of ['nato','soviet'])for(const army of ['national','general']){playerFaction=faction;selectedBattleArmy=army;enemyBattleArmy=army;for(const [type,d]of Object.entries(UNITS)){const key=faction+':'+type;if(d.category==='infantry'&&isUnitTypeAvailableToFaction(type,faction)&&!seen.has(key)){seen.add(key);rows.push({type,name:getUnitDisplayName(type,'player'),hp:d.hp,country:d.country,faction,army});}}}playerFaction='nato';return rows;})()`);draw();}catch(e){document.getElementById('status').textContent='모델을 불러오지 못했습니다: '+e.message;}};
+document.getElementById('hq').onclick=()=>{mode='headquarters';draw()};document.getElementById('def').onclick=()=>{mode='defense';draw()};document.getElementById('trench').onclick=()=>{dug=!dug;draw()};
+</script></html>
+
+

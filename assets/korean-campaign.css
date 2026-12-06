@@ -62,3 +62,39 @@
 .nanjing-event-frame{isolation:isolate;text-align:center;box-sizing:border-box}
 .nanjing-event-frame .hangang-event-quote{left:0;height:42%;box-sizing:border-box;padding:14px 14px 0;background:linear-gradient(90deg,#09201be8,#09201bf5)}
 #koreanWarCampaignMissions{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;grid-auto-flow:row;overflow-x:visible}#koreanWarCampaignMissions>.campaign-mission{min-width:0}
+#guoRuguiEvent{width:min(610px,94vw);max-height:94dvh;box-sizing:border-box;margin:auto;padding:8px 6px 6px;border:0;background:transparent;color:#eee;overflow:auto}
+#guoRuguiEvent::backdrop{background:#080c0ceb}
+#guoRuguiEvent .hangang-event-frame{width:100%;box-sizing:border-box}
+#guoRuguiEvent .hangang-event-photo img{object-position:25% center}
+#guoRuguiEvent .guo-event-context{margin:10px 6px;font-size:13px;line-height:1.65;color:#e4e6d9}
+#guoRuguiEvent audio{display:block;width:100%;border:0;border-radius:8px;margin-top:8px}
+#pragueWestResponse{width:min(760px,calc(100vw - 24px));max-height:calc(100dvh - 24px);box-sizing:border-box;margin:auto;padding:8px 6px;border:0;background:transparent;color:#eee;overflow:auto}
+#pragueWestResponse::backdrop{background:#080c0ceb}
+#pragueWestResponse .hangang-event-frame{width:100%;margin:0;box-sizing:border-box}
+#pragueWestResponse .hangang-event-title{position:static;transform:none;width:96%;margin:0 auto 5px;padding:12px 16px;box-sizing:border-box;border:4px solid #505b53;border-radius:4px 4px 0 0;background:linear-gradient(#102020,#041112);box-shadow:inset 0 1px 2px #869387;font-size:clamp(17px,2.4vw,23px);text-align:center}
+#pragueWestResponse .hangang-event-photo{height:clamp(280px,56dvh,530px);aspect-ratio:auto}
+#pragueWestResponse .hangang-event-photo img{object-fit:contain}
+#pragueWestResponse .hangang-event-quote{left:auto;right:0;bottom:13%;width:85%;z-index:3;box-sizing:border-box;padding:14px 18px;background:linear-gradient(90deg,transparent,#0a1915bb);font-size:clamp(14px,2.1vw,20px);text-align:right}
+#pragueWestResponse .hangang-event-quote cite{margin-top:4px;font-size:.75em}
+#pragueWestResponse .prague-spotify{display:block;width:100%;margin-top:8px;border:0;border-radius:8px}
+#pragueWestResponse .prague-side-text{margin:10px 4px;color:#e8e7da;font-size:14px;line-height:1.55}
+#pragueWestResponse .prague-track-link{display:block;padding:8px;color:#e6d4a7;text-align:center}
+#pragueWestResponse .prague-spotify iframe{display:block;width:100%;border:0;border-radius:8px}
+#pragueWestResponse .prague-music-links{display:flex;justify-content:center;flex-wrap:wrap}
+#pragueWestResponse .prague-music-controls{text-align:center;margin-top:8px}
+#pragueWestResponse .prague-music-controls button{padding:6px 12px;color:#efe2bc;background:#303b35;border:1px solid #827456;border-radius:5px;cursor:pointer}
+#pragueWestResponse .prague-music-status{color:#e8e7da;text-align:center;font-size:14px;margin:8px}
+#tnoFinaleEvent{width:min(760px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:6px;border:0;background:transparent;color:#eee;overflow:auto}
+#tnoFinaleEvent::backdrop{background:#000d}
+#tnoFinaleEvent .hangang-event-frame{width:100%;box-sizing:border-box;margin:0}
+#tnoFinaleEvent .hangang-event-title{position:static;transform:none;width:100%;margin:0 0 8px;box-sizing:border-box}
+#tnoFinaleEvent .hangang-event-photo{height:clamp(280px,53dvh,500px);aspect-ratio:auto}
+#tnoFinaleEvent .hangang-event-photo img{object-fit:contain;object-position:center top}
+#tnoFinaleEvent .hangang-event-quote{left:0;right:0;bottom:0;z-index:3;padding:18px 16px;box-sizing:border-box;background:linear-gradient(transparent,#071612ed 22%);font-size:clamp(12px,1.9vw,17px)}
+#tnoFinaleEvent .hangang-event-quote cite{margin-top:7px;font-size:.75em}
+#tnoFinaleEvent audio,#tnoFinaleEvent iframe{display:block;width:100%;border:0;margin:7px 0}
+#tnoFinaleEvent .tno-finale-music{color:#e0d3ad;text-align:center}
+#tnoFinaleEvent .tno-finale-music a{color:#e0d3ad}
+.event-music-fold,.tno-finale-music{margin:8px 0;color:#d5dfce}
+.event-music-fold>summary,.tno-finale-music>summary,.hangang-event-music>summary,#fuldaMusicPanel>summary,#valleyMusicPanel>summary,#nanjingEventMusicDetails>summary{cursor:pointer;padding:9px 12px;border:1px solid #617266;border-radius:3px;list-style-position:inside;background:#23372e;color:#dbe4d5;user-select:none}
+.event-music-fold>summary:focus-visible,.tno-finale-music>summary:focus-visible{outline:2px solid #d5c58c;outline-offset:2px}

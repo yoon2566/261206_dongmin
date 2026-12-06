@@ -1,6 +1,7 @@
 const fs=require('fs'),vm=require('vm'),assert=require('assert/strict');
 const fixture=fs.readFileSync('check-korean-late-skills.cjs','utf8').split("vm.runInContext(fs.readFileSync('assets/expanded-campaign-maps.js'")[0];
 eval(fixture.replace('const fs=require(\'fs\'),vm=require(\'vm\'),assert=require(\'assert/strict\');','').replace('const env=','var env='));
+env.location={search:''};env.URLSearchParams=URLSearchParams;
 env.assert=assert;env.Path2D=class{constructor(){return new Proxy(this,{get:()=>()=>{}});}};env.document.querySelector=()=>env.document.createElement('div');
 const create=env.document.createElement;env.document.createElement=()=>Object.assign(create(),{after(){}});
 vm.runInContext('render=()=>{};updateUI=()=>{};',env);

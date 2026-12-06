@@ -1,0 +1,14 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><title>국공 내전 보병 모델</title>
+<style>body{background:#17241f;color:#e0e4d3;font:16px sans-serif;margin:24px}select{background:#2b3d31;color:#e0e4d3;padding:9px;margin:5px;border:1px solid #778767}canvas{display:block;max-width:100%;border:1px solid #758064;margin-top:16px}p{color:#b9c3ac}</style>
+<h1>국공 내전 보병</h1><p>기록 사진을 참고한 군복·모자·장구류와 역할별 편성</p>
+<label>진영 <select id="side"><option value="nationalist">국민정부군</option><option value="people">인민군</option></select></label>
+<label>시기 <select id="mission"><option value="1">초기 임무</option><option value="4">후반 임무 · 게임 각색</option></select></label>
+<label>병과 <select id="type"></select></label><canvas id="preview" width="900" height="620"></canvas>
+<p>보이는 인원수는 모델 표현이며 유닛의 체력과 공격력은 기존과 같습니다.</p>
+<script src="assets/chinese-civil-war-infantry.js?v=20261104-1"></script><script>
+const choices={nationalist:[['police','경찰·경비 보병'],['national_assault','국민 돌격대'],['campaign_engineer','공병'],['marine','해병대'],['logistics','군수지원대']],people:[['militia','민병·일반 보병'],['people_elite','정예 기관총조'],['people_engineer','공병'],['people_at','대전차조'],['people_saboteur','파괴공작대'],['protester','민간 동원대'],['suicide_militia','특수 운반병'],['mountain','산악보병'],['logistics','군수지원대']]};
+const c=document.getElementById('preview'),ctx=c.getContext('2d');
+function render(){const side=document.getElementById('side').value,type=document.getElementById('type').value,mission=Number(document.getElementById('mission').value);ctx.fillStyle='#465c49';ctx.fillRect(0,0,c.width,c.height);drawChineseCivilWarDetailedInfantry(ctx,450,260,140,{type,id:-999},side,mission);ctx.fillStyle='#e0e4d3';ctx.font='18px sans-serif';ctx.textAlign='center';ctx.fillText('게임 크기 · 2배 · 4배',450,480);for(const [i,k]of [1,2,4].entries())drawChineseCivilWarDetailedInfantry(ctx,320+i*130,550,15*k,{type,id:-999},side,mission);}
+function options(){const side=document.getElementById('side').value,select=document.getElementById('type');select.replaceChildren();for(const [value,name]of choices[side]){const o=document.createElement('option');o.value=value;o.textContent=name;select.appendChild(o);}render();}
+document.getElementById('side').onchange=options;document.getElementById('mission').onchange=render;document.getElementById('type').onchange=render;options();
+</script></html>

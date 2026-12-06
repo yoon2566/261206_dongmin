@@ -32,7 +32,7 @@ isUnitHiddenFromObserver=function(u,owner){if(isInfantryExpansionBattle()&&u?.bo
 function applyExpandedInfantrySplash(a,target){
  if(!isInfantryExpansionBattle()||a.type!=='inf_su_ags17'||target.category!=='infantry')return;
  const other=units.filter(u=>u.hp>0&&u.id!==target.id&&u.owner!==a.owner&&!u.transportId&&u.category==='infantry'&&Math.max(Math.abs(u.x-target.x),Math.abs(u.y-target.y))<=1&&!isUnitHiddenFromObserver(u,a.owner)).sort((x,y)=>x.id-y.id)[0];
- if(!other)return;const damage=Math.max(1,Math.round(UNITS[a.type].atk*.3));other.hp-=damage;addLog('AGS-17 파편: 인접 적 보병 '+damage+' 피해',a.owner);if(other.hp<=0)destroyUnitAndCargo(other);
+ if(!other)return;const damage=Math.max(1,Math.round(UNITS[a.type].atk*.3));other.hp-=typeof applyGuardEscortDamage==='function'?applyGuardEscortDamage(other,damage):damage;addLog('AGS-17 파편: 인접 적 보병 '+damage+' 피해',a.owner);if(other.hp<=0)destroyUnitAndCargo(other);
 }
 const expandedInfantryUpdate=updateUI;
 updateUI=function(){const result=expandedInfantryUpdate();const u=getUnitById(selectedUnitId);if(!canUseExpandedInfantryAction(u)||u.owner!=='player')return result;const panel=document.getElementById('unitInfo');

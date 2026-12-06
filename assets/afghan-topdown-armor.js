@@ -175,8 +175,8 @@ function drawAfghanInfantryRefined(ctx,cx,cy,size,type){
  oval(0,23,19,4,'#11281d66');if(mountain){rect(-10,-12,20,23,'#5e7650');rect(-11,-16,22,6,'#a2af84');line(-7,-16,-7,-10,ink,1);line(7,-16,7,-10,ink,1);}
  for(const x of [-5,2]){rect(x,8,3.8,14,sov?'#697e51':'#8b8866');rect(x-1,19,5,4,'#344632');line(x+1,10,x+1,18,light,.6);}
  rect(-7,-9,14,20,base);line(-6,-8,-6,10,light,.7);line(0,-6,0,10,'#697854',.6);
- if(heavy){rect(-6,-8,12,16,'#647a50');line(-5,-6,5,-6,light,.6);rect(-5,-2,4,7,'#97a574');rect(1,-2,4,7,'#97a574');}
- else{line(-5,-8,4,8,'#68704b',2.4);line(-5,-8,4,8,light,.55);rect(-6,2,4,5,'#92996b');rect(2,2,4,5,'#92996b');}
+ if(heavy){rect(-6,-8,12,16,'#647a50');line(-5,-6,5,-6,light,.6);}
+ else{line(-5,-8,4,8,'#68704b',2.4);line(-5,-8,4,8,light,.55);}
  line(-7,-6,-10,4,base,3);line(-10,4,-4,7,base,3);line(7,-6,10,4,base,3);line(10,4,5,7,base,3);oval(-4,7,1.7,1.7,'#c5ae86');oval(5,7,1.7,1.7,'#c5ae86');rect(-7,8,14,2,'#5b5739');rect(-1.5,8,3,2,'#c6be8d');
  oval(0,-15,4.5,5.5,'#c5ac82');line(-2.8,-15,-1,-15,ink,.55);line(1,-15,2.8,-15,ink,.55);line(0,-14,-.5,-12,'#877b54',.6);
  if(!sov){oval(0,-11.8,3.3,2.7,'#5c5c3e');rect(-5,-23,10,5,'#a49772');oval(0,-19.5,6.2,2,'#7d7f59');line(-4,-22,4,-22,'#d2c19a',.6);line(-7,-9,0,-6,'#d3c69d',2);line(0,-6,6,-9,'#d3c69d',2);}
@@ -207,9 +207,9 @@ function drawAfghanSovietFieldInfantry(ctx,cx,cy,size,type){
  box(-8,-10,16,21,shade);box(-7,-10,14,20,cloth);line(0,-6,0,9,shade,.7);
  for(const x of [-7,2]){box(x,-7,5,5,shade);line(x,-7,x+5,-7,edge,.6);box(x,-9,5,1.5,shade);}
  if(late)for(const x of [-7,2]){box(x,3,5,6,shade);line(x,3,x+5,3,edge,.6);}
- if(heavy&&year>=1980){box(-7,-8,14,17,'#707b54');line(-6,-7,6,-7,'#a2a67d',.7);for(const y of [-3,2,6])line(-5,y,5,y,'#525e40',.8);for(const x of [-5,2]){box(x,-1,3,7,'#8a9167');line(x,-1,x+3,-1,edge,.5);}line(-7,7,7,7,'#4e5d41',1);}
+ if(heavy&&year>=1980){box(-7,-8,14,17,'#707b54');line(-6,-7,6,-7,'#a2a67d',.7);for(const y of [-3,2,6])line(-5,y,5,y,'#525e40',.8);line(-7,7,7,7,'#4e5d41',1);}
  else{for(const x of [-5,4])line(x,-10,x,7,web,2);line(-5,-9,5,6,web,1.8);}
- box(-8,8,16,2.5,web);box(-1,8,3,2.5,'#b2a675');box(-10,6,3,6,'#787550');oval(10,10,2.4,4,'#5f6c47');
+ box(-8,8,16,2.5,web);box(-1,8,3,2.5,'#b2a675');oval(10,10,2.4,4,'#5f6c47');
  // Two bent arms, each ending at one hand gripping the weapon.
  line(-8,-7,-11,1,cloth,4);line(-11,1,-5,6,cloth,3.6);line(8,-7,11,1,cloth,4);line(11,1,5,6,cloth,3.6);line(-10,0,-6,4,edge,.5);line(10,0,6,4,edge,.5);oval(-5,6,1.8,1.6,skin);oval(5,6,1.8,1.6,skin);
  oval(0,-16,4.7,5.6,skin);oval(-4.6,-16,1,1.8,skin);oval(4.6,-16,1,1.8,skin);line(-2.8,-16,-1,-16,ink,.6);line(1,-16,2.8,-16,ink,.6);line(0,-15,-.5,-13,'#8e795d',.6);line(-1.4,-12,1.5,-12,'#785f48',.5);

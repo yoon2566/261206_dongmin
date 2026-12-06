@@ -52,9 +52,47 @@ EXTENDED_CAMPAIGNS.europe_total_war.missions=RHINE_MISSIONS.slice(1).map(m=>m.na
 function rhineOwner(side){return campaignSide===side?'player':'enemy';}
 function rhineMission(){return campaignId==='europe_total_war'?RHINE_MISSIONS[campaignMission]:null;}
 function rhineBrief(m=selectedCampaignMission){const d=RHINE_MISSIONS[m];return d.objective==='hq'?(d.attacker==='nationalist'?'NATO가 제한 시간 안에 바르샤바 본부 파괴 · 바르샤바군은 방어':'바르샤바군이 제한 시간 안에 NATO 본부 파괴 · NATO는 방어'):'바르샤바 지상부대로 금색 거점 '+d.points.length+'곳을 모두 '+d.hold+'라운드 연속 확보 · NATO는 저지';}
-function buildRhineMap(m){const d=Array.from({length:23},()=>Array(23).fill(0));for(let y=3;y<20;y++)for(let x=0;x<23;x++){if((x*5+y*3+m)%13<4)d[y][x]=1;if(m===1&&(x===7||x===15)&&y>6&&y<17)d[y][x]=2;}
+function buildRhineFinaleMap() {
+ const terrain=Array.from({length:23},()=>Array(23).fill(0));
+ function fill(x1,y1,x2,y2,tile){
+  for(let y=y1;y<=y2;y++)terrain[y].fill(tile,x1,x2+1);
+ }
+
+ // The north bank offers woodland approaches and a ridge overlooking the river bend.
+ fill(0,3,4,6,1);
+ fill(2,6,4,8,1);
+ fill(8,5,13,8,2);
+ fill(18,3,22,7,1);
+ fill(20,7,22,10,1);
+
+ // Each south-bank bridgehead has its own village and defensive approaches.
+ fill(2,13,7,15,3);
+ fill(15,13,20,15,3);
+ fill(3,16,4,16,7);
+ fill(18,16,19,16,7);
+ fill(2,15,2,16,6);
+ fill(20,15,20,16,6);
+ fill(8,13,13,16,1);
+ fill(10,15,14,17,2);
+ fill(8,19,14,22,3);
+ fill(0,18,3,21,1);
+ fill(19,18,22,21,1);
+
+ // Twin approaches connect both fronts, with lateral roads behind each line.
+ for(const x of [5,17])fill(x,2,x,20,8);
+ fill(5,3,17,3,8);
+ fill(4,18,18,18,8);
+ fill(11,18,11,22,8);
+ fill(3,14,7,14,8);
+ fill(15,14,19,14,8);
+
+ const riverNorthBank=[8,8,8,9,9,9,9,10,10,10,11,11,11,11,10,10,10,9,9,9,9,8,8];
+ riverNorthBank.forEach((y,x)=>fill(x,y,x,y+2,[5,17].includes(x)?5:4));
+ return terrain;
+}
+function buildRhineMap(m){if(m===5)return buildRhineFinaleMap();const d=Array.from({length:23},()=>Array(23).fill(0));for(let y=3;y<20;y++)for(let x=0;x<23;x++){if((x*5+y*3+m)%13<4)d[y][x]=1;if(m===1&&(x===7||x===15)&&y>6&&y<17)d[y][x]=2;}
  for(const x of [5,11,17])for(let y=0;y<23;y++)d[y][x]=8;for(const y of [2,20])for(let x=3;x<=19;x++)d[y][x]=8;
- if([2,5].includes(m)){for(let y=10;y<=11;y++)for(let x=0;x<23;x++)d[y][x]=4;for(const x of [5,17]){d[10][x]=5;d[11][x]=5;for(let y=12;y<=15;y++)d[y][x]=8;}}
+ if(m===2){for(let y=10;y<=11;y++)for(let x=0;x<23;x++)d[y][x]=4;for(const x of [5,17]){d[10][x]=5;d[11][x]=5;for(let y=12;y<=15;y++)d[y][x]=8;}}
  if(m===3)for(let y=7;y<=15;y++)for(let x=6;x<=16;x++)d[y][x]=(x===11||y===11)?8:3;
  if(m===4){for(let y=6;y<18;y++){d[y][8]=2;d[y][14]=2;}for(let x=4;x<19;x++)d[12][x]=8;}
  return d;}

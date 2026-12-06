@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cold War · 세계 뉴스 양식</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;display:grid;place-items:center;padding:32px 16px;background:radial-gradient(ellipse at center,#40534d,#152521 68%);color:#29271f;font-family:'Malgun Gothic','맑은 고딕',sans-serif}
+.paper{position:relative;width:min(520px,100%);padding:14px 34px 23px;background-color:#c7c0ae;background-image:radial-gradient(ellipse at 8% 90%,#66543745,transparent 24%),radial-gradient(ellipse at 94% 8%,#51432c52,transparent 20%),linear-gradient(126deg,transparent 32%,#fff2 33%,transparent 34%),repeating-linear-gradient(9deg,#685d4806 0,#685d4806 1px,transparent 1px,transparent 4px),radial-gradient(ellipse at center,#e3ddce,#b4aa94);border:2px solid #5c5949;border-radius:5px 7px 2px 4px;box-shadow:inset 0 0 18px #65513499,0 12px 45px #0009}
+.paper:before{content:'';position:absolute;inset:5px;border:1px solid #9d92794d;pointer-events:none}
+.masthead{display:flex;align-items:center;justify-content:center;gap:13px;white-space:nowrap;font-size:clamp(29px,8vw,43px);font-family:Georgia,'Times New Roman',serif;font-weight:900;letter-spacing:-1.5px;line-height:1.2;margin:0 0 2px}
+.globe{font-size:28px;line-height:1;filter:grayscale(1)}
+.meta{font:10px Batang,serif;letter-spacing:1.2px;display:flex;justify-content:space-between;border-top:1px solid #655f4d;border-bottom:3px double #655f4d;padding:5px 0;margin-bottom:14px}
+figure{margin:0 0 14px}
+.photo{display:block;width:100%;height:185px;object-fit:cover;object-position:center 55%;filter:grayscale(1) sepia(.2) contrast(.88);border:3px double #6f6a5c}
+figcaption{font-size:9px;color:#5d5849;margin-top:4px}
+h1{font-family:Batang,'바탕',serif;font-size:19px;line-height:1.3;text-align:center;margin:10px 0 7px;font-weight:900;letter-spacing:-.7px}
+.article{font-family:Batang,'바탕',serif;font-size:13px;line-height:1.45;font-weight:600;text-align:justify;word-break:normal;letter-spacing:-.35px}
+.article p{margin:0;text-indent:0}.article p+p{margin-top:7px}
+.endmark{text-align:center;color:#80735b;font-size:13px;letter-spacing:9px;margin:15px 0 20px}
+button{display:block;width:100%;margin:0;border:3px solid #5c5a46;border-top-color:#a6a18b;border-radius:2px;padding:10px 9px;background:linear-gradient(#7b7d68,#3e4439);box-shadow:0 2px 3px #0007,inset 0 0 0 1px #b6b29d;color:#f2ead4;font:700 13px 'Malgun Gothic',sans-serif;text-shadow:1px 1px #20261e;cursor:pointer}
+button:hover{filter:brightness(1.12)}
+button:focus-visible{outline:2px solid #bfa15d;outline-offset:3px}
+.note{color:#b9c6b9;font:12px 'Malgun Gothic',sans-serif;text-align:center;margin:15px 0 0}
+.preview{width:min(520px,100%)}
+@media(max-width:480px){body{padding:15px 10px}.paper{padding:12px 23px 20px}.photo{height:160px}.article{font-size:12px}h1{font-size:19px}.masthead{gap:8px}.meta{font-size:9px}}
+</style></head>
+<body><main class="preview">
+<article class="paper" aria-label="세계 뉴스 미리보기">
+<header><div class="masthead">World <span class="globe" aria-hidden="true">🌐</span> News</div><div class="meta"><span>특별호 · 소련</span><span>가상 전쟁 속보</span></div></header>
+<figure><img class="photo" src="assets/soviet-civil-war-news.png" alt="불타는 정부 청사 앞의 장갑차"><figcaption>사용자 제공 자료 사진 · 기사는 게임 속 가상 사건입니다.</figcaption></figure>
+<h1>소련 내전 진입</h1>
+<section class="article">
+<p>유럽 전쟁에서 연패를 거듭한 소련이 내전에 접어들었다. 전선의 패배로 중앙정부의 권위가 무너진 가운데, 소수민족의 독립운동과 보수파·개혁파의 권력투쟁이 겹치며 연방 전역으로 무력 충돌이 번지고 있다.</p>
+<p>러시아 지역에서도 대규모 독립 선언이 잇따르고 있다. 지역 지도부와 군 지휘관들은 모스크바의 명령을 거부하고 독자적인 정부를 세우기 시작했다. 주요 도시와 군사 거점을 둘러싼 대립은 전면전으로 확대되고 있다.</p>
+<p>보수파는 기존 체제의 수호를, 개혁파는 새로운 질서의 수립을 주장한다. 소수민족 세력 역시 자결을 요구하면서, 한때 하나의 연방이었던 땅은 여러 전선으로 갈라지고 있다.</p></section><div class="endmark" aria-hidden="true">◆ ◆ ◆</div>
+<button type="button" id="ack">연방이 무너지고 있다.</button>
+</article><p class="note" id="previewNote">신문 이벤트 양식 미리보기 · 예시 기사는 게임 연출용입니다.</p>
+</main>
+<script>document.getElementById('ack').onclick=()=>{document.getElementById('previewNote').textContent='기사를 확인했습니다. 실제 이벤트에서는 이 버튼으로 전투를 이어갑니다.';};</script>
+</body></html>
+
+

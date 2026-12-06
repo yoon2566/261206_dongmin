@@ -10,27 +10,54 @@
  function notice(text){lastStatus=text;for(const id of ['battleSaveStatus','homeSaveStatus']){const n=document.getElementById(id);if(n)n.textContent=text;}}
  function supply(owner){
   const live=units.filter(u=>u.hp>0&&!u.transportId);
-  const signature=GRID_WIDTH+':'+GRID_HEIGHT+':'+live.map(u=>[u.id,u.owner,u.x,u.y].join(',')).join(';')+':'+map.map(r=>r.map(t=>t.terrain).join(',')).join(';');
+  const limitedHeadquarters=gameMode==='headquarters'&&!(typeof gameEra!=='undefined'&&gameEra==='ww2');
+  const rangeLimit=limitedHeadquarters?(getFactionKeyForOwner(owner)==='nato'?7:5):Infinity;
+  const signature=gameMode+':'+playerFaction+':'+GRID_WIDTH+':'+GRID_HEIGHT+':'+live.map(u=>[u.id,u.owner,u.x,u.y].join(',')).join(';')+':'+map.map(r=>r.map(t=>t.terrain).join(',')).join(';');
   if(!supplyCache||supplyCache.signature!==signature)supplyCache={signature};
-  if(supplyCache[owner])return supplyCache[owner];
-  const blocked=new Set(),reached=new Set(),queue=[];
+  if(supplyCache[owner])return supplyCache[owner].reached;
+  const blocked=new Set(),reached=new Set(),parents=new Map(),frontier=new Set(),queue=[];
   const tileKey=(x,y)=>y*GRID_WIDTH+x;
   for(const u of live.filter(u=>u.owner!==owner&&!['air','naval'].includes(u.category))){
    for(const [dx,dy]of [[0,0],[0,-1],[1,0],[0,1],[-1,0]])if(inBounds(u.x+dx,u.y+dy))blocked.add(tileKey(u.x+dx,u.y+dy));
    for(const p of u.footprint||[])blocked.add(tileKey(p.x,p.y));
   }
-  let sources=live.filter(u=>u.owner===owner&&['hq','armory','airfield'].includes(u.type));
+  let sources=live.filter(u=>u.owner===owner&&(limitedHeadquarters?u.type==='hq':['hq','armory','airfield'].includes(u.type)));
   // Some scenarios use a defensive position rather than an HQ. Its rear edge is the supply entry.
-  if(!sources.length){const z=DEPLOY_ZONE[owner];if(z)for(let y=z.y1;y<=z.y2;y++)for(let x=z.x1;x<=z.x2;x++)sources.push({x,y});}
-  for(const s of sources)if(inBounds(s.x,s.y)&&!blocked.has(tileKey(s.x,s.y))){reached.add(tileKey(s.x,s.y));queue.push(s);}
+  if(!sources.length&&!limitedHeadquarters){const z=DEPLOY_ZONE[owner];if(z)for(let y=z.y1;y<=z.y2;y++)for(let x=z.x1;x<=z.x2;x++)sources.push({x,y});}
+  for(const s of sources)if(inBounds(s.x,s.y)&&!blocked.has(tileKey(s.x,s.y))){reached.add(tileKey(s.x,s.y));queue.push({...s,n:0});}
   for(let i=0;i<queue.length;i++)for(const [dx,dy]of [[0,-1],[1,0],[0,1],[-1,0]]){
    const x=queue[i].x+dx,y=queue[i].y+dy,k=tileKey(x,y);
-   if(!inBounds(x,y)||reached.has(k)||blocked.has(k)||getTerrainDefinition(map[y][x].terrain).passable===false)continue;
-   reached.add(k);queue.push({x,y});
+   if(queue[i].n>=rangeLimit){frontier.add(tileKey(queue[i].x,queue[i].y));continue;}
+   if(!inBounds(x,y)||reached.has(k))continue;
+   if(blocked.has(k)||getTerrainDefinition(map[y][x].terrain).passable===false){
+    frontier.add(k);
+    if(!parents.has(k))parents.set(k,tileKey(queue[i].x,queue[i].y));
+    continue;
+   }
+   parents.set(k,tileKey(queue[i].x,queue[i].y));reached.add(k);queue.push({x,y,n:queue[i].n+1});
   }
-  supplyCache[owner]=reached;return reached;
+  supplyCache[owner]={reached,parents,frontier};return reached;
  }
- function connected(u){if(!enabled()||!eligible(u))return true;if(u.transportId){const carrier=units.find(t=>t.id===u.transportId);return carrier?connected(carrier):false;}return u.mobileSupplyRound===turnNum||supply(u.owner).has(u.y*GRID_WIDTH+u.x);}
+ function connected(u){if(!enabled()||!eligible(u))return true;if(u.transportId){const carrier=units.find(t=>t.id===u.transportId);return carrier?connected(carrier):false;}if(window.simpleSupply?.enabled()&&window.simpleSupply.covered(u))return true;return u.mobileSupplyRound===turnNum||supply(u.owner).has(u.y*GRID_WIDTH+u.x);}
+ function supplyRoute(unit){
+  if(!enabled()||!eligible(unit)||unit.transportId)return null;
+  const reached=supply(unit.owner), {parents,frontier}=supplyCache[unit.owner];
+  const destination=unit.y*GRID_WIDTH+unit.x;
+  const point=key=>({x:key%GRID_WIDTH,y:Math.floor(key/GRID_WIDTH)});
+  function trace(key){
+   const path=[];
+   for(let tile=key;tile!==undefined;tile=parents.get(tile))path.push(point(tile));
+   return path.reverse();
+  }
+  if(reached.has(destination))return {path:trace(destination),connected:true};
+  if(connected(unit))return {path:[],connected:true,mobile:true};
+  let closest, distance=Infinity;
+  for(const tile of frontier){
+   const {x,y}=point(tile), steps=Math.abs(x-unit.x)+Math.abs(y-unit.y);
+   if(steps<distance){closest=tile;distance=steps;}
+  }
+  return {path:closest===undefined?[]:trace(parents.get(closest)),connected:false,cut:closest===undefined?null:point(closest)};
+ }
  function attach(u){
   if(window.fieldSupply?.isProvider(u))window.fieldSupply.normalize(u);
   if(!eligible(u))return;
@@ -109,14 +136,14 @@
  }
  function progressUI(){
   const u=getUnitById(selectedUnitId),box=document.getElementById('unitInfo');if(!box||!u)return;
-  if(u.category==='air'&&window.fieldSupply?.isProvider(u)){const old=document.getElementById('veteranProgress');if(old)old.remove();const panel=document.createElement('div');panel.id='veteranProgress';panel.style.cssText='margin-top:10px;padding:10px;border:1px solid #6e8763;border-radius:6px;font-size:13px;line-height:1.8';panel.textContent='항공 보급 · 남은 보급 '+(u.supplyStock??UNITS[u.type].capacity)+'/'+UNITS[u.type].capacity+' · 범위 '+UNITS[u.type].supplyRadius+'칸 · 아군 본부 중심 3×3칸에서 자동 적재';box.appendChild(panel);window.fieldSupply.decoratePanel(u,box);return;}
+  if(u.category==='air'&&window.fieldSupply?.isProvider(u)){const old=document.getElementById('veteranProgress');if(old)old.remove();const panel=document.createElement('div');panel.id='veteranProgress';panel.style.cssText='margin-top:10px;padding:10px;border:1px solid #6e8763;border-radius:6px;font-size:13px;line-height:1.8';panel.textContent='항공 보급 · 남은 보급 '+(u.supplyStock??window.fieldSupply.maxCapacity(u))+'/'+window.fieldSupply.maxCapacity(u)+' · 범위 '+UNITS[u.type].supplyRadius+'칸 · 아군 본부 중심 3×3칸에서 자동 적재';box.appendChild(panel);window.fieldSupply.decoratePanel(u,box);return;}
   if(!eligible(u))return;
   const old=document.getElementById('veteranProgress');if(old)old.remove();attach(u);
   const rank=level(u),xp=u.veteranXp||0,next=levels[rank+1],percent=next?Math.round((xp-levels[rank])/(next-levels[rank])*100):100;
   const panel=document.createElement('div');panel.id='veteranProgress';panel.style.cssText='margin-top:10px;padding:10px;border:1px solid #6e8763;border-radius:6px;font-size:12px;line-height:1.7';
   const supplied=connected(u);
   panel.innerHTML='<strong>부대 진척도 · '+names[rank]+'</strong><div>'+(next?xp+' / '+next+' 경험치 · 승급까지 '+(next-xp):'12 / 12 경험치 · 최고 등급')+'</div><progress max="100" value="'+percent+'" style="width:100%;height:14px;accent-color:#b5c77d" aria-label="다음 숙련 단계 진행률"></progress><div>공격 +'+rank*5+'% · 방어 +'+rank*2+'</div><div style="color:'+(supplied?'#b9dca2':'#efb08b')+'">보급선 '+(supplied?'연결':'차단')+' · 탄약 '+(u.supplyAmmo??3)+'/3</div><small>전투 참여 +1(턴당 1회), 격파 +2, 전투 후 생존 +1<br>고립 시 탄약 재보급 중단 · 회복량 25%</small>';
-  const shortage=u.unsuppliedTurns||0;const warning=document.createElement('div');warning.style.color=shortage>=2?'#edb08b':'#bccbad';warning.textContent='보급 미수령 '+shortage+'턴 · '+(shortage>=4?'공격 −30% · 이동 −2':shortage>=2?'공격 −15% · 이동 −1':'보급 부족 디버프 없음');panel.appendChild(warning);if(window.fieldSupply?.isProvider(u)){const stock=document.createElement('div');stock.textContent='남은 보급 '+(u.supplyStock??UNITS[u.type].capacity)+'/'+UNITS[u.type].capacity+' · 보급 범위 '+UNITS[u.type].supplyRadius+'칸';panel.appendChild(stock);}
+  const shortage=u.unsuppliedTurns||0;const warning=document.createElement('div');warning.style.color=shortage>=2?'#edb08b':'#bccbad';warning.textContent='보급 미수령 '+shortage+'턴 · '+(shortage>=4?'공격 −30% · 이동 −2':shortage>=2?'공격 −15% · 이동 −1':'보급 부족 디버프 없음');panel.appendChild(warning);if(window.fieldSupply?.isProvider(u)){const stock=document.createElement('div');stock.textContent='남은 보급 '+(u.supplyStock??window.fieldSupply.maxCapacity(u))+'/'+window.fieldSupply.maxCapacity(u)+' · 보급 범위 '+UNITS[u.type].supplyRadius+'칸';panel.appendChild(stock);}
   box.appendChild(panel);if(window.fieldSupply?.isProvider(u))window.fieldSupply.decoratePanel(u,box);
  }
  function openEncirclementGuide(){const dialog=document.getElementById('quickGameGuide');if(dialog&&!dialog.open)dialog.showModal();}
@@ -134,6 +161,6 @@
  const ui=updateUI;
  updateUI=function(...args){const result=ui(...args);installUI();if(enabled())progressUI();clearTimeout(saveTimer);if(canSave())saveTimer=setTimeout(()=>save('auto'),300);return result;};
  // Public entry points are useful for the UI and deterministic save round-trip tests.
- window.battleProgression={save,load,connected,level,award,snapshot,attach,resetCache:()=>{supplyCache=null;}};
+ window.battleProgression={save,load,connected,supplyRoute,level,award,snapshot,attach,resetCache:()=>{supplyCache=null;}};
  installUI();
 })();

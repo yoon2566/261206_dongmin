@@ -1,0 +1,12 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><title>국공 내전 장비·시설 모델</title>
+<style>body{background:#17241f;color:#e0e4d3;font:16px sans-serif;margin:24px}select{background:#2b3d31;color:#e0e4d3;padding:9px;margin:5px;border:1px solid #778767}canvas{display:block;max-width:100%;border:1px solid #758064;margin-top:16px}p{color:#b9c3ac}</style>
+<h1>국공 내전 장비·시설</h1><p>전차·차량·항공기·포병·시설의 확대 모습과 게임 크기 비교</p>
+<label>진영 <select id="side"><option value="nationalist">국민정부군</option><option value="people">인민군</option></select></label><label>유닛 <select id="type"></select></label>
+<canvas id="preview" width="900" height="680"></canvas><p>기존 게임의 편성을 표현하며 능력치와 보병 외형은 유지합니다.</p>
+<script src="assets/artillery-crew.js?v=20261103-1"></script><script src="assets/towed-howitzer-model.js?v=20261103-crew-2"></script><script src="assets/infantry-gun-model.js?v=20261104-1"></script><script src="assets/chinese-campaign-equipment.js?v=20261104-1"></script><script src="assets/chinese-campaign-environment.js?v=20261104-6"></script><script>
+const choices=[['chi_ha','97식 치하','tank'],['t38','T-38 수륙전차','tank'],['m3_scout','M3A1 장갑수색대','tank'],['m41a3','M41A3 워커 불독','tank'],['type59','59식 중형전차','tank'],['bmp1_guards','BMP-1','tank'],['light','경전차','tank'],['medium','중형전차','tank'],['m32cev','M32B1 공병차량','tank'],['mtu12','MTU-12 교량전차','tank'],['m42a1','M42A1 더스터','tank'],['zsu57','ZSU-57-2','tank'],['f86f','F-86F','air'],['j5','J-5','air'],['howitzer','곡사포','artillery'],['mortargun','보병포','artillery'],['supply_light','경 보급차량','tank'],['hq','본부','structure'],['armory','무기고','structure'],['landlord','지주 저택','structure'],['airfield','비행장','structure']];
+const UNITS={supply_light:{purchaseCategory:'supply'}},canvas=document.getElementById('preview'),ctx=canvas.getContext('2d'),select=document.getElementById('type');
+for(const [value,name]of choices){const o=document.createElement('option');o.value=value;o.textContent=name;select.appendChild(o);}
+function render(){const type=select.value,category=choices.find(a=>a[0]===type)[2],side=document.getElementById('side').value,u={type,category,id:-999};ctx.fillStyle='#465c49';ctx.fillRect(0,0,900,680);drawChineseCampaignEquipment(ctx,450,285,135,u,side);ctx.fillStyle='#e0e4d3';ctx.font='18px sans-serif';ctx.textAlign='center';ctx.fillText('게임 크기 · 2배 · 4배',450,515);for(const [i,k]of [1,2,4].entries())drawChineseCampaignEquipment(ctx,290+i*160,590,20*k,u,side);}
+select.onchange=render;document.getElementById('side').onchange=render;render();
+</script></html>

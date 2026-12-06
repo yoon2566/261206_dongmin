@@ -1,0 +1,28 @@
+(function () {
+    const menu = document.querySelector('.home-reference');
+    if (!menu) return;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'home-encyclopedia-btn';
+    button.textContent = '출처 확인';
+    const dialog = document.createElement('dialog');
+    dialog.setAttribute('aria-label', '뉴스 사진 출처');
+    dialog.style.cssText = 'width:min(760px,90vw);padding:18px;background:#142525;color:#eee;border:1px solid #7f9283';
+    const close = document.createElement('button');
+    close.textContent = '닫기';
+    close.className = 'home-encyclopedia-btn';
+    close.onclick = () => dialog.close();
+    const frame = document.createElement('iframe');
+    frame.title = '뉴스 사진 출처 목록';
+    frame.style.cssText = 'display:block;width:100%;height:70dvh;border:0;margin-top:12px';
+    dialog.append(close, frame);
+    document.body.append(dialog);
+    button.onclick = () => { frame.src = 'news-sources.html'; dialog.showModal(); };
+    menu.append(button);
+    const review = document.createElement('button');
+    review.type = 'button';
+    review.className = 'home-encyclopedia-btn';
+    review.textContent = '베타 뉴스 확인';
+    review.onclick = () => { location.href = 'beta-news-review.html'; };
+    menu.append(review);
+})();

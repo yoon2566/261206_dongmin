@@ -2,12 +2,12 @@
 (function(){
  const ww2=typeof gameEra!=='undefined'&&gameEra==='ww2';
  const definitions={
-  supply_light:{name:'경 보급 차량',category:'tank',purchaseCategory:'supply',cost:90,hp:100,atk:0,move:5,range:1,minRange:1,visSize:21,sym:'SUP',capacity:3,supplyRadius:2,description:'비무장 보급 트럭. 주변 2칸의 지상부대에 직접 보급. 보급 3회. 아군 본부 중심 3×3칸에 진입해 자동 적재한 뒤 보급 버튼으로 전달.'},
-  supply_armored:{name:'무장 보급차량',category:'tank',purchaseCategory:'supply',cost:155,hp:180,atk:35,move:3,range:1,minRange:1,visSize:23,sym:'ASUP',capacity:3,supplyRadius:2,description:'기관총과 장갑판을 갖춘 보급차량. 주변 2칸 보급·보급 3회. 본부 중심 3×3칸에서 자동 재적재. 적 전투기는 공격 불가.'},
-  supply_helicopter:{name:'보급 헬기',category:'air',purchaseCategory:'supply',cost:240,hp:115,atk:0,move:7,range:1,minRange:1,visSize:24,sym:'HSUP',capacity:3,supplyRadius:3,description:'비무장 공중 보급기. 지형을 넘어 주변 3칸 보급·보급 3회. 아군 본부 중심 3×3칸에서 자동 재적재. 대공 공격에 취약.'}
+  supply_light:{name:'경 보급 차량',category:'tank',purchaseCategory:'supply',cost:90,hp:100,atk:0,move:5,range:1,minRange:1,visSize:21,sym:'SUP',capacity:3,supplyRadius:2,description:'비무장 보급 트럭. 주변 2칸의 지상부대에 직접 보급. 기본 보급 3회(본부전 NATO 4회). 아군 본부 중심 3×3칸에 진입해 자동 적재한 뒤 보급 버튼으로 전달.'},
+  supply_armored:{name:'무장 보급차량',category:'tank',purchaseCategory:'supply',cost:155,hp:180,atk:35,move:3,range:1,minRange:1,visSize:23,sym:'ASUP',capacity:3,supplyRadius:2,description:'기관총과 장갑판을 갖춘 보급차량. 주변 2칸 보급·기본 보급 3회(본부전 NATO 4회). 본부 중심 3×3칸에서 자동 재적재. 적 전투기는 공격 불가.'},
+  supply_helicopter:{name:'보급 헬기',category:'air',purchaseCategory:'supply',cost:240,hp:115,atk:0,move:7,range:1,minRange:1,visSize:24,sym:'HSUP',capacity:3,supplyRadius:3,description:'비무장 공중 보급기. 지형을 넘어 주변 3칸 보급·기본 보급 3회(본부전 NATO 4회). 아군 본부 중심 3×3칸에서 자동 재적재. 대공 공격에 취약.'}
  };
  const types=Object.keys(definitions).filter(type=>!ww2||type!=='supply_helicopter');
- for(const type of types){UNITS[type]={...definitions[type],atkNote:'운용: 빈 차 구매 → 아군 본부 중심 3×3칸에서 3회분 자동 적재 → 전선에서 주변 부대 보급 → 소진 후 본부 복귀. 한 번 보급하면 범위 안 대상 전체에 탄약을 채우고 보급 단절을 해제합니다. 자동 적재와 보급은 남은 행동을 소모합니다.'};if(ww2)for(const faction of ['nato','soviet'])WW2_ARMY_GROUPS[faction].general.push(type);}
+ for(const type of types){UNITS[type]={...definitions[type],atkNote:'운용: 빈 차 구매 → 아군 본부 중심 3×3칸에서 기본 3회분(본부전 NATO 4회) 자동 적재 → 전선에서 주변 부대 보급 → 소진 후 본부 복귀. 한 번 보급하면 범위 안 대상 전체에 탄약을 채우고 보급 단절을 해제합니다. 자동 적재와 보급은 남은 행동을 소모합니다.'};if(ww2)for(const faction of ['nato','soviet'])WW2_ARMY_GROUPS[faction].general.push(type);}
  const isProvider=u=>!!u&&types.includes(u.type);
  function allowed(type){return types.includes(type)&&gameMode!=='multiplayer'&&!(typeof isVietnamShipboardBattle==='function'&&isVietnamShipboardBattle())&&selectedMap!=='carrier_deck';}
  const available=isUnitTypeAvailableToFaction;
@@ -27,13 +27,14 @@
    for(const [dx,dy]of [[0,-1],[1,0],[0,1],[-1,0]]){const x=p.x+dx,y=p.y+dy,k=x+','+y;if(!inBounds(x,y)||seen.has(k)||getTerrainDefinition(map[y][x].terrain).passable===false)continue;const enemy=units.some(u=>u.hp>0&&!u.transportId&&u.owner!==provider.owner&&u.category!=='air'&&u.x===x&&u.y===y);if(enemy)continue;seen.add(k);queue.push({x,y,n:p.n+1});}
   }return false;
  }
- function normalize(u){if(!isProvider(u))return;if(u.supplyLoadVersion!==2){u.supplyStock=0;u.supplyLoadVersion=2;}u.supplyStock=Math.max(0,Math.min(3,Math.floor(Number(u.supplyStock)||0)));}
+ function maxCapacity(u){return !ww2&&gameMode==='headquarters'&&getFactionKeyForOwner(u.owner)==='nato'?4:3;}
+ function normalize(u){if(!isProvider(u))return;if(window.simpleSupply?.enabled()){u.supplyStock=3;u.supplyLoadVersion=3;return;}if(u.supplyLoadVersion!==2){u.supplyStock=0;u.supplyLoadVersion=2;}u.supplyStock=Math.max(0,Math.min(maxCapacity(u),Math.floor(Number(u.supplyStock)||0)));}
  function nearHeadquarters(u){return units.some(v=>v.hp>0&&v.owner===u.owner&&v.type==='hq'&&Math.max(Math.abs(u.x-v.x),Math.abs(u.y-v.y))<=1);}
  function canAct(u){return isProvider(u)&&u.hp>0&&!u.transportId&&!gameOver&&gameMode!=='multiplayer'&&turn===u.owner&&(u.attacksUsed||0)===0;}
  function recipients(u){return units.filter(v=>v.hp>0&&!v.transportId&&v.owner===u.owner&&['infantry','tank','artillery'].includes(v.category)&&!isProvider(v)&&reaches(u,v)&&((v.supplyAmmo??3)<3||(v.unsuppliedTurns||0)>0||!window.battleProgression?.connected(v)));}
  function finish(u,message,ai){u.hasMoved=true;consumeAttack(u,true);addLog(message,u.owner);if(!ai){clearSelection();selectUnit(u);}return true;}
- function reloadUnit(u,ai=false){if(!u||(!ai&&u.owner!=='player')||!canAct(u))return false;normalize(u);if(!nearHeadquarters(u)||u.supplyStock===3)return false;u.supplyStock=3;return finish(u,getUnitDisplayName(u.type,u.owner)+' · 본부에서 보급품 3회분 적재',ai);}
- function deliverUnit(u,ai=false){if(!u||(!ai&&u.owner!=='player')||!canAct(u))return false;normalize(u);const targets=recipients(u);if(u.supplyStock<=0||!targets.length)return false;u.supplyStock--;for(const v of targets){v.mobileSupplyRound=turnNum;v.supplyAmmo=3;v.unsuppliedTurns=0;}return finish(u,'주변 '+targets.length+'개 부대에 직접 보급 · 남은 보급 '+u.supplyStock+'/3회',ai);}
+ function reloadUnit(u,ai=false){if(window.simpleSupply?.enabled()){if(u)normalize(u);return false;}if(!u||(!ai&&u.owner!=='player')||!canAct(u))return false;normalize(u);if(!nearHeadquarters(u)||u.supplyStock===maxCapacity(u))return false;u.supplyStock=maxCapacity(u);return finish(u,getUnitDisplayName(u.type,u.owner)+' · 본부에서 보급품 '+maxCapacity(u)+'회분 적재',ai);}
+ function deliverUnit(u,ai=false){if(!u||(!ai&&u.owner!=='player')||!canAct(u))return false;normalize(u);const targets=recipients(u);if(u.supplyStock<=0||!targets.length)return false;u.supplyStock--;for(const v of targets){v.mobileSupplyRound=turnNum;v.supplyAmmo=3;v.unsuppliedTurns=0;}return finish(u,'주변 '+targets.length+'개 부대에 직접 보급 · 남은 보급 '+u.supplyStock+'/'+maxCapacity(u)+'회',ai);}
  function prepareTurn(owner){for(const u of units)if(u.owner===owner&&isProvider(u)){normalize(u);reloadUnit(u,true);}}
  const move=moveUnit;
  moveUnit=function(u,x,y){const result=move(u,x,y);if(isProvider(u)&&u.x===x&&u.y===y&&reloadUnit(u,true)){render();updateUI();}return result;};
@@ -41,8 +42,8 @@
  spawnUnit=function(type,owner,x,y,options={}){const u=spawn(type,owner,x,y,options);if(u&&isProvider(u)){u.supplyLoadVersion=2;u.supplyStock=0;reloadUnit(u,true);}return u;};
  function decoratePanel(u,box){
   if(!isProvider(u)||u.owner!=='player')return;normalize(u);const old=document.getElementById('fieldSupplyCommands');if(old)old.remove();const panel=document.createElement('div');panel.id='fieldSupplyCommands';panel.style.cssText='display:grid;gap:7px;margin-top:10px';
-  const info=document.createElement('div');info.style.cssText='font-size:12px;line-height:1.7;color:#b8cca8';info.textContent='남은 보급 '+u.supplyStock+'/3회 · 초록: 보급 범위 · 주황: 보급 차단 아군. 적재·보급은 이동 후에도 가능하며 남은 행동을 소모합니다.';panel.appendChild(info);
-  const loading=document.createElement('div');loading.style.cssText='font-size:12px;color:#b8cca8';loading.textContent='아군 본부 중심 3×3칸(대각선 포함)에 진입하면 자동으로 3회분 적재 · 적재 시 남은 행동 소모';panel.appendChild(loading);
+  const info=document.createElement('div');info.style.cssText='font-size:12px;line-height:1.7;color:#b8cca8';info.textContent='남은 보급 '+u.supplyStock+'/'+maxCapacity(u)+'회 · 초록: 보급 범위 · 주황: 보급 차단 아군. 적재·보급은 이동 후에도 가능하며 남은 행동을 소모합니다.';panel.appendChild(info);
+  const loading=document.createElement('div');loading.style.cssText='font-size:12px;color:#b8cca8';loading.textContent='아군 본부 중심 3×3칸(대각선 포함)에서 '+maxCapacity(u)+'회분 자동 적재 · 적재 시 남은 행동 소모';panel.appendChild(loading);
   const targets=recipients(u),deliver=document.createElement('button');deliver.type='button';deliver.className='unit-action-btn';deliver.textContent=u.supplyStock<=0?'보급품 없음 · 본부 재적재 필요':'주변 부대 보급 ('+targets.length+'개 · 1회 사용)';deliver.disabled=!canAct(u)||!u.supplyStock||!targets.length;deliver.onclick=()=>deliverUnit(u);panel.appendChild(deliver);box.appendChild(panel);
  }
  function drawOverlay(ctx){
@@ -72,7 +73,7 @@
  organizePurchaseButtons=function(){installButtons();return organize();};
  const produce=chooseAIProduction;
  chooseAIProduction=function(){if(gameMode!=='multiplayer'&&turnNum>=2&&!units.some(u=>u.hp>0&&u.owner==='enemy'&&isProvider(u))&&units.filter(u=>u.hp>0&&u.owner==='enemy'&&u.category==='infantry').length>=3&&allowed('supply_light')&&gold.enemy>=getUnitPurchaseCost('supply_light','enemy'))return 'supply_light';return produce();};
- window.fieldSupply={isProvider,prepareTurn,reaches,normalize,nearHeadquarters,recipients,decoratePanel,drawOverlay,reload:id=>reloadUnit(getUnitById(id)),deliver:id=>deliverUnit(getUnitById(id))};
+ window.fieldSupply={maxCapacity,isProvider,prepareTurn,reaches,normalize,nearHeadquarters,recipients,decoratePanel,drawOverlay,reload:id=>reloadUnit(getUnitById(id)),deliver:id=>deliverUnit(getUnitById(id))};
  installButtons();
 })();
 

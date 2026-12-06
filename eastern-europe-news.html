@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cold War · 세계 뉴스 양식</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;display:grid;place-items:center;padding:32px 16px;background:radial-gradient(ellipse at center,#40534d,#152521 68%);color:#29271f;font-family:'Malgun Gothic','맑은 고딕',sans-serif}
+.paper{position:relative;width:min(520px,100%);padding:14px 34px 23px;background-color:#c7c0ae;background-image:radial-gradient(ellipse at 8% 90%,#66543745,transparent 24%),radial-gradient(ellipse at 94% 8%,#51432c52,transparent 20%),linear-gradient(126deg,transparent 32%,#fff2 33%,transparent 34%),repeating-linear-gradient(9deg,#685d4806 0,#685d4806 1px,transparent 1px,transparent 4px),radial-gradient(ellipse at center,#e3ddce,#b4aa94);border:2px solid #5c5949;border-radius:5px 7px 2px 4px;box-shadow:inset 0 0 18px #65513499,0 12px 45px #0009}
+.paper:before{content:'';position:absolute;inset:5px;border:1px solid #9d92794d;pointer-events:none}
+.masthead{display:flex;align-items:center;justify-content:center;gap:13px;white-space:nowrap;font-size:clamp(29px,8vw,43px);font-family:Georgia,'Times New Roman',serif;font-weight:900;letter-spacing:-1.5px;line-height:1.2;margin:0 0 2px}
+.globe{font-size:28px;line-height:1;filter:grayscale(1)}
+.meta{font:10px Batang,serif;letter-spacing:1.2px;display:flex;justify-content:space-between;border-top:1px solid #655f4d;border-bottom:3px double #655f4d;padding:5px 0;margin-bottom:14px}
+figure{margin:0 0 14px}
+.photo{display:block;width:100%;height:185px;object-fit:cover;object-position:center 55%;filter:grayscale(1) sepia(.2) contrast(.88);border:3px double #6f6a5c}
+figcaption{font-size:9px;color:#5d5849;margin-top:4px}
+h1{font-family:Batang,'바탕',serif;font-size:19px;line-height:1.3;text-align:center;margin:10px 0 7px;font-weight:900;letter-spacing:-.7px}
+.article{font-family:Batang,'바탕',serif;font-size:13px;line-height:1.45;font-weight:600;text-align:justify;word-break:normal;letter-spacing:-.35px}
+.article p{margin:0;text-indent:0}.article p+p{margin-top:7px}
+.endmark{text-align:center;color:#80735b;font-size:13px;letter-spacing:9px;margin:15px 0 20px}
+button{display:block;width:100%;margin:0;border:3px solid #5c5a46;border-top-color:#a6a18b;border-radius:2px;padding:10px 9px;background:linear-gradient(#7b7d68,#3e4439);box-shadow:0 2px 3px #0007,inset 0 0 0 1px #b6b29d;color:#f2ead4;font:700 13px 'Malgun Gothic',sans-serif;text-shadow:1px 1px #20261e;cursor:pointer}
+button:hover{filter:brightness(1.12)}
+button:focus-visible{outline:2px solid #bfa15d;outline-offset:3px}
+.note{color:#b9c6b9;font:12px 'Malgun Gothic',sans-serif;text-align:center;margin:15px 0 0}
+.preview{width:min(520px,100%)}
+@media(max-width:480px){body{padding:15px 10px}.paper{padding:12px 23px 20px}.photo{height:160px}.article{font-size:12px}h1{font-size:19px}.masthead{gap:8px}.meta{font-size:9px}}
+.photo-source summary{cursor:pointer;display:inline-block;padding:4px 10px;border:1px solid #8a816c;background:#c3bba5;color:#494535;font:11px Batang,serif}.photo-source div{margin:8px 0;line-height:1.6}.photo-source a{color:#514c39}.photo-source summary:focus-visible{outline:2px solid #766136}</style></head>
+<body><main class="preview">
+<article class="paper" aria-label="세계 뉴스 미리보기">
+<header><div class="masthead">World <span class="globe" aria-hidden="true">🌐</span> News</div><div class="meta"><span>특별호 · 동유럽</span><span>가상 전쟁 속보</span></div></header>
+<figure><img class="photo" src="assets/eastern-europe-liberation.png" alt="체코슬로바키아 국기를 흔드는 시민과 광장의 군중"></figure>
+<h1>동유럽 자유화</h1>
+<section class="article"><p>소련의 내전과 유럽 전쟁의 패배가 동유럽 전역을 뒤흔들고 있다. 모스크바의 통제가 약해지자 각국의 시민들이 거리로 나와 일당 지배의 종식과 자유 선거를 요구하고 있다.</p><p>친소 정권들은 잇따라 권력을 잃고 있으며, 새로 들어선 지도부는 정치범 석방과 언론의 자유를 약속했다. 소련군의 철수와 독자적인 외교 노선을 요구하는 목소리도 커지고 있다.</p><p>NATO의 승리는 소련 중심의 제2세계가 붕괴하는 계기가 되었다. 동유럽 각국은 저마다의 미래를 선택하기 시작했지만, 새 질서를 둘러싼 불안과 갈등은 여전히 남아 있다.</p></section><div class="endmark" aria-hidden="true">◆ ◆ ◆</div>
+<button type="button" id="ack">새로운 시대가 열렸다.</button>
+</article><p class="note" id="previewNote">신문 이벤트 양식 미리보기 · 예시 기사는 게임 연출용입니다.</p>
+</main>
+<script>document.getElementById('ack').onclick=()=>{if(new URLSearchParams(location.search).has('event')) parent.postMessage('closeSovietNews',location.origin);};</script>
+</body></html>
+
+
+
+
+
+

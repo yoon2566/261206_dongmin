@@ -1,0 +1,17 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert/strict');
+const source=fs.readFileSync('check-campaign-art-remodel.cjs','utf8').split("console.log('PASS actual local script load order');")[0];
+eval(source.replace("const fs=require('fs'),vm=require('vm'),assert=require('assert/strict');",'').replace('const html=','var loadedHtml=').replace('html.matchAll','loadedHtml.matchAll').replaceAll("fs.readFileSync('cold-war-tank-game.html'","fs.readFileSync('cold-war-beta.html'"));
+vm.runInContext(`render=()=>{};updateUI=()=>{};gameMode='campaign';campaignId='europe_total_war';campaignMission=3;playerFaction='nato';campaignSide='nationalist';turn='player';turnNum=1;gameOver=false;units=[];unitIdCounter=0;
+configureBattlefieldSize(7);map=Array.from({length:7},()=>Array.from({length:7},(_,x)=>({terrain:x===3?4:0})));
+spawnUnit('hq','player',0,0);spawnUnit('hq','enemy',0,6);
+const isolated=spawnUnit('shock','player',6,3);isolated.supplyAmmo=0;isolated.unsuppliedTurns=4;assert(!window.battleProgression.connected(isolated));
+const truck=spawnUnit('supply_light','player',5,3);assert.equal(truck.supplyStock,3);assert(!truck.hasMoved);assert.equal(truck.attacksUsed,0);assert.equal(isolated.supplyAmmo,3);assert.equal(isolated.unsuppliedTurns,0);assert(window.battleProgression.connected(isolated));
+isolated.supplyAmmo=0;window.fieldSupply.prepareTurn('player');assert.equal(isolated.supplyAmmo,3);assert(!truck.hasMoved);assert.equal(truck.attacksUsed,0);
+const foreign=spawnUnit('shock','enemy',5,5);foreign.supplyAmmo=0;window.simpleSupply.refresh('player');assert.equal(foreign.supplyAmmo,0);
+truck.supplyStock=0;window.fieldSupply.normalize(truck);assert.equal(truck.supplyStock,3);assert(!truck.hasMoved);
+const health=isolated.hp;window.simpleSupply.refresh('player');assert.equal(isolated.hp,health);
+truck.hp=0;turnNum++;assert(!window.simpleSupply.covered(isolated));assert(!window.battleProgression.connected(isolated));
+const snapshot=window.battleProgression.snapshot();assert(snapshot.state.units.every(u=>u.supplyStock===undefined||Number.isFinite(u.supplyStock)));
+gameMode='multiplayer';assert(!window.simpleSupply.enabled());
+`,env);
+console.log('PASS automatic local refill through isolation, no HQ/reload/actions needed, faction separation, provider loss, unchanged HP, finite saves and multiplayer exclusion');

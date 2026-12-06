@@ -14,7 +14,18 @@ function processBattlePeriodicEvent(completedRound=turnNum-1){
  addLog('전장 사건 · '+completedRound+'라운드 완료: '+event.name+' — '+event.description,'system');updateBattlePeriodicPanel();return true;
 }
 const battlePeriodicPanel=document.createElement('div');battlePeriodicPanel.className='info-box';battlePeriodicPanel.hidden=true;battlePeriodicPanel.setAttribute('role','status');battlePeriodicPanel.setAttribute('aria-live','polite');document.getElementById('skillPanel').before(battlePeriodicPanel);
-function updateBattlePeriodicPanel(){battlePeriodicPanel.hidden=!isPeriodicBattle();if(battlePeriodicPanel.hidden)return;const completed=Math.max(0,turnNum-1),next=(Math.floor(completed/5)+1)*5,last=BATTLE_PERIODIC_EVENTS.find(e=>e.id===battlePeriodicState.lastId);battlePeriodicPanel.replaceChildren();const h=document.createElement('h3');h.textContent='전장 사건 · 5라운드마다';const p=document.createElement('p');p.style.cssText='font-size:13px;color:#c2ceb2;margin:6px 0';p.textContent=last?battlePeriodicState.lastRound+'라운드: '+last.name+' · '+last.description:'추가 보급·야전 의료·기갑 정비 중 하나 · 양측에 같은 규칙';const n=document.createElement('p');n.style.cssText='font-size:12px;color:#9fac99;margin:5px 0';n.textContent='다음 사건: '+next+'라운드 완료 시';battlePeriodicPanel.append(h,p,n);}
+function updateBattlePeriodicPanel(){
+ battlePeriodicPanel.hidden=!isPeriodicBattle();if(battlePeriodicPanel.hidden)return;
+ const wasOpen=battlePeriodicPanel.querySelector('details')?.open||false;
+ const completed=Math.max(0,turnNum-1),next=(Math.floor(completed/5)+1)*5,last=BATTLE_PERIODIC_EVENTS.find(e=>e.id===battlePeriodicState.lastId);
+ battlePeriodicPanel.replaceChildren();
+ const content=document.createElement('div');
+ const p=document.createElement('p');p.style.cssText='font-size:12px;color:#c2ceb2;margin:6px 0';p.textContent=last?battlePeriodicState.lastRound+'라운드: '+last.name+' · '+last.description:'추가 보급·야전 의료·기갑 정비 중 하나 · 양측에 같은 규칙';
+ const n=document.createElement('p');n.style.cssText='font-size:12px;color:#9fac99;margin:5px 0';n.textContent='다음 사건: '+next+'라운드 완료 시';content.append(p,n);
+ if(gameMode==='headquarters'){const details=document.createElement('details');details.open=wasOpen;const summary=document.createElement('summary');summary.textContent='전장 사건 · '+(last?last.name:'다음 '+next+'라운드');summary.style.cssText='cursor:pointer;font-size:12px;color:#bdc9b9';details.append(summary,content);battlePeriodicPanel.append(details);}
+ else{const h=document.createElement('h3');h.textContent='전장 사건 · 5라운드마다';battlePeriodicPanel.append(h,content);}
+}
+
 const periodicReset=resetTurnState;
 resetTurnState=function(){const result=periodicReset();processBattlePeriodicEvent();return result;};
 const periodicInit=initGame;

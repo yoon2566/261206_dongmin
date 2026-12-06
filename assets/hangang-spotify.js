@@ -36,7 +36,8 @@ function playWantedHangangSpotify(){
  if(hangangSpotifyWanted&&hangangMusicSource==='spotify'&&hangangEventStage==='super'&&hangangSpotifyReady&&hangangSpotifyController)hangangSpotifyController.resume();
 }
 function prepareHangangSpotify(){
- hangangMusicPanel.hidden=false;hangangMusicPanel.open=true;showHangangMusicSource();
+ hangangMusicPanel.hidden=false;hangangMusicPanel.open=false;showHangangMusicSource();
+ if(!hangangSpotifyApi&&window.eventSpotifyApi)hangangSpotifyApi=window.eventSpotifyApi;
  if(hangangSpotifyApi){createHangangSpotifyController();return;}
  if(hangangSpotifyLoading)return;
  hangangSpotifyLoading=true;setHangangSpotifyStatus('Spotify 연결 중…');

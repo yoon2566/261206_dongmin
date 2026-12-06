@@ -1,0 +1,7 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><title>보병포 모델 미리보기</title>
+<style>body{background:#151e22;color:#e0e6d6;font:16px sans-serif;margin:24px}canvas{max-width:100%;border:1px solid #61715b}p{color:#b5c2ac}</style>
+<h1>보병포 · 장전수와 부사수</h1><p>짧은 포신 · 낮은 방탄판 · 소형 바퀴 · 후방 포다리</p>
+<canvas id="preview" width="1080" height="570" aria-label="보병포 네 방향과 실제 크기"></canvas><script src="assets/artillery-crew.js?v=20261103-1"></script><script src="assets/infantry-gun-model.js?v=20261104-1"></script><script>
+const c=document.getElementById('preview'),ctx=c.getContext('2d');ctx.fillStyle='#526448';ctx.fillRect(0,0,c.width,c.height);
+['up','right','down','left'].forEach((d,i)=>{const x=135+i*270;ctx.fillStyle='#e0e6d6';ctx.font='20px sans-serif';ctx.textAlign='center';ctx.fillText(['정면','우측','후면','좌측'][i],x,35);drawInfantrySupportGun(ctx,x,235,100,d);ctx.font='15px sans-serif';ctx.fillText('게임 크기 · 2배',x,440);drawInfantrySupportGun(ctx,x-40,500,14,d);drawInfantrySupportGun(ctx,x+40,500,28,d);});
+</script></html>

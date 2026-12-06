@@ -8,7 +8,8 @@ function drawGeneralArmyModel(ctx,cx,cy,size,facing,unit){
  const type=unit.type,d=UNITS[type];
  if(d.category==='infantry'&&type!=='wp_ro_guard')return drawMixedArmyInfantry(ctx,cx,cy,size,facing,type);
  if(d.category==='artillery')return drawUpgradedArtillery(ctx,cx,cy,size,facing,unit);
- if(type==='tank_destroyer')drawTankDestroyer(ctx,cx,cy,size,getUnitModelPalette(unit),'nato',facing,unit.tankDestroyerEntrenched);
+ if(typeof COLD_WAR_AIR_DEFENSE!=='undefined'&&COLD_WAR_AIR_DEFENSE[type])drawColdWarAirDefense(ctx,cx,cy,size,facing,type);
+ else if(type==='tank_destroyer')drawTankDestroyer(ctx,cx,cy,size,getUnitModelPalette(unit),'nato',facing,unit.tankDestroyerEntrenched);
  else if(typeof COALITION_AIRCRAFT!=='undefined'&&COALITION_AIRCRAFT[type])drawCoalitionAircraft(ctx,cx,cy,size,facing,type);
  else if(typeof AUXILIARY_UNITS!=='undefined'&&AUXILIARY_UNITS[type])drawAuxiliaryUnit(ctx,cx,cy,size,facing,type);
  else if(typeof WARSAW_ADDED_UNITS!=='undefined'&&WARSAW_ADDED_UNITS[type])drawWarsawAddedUnit(ctx,cx,cy,size,facing,type);

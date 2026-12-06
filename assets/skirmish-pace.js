@@ -31,12 +31,12 @@ initGame=function(){
   for(const [owner,x,y] of [['player',3,3],['enemy',GRID_WIDTH-4,GRID_HEIGHT-4]]){
    const tile=findPaceTile(x,y);if(tile)spawnUnit('recon',owner,tile.x,tile.y,{purchaseCost:0});
   }
-  addLog('템포 패치: 1~3턴 지상군 이동 +1 · 거점 3개를 3턴 연속 확보해 승리 · 12턴부터 본부 피해 +50%','system');
+  addLog('템포 패치: NATO 본부 보급 7칸 / 바르샤바 5칸 · 바르샤바 1~3턴 지상 전투부대 이동 +1 · 거점은 추가 보급 수입 제공 · 적 본부 파괴 시 승리 · 12턴부터 본부 피해 +50%','system');
  }
  render();updateUI();
 };
 const paceMovement=getEffectiveMoveRange;
-getEffectiveMoveRange=function(u){const normal=paceMovement(u);return isPacedSkirmish()&&gameMode==='headquarters'&&turnNum<=3&&!u.trapImmobilized&&normal>0&&!['air','naval','structure'].includes(u.category)?normal+1:normal;};
+getEffectiveMoveRange=function(u){const normal=paceMovement(u);return isPacedSkirmish()&&gameMode==='headquarters'&&turnNum<=3&&getFactionKeyForOwner(u.owner)==='soviet'&&u.atk>0&&UNITS[u.type]?.purchaseCategory!=='supply'&&!u.trapImmobilized&&normal>0&&!['air','naval','structure'].includes(u.category)?normal+1:normal;};
 const paceDamage=getNormalAttackDamage;
 getNormalAttackDamage=function(a,d){const damage=paceDamage(a,d);return isPacedSkirmish()&&gameMode==='headquarters'&&turnNum>=12&&d.type==='hq'?Math.round(damage*1.5):damage;};
 const paceCapture=captureStrongpoints;
@@ -58,40 +58,15 @@ function processPaceDefenseWave(){
 }
 const paceAI=executeAI;
 executeAI=function(){processPaceDefenseWave();return paceAI();};
-const paceResetTurn=resetTurnState;
-resetTurnState=function(){
- paceResetTurn();if(!isPacedSkirmish()||gameOver||turn!=='player'||turnNum<=skirmishPace.lastTurn)return;
- skirmishPace.lastTurn=turnNum;
- if(gameMode==='headquarters')for(const owner of ['player','enemy']){
-  const points=strongpoints.filter(p=>p.owner===owner).length;
-  skirmishPace.held[owner]=points>=3?skirmishPace.held[owner]+1:0;
- }
-};
-const paceVictory=checkVictory;
-checkVictory=function(){
- if(!isPacedSkirmish()||gameMode!=='headquarters'||gameOver)return paceVictory();
- // 본부 파괴 결과를 우선한다. 거점 승리는 양측에 동일하게 적용.
- if(!units.some(u=>u.type==='hq'&&u.owner==='player'&&u.hp>0)||!units.some(u=>u.type==='hq'&&u.owner==='enemy'&&u.hp>0))return paceVictory();
- const winner=['player','enemy'].find(owner=>skirmishPace.held[owner]>=3);
- if(!winner)return paceVictory();
- gameOver=true;document.getElementById('victoryText').textContent=winner==='player'?'거점 장악 승리!':'거점 장악 패배';
- document.getElementById('victoryDetail').textContent=(winner==='player'?getPlayerName():getEnemyName())+'이 거점 3개를 3턴 연속 유지해 전선의 보급망을 장악했습니다.';
- document.getElementById('victoryOverlay').classList.add('show');addLog('거점 장악으로 전투 종료','system');render();updateUI();return true;
-};
-// AI도 거점 승리 조건을 인식한다. 긴급 방어·사거리 선택은 기존 AI에 맡긴다.
-const paceAIObjective=getAIObjective;
-getAIObjective=function(u){
- if(isPacedSkirmish()&&gameMode==='headquarters'&&u.category!=='air'&&u.category!=='naval'&&strongpoints.filter(p=>p.owner==='enemy').length<3){
-  const targets=strongpoints.filter(p=>p.owner!=='enemy');if(targets.length)return targets.sort((a,b)=>getDistance(u.x,u.y,a.x,a.y)-getDistance(u.x,u.y,b.x,b.y))[0];
- }
- return paceAIObjective(u);
-};
 const paceBrief=document.createElement('div');paceBrief.className='info-box';paceBrief.hidden=true;
 document.getElementById('unitInfo').before(paceBrief);
 const paceUI=updateUI;
 updateUI=function(){
  paceUI();paceBrief.hidden=!isPacedSkirmish();if(paceBrief.hidden)return;
- if(gameMode==='headquarters')paceBrief.innerHTML='<h3>전선 목표</h3><p style="font-size:12px;line-height:1.6">거점 3개 이상을 3턴 연속 유지하면 승리<br>아군 '+strongpoints.filter(p=>p.owner==='player').length+'/5 · 유지 '+skirmishPace.held.player+'/3턴<br>적군 '+strongpoints.filter(p=>p.owner==='enemy').length+'/5 · 유지 '+skirmishPace.held.enemy+'/3턴<br>'+(turnNum<=3?'초반 진격: 지상군 이동 +1':turnNum>=12?'최종 공방: 본부 받는 피해 +50%':'12턴부터 본부 받는 피해 +50%')+'</p>';
+ if(gameMode==='headquarters'){
+  const own=units.find(u=>u.type==='hq'&&u.owner==='player'&&u.hp>0),enemy=units.find(u=>u.type==='hq'&&u.owner==='enemy'&&u.hp>0);
+  paceBrief.innerHTML='<h3>작전 목표 · 적 본부 파괴</h3><p style="font-size:12px;line-height:1.6;margin:0">본부 내구도 · 아군 '+Math.ceil(own?.hp||0)+' / 적군 '+Math.ceil(enemy?.hp||0)+'<br>거점 '+strongpoints.filter(p=>p.owner==='player').length+'/5 · 추가 수입 +'+strongpoints.filter(p=>p.owner==='player').length*STRONGPOINT_BONUS+'G/턴<br>'+'본부 보급: NATO 7칸 / 바르샤바 5칸<br>'+(turnNum<=3?'바르샤바 초반 진격: 지상 전투부대 이동 +1':turnNum>=12?'최종 공방: 본부 받는 피해 +50%':'12턴부터 본부 받는 피해 +50%')+'</p>';
+ }
  else{
   const next=turnNum%3===0?turnNum:turnNum+(3-turnNum%3),west=Math.floor(next/3)%2===1;
   paceBrief.innerHTML='<h3>공세 예보</h3><p style="font-size:12px;line-height:1.6">'+next+'턴 '+(west?'서쪽':'동쪽')+' 측면 공세 · 2개 부대<br>보급상자 '+skirmishPace.caches.filter(c=>!c.claimed).length+'개 남음 · 회수 +160G / 본부 +35HP<br>목표 '+getDefenseTurnLimit()+'턴 생존</p>';

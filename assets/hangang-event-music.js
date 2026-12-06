@@ -15,13 +15,13 @@ function createHangangMusicPlayer(){
   playerVars:{playsinline:1,controls:1,loop:1,playlist:'vyBFNsxThts',rel:0,...(/^https?:$/.test(window.location.protocol)?{origin:window.location.origin}:{})},
   events:{onReady:()=>{hangangMusicReady=true;playHangangMusic();},
    onStateChange:event=>{document.getElementById('hangangMusicStatus').textContent=event.data===1?'재생 중 · 음소거 해제':'재생 버튼을 눌러 음악을 들을 수 있습니다.';document.getElementById('hangangMusicToggle').textContent=event.data===1?'⏸ 노래 정지':'▶ 노래 재생';},
-   onAutoplayBlocked:()=>{hangangMusicPanel.open=true;document.getElementById('hangangMusicStatus').textContent='자동 재생이 차단되었습니다. 재생 버튼을 눌러주세요.';},
-   onError:event=>{hangangMusicPanel.open=true;document.getElementById('hangangMusicStatus').textContent='YouTube 재생 오류 '+event.data+(event.data===153?' · HTML 직접 실행 대신 cold-war-tank-game-launcher.cmd로 열어주세요.':' · 아래 KTV 링크로 재생할 수 있습니다.');}}
+   onAutoplayBlocked:()=>{hangangMusicPanel.open=false;document.getElementById('hangangMusicStatus').textContent='자동 재생이 차단되었습니다. 재생 버튼을 눌러주세요.';},
+   onError:event=>{hangangMusicPanel.open=false;document.getElementById('hangangMusicStatus').textContent='YouTube 재생 오류 '+event.data+(event.data===153?' · HTML 직접 실행 대신 cold-war-tank-game-launcher.cmd로 열어주세요.':' · 아래 KTV 링크로 재생할 수 있습니다.');}}
  });
 }
 let hangangMusicApiRequested=false;
 function prepareHangangEventMusic(){
- hangangMusicPanel.hidden=false;hangangMusicPanel.open=true;
+ hangangMusicPanel.hidden=false;hangangMusicPanel.open=false;
  const frame=document.getElementById('hangangMusicPlayer');
  if(frame&&frame.getAttribute('src')==='about:blank'){
   const origin=/^https?:$/.test(window.location.protocol)?'&origin='+encodeURIComponent(window.location.origin):'';
@@ -40,7 +40,7 @@ function prepareHangangEventMusic(){
 }
 function startHangangEventMusic(){
  const wasWanted=hangangMusicWanted;
- hangangMusicWanted=true;hangangMusicPanel.hidden=false;hangangMusicPanel.open=true;
+ hangangMusicWanted=true;hangangMusicPanel.hidden=false;hangangMusicPanel.open=false;
  if(hangangMusicReady){if(!wasWanted)hangangMusicPlayer.seekTo(0,true);playHangangMusic();return;}
  prepareHangangEventMusic();
 }

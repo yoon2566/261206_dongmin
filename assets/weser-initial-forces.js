@@ -13,7 +13,8 @@
  const add=(type,owner,x,y)=>{if(!getUnitAt(x,y))spawnUnit(type,owner,x,y,{purchaseCost:0,facing:owner===west?'up':'down'});};
  for(const x of [3,4,6,7])add('eu_nato_police',west,x,12);
  for(const x of [15,16,18,19])add('eu_nato_citizen',west,x,12);
- add('eu_nato_flak88',west,11,15);
+ add('eu_nato_flak88',west,5,14);
+ add('eu_nato_flak88',west,17,14);
  for(const x of [3,4,6,7,15,16,18,19])if(!fieldTrenches.some(t=>t.x===x&&t.y===12))fieldTrenches.push({x,y:12,builtBy:west,weserRiverbank:true});
  for(const x of [4,7,15,18])add('eu_ddr_rifle',east,x,5);
  return result;};
@@ -51,9 +52,9 @@
  else{shape([[-5,-23],[-3,-25],[4,-24],[6,-21],[-6,-21]],'#77674e');line(-6,-21,7,-21,'#b5a27b',.8);}
  // Belt, buckles, load-bearing straps, canvas pouches and canteen.
  rect(-7,5,14,2,police?'#242f28':'#655e46');rect(-1,5,2.5,2,'#b5b293');rect(-.5,5.5,1.5,1,'#555c47');
- if(!police){line(-5,-10,3,5,'#3a4837',2.2);line(-5.3,-10,2.7,5,'#b0ac87',1);for(const px of [-6,2]){shape([[px,1],[px+4,1],[px+4,8],[px,8]],'#697052');line(px+.5,2,px+3.5,2,'#b6b28d',.65);line(px+2,3,px+2,7,'#414b37',.4);}ellipse(-8,8,2,3,'#536148');line(-8,6,-8,9,'#9fa782',.5);}
- else{shape([[5,4],[8,4],[8,10],[5,9]],'#26372b');line(6,5,7,6,'#71816c',.5);}
- if(civil){rect(-9,-6,3.4,4.5,'#d3bc75');line(-8.4,-5.5,-8.4,-2,'#f0dd9f',.5);shape([[-9,7],[-4,7],[-4,13],[-10,12]],'#6f7052');line(-9,8,-5,8,'#b4af83',.6);}
+ if(!police){line(-5,-10,3,5,'#3a4837',2.2);line(-5.3,-10,2.7,5,'#b0ac87',1);ellipse(-8,8,2,3,'#536148');line(-8,6,-8,9,'#9fa782',.5);}
+ 
+ if(civil){rect(-9,-6,3.4,4.5,'#d3bc75');line(-8.4,-5.5,-8.4,-2,'#f0dd9f',.5);}
  if(ddr){rect(-8,-9,2.4,.75,'#292a25');rect(-8,-8.25,2.4,.75,'#945345');rect(-8,-7.5,2.4,.75,'#bda363');}
  // Recognizable straight rifle: stock, receiver, magazine, front sight and sling.
  if(kind!=='crew'){ctx.save();ctx.translate(1,0);ctx.rotate(.38);shape([[-2,12],[1,12],[2,4],[1,1],[-2,1]],police?'#334439':'#866c4a');rect(-1.8,-11,3.6,13,'#28372e');rect(-1,-23,2,13,'#3d4b3d');rect(-.45,-29,.9,7,'#b1b7a0');rect(-1,-29,2,1,'#2b382e');rect(1,-2,2.5,5,'#28382e');line(-1,-12,-4,9,'#aaa283',.65);line(-1,-10,-1,1,'#8c9b80',.55);ctx.restore();}

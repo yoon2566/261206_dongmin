@@ -8,11 +8,11 @@
  eu_wp_t54:{side:'people',model:'t54',name:'T-54 예비전차',cost:160,hp:190,atk:90,move:3,role:'둥근 포탑과 낮은 차체의 균형형 예비 전차'},
  eu_wp_is3:{side:'people',model:'is3',name:'IS-3 예비 중전차',cost:195,hp:270,atk:110,move:2,role:'두꺼운 장갑과 강한 주포를 갖춘 저속 중전차'}
  };
- for(const [type,d]of Object.entries(data)){UNITS[type]={name:d.name,category:'tank',purchaseCategory:'tank',cost:d.cost,hp:d.hp,atk:d.atk,move:d.move,range:2,minRange:1,visSize:d.model==='is3'?23:21,sym:d.model.toUpperCase(),description:d.role+'. 유럽 가상전쟁의 예비 편성. 최신 주력전차를 상대할 때는 보병·포병과 함께 운용하세요.',atkNote:'공격'+d.atk+' · 이동'+d.move+' · 사거리1~2'};if(!EXTENDED_ROSTERS.europe_total_war[d.side].includes(type))EXTENDED_ROSTERS.europe_total_war[d.side].push(type);}
+ for(const [type,d]of Object.entries(data)){UNITS[type]={name:d.name,category:'tank',purchaseCategory:'tank',cost:d.cost,hp:d.hp,atk:d.atk,move:d.move,range:3,minRange:1,visSize:d.model==='is3'?23:21,sym:d.model.toUpperCase(),description:d.role+'. 유럽 가상전쟁의 예비 편성. 최신 주력전차를 상대할 때는 보병·포병과 함께 운용하세요.',atkNote:'공격'+d.atk+' · 이동'+d.move+' · 사거리1~3'};if(!EXTENDED_ROSTERS.europe_total_war[d.side].includes(type))EXTENDED_ROSTERS.europe_total_war[d.side].push(type);}
  const available=isUnitTypeAvailableToFaction;isUnitTypeAvailableToFaction=function(type,faction){return data[type]?gameMode==='campaign'&&campaignId==='europe_total_war'&&faction===(data[type].side==='nationalist'?'nato':'soviet'):available(type,faction);};
  function install(){const panel=document.getElementById('purchase-panel-tank')||document.querySelector('.buy-section');if(!panel)return;for(const [type,d]of Object.entries(data)){if(document.querySelector('[data-unit-type="'+type+'"]'))continue;const b=document.createElement('button');b.type='button';b.className='buy-btn campaign-only';b.dataset.unitType=type;b.style.display='none';b.innerHTML='<span class="unit-name">'+d.name+'</span><span class="cost">'+d.cost+'G</span>';b.onclick=()=>buyUnit(type);panel.appendChild(b);}}
  const organize=organizePurchaseButtons;organizePurchaseButtons=function(...args){install();return organize(...args);};install();
- const field=drawRestoredCampaignModel;drawRestoredCampaignModel=function(ctx,cx,cy,size,u){if(data[u.type]){drawEuropeReserveTank(ctx,cx,cy,size,u,data[u.type]);return true;}return field(ctx,cx,cy,size,u);};
+ unitModelRegistry.register('europe-reserve-armor',100,function(ctx,cx,cy,size,u){if(!data[u.type])return false;drawEuropeReserveTank(ctx,cx,cy,size,u,data[u.type]);return true;});
  window.europeReserveArmor={data};
 })();
 function drawEuropeReserveTank(ctx,cx,cy,size,u,d){

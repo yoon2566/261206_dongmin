@@ -41,9 +41,9 @@ function prepareChineseMusic(){
  }
 }
 document.getElementById('chineseMusicPlay').addEventListener('click',()=>{chineseMusicWanted=true;prepareChineseMusic();playWantedChineseMusic();});
-document.getElementById('chineseMusicPause').addEventListener('click',()=>{chineseMusicWanted=false;chineseMusicPlayer?.pauseVideo();});
+document.getElementById('chineseMusicPause').addEventListener('click',()=>{chineseMusicWanted=false;chineseMusicPlayer?.pauseVideo?.();});
 const chineseOriginalStartMusic=startFactionMusic,chineseOriginalStopMusic=stopFactionMusic;
 startFactionMusic=function(faction){chineseOriginalStartMusic(faction);if(isChineseMusicBattle()){chineseMusicWanted=true;chineseMusicPanel.hidden=false;prepareChineseMusic();if(chineseMusicReady)chineseMusicPlayer.seekTo(0,true);playWantedChineseMusic();}};
-stopFactionMusic=function(){chineseMusicWanted=false;chineseMusicPlayer?.pauseVideo();chineseMusicPanel.hidden=true;chineseOriginalStopMusic();};
+stopFactionMusic=function(){chineseMusicWanted=false;chineseMusicPlayer?.pauseVideo?.();chineseMusicPanel.hidden=true;chineseOriginalStopMusic();};
 const chineseOriginalMusicUpdate=updateUI;
-updateUI=function(){chineseOriginalMusicUpdate();chineseMusicPanel.hidden=!isChineseMusicBattle();if(gameOver){chineseMusicWanted=false;chineseMusicPlayer?.pauseVideo();}};
+updateUI=function(){chineseOriginalMusicUpdate();chineseMusicPanel.hidden=!isChineseMusicBattle();if(gameOver){chineseMusicWanted=false;chineseMusicPlayer?.pauseVideo?.();}};

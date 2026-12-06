@@ -74,7 +74,7 @@ function drawWarsawAddedUnit(ctx,cx,cy,size,facing,type){
  const line=(x,y,a,b,c,w=1)=>{ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(a,b);ctx.stroke();};
  const oval=(x,y,rx,ry,c)=>{ctx.fillStyle=c;ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fill();};
  const poly=(p,c)=>{ctx.beginPath();p.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.fillStyle=c;ctx.fill();ctx.strokeStyle=dark;ctx.lineWidth=.7;ctx.stroke();};
- function flag(x,y){const colors={poland:['#dddcc2','#a95d50'],romania:['#456b8b','#c8b569','#aa6050'],hungary:['#ad6656','#dad9ba','#66825c'],east_germany:['#252f29','#a75a49','#c5ad67'],czechoslovakia:['#dddcc2','#ad6451'],ussr:['#a9614d']}[d.country];colors.forEach((c,i)=>rect(x,y+i*3/colors.length,6,3/colors.length,c));if(d.country==='czechoslovakia')poly([[x,y],[x+3,y+1.5],[x,y+3]],'#486c85');}
+ function flag(x,y){const colors={bulgaria:['#dedcc5','#6d8665','#a96050'],poland:['#dddcc2','#a95d50'],romania:['#456b8b','#c8b569','#aa6050'],hungary:['#ad6656','#dad9ba','#66825c'],east_germany:['#252f29','#a75a49','#c5ad67'],czechoslovakia:['#dddcc2','#ad6451'],ussr:['#a9614d']}[d.country];colors.forEach((c,i)=>rect(x,y+i*3/colors.length,6,3/colors.length,c));if(d.country==='czechoslovakia')poly([[x,y],[x+3,y+1.5],[x,y+3]],'#486c85');}
  oval(0,5,23,25,'#0005');
  if(d.category==='tank'){
   const length=model==='tr85'?27:23,modern=['t64','t72','t80','t72m'].includes(model),wheels=modern||model==='tr85'?6:5;
@@ -97,5 +97,6 @@ function drawWarsawAddedUnit(ctx,cx,cy,size,facing,type){
  ctx.restore();
 }
 organizePurchaseButtons();
+
 
 
