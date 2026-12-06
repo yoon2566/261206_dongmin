@@ -17,8 +17,12 @@ const KAISER_TEXT=[
  ['게르마니아 중앙통수부','베를린 제국 통수부'],['게르마니아','베를린'],['중앙통수부','제국 통수부'],['베를린 중앙방송청','베를린 제국방송청'],
  ['독일 내전 최종전','제국 독립전쟁 최종전'],['독일 내전','제국 독립전쟁'],['개혁정부','제국 정부'],
  ['학생들의 사보타주','보급선 단절'],['학생 사보타주','보급선 단절'],['흑적금 기사단의 감시','황위 계승 혼란'],['당 관료조직 장악','지하 보급망 재건'],['당 사령부','연합 사령부'],
- ['개혁군','제국군'],['보수파 ',''],['보수파','독립 연합']
+ ['개혁군','제국군'],['보수파 ',''],['보수파','독립 연합'],
+ // 캠페인 이름: 신질서 → 구질서의 종말
+ ['신질서','구질서의 종말']
 ];
+const CAMPAIGN_TITLE='구질서의 종말';
+if(typeof CAMPAIGN_ARCHIVE_NAMES!=='undefined')CAMPAIGN_ARCHIVE_NAMES.new_order=CAMPAIGN_TITLE;
 function kaiserText(s){if(typeof s!=='string')return s;for(const [a,b] of KAISER_TEXT)s=s.split(a).join(b);return s.replace(/TNO\s*/g,'');}
 
 // ── 2. 임무·목표 이름 ─────────────────────────────────────────────────
@@ -92,7 +96,9 @@ selectCampaignMission=function(mission,id=campaignId){
   if(status)status.textContent='아프리카 전선(이탈리아 vs 아프리카 주둔군)은 다음 단계에서 만들 예정이에요 · 지금은 1·2·5임무를 해 보세요';
   return;
  }
- return kaiserSelectMission.apply(this,arguments);
+ const result=kaiserSelectMission.apply(this,arguments);
+ if(id==='new_order')for(const el of [document.getElementById('campaignStatus'),document.getElementById('campaignFactionDetail')])if(el&&el.textContent.includes('신질서'))el.textContent=kaiserText(el.textContent);
+ return result;
 };
 
 // ── 6. 전투 시작: 시작 부대 교체 · 이름 바꾸기 ─────────────────────────
@@ -121,7 +127,7 @@ openCampaignFactionSelect=function(){
  if(campaignId!=='new_order'||!isGermanFront(m))return result;
  const turns=getCampaignTurnLimit(m),target=NEW_ORDER_OBJECTIVE_NAMES[m];
  const set=(id,html)=>{const el=document.getElementById(id);if(el)el.innerHTML=html;};
- set('campaignFactionTitle',`신질서 · 제${m}임무 진영 선택`);
+ set('campaignFactionTitle',`${CAMPAIGN_TITLE} · 제${m}임무 진영 선택`);
  const detail=document.getElementById('campaignFactionDetail');if(detail)detail.textContent=kaiserText(detail.textContent);
  set('campaignNationalistName','독일 제국군');set('campaignPeopleName','독립 연합');
  set('campaignNationalistRole','빌헬름 3세의 제국 · 방어군');set('campaignPeopleRole','프랑스·영국·소련 잔존군 · 공격군');
@@ -169,6 +175,9 @@ updateUI=function(){
    const html=kaiserText(panel.innerHTML).replace('제국 독립전쟁 · 진영 디버프','제국 독립전쟁 · 진영 약점');
    if(html!==panel.innerHTML)panel.innerHTML=html;
   }
+  // 위쪽 상태 줄 "신질서 1/5 · ..." → "구질서의 종말 1/5 · ..."
+  const mode=document.getElementById('modeDisplay');
+  if(mode&&mode.textContent.includes('신질서'))mode.textContent=kaiserText(mode.textContent);
  }
  return result;
 };
@@ -176,12 +185,17 @@ updateUI=function(){
 // ── 9. 캠페인 카드 · 세계관 설명창 ─────────────────────────────────────
 const card=document.getElementById('newOrderCampaign');
 if(card){
- const img=card.querySelector('img');if(img){img.src='assets/campaign-kaiser-cover.svg';img.alt='쓰러진 왕관과 불타는 베를린, 프랑스·영국·소련 잔존군의 깃발';}
+ const img=card.querySelector('img');if(img){img.src='assets/campaign-kaiser-cover.svg?v=6';img.alt='흑백 보도사진 느낌: 연기 덮인 베를린, 돌계단 위에 쓰러진 왕관, 프랑스·영국·소련 잔존군의 깃발';
+  // 옛 TNO 로고(정사각형)용 "contain" 설정을 풀어서 사진이 카드를 꽉 채우게 한다.
+  img.style.setProperty('object-fit','cover','important');img.style.setProperty('object-position','center 40%','important');}
+ const name=card.querySelector('.campaign-name');if(name)name.textContent=CAMPAIGN_TITLE;
  const number=card.querySelector('.campaign-number');if(number)number.textContent='ALTERNATE CAMPAIGN 01 · BETA';
  const desc=card.querySelector('.campaign-desc');if(desc)desc.textContent='가상 역사 · 1962년, 황제 빌헬름 3세가 쓰러진 독일 제국. 점령당한 나라들이 독립을 위해 일어서고, 남쪽에서는 이탈리아가 아프리카 식민지를 되찾으려 한다.';
  card.closest('.campaign-chronology-entry')?.classList.add('kaiser-beta-visible');
- const entry=card.closest('.campaign-chronology-entry');if(entry)entry.hidden=false;
+ const entry=card.closest('.campaign-chronology-entry');
+ if(entry){entry.hidden=false;entry.setAttribute('aria-label',`가상 역사 · ${CAMPAIGN_TITLE}`);const era=entry.querySelector('h3');if(era)era.textContent=`가상 역사 · ${CAMPAIGN_TITLE}`;}
 }
+document.getElementById('newOrderCampaignMissions')?.setAttribute('aria-label',`${CAMPAIGN_TITLE} 임무 목록`);
 for(const el of document.querySelectorAll('.campaign-mission[data-campaign-id="new_order"]')){
  const m=Number(el.dataset.campaignMission),strong=el.querySelector('strong');
  el.replaceChildren(strong||'',NEW_ORDER_MISSION_TITLES[m].replace(' (준비 중)',''));
@@ -189,8 +203,8 @@ for(const el of document.querySelectorAll('.campaign-mission[data-campaign-id="n
 }
 if(typeof newOrderLoreDialog!=='undefined'){
  newOrderLoreDialog.innerHTML=`<article class="new-order-lore">
- <div class="new-order-lore-kicker">THE NEW ORDER · ALTERNATE HISTORY · BETA</div>
- <h2 id="newOrderLoreTitle">신질서 — 황제가 쓰러진 밤</h2>
+ <div class="new-order-lore-kicker">THE END OF THE OLD ORDER · ALTERNATE HISTORY · BETA</div>
+ <h2 id="newOrderLoreTitle">${CAMPAIGN_TITLE} — 황제가 쓰러진 밤</h2>
  <p class="new-order-lore-lead">만약 1938년, 독일 장군들이 히틀러를 몰아내고 황제를 다시 세웠다면?</p>
  <p>1938년 9월, 독일 장군들은 실제로 히틀러를 체포하려는 계획을 세웠지만 실행하지 못했습니다. 이 캠페인은 <strong>그 계획이 성공했다면</strong>이라는 가정에서 출발하는 가상 역사입니다. 다시 세워진 독일 제국은 전쟁에서 이겨 유럽을 지배합니다.</p>
  <div class="new-order-lore-fronts">

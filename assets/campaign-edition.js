@@ -20,7 +20,7 @@
   function betaCampaignOptions(id){
    const control=document.getElementById(id);if(!control)return;
    const selected=control.value;control.replaceChildren();
-   for(const [value,name]of [['middle_east_1973','1973년 중동 전쟁'],['europe_total_war','라인 강을 넘어라'],['new_order','신질서 (베타)']]){
+   for(const [value,name]of [['middle_east_1973','1973년 중동 전쟁'],['europe_total_war','라인 강을 넘어라'],['new_order','구질서의 종말 (베타)']]){
     const option=document.createElement('option');option.value=value;option.textContent=name;control.appendChild(option);
    }
    control.value=experimental.has(selected)?selected:'middle_east_1973';
