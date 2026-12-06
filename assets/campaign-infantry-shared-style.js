@@ -24,6 +24,8 @@
     unitModelRegistry.register('campaign-infantry-shared-style', 800, function (ctx, x, y, size, unit) {
         const palette = palettes[campaignId];
         if (gameMode !== 'campaign' || !palette || unit.category !== 'infantry' || mounted.has(unit.type)) return false;
+        // 베타판은 국공 내전 보병 모듈을 불러오지 않는다. 그때는 각 유닛의 원래 모델을 쓴다.
+        if (typeof chineseInfantryProfile !== 'function' || typeof drawChineseCivilWarDetailedInfantry !== 'function') return false;
 
         const side = getCampaignSideForOwner(unit.owner);
         const national = side === 'nationalist';

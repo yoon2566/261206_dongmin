@@ -1,6 +1,7 @@
 // Separate campaign editions share assets, but have different entry pages and save slots.
 (function(){
- const beta=window.coldWarEdition==='beta',experimental=new Set(['europe_total_war','middle_east_1973']);
+ // new_order: 베타에서 새 세계관(빌헬름 3세 · 독립 연합)으로 시험 중. 본편은 그대로다.
+ const beta=window.coldWarEdition==='beta',experimental=new Set(['europe_total_war','middle_east_1973','new_order']);
  const allowed=id=>!beta||experimental.has(id);
  if(beta){
   const style=document.createElement('style');
@@ -19,7 +20,7 @@
   function betaCampaignOptions(id){
    const control=document.getElementById(id);if(!control)return;
    const selected=control.value;control.replaceChildren();
-   for(const [value,name]of [['middle_east_1973','1973년 중동 전쟁'],['europe_total_war','라인 강을 넘어라']]){
+   for(const [value,name]of [['middle_east_1973','1973년 중동 전쟁'],['europe_total_war','라인 강을 넘어라'],['new_order','신질서 (베타)']]){
     const option=document.createElement('option');option.value=value;option.textContent=name;control.appendChild(option);
    }
    control.value=experimental.has(selected)?selected:'middle_east_1973';
