@@ -1,0 +1,32 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>tanks_a test</title>
+<style>body{margin:0;background:#20262a;overflow:hidden;font:12px sans-serif}#info{position:fixed;left:8px;top:8px;color:#dde;background:#0008;padding:6px;z-index:2;max-width:40vw}.lb{color:#fff;background:#000a;padding:1px 4px;border-radius:3px;font-size:11px;white-space:nowrap;pointer-events:none}</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head><body><div id="info">loading…</div>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {CSS2DRenderer,CSS2DObject} from 'three/addons/renderers/CSS2DRenderer.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {MODELS} from './tanks_a.js';
+const P=new URLSearchParams(location.search),FAC=P.get('f')||'nato',ONLY=P.get('id');
+const units=await fetch('../remaining-units.json').then(r=>r.json()).catch(()=>[]);
+const PG=P.get('p');let ids=ONLY?[ONLY]:units.filter(u=>u.cat==='tank').slice(0,42).map(u=>u.id);if(PG!==null)ids=ids.slice(+PG*6,+PG*6+6);
+const R=new THREE.WebGLRenderer({antialias:true});R.setSize(innerWidth,innerHeight);R.setPixelRatio(devicePixelRatio);R.shadowMap.enabled=true;R.toneMapping=THREE.ACESFilmicToneMapping;document.body.appendChild(R.domElement);
+const L2=new CSS2DRenderer();L2.setSize(innerWidth,innerHeight);L2.domElement.style.cssText='position:fixed;top:0;left:0;pointer-events:none';document.body.appendChild(L2.domElement);
+const S=new THREE.Scene();S.background=new THREE.Color(0x8fa8b8);S.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture;
+S.add(new THREE.HemisphereLight(0xdde8ff,0x445533,.8));const sun=new THREE.DirectionalLight(0xfff2dd,2.2);sun.position.set(5,9,4);sun.castShadow=true;sun.shadow.mapSize.set(4096,4096);Object.assign(sun.shadow.camera,{left:-8,right:8,top:8,bottom:-8});S.add(sun);
+const C=new THREE.PerspectiveCamera(40,innerWidth/innerHeight,.05,200);
+const cols=ONLY?1:PG!==null?3:7,errs=[];let tris=0,maxFoot=0;
+ids.forEach((id,i)=>{const x=(i%cols)-(cols-1)/2,z=Math.floor(i/cols)-(ONLY?0:2.5);
+ const tile=new THREE.Mesh(new THREE.BoxGeometry(.98,.02,.98),new THREE.MeshStandardMaterial({color:(i+Math.floor(i/cols))%2?0x6f7d55:0x7a8760}));tile.position.set(x,-.01,z);tile.receiveShadow=true;S.add(tile);
+ try{const fn=MODELS[id];if(!fn)throw new Error('missing');const o=fn(FAC);o.position.x+=x;o.position.z+=z;S.add(o);
+  o.updateMatrixWorld(true);const bb=new THREE.Box3().setFromObject(o),sz=bb.getSize(new THREE.Vector3());maxFoot=Math.max(maxFoot,sz.x,sz.z);
+  o.traverse(m=>{if(m.isMesh){tris+=m.geometry.index?m.geometry.index.count/3:m.geometry.attributes.position.count/3}});
+  const d=document.createElement('div');d.className='lb';d.textContent=`${i} ${id} (${sz.x.toFixed(2)}×${sz.z.toFixed(2)} y${bb.min.y.toFixed(2)})`;const lb=new CSS2DObject(d);lb.position.set(x,-.02,z+.5);S.add(lb);
+ }catch(e){errs.push(id+': '+e.message);console.error(id,e)}});
+document.getElementById('info').textContent=`${ids.length} models, faction=${FAC}, tris=${tris|0}, maxFoot=${maxFoot.toFixed(2)}, errors=${errs.length} ${errs.join(' | ')}`;
+window.__result={n:ids.length,errs,tris,maxFoot};
+const cam=P.get('cam');if(ONLY){C.position.set(-.75,.5,-.8)}else if(PG!==null){C.position.set(-1.9,1.7,-4.6)}else C.position.set(0,9,7);
+const oc=new OrbitControls(C,R.domElement);oc.target.set(0,0,ONLY?0:PG!==null?-2.1:.3);oc.update();
+(function loop(){requestAnimationFrame(loop);R.render(S,C);L2.render(S,C)})();
+</script></body></html>

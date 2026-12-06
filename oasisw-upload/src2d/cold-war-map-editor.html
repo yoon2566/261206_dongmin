@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>냉전 전차전 - 전장 설계 도구</title>
+<style>
+    :root {
+        color-scheme: dark;
+        --bg: #11140f;
+        --panel: #1c2119;
+        --panel-2: #252c21;
+        --line: #49523e;
+        --text: #ece6d4;
+        --muted: #aaa994;
+        --gold: #d2a84f;
+        --accent: #89a966;
+        --danger: #bd5d4d;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; background: var(--bg); color: var(--text); font-family: "Malgun Gothic", "Segoe UI", sans-serif; }
+    button, input, textarea, select { font: inherit; }
+    button { color: var(--text); }
+
+    body {
+        background:
+            radial-gradient(circle at 12% 10%, rgba(116, 137, 81, .17), transparent 31rem),
+            linear-gradient(135deg, #11140f 0%, #171b14 54%, #0d100c 100%);
+    }
+
+    .app { min-height: 100vh; display: grid; grid-template-rows: auto 1fr; }
+    header {
+        display: flex; align-items: center; justify-content: space-between; gap: 20px;
+        padding: 18px 24px; border-bottom: 1px solid var(--line);
+        background: rgba(20, 24, 18, .94); box-shadow: 0 8px 28px rgba(0,0,0,.22);
+    }
+    .title-wrap h1 { margin: 0; font-size: clamp(20px, 2.5vw, 30px); letter-spacing: .05em; }
+    .title-wrap p { margin: 5px 0 0; color: var(--muted); font-size: 13px; }
+    .header-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+
+    .workspace {
+        display: grid; grid-template-columns: 290px minmax(420px, 1fr) 310px;
+        gap: 14px; padding: 14px; min-height: 0;
+    }
+    .panel {
+        min-width: 0; border: 1px solid var(--line); border-radius: 12px;
+        background: linear-gradient(180deg, rgba(37,44,33,.96), rgba(25,30,23,.96));
+        box-shadow: 0 10px 30px rgba(0,0,0,.2); overflow: hidden;
+    }
+    .panel-section { padding: 14px; border-bottom: 1px solid rgba(73,82,62,.65); }
+    .panel-section:last-child { border-bottom: 0; }
+    h2 { margin: 0 0 12px; font-size: 14px; color: #e5d29a; letter-spacing: .08em; }
+    .field { display: grid; gap: 5px; margin-bottom: 10px; }
+    .field:last-child { margin-bottom: 0; }
+    label { color: var(--muted); font-size: 12px; }
+    input, textarea, select {
+        width: 100%; border: 1px solid #56604b; border-radius: 7px;
+        background: #11150f; color: var(--text); padding: 8px 9px; outline: none;
+    }
+    input:focus, textarea:focus, select:focus { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(210,168,79,.16); }
+    textarea { min-height: 120px; resize: vertical; font: 12px/1.5 Consolas, monospace; }
+    input[type="color"] { height: 38px; padding: 3px; cursor: pointer; }
+    input[type="checkbox"] { width: auto; accent-color: var(--gold); }
+    input[type="range"] { padding: 0; accent-color: var(--gold); }
+
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .button-row { display: flex; flex-wrap: wrap; gap: 7px; }
+    button {
+        border: 1px solid #59634d; border-radius: 7px; padding: 8px 11px;
+        background: linear-gradient(#394232, #293025); cursor: pointer; transition: .14s ease;
+    }
+    button:hover { border-color: var(--gold); transform: translateY(-1px); }
+    button:active { transform: translateY(0); }
+    button.primary { background: linear-gradient(#b18b3d, #80652f); border-color: #d6b86f; color: #fff9e5; font-weight: 700; }
+    button.danger { border-color: #87473e; background: linear-gradient(#63372f, #432720); }
+    button.active { background: linear-gradient(#8c7137, #5e4b27); border-color: #e0bd67; box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); }
+    button.erase-tool {
+        border-color: #d56b5d; background: linear-gradient(#8f4137, #602b25);
+        color: #fff4ef; font-weight: 800; box-shadow: 0 0 0 1px rgba(255,126,105,.13);
+    }
+    button.erase-tool:hover, button.erase-tool.active {
+        border-color: #ff9a87; background: linear-gradient(#c45d4e, #81372f);
+        box-shadow: 0 0 0 2px rgba(239,104,83,.2), 0 5px 15px rgba(86,26,20,.3);
+    }
+    button:disabled { opacity: .4; cursor: not-allowed; transform: none; }
+
+    .terrain-list { display: grid; gap: 7px; }
+    .terrain-button {
+        display: grid; grid-template-columns: 38px 1fr auto; align-items: center; gap: 9px;
+        width: 100%; padding: 7px; text-align: left;
+    }
+    .terrain-swatch { width: 38px; height: 30px; border-radius: 5px; border: 1px solid rgba(255,255,255,.25); box-shadow: inset 0 0 0 1px rgba(0,0,0,.25); }
+    .terrain-name { font-size: 13px; font-weight: 700; }
+    .terrain-meta { display: block; margin-top: 2px; color: var(--muted); font-size: 10px; font-weight: 400; }
+    .terrain-key { color: #d5c9a8; font: 11px Consolas, monospace; }
+
+    .center-panel { display: grid; grid-template-rows: auto 1fr auto; min-height: 620px; }
+    .toolbar {
+        display: flex; align-items: center; flex-wrap: wrap; gap: 7px; padding: 10px;
+        border-bottom: 1px solid var(--line); background: rgba(13,16,12,.45);
+    }
+    .toolbar .sep { width: 1px; height: 25px; background: var(--line); margin: 0 2px; }
+    .tool-label { margin-left: auto; color: var(--muted); font-size: 12px; }
+
+    .canvas-shell {
+        min-height: 0; overflow: auto; padding: 28px;
+        background-color: #151914;
+        background-image: linear-gradient(45deg, #191e17 25%, transparent 25%), linear-gradient(-45deg, #191e17 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #191e17 75%), linear-gradient(-45deg, transparent 75%, #191e17 75%);
+        background-size: 24px 24px; background-position: 0 0, 0 12px, 12px -12px, -12px 0;
+    }
+    .canvas-frame { width: max-content; margin: auto; position: relative; box-shadow: 0 15px 38px rgba(0,0,0,.45); border: 2px solid #747a62; }
+    canvas { display: block; touch-action: none; cursor: crosshair; image-rendering: auto; }
+    .canvas-footer {
+        display: flex; align-items: center; justify-content: space-between; gap: 12px;
+        padding: 9px 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px;
+    }
+
+    .checkbox-row { display: flex; align-items: center; gap: 7px; color: var(--text); }
+    .properties-title { display: flex; align-items: center; gap: 9px; margin-bottom: 12px; }
+    .properties-title .terrain-swatch { width: 32px; height: 32px; }
+    .properties-title strong { font-size: 15px; }
+    .hint { color: var(--muted); font-size: 11px; line-height: 1.55; margin: 8px 0 0; }
+    .warning { color: #e6b47a; }
+    .stat-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+    .stat-card { padding: 8px; background: #131712; border: 1px solid #3e4738; border-radius: 7px; }
+    .stat-card b { display: block; color: #f0dfac; font-size: 14px; }
+    .stat-card span { color: var(--muted); font-size: 10px; }
+    .protection-meter { height: 8px; background: #11140f; border-radius: 8px; overflow: hidden; border: 1px solid #3f4738; }
+    .protection-meter > div { height: 100%; background: linear-gradient(90deg, #718f56, #d3ae56); width: 0; transition: width .2s; }
+    #fileInput { display: none; }
+    #status {
+        position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 12px);
+        padding: 10px 15px; border: 1px solid #687158; border-radius: 8px;
+        background: rgba(17,21,15,.95); box-shadow: 0 8px 24px rgba(0,0,0,.4);
+        opacity: 0; pointer-events: none; transition: .2s; z-index: 20; font-size: 13px;
+    }
+    #status.show { opacity: 1; transform: translate(-50%, 0); }
+
+    @media (max-width: 1100px) {
+        .workspace { grid-template-columns: 260px 1fr; }
+        .right-panel { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; }
+        .right-panel .panel-section { border-right: 1px solid var(--line); }
+    }
+    @media (max-width: 760px) {
+        header { align-items: flex-start; flex-direction: column; }
+        .workspace { display: flex; flex-direction: column; }
+        .left-panel { order: 2; }
+        .center-panel { order: 1; min-height: 540px; }
+        .right-panel { order: 3; display: block; }
+        .canvas-shell { padding: 14px; }
+        .tool-label { width: 100%; margin-left: 0; }
+    }
+</style>
+</head>
+<body>
+<div class="app">
+    <header>
+        <div class="title-wrap">
+            <h1>냉전 전차전 · 전장 설계 도구</h1>
+            <p>지형을 칠하고 방어력·보호막을 조정한 뒤 게임용 맵 데이터로 내보내세요.</p>
+        </div>
+        <div class="header-actions">
+            <button id="saveLocalBtn">브라우저에 저장</button>
+            <button id="loadLocalBtn">저장본 불러오기</button>
+            <button id="downloadBtn" class="primary">JSON 내려받기</button>
+        </div>
+    </header>
+
+    <main class="workspace">
+        <aside class="panel left-panel">
+            <section class="panel-section">
+                <h2>맵 기본 정보</h2>
+                <div class="field"><label for="mapName">맵 이름</label><input id="mapName" value="새로운 전장" maxlength="40"></div>
+                <div class="field"><label for="mapDesc">설명</label><input id="mapDesc" value="사용자 제작 혼합 지형" maxlength="100"></div>
+                <div class="row">
+                    <div class="field"><label for="mapWidth">가로 칸</label><input id="mapWidth" type="number" min="5" max="30" value="15"></div>
+                    <div class="field"><label for="mapHeight">세로 칸</label><input id="mapHeight" type="number" min="5" max="30" value="15"></div>
+                </div>
+                <button id="resizeBtn">맵 크기 적용</button>
+                <p class="hint">일반전은 15×15, 방어전은 25×25 구성을 권장합니다.</p>
+            </section>
+
+            <section class="panel-section">
+                <h2>지형 팔레트</h2>
+                <div id="terrainList" class="terrain-list"></div>
+                <p class="hint">숫자 1~9로 지형을 빠르게 선택할 수 있습니다.</p>
+            </section>
+
+            <section class="panel-section">
+                <h2>빠른 생성</h2>
+                <div class="button-row">
+                    <button id="randomBtn">혼합 지형</button>
+                    <button id="riverBtn">강 자동 생성</button>
+                    <button id="roadBtn">도로망 생성</button>
+                    <button id="fortBtn">요새선 생성</button>
+                    <button id="trenchBtn">참호선 생성</button>
+                </div>
+                <div class="button-row" style="margin-top:10px">
+                    <button id="deleteTerrainBtn" class="danger">선택 지형 모두 삭제</button>
+                    <button id="clearBtn" class="danger">맵 전체 삭제</button>
+                </div>
+                <div class="field" style="margin-top:10px">
+                    <label>대칭 그리기</label>
+                    <div class="button-row">
+                        <button id="mirrorXBtn">좌우 대칭</button>
+                        <button id="mirrorYBtn">상하 대칭</button>
+                    </div>
+                </div>
+            </section>
+        </aside>
+
+        <section class="panel center-panel">
+            <div class="toolbar" aria-label="그리기 도구">
+                <button class="tool-btn active" data-tool="brush" title="단축키 B">연필</button>
+                <button class="tool-btn erase-tool" data-tool="erase" title="단축키 E · 칸을 평야로 되돌립니다">지우개</button>
+                <button class="tool-btn" data-tool="rect" title="단축키 R">사각형</button>
+                <button class="tool-btn" data-tool="fill" title="단축키 F">채우기</button>
+                <button class="tool-btn" data-tool="picker" title="단축키 I">스포이트</button>
+                <span class="sep"></span>
+                <button id="undoBtn" title="Ctrl+Z">실행 취소</button>
+                <button id="redoBtn" title="Ctrl+Y">다시 실행</button>
+                <span class="sep"></span>
+                <label class="checkbox-row"><input id="gridToggle" type="checkbox" checked> 격자</label>
+                <label class="checkbox-row">확대 <input id="zoomRange" type="range" min="22" max="52" value="36"></label>
+                <span id="toolLabel" class="tool-label">연필 · 평야</span>
+            </div>
+            <div class="canvas-shell" id="canvasShell">
+                <div class="canvas-frame"><canvas id="mapCanvas" aria-label="맵 편집 캔버스"></canvas></div>
+            </div>
+            <div class="canvas-footer">
+                <span id="cursorInfo">칸 위에 마우스를 올려 좌표를 확인하세요.</span>
+                <span id="mapSizeInfo">15 × 15 · 225칸</span>
+            </div>
+        </section>
+
+        <aside class="panel right-panel">
+            <section class="panel-section">
+                <h2>선택 지형 속성</h2>
+                <div class="properties-title">
+                    <span id="propertySwatch" class="terrain-swatch"></span>
+                    <strong id="propertyHeading">평야</strong>
+                </div>
+                <div class="field"><label for="terrainName">지형 이름</label><input id="terrainName"></div>
+                <div class="row">
+                    <div class="field"><label for="terrainColor">표시 색상</label><input id="terrainColor" type="color"></div>
+                    <div class="field"><label for="moveCost">이동 비용</label><input id="moveCost" type="number" min="1" max="99"></div>
+                </div>
+                <div class="row">
+                    <div class="field"><label for="defense">방어력</label><input id="defense" type="number" min="0" max="300"></div>
+                    <div class="field"><label for="shield">보호막</label><input id="shield" type="number" min="0" max="500"></div>
+                </div>
+                <label class="checkbox-row"><input id="passable" type="checkbox"> 지상군 통행 가능</label>
+                <p class="hint">방어력은 공격 피해를 줄이고, 보호막은 전투 시 추가 피해를 흡수하도록 내보내집니다.</p>
+                <div style="margin-top:10px">
+                    <div class="field"><label>총 보호 수치 <b id="protectionValue">0</b></label><div class="protection-meter"><div id="protectionBar"></div></div></div>
+                </div>
+            </section>
+
+            <section class="panel-section">
+                <h2>맵 통계</h2>
+                <div id="stats" class="stat-list"></div>
+            </section>
+
+            <section class="panel-section">
+                <h2>가져오기 · 내보내기</h2>
+                <div class="button-row">
+                    <button id="copyJsonBtn">JSON 복사</button>
+                    <button id="copyCodeBtn">게임 코드 복사</button>
+                    <button id="openFileBtn">JSON 불러오기</button>
+                    <input id="fileInput" type="file" accept="application/json,.json">
+                </div>
+                <div class="field" style="margin-top:10px"><label for="dataBox">데이터 미리보기 또는 붙여넣기</label><textarea id="dataBox" spellcheck="false"></textarea></div>
+                <div class="button-row">
+                    <button id="applyDataBtn">붙여넣은 데이터 적용</button>
+                    <button id="refreshDataBtn">미리보기 갱신</button>
+                </div>
+                <p class="hint warning">새 지형의 사용자 지정 보호막 수치는 JSON의 terrainDefs에 포함됩니다. 게임에 직접 합칠 때는 해당 규칙도 함께 적용해야 합니다.</p>
+            </section>
+        </aside>
+    </main>
+</div>
+<div id="status" role="status" aria-live="polite"></div>
+
+<script>
+'use strict';
+
+const DEFAULT_TERRAINS = [
+    { id:0, name:'평야', color:'#9B9B4B', defense:0,  shield:0,  moveCost:1,  passable:true },
+    { id:1, name:'숲',   color:'#2D5A27', defense:15, shield:0,  moveCost:2,  passable:true },
+    { id:2, name:'언덕', color:'#7B6B4A', defense:10, shield:0,  moveCost:2,  passable:true },
+    { id:3, name:'도시', color:'#4B5B6B', defense:20, shield:10, moveCost:1,  passable:true },
+    { id:4, name:'강',   color:'#236A91', defense:0,  shield:0,  moveCost:99, passable:false },
+    { id:5, name:'교량', color:'#8B7655', defense:5,  shield:0,  moveCost:1,  passable:true },
+    { id:6, name:'요새', color:'#596052', defense:50, shield:40, moveCost:2,  passable:true },
+    { id:7, name:'참호', color:'#5A432D', defense:50, shield:0,  moveCost:1,  passable:true },
+    { id:8, name:'도로', color:'#4A4D4F', defense:0,  shield:0,  moveCost:1,  passable:true },
+];
+
+const canvas = document.getElementById('mapCanvas');
+const ctx = canvas.getContext('2d');
+let cols = 15;
+let rows = 15;
+let cellSize = 36;
+let grid = createGrid(cols, rows, 0);
+let terrains = DEFAULT_TERRAINS.map(t => ({...t}));
+let selectedTerrain = 0;
+let activeTool = 'brush';
+let showGrid = true;
+let mirrorX = false;
+let mirrorY = false;
+let pointerDown = false;
+let history = [];
+let future = [];
+let rectStart = null;
+let rectEnd = null;
+let hoverCell = null;
+let statusTimer = null;
+
+function createGrid(width, height, fill) {
+    return Array.from({length: height}, () => Array(width).fill(fill));
+}
+
+function clamp(value, min, max) {
+    return Math.max(min, Math.min(max, Number(value) || 0));
+}
+
+function getTerrain(id) {
+    return terrains.find(t => t.id === id) || terrains[0];
+}
+
+function snapshot() {
+    return JSON.stringify({cols, rows, grid, terrains});
+}
+
+function restoreSnapshot(value) {
+    const state = JSON.parse(value);
+    cols = state.cols;
+    rows = state.rows;
+    grid = state.grid;
+    terrains = state.terrains;
+    syncSizeInputs();
+    buildTerrainPalette();
+    syncPropertyPanel();
+    render();
+}
+
+function remember() {
+    history.push(snapshot());
+    if (history.length > 60) history.shift();
+    future = [];
+    updateHistoryButtons();
+}
+
+function undo() {
+    if (!history.length) return;
+    future.push(snapshot());
+    restoreSnapshot(history.pop());
+    updateHistoryButtons();
+}
+
+function redo() {
+    if (!future.length) return;
+    history.push(snapshot());
+    restoreSnapshot(future.pop());
+    updateHistoryButtons();
+}
+
+function updateHistoryButtons() {
+    document.getElementById('undoBtn').disabled = history.length === 0;
+    document.getElementById('redoBtn').disabled = future.length === 0;
+}
+
+function syncSizeInputs() {
+    document.getElementById('mapWidth').value = cols;
+    document.getElementById('mapHeight').value = rows;
+}
+
+function buildTerrainPalette() {
+    const list = document.getElementById('terrainList');
+    list.innerHTML = '';
+    terrains.forEach((terrain, index) => {
+        const button = document.createElement('button');
+        button.className = 'terrain-button' + (terrain.id === selectedTerrain ? ' active' : '');
+        button.dataset.terrainId = terrain.id;
+        button.innerHTML = `<span class="terrain-swatch" style="background:${terrain.color}"></span>` +
+            `<span class="terrain-name">${escapeHtml(terrain.name)}<span class="terrain-meta">이동 ${terrain.moveCost} · 방어 ${terrain.defense} · 보호막 ${terrain.shield}</span></span>` +
+            `<span class="terrain-key">${index + 1}</span>`;
+        button.addEventListener('click', () => selectTerrain(terrain.id));
+        list.appendChild(button);
+    });
+}
+
+function selectTerrain(id) {
+    selectedTerrain = Number(id);
+    buildTerrainPalette();
+    syncPropertyPanel();
+    updateToolLabel();
+}
+
+function syncPropertyPanel() {
+    const terrain = getTerrain(selectedTerrain);
+    document.getElementById('propertySwatch').style.background = terrain.color;
+    document.getElementById('propertyHeading').textContent = terrain.name;
+    document.getElementById('terrainName').value = terrain.name;
+    document.getElementById('terrainColor').value = terrain.color;
+    document.getElementById('moveCost').value = terrain.moveCost;
+    document.getElementById('defense').value = terrain.defense;
+    document.getElementById('shield').value = terrain.shield;
+    document.getElementById('passable').checked = terrain.passable;
+    document.getElementById('protectionValue').textContent = terrain.defense + terrain.shield;
+    document.getElementById('protectionBar').style.width = `${Math.min(100, (terrain.defense + terrain.shield) / 2)}%`;
+}
+
+function updateSelectedTerrainProperty() {
+    const terrain = getTerrain(selectedTerrain);
+    terrain.name = document.getElementById('terrainName').value.trim() || `지형 ${terrain.id}`;
+    terrain.color = document.getElementById('terrainColor').value;
+    terrain.moveCost = clamp(document.getElementById('moveCost').value, 1, 99);
+    terrain.defense = clamp(document.getElementById('defense').value, 0, 300);
+    terrain.shield = clamp(document.getElementById('shield').value, 0, 500);
+    terrain.passable = document.getElementById('passable').checked;
+    if (!terrain.passable && terrain.moveCost < 99) terrain.moveCost = 99;
+    buildTerrainPalette();
+    syncPropertyPanel();
+    render();
+}
+
+function setTool(tool) {
+    activeTool = tool;
+    document.querySelectorAll('.tool-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.tool === tool));
+    updateToolLabel();
+}
+
+function updateToolLabel() {
+    const names = {brush:'연필', erase:'지우개', rect:'사각형', fill:'채우기', picker:'스포이트'};
+    document.getElementById('toolLabel').textContent = activeTool === 'erase'
+        ? '지우개 · 드래그한 칸을 평야로 삭제'
+        : `${names[activeTool]} · ${getTerrain(selectedTerrain).name}`;
+}
+
+function resizeCanvas() {
+    canvas.width = cols * cellSize;
+    canvas.height = rows * cellSize;
+    document.getElementById('mapSizeInfo').textContent = `${cols} × ${rows} · ${cols * rows}칸`;
+}
+
+function render() {
+    resizeCanvas();
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    for (let y = 0; y < rows; y++) {
+        for (let x = 0; x < cols; x++) drawTerrainCell(x, y, grid[y][x]);
+    }
+    if (rectStart && rectEnd && activeTool === 'rect' && pointerDown) drawRectanglePreview();
+    if (showGrid) drawGridLines();
+    drawHover();
+    updateStats();
+}
+
+function drawTerrainCell(x, y, id) {
+    const t = getTerrain(id);
+    const px = x * cellSize;
+    const py = y * cellSize;
+    const u = cellSize / 36;
+    ctx.fillStyle = t.color;
+    ctx.fillRect(px, py, cellSize, cellSize);
+
+    if (id === 0) {
+        ctx.strokeStyle = 'rgba(49,65,30,.28)'; ctx.lineWidth = Math.max(1, u);
+        for (let i = 0; i < 3; i++) {
+            const gx = px + (8 + i * 10) * u;
+            ctx.beginPath(); ctx.moveTo(gx, py + 28*u); ctx.lineTo(gx + 2*u, py + 22*u); ctx.stroke();
+        }
+    } else if (id === 1) {
+        ctx.fillStyle = 'rgba(10,28,12,.48)';
+        for (const [ox, oy, scale] of [[7,8,1],[20,5,.9],[14,18,.8]]) {
+            ctx.beginPath(); ctx.moveTo(px+(ox-5*scale)*u, py+(oy+13*scale)*u); ctx.lineTo(px+ox*u, py+oy*u); ctx.lineTo(px+(ox+5*scale)*u, py+(oy+13*scale)*u); ctx.fill();
+        }
+    } else if (id === 2) {
+        ctx.fillStyle = 'rgba(235,220,174,.16)';
+        ctx.beginPath(); ctx.moveTo(px+4*u, py+29*u); ctx.lineTo(px+18*u, py+7*u); ctx.lineTo(px+32*u, py+29*u); ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = 'rgba(45,38,24,.35)'; ctx.beginPath(); ctx.moveTo(px+8*u,py+29*u); ctx.quadraticCurveTo(px+18*u,py+21*u,px+28*u,py+29*u); ctx.stroke();
+    } else if (id === 3) {
+        ctx.fillStyle = 'rgba(225,230,226,.17)';
+        ctx.fillRect(px+6*u, py+8*u, 11*u, 22*u); ctx.fillRect(px+19*u, py+4*u, 12*u, 26*u);
+        ctx.fillStyle = 'rgba(15,19,22,.35)';
+        for (const wy of [11,18]) for (const wx of [9,22,27]) ctx.fillRect(px+wx*u, py+wy*u, 3*u, 4*u);
+    } else if (id === 4) {
+        const grad = ctx.createLinearGradient(px, py, px + cellSize, py + cellSize);
+        grad.addColorStop(0, 'rgba(140,207,229,.16)'); grad.addColorStop(.5, 'rgba(15,71,112,.18)'); grad.addColorStop(1, 'rgba(182,225,235,.12)');
+        ctx.fillStyle = grad; ctx.fillRect(px, py, cellSize, cellSize);
+        ctx.strokeStyle = 'rgba(211,238,242,.5)'; ctx.lineWidth = Math.max(1, 1.2*u);
+        for (const oy of [10,23]) { ctx.beginPath(); ctx.moveTo(px+2*u,py+oy*u); ctx.bezierCurveTo(px+10*u,py+(oy-4)*u,px+17*u,py+(oy+4)*u,px+25*u,py+oy*u); ctx.bezierCurveTo(px+29*u,py+(oy-2)*u,px+33*u,py+(oy-2)*u,px+35*u,py+oy*u); ctx.stroke(); }
+    } else if (id === 5) {
+        ctx.fillStyle = '#24698b'; ctx.fillRect(px, py, cellSize, cellSize);
+        ctx.fillStyle = t.color; ctx.fillRect(px+8*u, py, 20*u, cellSize);
+        ctx.strokeStyle = '#4b3d29'; ctx.lineWidth = Math.max(1, u);
+        for (let oy = 3; oy < 36; oy += 6) { ctx.beginPath(); ctx.moveTo(px+8*u, py+oy*u); ctx.lineTo(px+28*u, py+oy*u); ctx.stroke(); }
+        ctx.strokeStyle = '#c9b07a'; ctx.lineWidth = Math.max(1, 1.4*u); ctx.strokeRect(px+8*u, py, 20*u, cellSize);
+    } else if (id === 6) {
+        ctx.fillStyle = 'rgba(20,24,21,.45)';
+        ctx.beginPath(); ctx.moveTo(px+4*u,py+11*u); ctx.lineTo(px+9*u,py+6*u); ctx.lineTo(px+27*u,py+6*u); ctx.lineTo(px+32*u,py+11*u); ctx.lineTo(px+29*u,py+30*u); ctx.lineTo(px+7*u,py+30*u); ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = '#a8ad99'; ctx.lineWidth = Math.max(1, 1.3*u); ctx.stroke();
+        ctx.fillStyle = '#111511'; ctx.fillRect(px+13*u,py+20*u,10*u,10*u);
+        ctx.fillStyle = '#c7b662'; ctx.beginPath(); ctx.arc(px+18*u,py+14*u,3*u,0,Math.PI*2); ctx.fill();
+    } else if (id === 7) {
+        ctx.fillStyle = '#2b2119';
+        ctx.beginPath();
+        ctx.moveTo(px+2*u,py+8*u); ctx.lineTo(px+34*u,py+8*u); ctx.lineTo(px+30*u,py+28*u); ctx.lineTo(px+6*u,py+28*u); ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = '#a17d52'; ctx.lineWidth = Math.max(1,2*u);
+        ctx.beginPath(); ctx.moveTo(px+3*u,py+7*u); ctx.lineTo(px+33*u,py+7*u); ctx.moveTo(px+6*u,py+29*u); ctx.lineTo(px+30*u,py+29*u); ctx.stroke();
+        ctx.strokeStyle = 'rgba(220,190,135,.45)'; ctx.lineWidth = Math.max(1,u);
+        for (let ox=7;ox<32;ox+=6) { ctx.beginPath(); ctx.moveTo(px+ox*u,py+5*u); ctx.lineTo(px+(ox-2)*u,py+10*u); ctx.moveTo(px+ox*u,py+26*u); ctx.lineTo(px+(ox+2)*u,py+31*u); ctx.stroke(); }
+    } else if (id === 8) {
+        const connectsRoad = (nx, ny) => nx >= 0 && ny >= 0 && nx < cols && ny < rows && [5, 8].includes(grid[ny][nx]);
+        const horizontal = connectsRoad(x-1,y) || connectsRoad(x+1,y);
+        const vertical = connectsRoad(x,y-1) || connectsRoad(x,y+1);
+        ctx.fillStyle = '#35393b'; ctx.fillRect(px, py, cellSize, cellSize);
+        ctx.strokeStyle = '#7d817e'; ctx.lineWidth = Math.max(1, 1.2*u);
+        if (horizontal || !vertical) {
+            ctx.beginPath(); ctx.moveTo(px,py+5*u); ctx.lineTo(px+cellSize,py+5*u); ctx.moveTo(px,py+31*u); ctx.lineTo(px+cellSize,py+31*u); ctx.stroke();
+        }
+        if (vertical) {
+            ctx.beginPath(); ctx.moveTo(px+5*u,py); ctx.lineTo(px+5*u,py+cellSize); ctx.moveTo(px+31*u,py); ctx.lineTo(px+31*u,py+cellSize); ctx.stroke();
+        }
+        ctx.strokeStyle = '#d8b653'; ctx.lineWidth = Math.max(1, 1.1*u); ctx.setLineDash([5*u, 4*u]);
+        if (horizontal || !vertical) { ctx.beginPath(); ctx.moveTo(px,py+18*u); ctx.lineTo(px+cellSize,py+18*u); ctx.stroke(); }
+        if (vertical) { ctx.beginPath(); ctx.moveTo(px+18*u,py); ctx.lineTo(px+18*u,py+cellSize); ctx.stroke(); }
+        ctx.setLineDash([]);
+    }
+
+    if (!t.passable) {
+        ctx.fillStyle = 'rgba(9,12,15,.5)'; ctx.font = `bold ${Math.max(9, 10*u)}px Consolas`; ctx.textAlign = 'right'; ctx.textBaseline = 'bottom';
+        ctx.fillText('×', px + cellSize - 3*u, py + cellSize - 2*u);
+    }
+}
+
+function drawGridLines() {
+    ctx.strokeStyle = 'rgba(255,255,255,.22)'; ctx.lineWidth = 1;
+    for (let x = 0; x <= cols; x++) { ctx.beginPath(); ctx.moveTo(x*cellSize+.5,0); ctx.lineTo(x*cellSize+.5,canvas.height); ctx.stroke(); }
+    for (let y = 0; y <= rows; y++) { ctx.beginPath(); ctx.moveTo(0,y*cellSize+.5); ctx.lineTo(canvas.width,y*cellSize+.5); ctx.stroke(); }
+}
+
+function drawHover() {
+    if (!hoverCell || pointerDown) return;
+    ctx.strokeStyle = '#fff2a6'; ctx.lineWidth = 2;
+    ctx.strokeRect(hoverCell.x*cellSize+1, hoverCell.y*cellSize+1, cellSize-2, cellSize-2);
+}
+
+function drawRectanglePreview() {
+    const minX = Math.min(rectStart.x, rectEnd.x), maxX = Math.max(rectStart.x, rectEnd.x);
+    const minY = Math.min(rectStart.y, rectEnd.y), maxY = Math.max(rectStart.y, rectEnd.y);
+    ctx.fillStyle = getTerrain(selectedTerrain).color + '99';
+    ctx.fillRect(minX*cellSize, minY*cellSize, (maxX-minX+1)*cellSize, (maxY-minY+1)*cellSize);
+    ctx.strokeStyle = '#fff3a9'; ctx.lineWidth = 2; ctx.setLineDash([6,4]);
+    ctx.strokeRect(minX*cellSize+1, minY*cellSize+1, (maxX-minX+1)*cellSize-2, (maxY-minY+1)*cellSize-2);
+    ctx.setLineDash([]);
+}
+
+function eventCell(event) {
+    const rect = canvas.getBoundingClientRect();
+    const x = Math.floor((event.clientX - rect.left) * canvas.width / rect.width / cellSize);
+    const y = Math.floor((event.clientY - rect.top) * canvas.height / rect.height / cellSize);
+    return x >= 0 && x < cols && y >= 0 && y < rows ? {x,y} : null;
+}
+
+function mirroredCells(x, y) {
+    const cells = new Map();
+    const xs = mirrorX ? [x, cols - 1 - x] : [x];
+    const ys = mirrorY ? [y, rows - 1 - y] : [y];
+    for (const px of xs) for (const py of ys) cells.set(`${px},${py}`, {x:px,y:py});
+    return [...cells.values()];
+}
+
+function paintCell(x, y, id = selectedTerrain) {
+    for (const cell of mirroredCells(x, y)) grid[cell.y][cell.x] = id;
+}
+
+function floodFill(startX, startY, replacement) {
+    const target = grid[startY][startX];
+    if (target === replacement) return;
+    const queue = [{x:startX,y:startY}];
+    const seen = new Set();
+    while (queue.length) {
+        const cell = queue.shift();
+        const key = `${cell.x},${cell.y}`;
+        if (seen.has(key) || cell.x < 0 || cell.y < 0 || cell.x >= cols || cell.y >= rows || grid[cell.y][cell.x] !== target) continue;
+        seen.add(key); grid[cell.y][cell.x] = replacement;
+        queue.push({x:cell.x+1,y:cell.y},{x:cell.x-1,y:cell.y},{x:cell.x,y:cell.y+1},{x:cell.x,y:cell.y-1});
+    }
+}
+
+function applyRectangle(a, b) {
+    const minX = Math.min(a.x,b.x), maxX = Math.max(a.x,b.x);
+    const minY = Math.min(a.y,b.y), maxY = Math.max(a.y,b.y);
+    for (let y=minY; y<=maxY; y++) for (let x=minX; x<=maxX; x++) paintCell(x,y);
+}
+
+canvas.addEventListener('pointerdown', event => {
+    const cell = eventCell(event); if (!cell) return;
+    canvas.setPointerCapture(event.pointerId);
+    pointerDown = true;
+    if (activeTool === 'picker') {
+        selectTerrain(grid[cell.y][cell.x]); pointerDown = false; return;
+    }
+    remember();
+    if (activeTool === 'brush' || activeTool === 'erase') paintCell(cell.x,cell.y,activeTool === 'erase' ? 0 : selectedTerrain);
+    if (activeTool === 'fill') { floodFill(cell.x,cell.y,selectedTerrain); pointerDown = false; }
+    if (activeTool === 'rect') { rectStart = cell; rectEnd = cell; }
+    render();
+});
+
+canvas.addEventListener('pointermove', event => {
+    const cell = eventCell(event);
+    hoverCell = cell;
+    if (cell) {
+        const terrain = getTerrain(grid[cell.y][cell.x]);
+        document.getElementById('cursorInfo').textContent = `X ${cell.x+1} · Y ${cell.y+1} · ${terrain.name} · 방어 ${terrain.defense} · 보호막 ${terrain.shield}`;
+    }
+    if (pointerDown && cell) {
+        if (activeTool === 'brush' || activeTool === 'erase') paintCell(cell.x,cell.y,activeTool === 'erase' ? 0 : selectedTerrain);
+        if (activeTool === 'rect') rectEnd = cell;
+    }
+    render();
+});
+
+canvas.addEventListener('pointerup', event => {
+    const cell = eventCell(event) || rectEnd;
+    if (pointerDown && activeTool === 'rect' && rectStart && cell) applyRectangle(rectStart,cell);
+    pointerDown = false; rectStart = null; rectEnd = null; render();
+});
+canvas.addEventListener('pointerleave', () => { hoverCell = null; if (!pointerDown) render(); });
+canvas.addEventListener('contextmenu', event => { event.preventDefault(); const cell=eventCell(event); if(cell) selectTerrain(grid[cell.y][cell.x]); });
+
+function resizeMap() {
+    const nextCols = clamp(document.getElementById('mapWidth').value,5,30);
+    const nextRows = clamp(document.getElementById('mapHeight').value,5,30);
+    if (nextCols === cols && nextRows === rows) return;
+    remember();
+    const next = createGrid(nextCols,nextRows,0);
+    for (let y=0; y<Math.min(rows,nextRows); y++) for (let x=0; x<Math.min(cols,nextCols); x++) next[y][x]=grid[y][x];
+    cols=nextCols; rows=nextRows; grid=next; syncSizeInputs(); render(); notify(`맵 크기를 ${cols}×${rows}(으)로 변경했습니다.`);
+}
+
+function clearMap() {
+    remember(); grid=createGrid(cols,rows,0); render(); notify('맵의 모든 지형을 삭제하고 평야로 되돌렸습니다.');
+}
+
+function deleteSelectedTerrain() {
+    if (selectedTerrain === 0) { notify('평야는 기본 바닥이라 일괄 삭제할 수 없습니다. 다른 지형을 선택하세요.'); return; }
+    const count=grid.flat().filter(id=>id===selectedTerrain).length;
+    if(!count){ notify(`${getTerrain(selectedTerrain).name} 지형이 맵에 없습니다.`); return; }
+    remember();
+    grid=grid.map(row=>row.map(id=>id===selectedTerrain?0:id));
+    render(); notify(`${getTerrain(selectedTerrain).name} ${count}칸을 삭제했습니다.`);
+}
+
+function randomizeMap() {
+    remember();
+    const weighted=[0,0,0,0,0,1,1,2,2,3,3,6];
+    grid=grid.map(row=>row.map(()=>weighted[Math.floor(Math.random()*weighted.length)]));
+    render(); notify('혼합 지형을 생성했습니다.');
+}
+
+function generateRiver() {
+    remember();
+    let x=Math.floor(cols*.35+Math.random()*cols*.3);
+    for(let y=0;y<rows;y++){
+        if(Math.random()<.35) x+=Math.random()<.5?-1:1;
+        x=clamp(x,1,cols-2);
+        grid[y][x]=4;
+        if(Math.random()<.3 && x+1<cols) grid[y][x+1]=4;
+    }
+    const bridgeY=Math.floor(rows/2);
+    for(let bx=0;bx<cols;bx++) if(grid[bridgeY][bx]===4) grid[bridgeY][bx]=5;
+    render(); notify('교량을 포함한 강을 생성했습니다.');
+}
+
+function generateRoadNetwork() {
+    remember();
+    const roadY = Math.max(1, Math.min(rows-2, Math.floor(rows*.38)));
+    const roadX = Math.max(1, Math.min(cols-2, Math.floor(cols*.55)));
+    const layRoad = (x, y) => { grid[y][x] = grid[y][x] === 4 ? 5 : 8; };
+    for (let x=0; x<cols; x++) layRoad(x, roadY);
+    for (let y=0; y<rows; y++) layRoad(roadX, y);
+    render(); notify('강 교차 지점에 교량을 연결한 십자형 도로망을 생성했습니다.');
+}
+
+function generateFortLine() {
+    remember();
+    const y=Math.max(1,Math.min(rows-2,Math.floor(rows/2)));
+    for(let x=1;x<cols-1;x+=2) grid[y][x]=6;
+    render(); notify('중앙에 요새선을 생성했습니다.');
+}
+
+function generateTrenchLine() {
+    remember();
+    const y=Math.max(1,Math.min(rows-2,Math.floor(rows*.62)));
+    for(let x=1;x<cols-1;x++) grid[y][x]=7;
+    if(cols>6) grid[y][Math.floor(cols/2)]=0;
+    render(); notify('출입구가 있는 참호선을 생성했습니다.');
+}
+
+function updateStats() {
+    const counts=new Map(terrains.map(t=>[t.id,0]));
+    grid.flat().forEach(id=>counts.set(id,(counts.get(id)||0)+1));
+    const total=cols*rows;
+    document.getElementById('stats').innerHTML=terrains.map(t=>`<div class="stat-card"><b>${counts.get(t.id)||0}</b><span>${escapeHtml(t.name)} · ${Math.round((counts.get(t.id)||0)/total*100)}%</span></div>`).join('');
+}
+
+function exportObject() {
+    return {
+        format:'cold-war-tank-map', version:1,
+        name:document.getElementById('mapName').value.trim()||'사용자 제작 맵',
+        desc:document.getElementById('mapDesc').value.trim(),
+        width:cols, height:rows,
+        terrainDefs:terrains.map(t=>({...t})),
+        data:grid.map(row=>[...row])
+    };
+}
+
+function slugify(value) {
+    return value.trim().toLowerCase().replace(/[^a-z0-9가-힣]+/g,'_').replace(/^_+|_+$/g,'') || 'custom_map';
+}
+
+function gameCode() {
+    const data=exportObject();
+    const key=slugify(data.name);
+    const rowsCode=data.data.map(row=>`            [${row.join(',')}],`).join('\n');
+    return `${key}: {\n        name: ${JSON.stringify(data.name)},\n        desc: ${JSON.stringify(data.desc)},\n        terrainRules: ${JSON.stringify(data.terrainDefs)},\n        data: [\n${rowsCode}\n        ],\n    },`;
+}
+
+function refreshDataBox() {
+    document.getElementById('dataBox').value=JSON.stringify(exportObject(),null,2);
+}
+
+async function copyText(value, label) {
+    try { await navigator.clipboard.writeText(value); notify(`${label}을 클립보드에 복사했습니다.`); }
+    catch (_) {
+        const box=document.getElementById('dataBox'); box.value=value; box.focus(); box.select();
+        try { document.execCommand('copy'); notify(`${label}을 클립보드에 복사했습니다.`); }
+        catch (_error) { notify('자동 복사에 실패했습니다. 데이터 상자에서 직접 복사하세요.'); }
+    }
+}
+
+function downloadJson() {
+    const data=exportObject();
+    const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json;charset=utf-8'});
+    const url=URL.createObjectURL(blob); const link=document.createElement('a');
+    link.href=url; link.download=`${slugify(data.name)}.json`; link.click(); URL.revokeObjectURL(url);
+    notify('맵 JSON 파일을 만들었습니다.');
+}
+
+function validateImported(data) {
+    if (!data || !Array.isArray(data.data) || !data.data.length || !Array.isArray(data.data[0])) throw new Error('data 배열이 없습니다.');
+    const width=data.data[0].length, height=data.data.length;
+    if(width<5||width>30||height<5||height>30||data.data.some(row=>row.length!==width)) throw new Error('맵 크기는 5~30이며 모든 행 길이가 같아야 합니다.');
+    const sourceDefs=Array.isArray(data.terrainDefs)&&data.terrainDefs.length?data.terrainDefs:DEFAULT_TERRAINS;
+    const defs=sourceDefs.map(t=>({...t}));
+    if(!defs.some(t=>Number(t.id)===8)) defs.push({...DEFAULT_TERRAINS.find(t=>t.id===8)});
+    const ids=new Set(defs.map(t=>Number(t.id)));
+    if(data.data.flat().some(id=>!ids.has(Number(id)))) throw new Error('정의되지 않은 지형 번호가 있습니다.');
+    return {width,height,defs:defs.map(t=>({
+        id:Number(t.id), name:String(t.name||`지형 ${t.id}`), color:/^#[0-9a-f]{6}$/i.test(t.color)?t.color:'#777777',
+        defense:clamp(t.defense,0,300), shield:clamp(t.shield,0,500), moveCost:clamp(t.moveCost,1,99), passable:t.passable!==false
+    }))};
+}
+
+function importData(data) {
+    const checked=validateImported(data); remember();
+    cols=checked.width; rows=checked.height; terrains=checked.defs; grid=data.data.map(row=>row.map(Number));
+    selectedTerrain=terrains.some(t=>t.id===selectedTerrain)?selectedTerrain:terrains[0].id;
+    document.getElementById('mapName').value=data.name||'불러온 맵';
+    document.getElementById('mapDesc').value=data.desc||'';
+    syncSizeInputs(); buildTerrainPalette(); syncPropertyPanel(); render(); refreshDataBox(); notify('맵 데이터를 불러왔습니다.');
+}
+
+function saveLocal() {
+    try { localStorage.setItem('coldWarMapEditorSave',JSON.stringify(exportObject())); notify('이 브라우저에 맵을 저장했습니다.'); }
+    catch (_) { notify('브라우저 저장소를 사용할 수 없습니다. JSON으로 내려받으세요.'); }
+}
+
+function loadLocal() {
+    try {
+        const raw=localStorage.getItem('coldWarMapEditorSave'); if(!raw) throw new Error('저장된 맵이 없습니다.'); importData(JSON.parse(raw));
+    } catch(error) { notify(error.message||'저장본을 불러오지 못했습니다.'); }
+}
+
+function notify(message) {
+    const status=document.getElementById('status'); status.textContent=message; status.classList.add('show');
+    clearTimeout(statusTimer); statusTimer=setTimeout(()=>status.classList.remove('show'),2200);
+}
+
+function escapeHtml(value) {
+    return String(value).replace(/[&<>'"]/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[char]));
+}
+
+document.querySelectorAll('.tool-btn').forEach(btn=>btn.addEventListener('click',()=>setTool(btn.dataset.tool)));
+document.getElementById('resizeBtn').addEventListener('click',resizeMap);
+document.getElementById('clearBtn').addEventListener('click',clearMap);
+document.getElementById('deleteTerrainBtn').addEventListener('click',deleteSelectedTerrain);
+document.getElementById('randomBtn').addEventListener('click',randomizeMap);
+document.getElementById('riverBtn').addEventListener('click',generateRiver);
+document.getElementById('roadBtn').addEventListener('click',generateRoadNetwork);
+document.getElementById('fortBtn').addEventListener('click',generateFortLine);
+document.getElementById('trenchBtn').addEventListener('click',generateTrenchLine);
+document.getElementById('undoBtn').addEventListener('click',undo);
+document.getElementById('redoBtn').addEventListener('click',redo);
+document.getElementById('mirrorXBtn').addEventListener('click',event=>{mirrorX=!mirrorX;event.currentTarget.classList.toggle('active',mirrorX);});
+document.getElementById('mirrorYBtn').addEventListener('click',event=>{mirrorY=!mirrorY;event.currentTarget.classList.toggle('active',mirrorY);});
+document.getElementById('gridToggle').addEventListener('change',event=>{showGrid=event.target.checked;render();});
+document.getElementById('zoomRange').addEventListener('input',event=>{cellSize=Number(event.target.value);render();});
+
+for(const id of ['terrainName','terrainColor','moveCost','defense','shield','passable']){
+    document.getElementById(id).addEventListener('change',()=>{remember();updateSelectedTerrainProperty();});
+}
+
+document.getElementById('saveLocalBtn').addEventListener('click',saveLocal);
+document.getElementById('loadLocalBtn').addEventListener('click',loadLocal);
+document.getElementById('downloadBtn').addEventListener('click',downloadJson);
+document.getElementById('copyJsonBtn').addEventListener('click',()=>copyText(JSON.stringify(exportObject(),null,2),'JSON'));
+document.getElementById('copyCodeBtn').addEventListener('click',()=>copyText(gameCode(),'게임용 맵 코드'));
+document.getElementById('refreshDataBtn').addEventListener('click',refreshDataBox);
+document.getElementById('applyDataBtn').addEventListener('click',()=>{try{importData(JSON.parse(document.getElementById('dataBox').value));}catch(error){notify(`불러오기 실패: ${error.message}`);}});
+document.getElementById('openFileBtn').addEventListener('click',()=>document.getElementById('fileInput').click());
+document.getElementById('fileInput').addEventListener('change',event=>{
+    const file=event.target.files[0]; if(!file)return;
+    const reader=new FileReader(); reader.onload=()=>{try{importData(JSON.parse(reader.result));}catch(error){notify(`파일 오류: ${error.message}`);}}; reader.readAsText(file,'utf-8'); event.target.value='';
+});
+
+window.addEventListener('keydown',event=>{
+    if(event.target.matches('input,textarea'))return;
+    if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='z'){event.preventDefault();undo();return;}
+    if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='y'){event.preventDefault();redo();return;}
+    const key=event.key.toLowerCase();
+    if(key==='b')setTool('brush'); if(key==='e')setTool('erase'); if(key==='r')setTool('rect'); if(key==='f')setTool('fill'); if(key==='i')setTool('picker');
+    const number=Number(event.key); if(number>=1&&number<=terrains.length)selectTerrain(terrains[number-1].id);
+});
+
+buildTerrainPalette();
+syncPropertyPanel();
+updateToolLabel();
+updateHistoryButtons();
+render();
+refreshDataBox();
+</script>
+</body>
+</html>

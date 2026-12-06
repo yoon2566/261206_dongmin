@@ -1,0 +1,22 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><title>유닛 모델링 작업 도구</title>
+<style>body{background:#151b20;color:#dce5da;font:15px sans-serif;margin:24px}button,select,input{margin:6px;padding:8px;background:#29342e;color:#ecf0df;border:1px solid #64755c}canvas{display:block;border:1px solid #596756;max-width:100%;margin-top:16px}small{color:#acb5a6}</style>
+<h2>유닛 모델링 작업 도구</h2><p>게임과 같은 모델 소스로 실루엣·방향·타일 크기를 비교합니다.</p>
+<label>모델 <select id="group"><option value="infantry">참호·충격·화염방사 보병</option><option value="tank">T92·M60·M1</option></select></label>
+<label>방향 <select id="direction"><option value="up">위</option><option value="down">아래</option></select></label>
+<label>진영 <select id="faction"><option value="nato">NATO</option><option value="soviet">소련</option></select></label>
+<button id="hqpreview">본부 미리보기</button><button id="specialpreview">스페츠나츠·콩쿠르스 비교</button>
+<label>포탑 각도 <input id="angle" type="range" min="-180" max="180" value="0"></label>
+<label>배경 <input id="background" type="color" value="#526448"></label><button id="export">PNG 저장</button>
+<canvas id="view" width="1050" height="650"></canvas><p id="status"></p><small>모델 원본: assets/unit-models.js · 게임 능력치 수정 없이 Canvas 모델만 비교</small>
+<script src="assets/unit-models.js"></script><script>
+const canvas=document.getElementById('view'),ctx=canvas.getContext('2d');
+function render(){ctx.fillStyle=document.getElementById('background').value;ctx.fillRect(0,0,canvas.width,canvas.height);const facing=document.getElementById('direction').value,angle=Number(document.getElementById('angle').value)*Math.PI/180;
+const infantry=document.getElementById('group').value==='infantry';document.getElementById('angle').disabled=infantry;
+(infantry?['trench','shock','flamethrower']:['T92','M60','M1']).forEach((model,i)=>{const x=175+i*350;ctx.fillStyle='#f0efcf';ctx.font='bold 24px sans-serif';ctx.textAlign='center';ctx.fillText(({trench:'참호 보병',shock:'충격 보병',flamethrower:'화염방사 보병'})[model]||model,x,42);ctx.strokeStyle='rgba(220,235,210,.25)';ctx.strokeRect(x-150,70,300,350);if(infantry)drawWorkbenchInfantry(ctx,x,255,95,facing,model);else drawWorkbenchTank(ctx,x,255,110,facing,model,angle);ctx.font='14px sans-serif';ctx.fillText('게임 크기 / 2배 / 4배',x,455);[1,2,4].forEach((zoom,j)=>{const size=infantry?15:model==='T92'?20:model==='M1'?24:21;if(infantry)drawWorkbenchInfantry(ctx,x-100+j*100,550,size*zoom,facing,model);else drawWorkbenchTank(ctx,x-100+j*100,550,size*zoom,facing,model,angle);});});document.getElementById('status').textContent='렌더링 완료';}
+const infantryPreview=drawWorkbenchInfantry;
+document.getElementById('specialpreview').onclick=()=>{ctx.fillStyle=document.getElementById('background').value;ctx.fillRect(0,0,canvas.width,canvas.height);for(const [i,role] of ['spetsnaz','konkurs'].entries()){const x=280+i*490;ctx.fillStyle='#f0efcf';ctx.font='bold 24px sans-serif';ctx.textAlign='center';ctx.fillText(role==='spetsnaz'?'스페츠나츠 침투 분대':'콩쿠르스 대전차 분대',x,50);const f=document.getElementById('faction').value,dir=document.getElementById('direction').value;drawWorkbenchSpecialSquad(ctx,x,260,110,dir,role,f);drawWorkbenchSpecialSquad(ctx,x,550,15,dir,role,f);}document.getElementById('status').textContent='특수 분대 확대 및 게임 크기 비교';};
+drawWorkbenchInfantry=(...args)=>{args[7]=document.getElementById('faction').value;return infantryPreview(...args);};
+document.getElementById('hqpreview').onclick=()=>{ctx.fillStyle=document.getElementById('background').value;ctx.fillRect(0,0,canvas.width,canvas.height);for(const [i,faction] of ['nato','soviet'].entries()){const x=280+i*490;ctx.fillStyle='#f0efcf';ctx.font='bold 24px sans-serif';ctx.textAlign='center';ctx.fillText(faction==='nato'?'NATO 야전본부':'소련 야전본부',x,50);drawWorkbenchHeadquarters(ctx,x,260,130,faction);drawWorkbenchHeadquarters(ctx,x,550,24,faction);}document.getElementById('status').textContent='본부 확대 및 게임 크기 비교';};
+for(const id of ['group','direction','angle','background','faction'])document.getElementById(id).addEventListener('input',render);
+document.getElementById('export').onclick=()=>{const a=document.createElement('a');a.download='tank-model-comparison.png';a.href=canvas.toDataURL('image/png');a.click();};render();
+</script></html>

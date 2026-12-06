@@ -1,0 +1,23 @@
+{
+  "status": "design-only",
+  "modes": ["headquarters", "defense"],
+  "scope": "각 진영 4개, 자국 2개와 다목적 2개씩 총 8개 보병",
+  "units": [
+    {"id":"plan_us_m60_team","name":"미군 M60 기관총분대","faction":"nato","country":"usa","army":"national","category":"infantry","cost":105,"hp":115,"atk":50,"move":2,"range":2,"role":"진지 화력","proposal":"이동하지 않고 사격하면 보병 상대 공격 +20. 이동한 턴에는 기본 공격만 적용.","model":"철모·직사각형 군복 몸통·양각대 기관총·탄띠, 사수와 탄약수 2명"},
+    {"id":"plan_us_combat_medic","name":"미군 전투의무분대","faction":"nato","country":"usa","army":"national","category":"infantry","cost":95,"hp":90,"atk":15,"move":3,"range":1,"role":"전방 보병 치료","proposal":"인접 아군 보병 1개 +30HP 치료. 치료는 공격 행동을 소비. 자신·차량·본부·사망 병력 제외. 이동 불가 해제와 부활은 없음.","model":"구급 가방·의무 표식·한쪽 무릎을 낮춘 의무병, 총을 든 호위병과 구분"},
+    {"id":"plan_it_alpini","name":"이탈리아 산악보병중대","faction":"nato","country":"italy","army":"general","category":"infantry","cost":120,"hp":115,"atk":48,"move":4,"range":2,"role":"산악 우회","proposal":"통행 가능한 언덕·바위 능선의 이동 비용1. 절벽·물·다른 장애물을 통과하지 못함.","model":"깃 장식 산악 모자·배낭·소총, 몸통은 직사각형으로 유지"},
+    {"id":"plan_be_mag_team","name":"벨기에 MAG 지원분대","faction":"nato","country":"belgium","army":"general","category":"infantry","cost":110,"hp":125,"atk":48,"move":2,"range":2,"role":"거점 방어","proposal":"도시·참호에서 보병 상대 방어 +10. 기관총으로 항공기 공격 불가.","model":"MAG 기관총·탄약 상자·사수 1명과 탄약수 1명, 벨기에 소형 국적 표식"},
+    {"id":"plan_su_ags17","name":"소련 AGS-17 유탄반","faction":"soviet","country":"ussr","army":"national","category":"infantry","cost":125,"hp":95,"atk":55,"move":2,"range":3,"minRange":2,"role":"밀집 보병 견제","proposal":"목표 보병 주변 인접 적 보병 최대1개에 기본 공격의30% 추가 피해. 차량·본부·항공기에는 추가 피해 없음. 적 시야·기존 사거리 규칙을 따름.","model":"낮은 삼각대·짧은 발사관·탄통, 앉은 사수와 탄약수로 구성"},
+    {"id":"plan_su_svd","name":"소련 SVD 지정사수분대","faction":"soviet","country":"ussr","army":"national","category":"infantry","cost":115,"hp":80,"atk":65,"move":3,"range":3,"minRange":2,"role":"원거리 보병 견제","proposal":"보병 상대 장거리 사격. 차량·본부 상대 공격은20으로 제한하며 은신·대공·지형 관통 능력은 없음.","model":"긴 조준경 소총·가벼운 군장·사수와 관측수, 스페츠나츠 복장과 구분"},
+    {"id":"plan_ddr_border_recon","name":"동독 국경정찰분대","faction":"soviet","country":"east_germany","army":"general","category":"infantry","cost":95,"hp":100,"atk":35,"move":4,"range":2,"role":"은신 병력 탐지","proposal":"자신의 주변2칸에서 탐지 가능한 은신 적을 다음 자기 턴 시작까지 공개. 공격 행동 소비, 재사용4턴. 특수 정찰 면역은 기존 규칙을 따름.","model":"각진 철모·쌍안경·지도 가방·소형 무전기, 기본 동독 소총병과 다른 자세"},
+    {"id":"plan_ro_field_medic","name":"루마니아 야전의무분대","faction":"soviet","country":"romania","army":"general","category":"infantry","cost":90,"hp":95,"atk":10,"move":3,"range":1,"role":"다목적 보병 유지","proposal":"인접 아군 보병 1개 +30HP 치료. 공격 행동 소비, 이동 불가 해제·부활·차량 수리 없음. 기존 군수지원대와 다른 단일 보병 치료 역할.","model":"야전 모자·의무 가방·붕대, 왕실 스타일 근위대의 금속 투구·깃 장식과 구분"}
+  ],
+  "rules": [
+    "전부 infantry. 차량으로 분류하거나 전차 모델을 사용하지 않는다.",
+    "국가가 미국·소련이면 자국, 그 외 동맹국은 다목적 편성에 연결한다.",
+    "캠페인·멀티플레이에는 자동 등록하지 않는다.",
+    "보병이 전투기를 공격하지 못하는 기존 규칙을 유지한다.",
+    "효과와 가격은 게임용 초안이며 실제 무기 성능을 환산한 값이 아니다.",
+    "실제 구매 등록·백과사전 노출·모델 제작은 다음 구현 단계다."
+  ]
+}

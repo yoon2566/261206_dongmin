@@ -1,0 +1,16 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert/strict');
+const source=fs.readFileSync('check-campaign-art-remodel.cjs','utf8').split("console.log('PASS actual local script load order');")[0];
+eval(source.replace("const fs=require('fs'),vm=require('vm'),assert=require('assert/strict');",'').replace('const html=','var loadedHtml=').replace('html.matchAll','loadedHtml.matchAll'));
+let depth=0,ops=0;env.pen=new Proxy({},{get(t,k){if(k.includes('Gradient'))return()=>({addColorStop(){}});return(...args)=>{if(k==='save')depth++;if(k==='restore')depth--;assert(depth>=0);for(const v of args)if(typeof v==='number')assert(Number.isFinite(v));ops++;};},set(){return true;}});
+vm.runInContext(`const equipmentStats=JSON.stringify(UNITS);let equipmentContexts=0;gameMode='campaign';campaignId='chinese_civil_war';
+for(let mission=1;mission<=5;mission++)for(const side of ['nationalist','people']){campaignMission=mission;campaignSide=side;playerFaction=side==='nationalist'?'nato':'soviet';
+for(const type of [...new Set([...getCampaignRoster(side,mission),'light','medium','ccw_soviet_t34','hq','armory','landlord','airfield'])].filter(t=>UNITS[t]&&UNITS[t].category!=='infantry'))for(const owner of ['player','enemy'])for(const facing of ['up','right','down','left']){
+const u={...UNITS[type],type,owner,id:1,facing},before=JSON.stringify(u);assert(drawChineseCampaignEquipment(pen,80,80,UNITS[type].visSize||20,u,side),'unhandled '+type);assert.equal(JSON.stringify(u),before);equipmentContexts++;
+}}
+assert.equal(JSON.stringify(UNITS),equipmentStats);assert.equal(drawChineseCampaignEquipment(pen,0,0,20,{type:'police',category:'infantry'},'nationalist'),false);globalThis.equipmentContexts=equipmentContexts;`,env);assert.equal(depth,0);
+const {createCanvas}=require('C:/Users/SW/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/@napi-rs/canvas');
+const list=[['chi_ha','tank'],['t38','tank'],['m3_scout','tank'],['m41a3','tank'],['type59','tank'],['bmp1_guards','tank'],['light','tank'],['medium','tank'],['m32cev','tank'],['mtu12','tank'],['m42a1','tank'],['zsu57','tank'],['f86f','air'],['j5','air'],['howitzer','artillery'],['mortargun','artillery'],['supply_light','tank'],['hq','structure'],['armory','structure'],['landlord','structure'],['airfield','structure']];
+const canvas=createCanvas(1680,1010),c=canvas.getContext('2d');c.fillStyle='#182820';c.fillRect(0,0,1680,1010);c.fillStyle='#e0e3c9';c.font='bold 22px sans-serif';c.fillText('CHINESE CIVIL WAR · EQUIPMENT & FACILITIES · INFANTRY UNCHANGED',22,33);
+for(let i=0;i<list.length;i++){const [type,category]=list[i],x=(i%7)*240,y=55+Math.floor(i/7)*315,side=['chi_ha','t38','type59','bmp1_guards','mtu12','zsu57','j5','mortargun'].includes(type)?'people':'nationalist';c.fillStyle='#425744';c.fillRect(x+5,y,230,303);c.fillStyle='#e0e3c9';c.font='bold 15px sans-serif';c.fillText(type.toUpperCase(),x+16,y+23);env.drawChineseCampaignEquipment(c,x+120,y+142,78,{type,category,id:-999},side);env.drawChineseCampaignEquipment(c,x+193,y+266,20,{type,category,id:-999},side);}
+fs.writeFileSync('chinese-equipment-model-review.png',canvas.toBuffer('image/png'));
+console.log('PASS '+env.equipmentContexts+' equipment mission/side/owner/facing contexts; immutable units/statistics; finite balanced Canvas ('+ops+' operations)');

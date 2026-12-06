@@ -1,0 +1,11 @@
+{
+  "campaign": "europe_total_war",
+  "status": "design-only",
+  "enabled": false,
+  "units": [
+    { "id": "eu_nato_rifle_draft", "side": "nationalist", "category": "infantry", "role": "일반 소총보병", "figureCount": 2, "model": null, "stats": null, "reference": null },
+    { "id": "eu_wp_rifle_draft", "side": "people", "category": "infantry", "role": "일반 소총보병", "figureCount": 2, "model": null, "stats": null, "reference": null },
+    { "id": "eu_nato_at_gun_draft", "side": "nationalist", "category": "artillery", "role": "견인 대전차포", "figureCount": 2, "model": null, "stats": null, "reference": null },
+    { "id": "eu_wp_at_gun_draft", "side": "people", "category": "artillery", "role": "견인 대전차포", "figureCount": 2, "model": null, "stats": null, "reference": null }
+  ]
+}

@@ -1,0 +1,15 @@
+<!doctype html><html><head><meta charset="utf-8"><title>PC GLB</title>
+<style>html,body{margin:0;height:100%;overflow:hidden}canvas{width:100%;height:100%;display:block}#i{position:fixed;left:8px;top:8px;background:#000a;color:#fff;font:13px sans-serif;padding:6px}</style>
+<script src="https://cdn.jsdelivr.net/npm/playcanvas@2.23.1/build/playcanvas.js"></script></head><body><canvas id="c"></canvas><div id="i">loading</div>
+<script>
+const q=new URLSearchParams(location.search),file=q.get('glb')||'map_campaign1_new_battlefield.glb';
+const canvas=document.getElementById('c');const app=new pc.Application(canvas,{mouse:new pc.Mouse(canvas)});
+app.setCanvasFillMode(pc.FILLMODE_FILL_WINDOW);app.setCanvasResolution(pc.RESOLUTION_AUTO);app.start();
+app.scene.ambientLight=new pc.Color(.5,.5,.5);
+const cam=new pc.Entity();cam.addComponent('camera',{clearColor:new pc.Color(.7,.72,.71),farClip:300});cam.camera.toneMapping=pc.TONEMAP_ACES;app.root.addChild(cam);
+const d=+(q.get('d')||12);cam.setPosition(0,d*.9,d*.8);cam.lookAt(0,0,0);
+const sun=new pc.Entity();sun.addComponent('light',{type:'directional',intensity:1.7,castShadows:true,shadowDistance:40});sun.setEulerAngles(50,35,0);app.root.addChild(sun);
+const a=new pc.Asset(file,'container',{url:'glb/'+file});app.assets.add(a);
+a.ready(()=>{const e=a.resource.instantiateRenderEntity({castShadows:true,receiveShadows:true});app.root.addChild(e);let mi=0,inst=0;e.findComponents('render').forEach(r=>r.meshInstances.forEach(m=>{mi++;if(m.instancingCount>0||m.instancingData)inst++;}));document.getElementById('i').textContent=file+' meshInstances '+mi+' instanced '+inst;window.__ok=true;});
+app.assets.load(a);
+</script></body></html>

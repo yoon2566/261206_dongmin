@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>보병 모델 테스트</title>
+<style>body{margin:0;overflow:hidden;background:#cfd8d4;font:13px sans-serif}#ui{position:fixed;left:8px;top:8px;background:#fffd;padding:6px 10px;border-radius:6px;z-index:2}#ui button{margin-right:4px}</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head><body><div id="ui"><b>보병</b> <span id="info"></span><br><button id="nato">NATO</button><button id="warsaw">Warsaw</button> <input id="q" placeholder="id 검색 → 확대" size="18"></div>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {MODELS} from './infantry.js';
+const units = await fetch('../remaining-units.json').then(r => r.json()).then(a => a.filter(u => u.cat === 'infantry'));
+const disp = Object.fromEntries(units.map(u => [u.id, u.disp]));
+const ren = new THREE.WebGLRenderer({antialias: true}); ren.setPixelRatio(devicePixelRatio); ren.setSize(innerWidth, innerHeight); ren.shadowMap.enabled = true; document.body.appendChild(ren.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0xcfd8d4);
+const cam = new THREE.PerspectiveCamera(40, innerWidth / innerHeight, .05, 200);
+const ctl = new OrbitControls(cam, ren.domElement);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x667755, 1.4)); const sun = new THREE.DirectionalLight(0xffffff, 2.2); sun.position.set(6, 12, 8); sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096); Object.assign(sun.shadow.camera, {left: -12, right: 12, top: 12, bottom: -12}); scene.add(sun);
+const COLS = 10, GAP = 1.25; let grp = null; const pos = {};
+function label(text) { const c = document.createElement('canvas'); c.width = 512; c.height = 64; const g = c.getContext('2d'); g.fillStyle = '#000a'; g.fillRect(0, 0, 512, 64); g.fillStyle = '#fff'; g.font = '26px sans-serif'; g.textAlign = 'center'; g.fillText(text, 256, 42); const s = new THREE.Sprite(new THREE.SpriteMaterial({map: new THREE.CanvasTexture(c), depthTest: false})); s.scale.set(1.1, .14, 1); return s; }
+function build(f) {
+  if (grp) scene.remove(grp); grp = new THREE.Group(); scene.add(grp); let i = 0, err = 0; const t0 = performance.now();
+  for (const u of units) {
+    const x = (i % COLS - COLS / 2) * GAP, z = Math.floor(i / COLS) * GAP - 5; pos[u.id] = [x, z]; i++;
+    const tile = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshStandardMaterial({color: (i % 2) ? 0x9aa58a : 0x8f9a80})); tile.rotation.x = -Math.PI / 2; tile.position.set(x, 0, z); tile.receiveShadow = true; grp.add(tile);
+    const fn = MODELS[u.id]; if (!fn) { const l = label('없음 ' + u.id); l.position.set(x, .3, z); grp.add(l); err++; continue; }
+    try { const o = fn(f); o.position.x += x; o.position.z += z; grp.add(o); const bb = new THREE.Box3().setFromObject(o); const w = Math.max(bb.max.x - bb.min.x, bb.max.z - bb.min.z); if (w > .905 || bb.min.y < -.03) console.warn('footprint', u.id, w.toFixed(3), bb.min.y.toFixed(3)); }
+    catch (e) { console.error(u.id, e); err++; }
+    const l = label(`${u.id} · ${disp[u.id]}`); l.position.set(x, .62, z + .45); grp.add(l);
+  }
+  document.getElementById('info').textContent = `${units.length}개 · 오류 ${err} · ${f} · ${(performance.now() - t0) | 0}ms`;
+  window.__infErr = err;
+}
+build('nato'); cam.position.set(0, 9, 12); ctl.target.set(0, 0, 1);
+document.getElementById('nato').onclick = () => build('nato'); document.getElementById('warsaw').onclick = () => build('warsaw');
+document.getElementById('q').onchange = e => { const p = pos[e.target.value.trim()]; if (p) { ctl.target.set(p[0], .15, p[1]); cam.position.set(p[0] + .6, .8, p[1] + 1.2); } };
+window.focusUnit = id => { const p = pos[id]; if (p) { ctl.target.set(p[0], .15, p[1]); cam.position.set(p[0] + .5, .7, p[1] + 1.0); } };
+window.labels = v => grp.traverse(o => { if (o.isSprite) o.visible = v; });
+/** 앞(−z)에서 i번째부터 3개 보기 */
+window.front = i => { const a = pos[units[i].id], c = pos[units[Math.min(i + 2, units.length - 1)].id]; const cx = (a[0] + c[0]) / 2; labels(false); cam.position.set(cx, 1.35, a[1] - 2.3); ctl.target.set(cx, .12, a[1]); };
+window.view =(x, y, z, tx, ty, tz) => { cam.position.set(x, y, z); ctl.target.set(tx, ty, tz); };
+addEventListener('resize', () => { cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); ren.setSize(innerWidth, innerHeight); });
+ren.setAnimationLoop(() => { ctl.update(); ren.render(scene, cam); });
+</script></body></html>

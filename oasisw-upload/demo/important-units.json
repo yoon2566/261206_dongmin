@@ -1,0 +1,21 @@
+{
+  "note": "본부전 기본 편성 중심 우선 변환 대상 16종. 이름은 게임 getUnitDisplayName 결과.",
+  "units": [
+    {"id":"hq","kind":"structure","nato":"NATO 야전본부","warsaw":"바르샤바 조약군 야전본부"},
+    {"id":"shock","kind":"infantry","nato":"제10충격보병사단","warsaw":"제10충격보병사단"},
+    {"id":"trench","kind":"infantry","nato":"제21방어보병사단","warsaw":"제21방어보병사단"},
+    {"id":"recon","kind":"infantry","nato":"제7정찰대대","warsaw":"제7정찰대대"},
+    {"id":"atgm","kind":"infantry","nato":"대전차 미사일 분대","warsaw":"9M113 콩쿠르스 분대"},
+    {"id":"engineer","kind":"infantry","nato":"제12전투공병대대","warsaw":"제12전투공병대대"},
+    {"id":"light","kind":"tank","nato":"M41 워커 불독","warsaw":"PT-76"},
+    {"id":"medium","kind":"tank","nato":"M60 Patton","warsaw":"T-55A"},
+    {"id":"mbt","kind":"tank","nato":"M1 Abrams","warsaw":"T-72"},
+    {"id":"tank_destroyer","kind":"tank","nato":"FV101 스콜피온 구축전차","warsaw":"ASU-85 구축전차"},
+    {"id":"apc","kind":"tank","nato":"M113 병력수송장갑차","warsaw":"BTR-80 병력수송장갑차"},
+    {"id":"howitzer","kind":"artillery","nato":"곡사포","warsaw":"곡사포"},
+    {"id":"mortargun","kind":"artillery","nato":"박격포대","warsaw":"박격포대"},
+    {"id":"aa_vehicle","kind":"tank","nato":"M35 대공트럭","warsaw":"우랄 ZU-23-2 대공트럭"},
+    {"id":"cobra","kind":"air","nato":"AH-1S 코브라","warsaw":null},
+    {"id":"hind","kind":"air","nato":null,"warsaw":"Mi-24D 하인드"}
+  ]
+}

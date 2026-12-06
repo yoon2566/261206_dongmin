@@ -1,0 +1,180 @@
+:root{--surface:#16211f;--line:#3d5149;--ink:#e3e9df;--muted:#a5b3a7;--accent:#d1b878}
+body{background:radial-gradient(circle at 25% 10%,#25372e,#101817 65%);color:var(--ink);font-family:'Segoe UI','Malgun Gothic',sans-serif;align-items:flex-start;padding:14px}
+.container{width:100%;max-width:1600px;gap:14px;padding:12px;background:#111c1b;border:1px solid var(--line);border-radius:12px;align-items:flex-start}
+.game-area{flex:1;min-width:0;max-width:none;max-height:calc(100dvh - 54px);background:#1e2a22;border-color:#53664b;scrollbar-color:#61715d #18221b}
+.side-panel{flex:0 0 330px;width:330px;max-height:calc(100dvh - 54px);overflow-y:auto;padding-right:6px;gap:10px;scrollbar-color:#61715d #18221b}
+.panel-title{text-align:left;font-size:22px;color:#eef2df;letter-spacing:.5px}.panel-subtitle{text-align:left;font-size:12px;line-height:1.6;color:var(--muted)}
+.info-box,.log-box{background:var(--surface);border-color:var(--line);padding:12px;border-radius:8px}.info-box h3{font-size:12px;color:#bdc9b9}
+.gold-display{text-align:left;color:#efce79;font-size:24px}.turn-indicator{font-size:13px;line-height:1.5;padding:10px;border-radius:8px}
+.buy-section{gap:8px}.buy-tabs{gap:5px;position:sticky;top:0;background:#16211f;padding:5px 0;z-index:2}.buy-tab{font-size:12px;padding:9px 5px}
+.buy-btn{min-height:62px;position:relative;flex-wrap:wrap;gap:4px;padding:10px;line-height:1.5;background:#202e25;color:#e3e9d9;border-color:#465d49;font-size:13px;border-radius:7px}
+.buy-btn:disabled{opacity:.55}.buy-btn .tag{font-size:10px;color:#aabd9d}.buy-btn .cost{font-size:14px}.unit-card-stats{flex:0 0 100%;font-size:11px;color:#b7c7b1;letter-spacing:.1px}
+.buy-btn[hidden]{display:none}.buy-btn .tag{display:none}
+.purchase-search{width:100%;padding:10px;border:1px solid #617457;border-radius:6px;color:#ecf1df;background:#101c15;font:inherit;font-size:13px;user-select:text}
+.action-btn{min-height:40px;font-size:13px;border-radius:7px}.btn-end-turn{position:sticky;bottom:0;z-index:3;box-shadow:0 -5px 16px #111c1b;background:#a99b58;color:#111b16;font-weight:700;border-color:#dfcf8a}
+.unit-info .name{font-size:17px}.stat-row{font-size:12px;gap:12px;margin:5px 0}.unit-action-btn{font-size:12px;padding:10px}.log-box{min-height:120px;font-size:12px;line-height:1.6}
+.overlay{backdrop-filter:blur(7px)}.overlay-box{background:#16221f;border-radius:12px;max-height:calc(100dvh - 32px);overflow:auto;border-color:#61745a}.home-shell{background:#14201b}.home-campaign-btn,.home-main-btn,.play-type-card{border-radius:9px}
+button:focus-visible,input:focus-visible{outline:2px solid #edd894;outline-offset:3px}.legend{font-size:11px;line-height:1.6}
+@media(max-width:900px){body{padding:6px}.container{flex-direction:column;padding:7px;gap:10px}.game-area{width:100%;max-height:62dvh}.side-panel{width:100%;flex:auto;max-height:none;overflow:visible;padding:0}.buy-category{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.buy-category-title{grid-column:1/-1}.buy-category[hidden]{display:none}.btn-end-turn{bottom:8px}.panel-title{font-size:19px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+
+
+/* 전장보다 큰 빈 박스를 만들지 않고 캔버스 실제 크기에 맞춘다. */
+.container{width:fit-content;max-width:calc(100vw - 28px)}
+.game-area{flex:0 1 auto;width:max-content;height:max-content;min-height:0;max-width:calc(100vw - 400px);align-self:flex-start;overflow:auto}
+#gameCanvas{display:block;margin:0;padding:0}
+@media(max-width:900px){.container{max-width:calc(100vw - 12px)}.game-area{flex:0 0 auto;width:max-content;max-width:100%;height:max-content;min-height:0}}
+
+.battle-log-panel{flex:0 0 auto;min-height:0}.battle-log-panel summary{cursor:pointer;color:#bdc9b9;font-size:12px;font-weight:bold}.battle-log-panel[open] summary{margin-bottom:10px}
+.unit-compact-summary{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0}.unit-compact-summary span{padding:7px 8px;border:1px solid #587571;background:#142b30;border-radius:5px;color:#e0eedc;font-size:12px}
+.unit-explanation-toggle{width:100%;padding:8px;background:#21383f;color:#cce6e4;border:1px solid #73918a;border-radius:5px;font:inherit;font-size:12px;cursor:pointer;margin:0 0 6px}.unit-explanation-toggle:hover{background:#345159}.unit-explanation[hidden]{display:none}.unit-explanation{padding:8px 0;border-top:1px solid #64877d55}.unit-quick-actions{display:grid;gap:5px}.unit-quick-actions .unit-action-btn{margin-top:3px}
+
+/* 긴 유닛 설명과 구매 목록이 패널 높이에 맞춰 압축되어 겹치지 않도록 한다. */
+.side-panel{overflow-x:hidden;scrollbar-gutter:stable;isolation:isolate}
+.side-panel > *{flex-shrink:0}
+.side-panel > .info-box{height:auto;max-height:none}
+#unitInfo{height:auto;min-height:60px;overflow:visible;overflow-wrap:anywhere}
+#unitInfo .name{line-height:1.45}
+.stat-row{align-items:flex-start;line-height:1.5;flex-wrap:wrap}
+.stat-val{margin-left:auto;text-align:right}
+.buy-tabs{position:static;z-index:auto}
+.buy-section > *{flex-shrink:0}
+.purchase-search{display:block;min-height:44px;margin-bottom:4px}
+.unit-action-btn{white-space:normal;line-height:1.5;height:auto}
+.btn-end-turn{position:static;z-index:auto;box-shadow:none}
+
+/* 일반 전투 음악 끄기 설정. 한강 이벤트 음악은 별도. */
+#factionVideoPanel,#factionMusicButton,#factionMusicTitle,#localBattleAudio,#victoryMusicButton{display:none!important}
+
+#chineseMusicPanel{margin:8px 0 14px;padding:10px;border:1px solid #8a744b;border-radius:6px;background:#141d1d;text-align:center;font-size:11px;color:#b7c4bc}#chineseMusicPanel[hidden]{display:none!important}#chineseMusicPanel iframe{display:block;max-width:100%;margin:0 auto 7px;border:0}#chineseMusicPanel button{padding:6px 14px;margin:3px;border:1px solid #a48750;border-radius:4px;background:#29281c;color:#ffe4aa;cursor:pointer}#chineseMusicPanel a{color:#b8d0bd}#chineseMusicStatus{margin:5px 0;line-height:1.5}
+
+#tnoFactionSkillsPanel{padding:12px;margin-bottom:12px;background:#17242a;border:1px solid #967947;border-radius:7px}#tnoFactionSkillsPanel[hidden]{display:none}#tnoFactionSkillsPanel h3{font-size:13px;color:#edce94;margin:0 0 8px}.tno-faction-skill button{width:100%;padding:8px;text-align:left;background:#343024;color:#ffe3ab;border:1px solid #a98a56;border-radius:4px;cursor:pointer}.tno-faction-skill button:disabled{opacity:.45;cursor:default}.tno-faction-skill p{color:#b7c4c6;font-size:11px;line-height:1.5;margin:5px 0 10px}.tno-skill-state{color:#a3dab4;font-size:11px}
+
+/* WW2 UI uses the same panel layout, with audio disabled. */
+#factionVideoPanel,#factionYoutubeLink,#factionMusicLabel,#factionMusicButton,#victoryMusicButton,#btnNavalFocus{display:none!important}
+.home-fronts{flex-wrap:wrap}.home-front{min-width:120px}
+
+.ww2-army-tabs{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:4px}.ww2-army-tabs button{min-height:43px;padding:10px;border:1px solid #63765a;border-radius:6px;background:#1b2a23;color:#b8c6b3;font:inherit;cursor:pointer}.ww2-army-tabs button.active{background:#4b5935;border-color:#c8c48b;color:#fff4ca}.ww2-army-tabs button:focus-visible{outline:2px solid #edda96;outline-offset:2px}
+
+/* Phone campaign artwork: preserve proportions and keep cards inside the viewport. */
+@media(max-width:600px){
+ .overlay{padding:10px;overflow-y:auto;align-items:center}
+ .overlay-box{max-width:100%;min-width:0;padding:20px 14px}
+ .campaign-select-box{width:100%;max-height:calc(100dvh - 20px)}
+ .campaign-card{max-width:100%;min-width:0}
+ .campaign-select-box .campaign-card img{height:auto;max-height:220px;object-fit:contain}
+ .faction-card,.campaign-role-card,.skill-card{max-width:100%;min-width:0;touch-action:manipulation}
+ #ww2SkillOverlay .overlay-box>div{grid-template-columns:1fr!important}
+ #campaignStrategyOptions{grid-template-columns:minmax(0,1fr)}
+ .campaign-strategy-option{min-width:0;touch-action:manipulation}
+ .campaign-strategy-option-icon img{width:100%!important;max-width:300px!important;height:auto!important;max-height:200px;object-fit:contain;margin-inline:auto}
+ .overlay img{max-width:100%;object-fit:contain}
+ .overlay button{touch-action:manipulation}
+}
+
+/* Consistent Korean typography; native device fonts keep mobile/offline play available. */
+:root{--game-font:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{font-family:var(--game-font);font-size:14px;line-height:1.55;letter-spacing:0;word-break:keep-all;overflow-wrap:break-word}
+button,input,select,textarea,dialog{font-family:var(--game-font)!important}
+button{font-weight:600;line-height:1.45;letter-spacing:0}
+h1,h2,h3,h4,.panel-title,.fname,.unit-info .name{font-family:var(--game-font);font-weight:700;line-height:1.4;letter-spacing:-.025em}
+.home-play-btn,.home-campaign-btn,.home-encyclopedia-btn,.home-back-btn{font-family:var(--game-font);letter-spacing:0;line-height:1.5}
+.home-play-btn,.home-campaign-btn{font-size:17px;font-weight:700}
+.home-back-btn{font-size:13px}
+.home-subtitle,.panel-subtitle,.fdesc,.skill-desc,.campaign-desc{font-size:13px;line-height:1.75;letter-spacing:0}
+.buy-btn,.action-btn,.unit-action-btn,.buy-tab,.stat-row{font-family:var(--game-font);letter-spacing:0;line-height:1.55}
+.unit-card-stats,.legend,.campaign-number,.campaign-role-card .role-label{font-size:12px;letter-spacing:0;line-height:1.6}
+.gold-display,.cost,.stat-val,#veteranProgress{font-variant-numeric:tabular-nums}
+#veteranProgress{line-height:1.8!important;font-size:13px!important}
+#veteranProgress small{font-size:12px;line-height:1.7}
+@media(max-width:600px){
+ body{font-size:14px}
+ .home-subtitle,.panel-subtitle,.fdesc,.skill-desc,.stat-row,.unit-card-stats,.buy-tab{font-size:13px}
+ .buy-btn,.action-btn,.unit-action-btn{font-size:14px}
+ .home-kicker,.home-version{font-size:11px;letter-spacing:1px}
+ .campaign-strategy-option strong{font-size:19px}
+ .campaign-strategy-option span:not(.campaign-strategy-option-icon){font-size:13px;line-height:1.75}
+}
+
+/* Button layout: compact military panels with clear pressed and disabled states. */
+.home-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:min(540px,100%);margin-inline:auto;align-items:stretch}
+.home-actions>button{min-width:0;width:100%;min-height:50px;margin:0!important;padding:12px 16px;border-radius:5px;white-space:normal;overflow-wrap:anywhere;box-sizing:border-box}
+.home-actions>.home-play-btn,.home-actions>#continueSavedBattle,.home-actions>#homeSaveStatus{grid-column:1/-1}
+.home-play-btn,.home-main-btn{background:linear-gradient(#9b8751,#665a38);border:1px solid #c6b582;color:#fff6d7;box-shadow:inset 0 1px #e4d5a433,0 3px 8px #0004}
+.home-encyclopedia-btn,.action-btn,.unit-action-btn,.buy-tab{background:linear-gradient(#2c3e32,#1b2a22);border:1px solid #65775c;border-radius:5px;color:#e3e9d7;box-shadow:inset 0 1px #bdcfaa16}
+.action-btn,.unit-action-btn{min-height:44px;padding:10px 12px;white-space:normal;overflow-wrap:anywhere;cursor:pointer}
+.buy-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:4px 0;margin-bottom:8px;width:100%}
+.buy-tab{min-width:0;min-height:44px;padding:8px 3px;white-space:normal}
+.buy-tab.active,.buy-tab[aria-selected=true],.unit-action-btn.active{background:linear-gradient(#657346,#455333);border-color:#c0cb8a;color:#fff5c7;box-shadow:inset 0 0 0 1px #dbe5b433}
+.buy-btn{width:100%;min-width:0;min-height:74px;text-align:left;border-radius:5px;border-color:#52694f;background:linear-gradient(#26392b,#1d2d22);padding:12px;box-shadow:inset 0 1px #bed2a510;white-space:normal;overflow-wrap:anywhere}
+.buy-btn .cost{margin-left:auto;white-space:nowrap;color:#f3d474;font-weight:700}
+.buy-btn .unit-card-stats{line-height:1.6}
+.btn-end-turn{width:100%;min-height:50px;background:linear-gradient(#b7a363,#8c7d43);border:1px solid #dccb91;color:#152019;box-shadow:inset 0 1px #eee0ac77;font-weight:700}
+.faction-cards{flex-wrap:wrap;gap:12px}
+.faction-card,.skill-card,.play-type-card,.share-action{min-width:0;border-radius:6px;cursor:pointer;white-space:normal;overflow-wrap:anywhere}
+#battleSaveControls .action-btn{width:100%;min-width:0}
+button:disabled{cursor:not-allowed;filter:none;transform:none;box-shadow:none}
+.buy-tab:disabled,.action-btn:disabled,.unit-action-btn:disabled,.buy-btn:disabled{background:#202a24;border-color:#3f4c40;color:#869283;opacity:.65}
+button:not(:disabled):active{transform:translateY(1px);filter:brightness(.9)}
+@media(hover:hover){.action-btn:not(:disabled):hover,.unit-action-btn:not(:disabled):hover,.buy-btn:not(:disabled):hover{background:#354a35;border-color:#a7b783}}
+@media(max-width:600px){
+ .home-actions{width:100%;gap:8px}
+ .home-actions>button{min-height:48px;padding:10px 9px;font-size:14px}
+ .home-actions>.home-play-btn{font-size:17px}
+ .buy-category{grid-template-columns:minmax(0,1fr)}
+ .buy-btn{min-height:76px}
+ .unit-quick-actions{gap:8px}
+ .faction-cards{display:grid;grid-template-columns:minmax(0,1fr)}
+ .faction-card,.campaign-role-card,.skill-card{width:100%;max-width:100%;min-height:0;padding:18px 12px}
+ .buy-tab,.action-btn,.unit-action-btn{touch-action:manipulation}
+}
+@media(max-width:360px){.home-actions{grid-template-columns:minmax(0,1fr)}.buy-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* QR screen: an invalid address never leaves a stale QR visible. */
+#qrOverlay [hidden]{display:none!important}
+#qrOverlay .qr-dialog{width:min(460px,calc(100vw - 24px));padding:24px;max-height:calc(100dvh - 24px);overflow:auto;border:2px solid #789b86;text-align:left}
+#qrOverlay h2{font-size:22px;color:#e4eddc;margin:0 0 12px;text-align:center}
+#qrOverlay .qr-help{font-size:13px;line-height:1.7;text-align:center;color:#bcc9bb;margin:0 0 16px}
+#qrOverlay .qr-preview{width:min(300px,100%);aspect-ratio:1;margin:0 auto 18px;background:#f8faf5;border:1px solid #c9d4c3;border-radius:8px;display:grid;place-items:center;overflow:hidden}
+#gameQrPlaceholder{padding:22px;text-align:center;color:#596653;font-size:14px;line-height:1.8}
+#qrOverlay .qr-image{width:100%;height:100%;margin:0;padding:8px;object-fit:contain;border:0;border-radius:0;box-sizing:border-box;image-rendering:pixelated}
+#qrOverlay .qr-address-label{display:block;font-size:13px;color:#d7e3cf;margin-bottom:7px}
+#qrOverlay .qr-url-input{width:100%;min-height:44px;font-size:14px;border-color:#778e68;background:#101e17;color:#edf3e5}
+#qrOverlay .qr-status{font-size:12px;line-height:1.75;color:#bdd0b8;min-height:42px;margin:10px 0 16px;overflow-wrap:anywhere}
+#qrOverlay .qr-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#qrOverlay .qr-actions button,#qrOverlay .qr-actions a{display:block;min-height:44px;padding:10px 8px;text-align:center;text-decoration:none;line-height:1.6;font-size:14px;font-weight:600;border:1px solid #7c916a;border-radius:5px;background:#2e432d;color:#edf4df;cursor:pointer}
+#qrOverlay .qr-actions button:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:400px){#qrOverlay .qr-dialog{padding:16px}#qrOverlay h2{font-size:20px}}
+
+/* In-game encirclement field manual. */
+#encirclementGuide{width:min(760px,calc(100vw - 24px));max-height:calc(100dvh - 24px);margin:auto;padding:24px;border:2px solid #78916a;border-radius:10px;background:#17251e;color:#e4ebdb;font-family:var(--game-font,sans-serif);overflow-y:auto;box-sizing:border-box}
+#encirclementGuide::backdrop{background:#040c09d9}
+.tactics-guide-heading{display:flex;gap:12px;justify-content:space-between;align-items:flex-start}
+.tactics-guide-heading h2{font-size:23px;margin:4px 0 12px}.tactics-guide-heading small{color:#b9c79d;font-size:12px}.tactics-guide-heading button{flex-shrink:0}
+.tactics-guide-lead{font-size:14px;line-height:1.8;color:#d1dcc6}
+.tactics-guide-map{margin:18px 0;background:#14261e;padding:8px;border:1px solid #49614b;border-radius:8px}
+.tactics-guide-map svg{display:block;width:100%;height:auto;font-family:var(--game-font,sans-serif)}
+.tactics-guide-map figcaption{font-size:12px;line-height:1.7;color:#bfccb4;padding:8px}
+.tactics-guide-steps{display:grid;grid-template-columns:1fr 1fr;gap:12px;list-style-position:inside;padding:0;counter-reset:steps}
+.tactics-guide-steps li{background:#22382a;border:1px solid #526b4f;border-radius:6px;padding:14px;font-size:14px}
+.tactics-guide-steps p{font-size:13px;line-height:1.8;margin:8px 0 0;color:#c5d0bb}
+#encirclementGuide h3{font-size:17px;margin:20px 0 10px}.tactics-guide-rules{padding-left:21px;font-size:13px;line-height:1.85}.tactics-guide-rules li{margin-bottom:10px}
+@media(max-width:560px){#encirclementGuide{padding:16px}.tactics-guide-heading h2{font-size:20px}.tactics-guide-steps{grid-template-columns:1fr}.tactics-guide-map{padding:3px}}
+
+/* Dedicated supply tab remains wide enough for Korean labels. */
+.buy-tabs:not(.army-tabs){grid-template-columns:repeat(5,minmax(0,1fr))}.buy-tab[data-category="supply"]{font-size:12px}.buy-tabs#encyclopediaTabs{grid-template-columns:repeat(auto-fit,minmax(64px,1fr))}@media(max-width:500px){.buy-tabs:not(.army-tabs){grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* The primary action and its short manual stay together on desktop and phones. */
+.home-actions .home-play-row{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:10px;grid-column:1/-1;align-items:stretch}
+.home-actions .home-play-row>button{width:100%;margin:0;min-width:0;max-width:none;grid-column:auto}
+#quickGameGuide{box-sizing:border-box;width:min(720px,94vw);max-height:88vh;overflow-y:auto;background:#16251f;color:#e0e7d8;border:1px solid #8caa7c;border-radius:12px;padding:22px;font-family:var(--game-font);font-size:14px;line-height:1.75}
+#quickGameGuide::backdrop{background:rgba(0,0,0,.78)}
+.quick-guide-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#quickGameGuide h2{margin:0;color:#d9e9c8;font-size:23px}#quickGameGuide h3{font-size:17px;color:#b6cf9d;margin:20px 0 8px}
+#quickGameGuide ol{padding-left:22px}#quickGameGuide li{margin:8px 0}#quickGameGuide p{margin:8px 0}
+#quickGameGuide dl{display:grid;grid-template-columns:105px minmax(0,1fr);gap:10px 14px}#quickGameGuide dt{font-weight:700;color:#e0cd91}#quickGameGuide dd{margin:0}
+#quickGameGuide button{cursor:pointer;border:1px solid #728467;border-radius:6px;background:#2e4430;color:#ecf0e5;padding:9px 14px;font:inherit}
+#quickGameGuide .quick-guide-note{padding:12px;background:#101d18;border-radius:6px;font-size:13px}
+@media(max-width:480px){#quickGameGuide{padding:16px;font-size:13px}#quickGameGuide dl{grid-template-columns:1fr;gap:4px}#quickGameGuide dd{margin-bottom:10px}.home-actions .home-play-row{gap:7px}.home-actions .home-play-row>button{font-size:15px;padding:13px 8px}}

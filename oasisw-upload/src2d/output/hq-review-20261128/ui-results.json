@@ -1,0 +1,210 @@
+[
+  {
+    "mapId": "original",
+    "faction": "nato",
+    "rounds": 5,
+    "moves": 20,
+    "attacks": 8,
+    "avgEnemyMs": 749,
+    "maxEnemyMs": 783,
+    "errors": [],
+    "failed": [],
+    "anomalies": [],
+    "turn": 5,
+    "over": true,
+    "message": "거점 장악 패배",
+    "player": 6,
+    "enemy": 13,
+    "gold": 1225,
+    "logs": [
+      {
+        "msg": "적 제21방어보병사단 → (12,13) 평야",
+        "cls": "log-enemy"
+      },
+      {
+        "msg": "적 제21방어보병사단 → 프랑스 AMX-13 공격! 28 데미지 (방어 19)",
+        "cls": "log-enemy"
+      },
+      {
+        "msg": "측면 관통 · 추가 피해 적용",
+        "cls": "log-enemy"
+      },
+      {
+        "msg": "적 제7정찰대대 → (14,8) 숲",
+        "cls": "log-enemy"
+      },
+      {
+        "msg": "적 ZU-23-2 23mm 대공포 배치 (-170G)",
+        "cls": "log-enemy"
+      },
+      {
+        "msg": "적 제9화염방사중대 배치 (-130G)",
+        "cls": "log-enemy"
+      },
+      {
+        "msg": "턴 5 - 보급 도착 (+125G) 거점 +75G",
+        "cls": "log-system"
+      },
+      {
+        "msg": "거점 장악으로 전투 종료",
+        "cls": "log-system"
+      }
+    ]
+  },
+  {
+    "mapId": "original",
+    "faction": "soviet",
+    "rounds": 11,
+    "moves": 23,
+    "attacks": 15,
+    "avgEnemyMs": 744,
+    "maxEnemyMs": 786,
+    "errors": [],
+    "failed": [],
+    "anomalies": [],
+    "turn": 11,
+    "over": true,
+    "message": "거점 장악 패배",
+    "player": 2,
+    "enemy": 21,
+    "gold": 2275,
+    "logs": [
+      {
+        "msg": "적 제21방어보병사단 → (11,12) 도로",
+        "cls": "log-enemy"
+      },
+      {
+        "msg": "적 제16전투공병대대 → (14,12) 평야",
+        "cls": "log-enemy"
+      },
+      {
+        "msg": "적 연합 야전공병대 → (12,12) 도로",
+        "cls": "log-enemy"
+      },
+      {
+        "msg": "적 미군 전투의무분대 → (9,10) 평야",
+        "cls": "log-enemy"
+      },
+      {
+        "msg": "적 제5군수지원대대 → (9,12) 도로",
+        "cls": "log-enemy"
+      },
+      {
+        "msg": "턴 11 - 보급 도착 (+125G)",
+        "cls": "log-system"
+      },
+      {
+        "msg": "전장 사건 · 10라운드 완료: 야전 의료 지원 — 양측 부상 보병 최대 3개, 최대 체력의 25% 회복",
+        "cls": "log-system"
+      },
+      {
+        "msg": "거점 장악으로 전투 종료",
+        "cls": "log-system"
+      }
+    ]
+  },
+  {
+    "mapId": "river_village",
+    "faction": "nato",
+    "rounds": 5,
+    "moves": 18,
+    "attacks": 6,
+    "avgEnemyMs": 747,
+    "maxEnemyMs": 763,
+    "errors": [],
+    "failed": [],
+    "anomalies": [],
+    "turn": 5,
+    "over": true,
+    "message": "거점 장악 승리!",
+    "player": 4,
+    "enemy": 19,
+    "gold": 1825,
+    "logs": [
+      {
+        "msg": "─── 바르샤바 조약군 턴 ───",
+        "cls": "log-system"
+      },
+      {
+        "msg": "적 MiG-21PFM → 영국 치프틴 공격! 115 데미지",
+        "cls": "log-enemy"
+      },
+      {
+        "msg": "적 T-55A → (11,9) 논·밭",
+        "cls": "log-enemy"
+      },
+      {
+        "msg": "적 제10충격보병사단 → (10,8) 교량",
+        "cls": "log-enemy"
+      },
+      {
+        "msg": "적 제9화염방사중대 배치 (-130G)",
+        "cls": "log-enemy"
+      },
+      {
+        "msg": "적 제10충격보병사단 배치 (-60G)",
+        "cls": "log-enemy"
+      },
+      {
+        "msg": "턴 5 - 보급 도착 (+125G) 거점 +300G",
+        "cls": "log-system"
+      },
+      {
+        "msg": "거점 장악으로 전투 종료",
+        "cls": "log-system"
+      }
+    ]
+  },
+  {
+    "mapId": "river_village",
+    "faction": "soviet",
+    "rounds": 8,
+    "moves": 18,
+    "attacks": 7,
+    "avgEnemyMs": 755,
+    "maxEnemyMs": 866,
+    "errors": [],
+    "failed": [],
+    "anomalies": [],
+    "turn": 8,
+    "over": true,
+    "message": "거점 장악 패배",
+    "player": 1,
+    "enemy": 30,
+    "gold": 2350,
+    "logs": [
+      {
+        "msg": "적 F-4D 팬텀 II → 바르샤바 조약군 야전본부 공격! 115 데미지",
+        "cls": "log-enemy"
+      },
+      {
+        "msg": "NATO 연합군 거점 점령! (+75G/턴)",
+        "cls": "log-enemy"
+      },
+      {
+        "msg": "적 대한민국 특전사이(가) 위장했습니다.",
+        "cls": "log-enemy"
+      },
+      {
+        "msg": "적 제7정찰대대 → 바르샤바 조약군 야전본부 공격! 42 데미지",
+        "cls": "log-enemy"
+      },
+      {
+        "msg": "적 제16전투공병대대 배치 (-100G)",
+        "cls": "log-enemy"
+      },
+      {
+        "msg": "적 제16전투공병대대 배치 (-100G)",
+        "cls": "log-enemy"
+      },
+      {
+        "msg": "턴 8 - 보급 도착 (+125G) 거점 +75G",
+        "cls": "log-system"
+      },
+      {
+        "msg": "거점 장악으로 전투 종료",
+        "cls": "log-system"
+      }
+    ]
+  }
+]

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320" role="img" aria-label="검정 선글라스와 뾰족한 황금색 부리를 가진 정면 흰머리수리 로고">
+<defs><linearGradient id="beak" x2="1" y2="0"><stop stop-color="#b96d20"/><stop offset=".45" stop-color="#f4b34d"/><stop offset=".55" stop-color="#ffcf70"/><stop offset="1" stop-color="#b96d20"/></linearGradient><linearGradient id="glass" x2="0" y2="1"><stop stop-color="#1b1c1d"/><stop offset=".5" stop-color="#070809"/><stop offset="1" stop-color="#141516"/></linearGradient>
+<g id="leftFeathers" fill="#b7b9b9"><path d="m124 49-13-9 7 1 11 8-2 5m-24-1-10-5 4 7-13 0 12 6-6 4 15-1 12 5-7-11m-28 19-16-1 7 4-12 6 17-2-8 8 17-8m-19 21-16 9 10-1-10 12 14-7-7 14 17-11m-15 20-16 17 13-5-11 15 20-13-8 18 18-20m-12 25-18 22 14-7-7 23 18-22-5 24 17-20m-10 13-7 31 13-14 2 27 8-32m12-7-4 28 9-10 5 23 2-31m-13-119 7 8-4 7-10-10Z"/></g>
+</defs>
+<rect width="320" height="320" rx="12" fill="#050606"/>
+<path d="m96 224-28 12-15 16 18-9-12 23 22-19-3 25 14-21-1 28 12-28 8 25-1-28m114-24 28 12 15 16-18-9 12 23-22-19 3 25-14-21 1 28-12-28-8 25 1-28" fill="#75363b"/>
+<path d="m83 243 4 22 9 19-4-27m35 3 4 19 12 14-9-22m104-28-4 22-9 19 4-27m-35 3-4 19-12 14 9-22" fill="#75363b"/>
+<path d="M159 30l-13-5 4 5-20-2 3 3-17 2 5 2-17 4 4 2-18 7 7 1-21 11 8-1-20 16 8-2-19 20 7-2-13 23 7-4-12 25 7-5-10 28 7-6-7 27 6-3-9 30 9-8-5 26 12-8-4 24 16-15 0 24 16-14 3 22 15-14 8 27 11-21 9 30 11-22 13 31 7-23 12 24 7-24 12 19 8-26 16 13 2-24 17 14 0-24 15 15-4-24 12 8-5-26 9 8-9-30 6 3-7-27 7 6-10-28 7 5-12-25 7 4-13-23 7 2-19-20 8 2-20-16 8 1-21-11 7-1-18-7 4-2-17-4 5-2-17-2 3-3-20 2 4-5Z" fill="#fffef9"/>
+<use href="#leftFeathers"/><use href="#leftFeathers" transform="translate(320 0) scale(-1 1)"/>
+<path d="m138 41 11 14-3-12 9 9-7-14m17 3-6 12 10-5-4 12 15-15m-49 26 11 13-4-16m29 0-4 17 12-14" fill="#b6b8b7"/>
+<path d="m105 136-27 10 19-1-19 11 25-2-14 14 25-9-15 20 23-12-8 24 19-18-2 28 14-17 7 28 8-24 9 27 8-27 14 19 0-27 20 16-9-24 23 12-15-20 26 9-15-14 25 2-19-11 19 1-27-10Z" fill="#080a0a"/>
+<!-- 黑色鏡片與金屬鏡框，正面兩側對稱。 -->
+<path d="M64 89q22-16 57-9l29 11h20l29-11q35-7 57 9l-3 26q-4 29-30 32-32 3-43-34l-4-12h-32l-4 12q-11 37-43 34-26-3-30-32Z" fill="#111315" stroke="#080909" stroke-width="8" stroke-linejoin="round"/>
+<path d="M64 89q22-16 57-9l29 11h20l29-11q35-7 57 9l-3 26q-4 29-30 32-32 3-43-34l-4-12h-32l-4 12q-11 37-43 34-26-3-30-32Z" fill="none" stroke="#bcbdb8" stroke-width="2.5"/>
+<path d="M72 94q19-12 45-7l23 9q-7 33-23 41-24 13-38-9-7-11-7-34Z" fill="url(#glass)"/>
+<path d="M248 94q-19-12-45-7l-23 9q7 33 23 41 24 13 38-9 7-11 7-34Z" fill="url(#glass)"/>
+<path d="m79 95q20-7 37-2m125 2q-20-7-37-2" fill="none" stroke="#454747" stroke-width="2" opacity=".7"/>
+<path d="M61 95h-8v7h10m196-7h8v7h-10m-115-10 18 2 18-2" fill="none" stroke="#bcbdb8" stroke-width="2"/>
+<!-- 長く尖った正面の鉤嘴。 -->
+<path d="M143 113q17-20 34 0l9 29 22 9-27 8-21 64-21-64-27-8 22-9Z" fill="url(#beak)" stroke="#0a0d0b" stroke-width="3" stroke-linejoin="round"/>
+<path d="m144 131 16-14 16 14-3 26-13 53-13-53Z" fill="#df9234" stroke="#70441e" stroke-width="1.4"/>
+<path d="m160 119-8 13 8 65 8-65Z" fill="#fff6d0"/>
+<path d="m138 128-4 12-18 11 24-4m42-19 4 12 18 11-24-4" fill="none" stroke="#774820" stroke-width="1.4"/>
+<path d="m145 124-5 3-1 8 3-3m33-8 5 3 1 8-3-3" fill="#3b2b17"/>
+<path d="m149 112 6-3 9 0m-12 5 7-2" fill="none" stroke="#fff4c5" stroke-width="2" stroke-linecap="round"/>
+<path d="m124 197 4 29 8-17m60-12-4 29-8-17m-42 25 6 19 8-20m8 0 8 20 6-19" fill="none" stroke="#d0d1cb" stroke-width="3"/>
+</svg>

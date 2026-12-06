@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>유닛 실제 3D 모델 예시</title>
+<style>
+body{margin:0;background:#0f1517;color:#e8ecdc;font:15px 'Malgun Gothic',sans-serif;overflow:hidden}
+#ui{position:fixed;left:16px;top:16px;background:#18221fd9;border:1px solid #4d6152;border-radius:8px;padding:12px 14px;max-width:300px}
+#ui h1{font-size:17px;margin:0 0 6px}#ui p{margin:5px 0;color:#c3cfbf;line-height:1.5}#sel{color:#ffd76a}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head><body>
+<div id="ui"><h1>유닛 실제 3D 모델 예시</h1>
+<p>그림이 아니라 입체 모델입니다: 주력전차·보병 분대·곡사포·장갑차·대공차량. NATO는 녹색 위장, 바르샤바는 갈색 위장.</p>
+<p>유닛 클릭 → 이동 칸 → 칸 클릭(전차는 포탑이 돌아감). 드래그 회전, 휠 확대.</p>
+<p id="sel">선택: 없음</p></div>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x9fb7c4);scene.fog=new THREE.Fog(0x9fb7c4,14,30);
+const cam=new THREE.PerspectiveCamera(40,innerWidth/innerHeight,.1,100);cam.position.set(2,6.5,8.5);
+const r=new THREE.WebGLRenderer({antialias:true});r.setSize(innerWidth,innerHeight);r.setPixelRatio(devicePixelRatio);r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;document.body.appendChild(r.domElement);
+const ctl=new OrbitControls(cam,r.domElement);ctl.maxPolarAngle=1.42;ctl.enableDamping=true;
+scene.add(new THREE.HemisphereLight(0xeef4ff,0x3a4a2a,1));
+const sun=new THREE.DirectionalLight(0xfff0d0,2.2);sun.position.set(5,9,4);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-7,right:7,top:7,bottom:-7});scene.add(sun);
+const M=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.75,...o});
+const box=(w,h,d,m)=>{const x=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);x.castShadow=x.receiveShadow=true;return x};
+const cyl=(rt,rb,h,m,s=16)=>{const x=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,s),m);x.castShadow=x.receiveShadow=true;return x};
+// ── 지형 ──
+const N=8,H=N/2,tiles=[];
+const road=new Set(['3,0','3,1','3,2','3,3','3,4','3,5','3,6','3,7','0,4','1,4','2,4','4,4','5,4','6,4','7,4']);
+const forest=new Set(['0,1','1,1','0,2','6,2','7,2','6,6','7,6','0,6']);
+for(let x=0;x<N;x++)for(let z=0;z<N;z++){const k=x+','+z,isR=road.has(k),isF=forest.has(k);
+ const t=box(.98,.16,.98,M(isR?0x8a8476:isF?0x4c6b34:((x+z)%2?0x7d9a52:0x86a35a)));t.position.set(x-H+.5,-.08,z-H+.5);t.userData={x,z,base:t.material.color.getHex(),forest:isF};scene.add(t);tiles.push(t);
+ if(isF)for(let i=0;i<3;i++){const tr=new THREE.Group();const trunk=cyl(.03,.04,.18,M(0x5a3d22));trunk.position.y=.09;const top=new THREE.Mesh(new THREE.ConeGeometry(.16,.42,8),M(0x2f5a2a));top.position.y=.36;top.castShadow=true;tr.add(trunk,top);tr.position.set(x-H+.5+(i-1)*.28,0,z-H+.5+(i%2?.25:-.2));scene.add(tr);}
+}
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(60,60),M(0x6f8a4a));ground.rotation.x=-Math.PI/2;ground.position.y=-.17;ground.receiveShadow=true;scene.add(ground);
+// ── 모델 ──
+function palette(nato){return nato?{a:M(0x56653a),b:M(0x3f4a2a),c:M(0x2b2f22),star:M(0xffffff)}:{a:M(0x8a7a52),b:M(0x6c5c3a),c:M(0x2f2a22),star:M(0xc0302a)}}
+function tracks(g,p,len,w){for(const s of[-1,1]){const t=box(.12,.13,len,p.c);t.position.set(s*w/2,.07,0);g.add(t);for(let i=0;i<5;i++){const wh=cyl(.055,.055,.13,p.b,12);wh.rotation.z=Math.PI/2;wh.position.set(s*w/2,.06,-len/2+.07+i*(len-.14)/4);g.add(wh);}}}
+function tank(p){const g=new THREE.Group();tracks(g,p,.82,.46);const hull=box(.46,.14,.78,p.a);hull.position.y=.18;g.add(hull);const glacis=box(.44,.06,.16,p.b);glacis.position.set(0,.22,-.38);glacis.rotation.x=.5;g.add(glacis);
+ const tur=new THREE.Group();const tb=cyl(.17,.2,.12,p.a,20);tur.add(tb);const mant=box(.12,.08,.1,p.b);mant.position.set(0,0,-.2);tur.add(mant);const gun=cyl(.025,.03,.6,p.c,10);gun.rotation.x=Math.PI/2;gun.position.set(0,.01,-.5);tur.add(gun);const hatch=cyl(.05,.05,.03,p.b,12);hatch.position.set(.06,.07,.04);tur.add(hatch);const mg=cyl(.008,.008,.14,p.c,6);mg.rotation.x=Math.PI/2;mg.position.set(.06,.11,-.04);tur.add(mg);
+ tur.position.y=.31;g.add(tur);g.userData.turret=tur;return g}
+function apc(p){const g=new THREE.Group();for(const s of[-1,1])for(let i=0;i<4;i++){const w=cyl(.07,.07,.08,p.c,14);w.rotation.z=Math.PI/2;w.position.set(s*.24,.07,-.3+i*.2);g.add(w);}
+ const hull=box(.42,.2,.8,p.a);hull.position.y=.22;g.add(hull);const nose=box(.4,.08,.18,p.b);nose.position.set(0,.3,-.36);nose.rotation.x=-.45;g.add(nose);const tur=cyl(.08,.09,.07,p.b,14);tur.position.set(0,.36,-.05);g.add(tur);const gun=cyl(.012,.012,.26,p.c,8);gun.rotation.x=Math.PI/2;gun.position.set(0,.37,-.2);g.add(gun);return g}
+function aa(p){const g=new THREE.Group();tracks(g,p,.8,.46);const hull=box(.46,.15,.76,p.a);hull.position.y=.19;g.add(hull);const tur=new THREE.Group();tur.add(box(.34,.16,.3,p.b));
+ for(const s of[-1,1]){const gun=cyl(.018,.02,.42,p.c,8);gun.rotation.x=Math.PI/2+.5;gun.position.set(s*.2,.08,-.16);tur.add(gun);}const dish=cyl(.12,.12,.02,p.c,20);dish.rotation.x=1.2;dish.position.set(0,.22,.1);tur.add(dish);const mast=cyl(.012,.012,.14,p.c,6);mast.position.set(0,.12,.1);tur.add(mast);tur.position.y=.34;g.add(tur);g.userData.turret=tur;return g}
+function howitzer(p){const g=new THREE.Group();for(const s of[-1,1]){const w=cyl(.12,.12,.06,p.c,18);w.rotation.z=Math.PI/2;w.position.set(s*.2,.12,0);g.add(w);const trail=box(.04,.04,.55,p.b);trail.position.set(s*.12,.04,.3);trail.rotation.y=-s*.18;g.add(trail);}
+ const shield=box(.42,.2,.03,p.a);shield.position.set(0,.22,-.08);g.add(shield);const cradle=box(.1,.08,.25,p.b);cradle.position.set(0,.22,0);g.add(cradle);const gun=cyl(.025,.035,.7,p.c,10);gun.rotation.x=Math.PI/2-.35;gun.position.set(0,.32,-.28);g.add(gun);
+ for(const [x,z] of[[.3,.2],[-.32,.32]]){const s=soldier(p,.55);s.position.set(x,0,z);g.add(s);}return g}
+function soldier(p,k=1){const g=new THREE.Group();const skin=M(0xd9a982);for(const s of[-1,1]){const leg=box(.045,.16,.05,p.b);leg.position.set(s*.03,.08,0);g.add(leg);}
+ const body=box(.12,.15,.07,p.a);body.position.y=.235;g.add(body);const pack=box(.08,.09,.04,p.b);pack.position.set(0,.25,.05);g.add(pack);
+ const head=new THREE.Mesh(new THREE.SphereGeometry(.035,10,8),skin);head.position.y=.345;head.castShadow=true;g.add(head);const helm=new THREE.Mesh(new THREE.SphereGeometry(.045,12,8,0,Math.PI*2,0,Math.PI/2),p.a);helm.position.y=.355;helm.castShadow=true;g.add(helm);
+ for(const s of[-1,1]){const arm=box(.035,.13,.04,p.a);arm.position.set(s*.08,.23,-.02);arm.rotation.x=-.5;g.add(arm);}const rifle=box(.02,.02,.22,p.c);rifle.position.set(.05,.24,-.1);rifle.rotation.x=-.15;g.add(rifle);
+ g.scale.setScalar(k);return g}
+function squad(p){const g=new THREE.Group();for(const [x,z] of[[-.18,.1],[.15,.15],[0,-.15],[.25,-.2]]){const s=soldier(p,1.15);s.position.set(x,0,z);s.rotation.y=(Math.random()-.5)*.6;g.add(s);}return g}
+const make={mbt:tank,shock:squad,howitzer,apc,aa};
+const label={mbt:'주력전차',shock:'보병 분대',howitzer:'곡사포',apc:'장갑차',aa:'대공차량'};
+const range={mbt:3,shock:1,howitzer:1,apc:3,aa:2};
+const list=[['mbt',1,2,6],['shock',1,4,6],['howitzer',1,2,7],['aa',1,5,7],['apc',1,6,6],['mbt',0,4,1],['shock',0,2,1],['apc',0,5,0],['howitzer',0,1,0],['aa',0,6,1]];
+const units=[];
+for(const [t,n,x,z] of list){const g=make[t](palette(n));const flag=new THREE.Group();const pole=cyl(.006,.006,.3,M(0x222222),6);pole.position.y=.15;const fl=box(.12,.07,.005,M(n?0x3c78d8:0xd84a3c));fl.position.set(.06,.27,0);flag.add(pole,fl);flag.position.set(-.3,0,.3);g.add(flag);
+ g.position.set(x-H+.5,0,z-H+.5);if(!n)g.rotation.y=Math.PI;g.userData={t,n,x,z,isUnit:true};scene.add(g);units.push(g);}
+// ── 조작 ──
+const ray=new THREE.Raycaster(),mouse=new THREE.Vector2();let sel=null,targets=[],ring;
+ring=new THREE.Mesh(new THREE.RingGeometry(.42,.48,40),new THREE.MeshBasicMaterial({color:0xffd76a,side:2}));ring.rotation.x=-Math.PI/2;ring.position.y=.01;ring.visible=false;scene.add(ring);
+const clear=()=>{for(const t of tiles)t.material.color.setHex(t.userData.base);targets=[]};
+let down;r.domElement.addEventListener('pointerdown',e=>down=[e.clientX,e.clientY]);
+r.domElement.addEventListener('pointerup',e=>{if(Math.hypot(e.clientX-down[0],e.clientY-down[1])>5)return;mouse.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);ray.setFromCamera(mouse,cam);
+ const h=ray.intersectObjects([...units,...tiles],true)[0];if(!h)return;let o=h.object;while(o.parent&&o.parent!==scene)o=o.parent;
+ if(o.userData.isUnit){sel=o;clear();ring.visible=true;ring.position.x=o.position.x;ring.position.z=o.position.z;const {x,z,t}=o.userData;
+  for(const tl of tiles){const d=Math.abs(tl.userData.x-x)+Math.abs(tl.userData.z-z);if(d>0&&d<=range[t]&&!units.some(u=>u.userData.x===tl.userData.x&&u.userData.z===tl.userData.z)){tl.material.color.setHex(0x7fd0ff);targets.push(tl);}}
+  document.getElementById('sel').textContent='선택: '+(o.userData.n?'NATO ':'바르샤바 ')+label[t]+' (이동 '+range[t]+'칸)';return;}
+ if(sel&&targets.includes(o)){const dx=o.position.x-sel.position.x,dz=o.position.z-sel.position.z;sel.userData.yaw=Math.atan2(-dx,-dz);sel.userData.to=new THREE.Vector3(o.position.x,0,o.position.z);sel.userData.x=o.userData.x;sel.userData.z=o.userData.z;clear();ring.visible=false;sel=null;document.getElementById('sel').textContent='선택: 없음';}
+});
+addEventListener('resize',()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();r.setSize(innerWidth,innerHeight)});
+let tm=0;(function loop(){requestAnimationFrame(loop);tm+=.016;
+ for(const u of units){const d=u.userData;if(d.yaw!==undefined){let diff=((d.yaw-u.rotation.y+Math.PI*3)%(Math.PI*2))-Math.PI;u.rotation.y+=diff*.15;if(Math.abs(diff)<.02){u.rotation.y=d.yaw;delete d.yaw;}}
+  else if(d.to){u.position.lerp(d.to,.08);if(u.position.distanceTo(d.to)<.01){u.position.copy(d.to);delete d.to;}}
+  if(d.turret&&d.t==='aa')d.turret.rotation.y=Math.sin(tm+u.position.x)*.6;}
+ ctl.update();r.render(scene,cam)})();
+</script></body></html>

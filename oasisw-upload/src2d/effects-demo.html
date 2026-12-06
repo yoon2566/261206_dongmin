@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>COLD WAR · 연출 체험판</title><link rel="stylesheet" href="assets/effects-demo.css"></head>
+<body><header><div><span class="eyebrow">COLD WAR / EFFECTS LAB</span><h1>유닛 스킬 연출 체험판</h1><p>실제 게임에 적용하지 않은 독립 시연입니다. 전적·저장·보유 자금에 영향을 주지 않습니다.</p></div><span class="badge">본편 미적용</span></header>
+<main><aside><nav aria-label="체험 선택"><button class="tab active" data-mode="drop" aria-pressed="true">01 공수강하</button><button class="tab" data-mode="band" aria-pressed="false">02 군악대 격려</button><button class="tab" data-mode="charge" aria-pressed="false">03 대전차 돌격</button><button class="tab" data-mode="missile" aria-pressed="false">04 유도미사일</button><button class="tab" data-mode="recon" aria-pressed="false">05 전장 정찰</button></nav>
+<h2 id="title">하늘에서 전장으로</h2><p id="description">빈 평지를 누르고 시작하세요. 수송기 그림자가 지나간 뒤 낙하산이 펼쳐지고 병력이 착지합니다.</p>
+<label id="bandLabel" hidden>군악대<select id="bandSelect"></select></label>
+<label id="impactLabel" hidden>미사일 피격 방향<select id="impactSelect"><option value="front">정면 · 기본 피해</option><option value="side">측면 · 피해 1.5배</option><option value="rear">후방 · 엔진 파괴</option></select></label>
+<button id="play" class="primary">공수강하 시작</button><button id="reset" class="secondary">처음으로</button>
+<section class="sound"><label><input id="sound" type="checkbox" checked> 효과음 켜기</label><label for="volume">음량 <output id="volumeLabel">20%</output></label><input id="volume" type="range" min="0" max="60" value="20" aria-label="효과음 음량"><small>시연용 합성 효과음 · 기존 군가 녹음 미사용</small></section>
+<section class="steps"><h3>연출 순서</h3><ol id="steps"><li>수송기와 지상의 그림자</li><li>낙하산 전개 · 병력 하강</li><li>먼지와 함께 착지</li><li>낙하산 회수 · 부대 표시</li></ol></section>
+<a href="skill-catalog.html" class="catalog-link">유닛 액티브 스킬 보기 ↗</a><p class="hint" id="hint">금색 테두리 칸이 강하 지점입니다. 숲과 강에는 내릴 수 없습니다.</p></aside>
+<section class="stage"><div class="stage-bar"><span id="sceneName">불가리아 제68 공수정찰대</span><span id="timer">대기</span></div><canvas id="scene" width="960" height="600" tabindex="0" aria-label="연출 시연 전장. 공수 모드에서는 빈 칸을 클릭하거나 방향키로 강하 지점을 고를 수 있습니다."></canvas><div id="status" role="status" aria-live="polite">빈 평지를 선택한 뒤 공수강하를 시작하세요.</div><footer><span>마우스: 강하 지점 선택</span><span>방향키: 지점 이동 · Enter: 시작</span></footer></section></main>
+<script src="assets/military-band-models.js?v=2"></script><script src="assets/effects-demo.js?v=5"></script></body></html>
+
+
+
+

@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="234" viewBox="0 0 360 234" role="img" aria-label="기습 남침: 기존 전차 세 대와 오른쪽 보병 구도, 세밀한 궤도·포탑·장갑 표현"><title>기습 남침 · 전차 대열과 진격 보병</title><defs>
+
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#263a45"/><stop offset=".6" stop-color="#53675f"/><stop offset="1" stop-color="#a4a285"/></linearGradient>
+ <linearGradient id="hull" x2=".75" y2="1"><stop stop-color="#c2c8a0"/><stop offset=".35" stop-color="#8a9d70"/><stop offset=".72" stop-color="#597449"/><stop offset="1" stop-color="#334e38"/></linearGradient>
+ <linearGradient id="turret" x2=".65" y2="1"><stop stop-color="#b7c29a"/><stop offset=".4" stop-color="#8a9e70"/><stop offset=".75" stop-color="#4c704a"/><stop offset="1" stop-color="#2f503a"/></linearGradient>
+ <linearGradient id="steel" x2="0" y2="1"><stop stop-color="#d1d8b6"/><stop offset=".24" stop-color="#a7b68b"/><stop offset=".6" stop-color="#657f56"/><stop offset="1" stop-color="#2d4b36"/></linearGradient>
+ <linearGradient id="wheel" x2=".8" y2="1"><stop stop-color="#b6c09a"/><stop offset=".5" stop-color="#7f9368"/><stop offset="1" stop-color="#3a583a"/></linearGradient>
+ <linearGradient id="earth" x2="0" y2="1"><stop stop-color="#6e7759"/><stop offset="1" stop-color="#253e34"/></linearGradient>
+ <linearGradient id="cloth" x2="1" y2=".6"><stop stop-color="#b3bb8c"/><stop offset=".5" stop-color="#819565"/><stop offset="1" stop-color="#455f43"/></linearGradient>
+ <linearGradient id="wood" x2=".5" y2="1"><stop stop-color="#d0ad78"/><stop offset="1" stop-color="#725337"/></linearGradient>
+ <linearGradient id="drum" x2="1" y2="0"><stop stop-color="#3b583e"/><stop offset=".35" stop-color="#acb58b"/><stop offset=".75" stop-color="#70865c"/><stop offset="1" stop-color="#334d37"/></linearGradient>
+ <radialGradient id="mist"><stop stop-color="#c6c5a4" stop-opacity=".28"/><stop offset="1" stop-color="#c6c5a4" stop-opacity="0"/></radialGradient>
+ <pattern id="links" width="8" height="6" patternUnits="userSpaceOnUse"><rect width="8" height="6" fill="#20342b"/><path d="M.7.6h6.5v4.8H.7Z" fill="none" stroke="#89967a" stroke-width=".65"/><path d="M4 1v4" stroke="#526a51" stroke-width=".6"/></pattern>
+ <g id="roadwheel"><circle r="18" fill="#14291f" stroke="#2c4431" stroke-width="1.4"/><circle r="14" fill="url(#wheel)" stroke="#b4c09a" stroke-width=".8"/><circle r="9" fill="#58754b" stroke="#9cad83" stroke-width=".7"/><circle r="4" fill="#bcc6a1" stroke="#4a6545" stroke-width=".7"/><g fill="#2d492f"><circle cx="0" cy="-11" r="1.7"/><circle cx="9.5" cy="-5.5" r="1.7"/><circle cx="9.5" cy="5.5" r="1.7"/><circle cx="0" cy="11" r="1.7"/><circle cx="-9.5" cy="5.5" r="1.7"/><circle cx="-9.5" cy="-5.5" r="1.7"/></g></g>
+ <g id="infantry" stroke="#2b4431" stroke-width=".8" stroke-linejoin="round">
+  <path d="m-8 16 7 0-4 23-9 3-3-4Zm10 0h7l9 22-3 4-9-3Z" fill="#586f48"/><path d="m-15 38-1 6h11v-6m16 0 2 6h11l-3-6" fill="#263b2d"/>
+  <rect x="-11" y="-13" width="22" height="31" fill="url(#cloth)"/><path d="M-7-11v26m14-26v26" stroke="#c7cba0" stroke-width="1"/><path d="M-11 11h22" stroke="#635c3d" stroke-width="3"/>
+  <path d="m-11-11-6 4-5 15 5 3 8-14m20-9 7 5 3 16-5 2-8-13" fill="url(#cloth)"/>
+  <path d="m-20 7 5 1-1 5-4 1-2-3Zm36 3 5-1 2 5-3 2-4-2Z" fill="#c7b18b"/>
+  <rect x="-8" y="-2" width="6" height="7" fill="#b8bd91"/><rect x="2" y="-2" width="6" height="7" fill="#b8bd91"/>
+  <path d="M-6-24H6v12l-6 4-6-4Z" fill="#c7b18b"/><path d="m-4-20 3-1m2 0 3 1m-6 5h4" fill="none" stroke="#5b6448" stroke-width=".65"/>
+  <path d="M-11-24q0-15 11-16 13 0 12 16Z" fill="url(#cloth)"/><path d="M-12-24h25m-20-9q7-5 13-3" fill="none" stroke="#c5ce9c" stroke-width=".9"/>
+  <path d="m-14 12 28-25 4 4-29 25Z" fill="url(#wood)"/><path d="m14-11 17-14" stroke="#9fb296" stroke-width="2"/><path d="m24-20 7-5" stroke="#d5dbb7" stroke-width=".6"/>
+ </g>
+ <g id="distantTank" stroke="#35513b" stroke-width="1.2"><path d="m-38 3 20-12 52 4 12 12-7 11-75-4Z" fill="#82956b"/><path d="m-35 9 70 6 4 9-7 7-63-7-8-8Z" fill="#2c4833"/><g fill="#92a57c"><circle cx="-23" cy="18" r="5"/><circle cx="-9" cy="20" r="5"/><circle cx="5" cy="21" r="5"/><circle cx="19" cy="23" r="5"/></g><path d="m-12-7 4-14 24 3 10 11-5 10Z" fill="#a4b28a"/><path d="m16-14 46-12 2 4-46 12Z" fill="#b8c39b"/></g>
+
+<linearGradient id="reserve-bg" x2="0" y2="1"><stop stop-color="#423c40" /><stop offset="1" stop-color="#172e2b" /></linearGradient><linearGradient id="reserve-cloth" x2="1" y2=".2"><stop stop-color="#3b5145" /><stop offset=".45" stop-color="#849582" /><stop offset="1" stop-color="#334a3c" /></linearGradient><linearGradient id="reserve-helm" x2="0" y2="1"><stop stop-color="#a5b299" /><stop offset=".5" stop-color="#60765f" /><stop offset="1" stop-color="#294433" /></linearGradient><linearGradient id="reserve-skin" x2="1" y2="1"><stop stop-color="#dbc5a1" /><stop offset=".6" stop-color="#ad9675" /><stop offset="1" stop-color="#7b7355" /></linearGradient><linearGradient id="reserve-steel" x2="0" y2="1"><stop stop-color="#c0ccbc" /><stop offset="1" stop-color="#263f32" /></linearGradient><g id="reserve-soldier" stroke="#213c2c" stroke-width="1.15" stroke-linejoin="round"><ellipse cx="0" cy="113" rx="32" ry="6" fill="#091b15" opacity=".6" /><path d="M-14 52h28l-1 38 3 21-9 1-5-23-2-20-2 20-5 23-9-1 3-21Z" fill="#50664f" /><path d="m-10 65 1 23-3 17m24-40-1 23 3 17" fill="none" stroke="#93a18a" stroke-width=".8" /><path d="m-15 104 8 0 1 10-12 1-2-4m36-7-8 0-1 10 12 1 2-4" fill="#26392c" /><path d="m-17 110 9 1m25-1-9 1" stroke="#728370" stroke-width=".7" /><rect id="reserve-soldier-rectangular-torso" x="-18" y="-20" width="36" height="77" fill="url(#reserve-cloth)" /><path d="m-17-20 17 14 17-14-2 12-15 7-15-7Z" fill="#354c3c" /><path d="m-11-19 11 13 11-13-3 10-8 6-8-6Z" fill="#c0c4a6" stroke-width=".5" /><path d="M0 0v56m-18-56 2 53m34-52-2 52" fill="none" stroke="#314a35" /><g fill="#c4ccb2" stroke="none"><circle cy="9" r="1" /><circle cy="21" r="1" /><circle cy="33" r="1" /></g><path d="M-14-4H-3V12H-14ZM3-4H14V12H3Z" fill="#647b5f" /><path d="M-12-1H-5M5-1H12" stroke="#bdc8ae" stroke-width=".7" /><path d="m-19-20 5-2 2 13-5 0Zm33-2 5 2-2 11-5 0Z" fill="#829678" /><path d="M-19-15l-6 5-4 43 6 2 6-34m36-16 6 5 4 43-6 2-6-34" fill="url(#reserve-cloth)" /><path d="m-23 2-2 24m48-24 2 24" stroke="#9faf93" stroke-width=".9" /><path d="M-18 37H18V44H-18Z" fill="#5d5035" /><rect x="-4" y="37" width="8" height="7" fill="#b8b893" /><path d="M-16 44h10v10h-10Zm22 0h10v10H6Z" fill="#8b7854" /><path d="m-14 47 6 0m16 0h6" stroke="#c7b789" /><path d="m-16-19-2 50m33-50 3 50" stroke="#62583d" stroke-width="2" /><path d="m-13-17-1 46m27-46 1 46" stroke="#bbb491" stroke-width=".6" /><!-- 有厚度的鋼盔、眉眼、鼻梁與下頜 --><path d="M-16-42h32l-1 25-7 8H-8l-7-8Z" fill="url(#reserve-skin)" /><path d="m-12-31 8-1m8 0 8 1m-13 0-2 12 5 1m-7 6 10 0" fill="none" stroke="#5e6651" stroke-width=".8" /><path d="m-13-20 4 9m22-9-4 9" stroke="#877a5c" stroke-width=".7" /><path d="M-23-34q-4-25 23-29 27 4 23 29l4 4-12 6-15-3-15 3-12-6Z" fill="url(#reserve-helm)" stroke-width="1.5" /><path d="M-20-46q11-14 26-12" fill="none" stroke="#c5ceb3" stroke-width="1.1" /><path d="m-25-31 25 3 25-3" stroke="#afbea2" stroke-width=".7" /><path d="m-16-27 6 14h20l6-14" fill="none" stroke="#7b8c67" stroke-width="1" /><!-- 肩背彈藥袋與斜背冷戰步槍 --><path d="m22-10 8 3 6 27-7 9-8-17Z" fill="#405d40" /><path d="m26 0 7 18" stroke="#9dad89" stroke-width="1" /><path d="m-31 85 11-9 11-31 10-25 16-24 5-5-4-3-8 6-18 24-10 28-11 29Z" fill="#6a5639" stroke-width="1.3" /><path d="m-9 32 16-31 12-21" stroke="#314737" stroke-width="4" /><path d="m17-19 9-15m-3-2 4 2" stroke="#b8c5b0" stroke-width="1" /><path d="m-4 20 9 2-4 8-8-2Z" fill="#6e593c" stroke-width="1"/><path d="m0 24-5 11" stroke="#7b8c72" stroke-width=".7" /><path d="m3 12 8-14" stroke="#c3ccae" stroke-width=".6" /><!-- 手は袖口につながる左右の二つのみ。 --><path d="M-29 34l6 2-1 8-3 2-3-2Z" fill="url(#reserve-skin)" /><path d="M23 36l6-2 1 10-3 2-3-2Z" fill="url(#reserve-skin)" /><path d="m-27 41 3 1m48 0 3-1" fill="none" stroke="#7f775b" stroke-width=".7" /></g>
+<linearGradient id="bg" x2="0" y2="1"><stop stop-color="#29424b"/><stop offset="1" stop-color="#112932"/></linearGradient>
+<g id="column-tank"><g transform="scale(.5) translate(-220 -160)"><!-- 멀리 보이는 궤도와 부품. -->
+<path d="m164 142 150 30q29 7 27 30-2 21-29 21l-153-29q-23-5-22-26 2-19 27-26Z" fill="url(#links)" stroke="#142d21" stroke-width="2.8"/>
+<g transform="matrix(.79 .15 0 .76 166 166)"><use href="#roadwheel"/><use href="#roadwheel" x="36"/><use href="#roadwheel" x="72"/><use href="#roadwheel" x="108"/><use href="#roadwheel" x="144"/></g>
+<!-- 가까운 궤도: 다섯 대형 보기륜, 트랙 연결판과 허브 볼트. -->
+<path d="m116 162 155 26q36 5 38 32 1 28-35 31l-160-27q-28-6-29-31 0-24 31-31Z" fill="url(#links)" stroke="#10291c" stroke-width="3"/>
+<path d="m112 178 159 27q21 3 22 16-2 15-21 16l-158-26q-18-5-18-18 0-11 16-15Z" fill="#263e2c" stroke="#708262" stroke-width=".7"/>
+<g transform="matrix(1 .166 0 .88 117 194)"><use href="#roadwheel"/><use href="#roadwheel" x="35"/><use href="#roadwheel" x="70"/><use href="#roadwheel" x="105"/><use href="#roadwheel" x="140"/></g>
+<path d="m116 164 155 26m-162 35 163 27" stroke="#bcc4a2" stroke-width="1.2"/>
+<path d="m102 179 8 8m23-3 7 7m23-2 7 8m23-2 7 8m23-2 7 8m23-2 7 8" stroke="#718563" stroke-width="1.3"/>
+<!-- 경사 장갑 차체와 명확하게 분리한 윗면·측면·정면. -->
+<path d="m103 128 65-25 164 49-58 37Z" fill="url(#hull)" stroke="#314c34" stroke-width="1.8"/>
+<path d="m103 128 171 40 2 32-174-39Z" fill="#67834f" stroke="#2f4931" stroke-width="1.5"/>
+<path d="m274 168 58-16 12 24-68 24Z" fill="#45653f" stroke="#28412c" stroke-width="1.7"/>
+<path d="m103 131 168 40m-169-7 172 39" stroke="#c1caa0" stroke-width=".9"/>
+<path d="m99 153 176 40 6 9-184-42Z" fill="#9aaa78" stroke="#324e32" stroke-width="1.2"/>
+<path d="m277 170 51-15 12 19-59 18Z" fill="#829b63"/><path d="m286 174 41-12m-39 17 42-12" stroke="#bbca9b" stroke-width=".8"/>
+<!-- 엔진 그릴, 배기구, 공구와 외부 연료통. -->
+<path d="m113 129 52-17 38 12-43 18Z" fill="#2e4c35" stroke="#a2b88a" stroke-width="1"/>
+<path d="m122 129 44-14m-35 17 44-14m-35 17 44-14m-35 17 44-14" stroke="#849e70" stroke-width="1"/>
+<path d="m109 143 12 1-2 9-12-2Zm15 3 12 2-2 9-12-3Z" fill="#2f4c35" stroke="#92a877" stroke-width=".8"/>
+<g transform="translate(118 157) rotate(13)"><path d="M0-9h39v19H0Z" fill="url(#drum)" stroke="#324e32"/><ellipse cy=".5" rx="5" ry="10" fill="#afbc8c" stroke="#3f5b39"/><ellipse cx="39" cy=".5" rx="5" ry="10" fill="#4e7045" stroke="#314d30"/><path d="M7-9v19m24-19v19" stroke="#465b3c" stroke-width="3"/><path d="M10-7h18" stroke="#d3d9af" stroke-width=".7"/></g>
+<path d="m173 160 32 8 1 10-33-8Z" fill="#78935b" stroke="#365333"/><path d="m178 164 21 5m-10-3 1 8" stroke="#c8d1a2" stroke-width=".8"/>
+<path d="m212 172 31 8 2 10-32-8Z" fill="#7e965f" stroke="#365333"/><path d="m218 176 19 5" stroke="#ccd2a6" stroke-width=".8"/>
+<path d="m115 163 12-5 112 26 5 8" fill="none" stroke="#233e2a" stroke-width="3"/><path d="m115 163 12-5 112 26 5 8" fill="none" stroke="#b2bd92" stroke-width=".8"/>
+<path d="m300 164 12 13m-18-9 11 11" stroke="#334d31" stroke-width="2"/>
+<ellipse cx="290" cy="174" rx="3.6" ry="2.8" fill="#eddaa0" stroke="#3f5c36" stroke-width="1.8"/><ellipse cx="326" cy="163" rx="3.6" ry="2.8" fill="#eddaa0" stroke="#3f5c36" stroke-width="1.8"/>
+<!-- 넓고 둥근 주조 포탑. 용접선과 주조 표면의 명암. -->
+<path d="m165 123q-5-22 9-36 17-15 55-8 33 5 50 24l-1 31q-13 19-57 17l-44-12Z" fill="url(#turret)" stroke="#2b4531" stroke-width="2"/>
+<path d="M174 87q19-14 54-7 25 4 44 21l-27 10-58-10Z" fill="#afbd8d"/><path d="m165 123 22-22 58 10-22 39-46-11Z" fill="#8b9f6f"/>
+<path d="m245 111 27-10 7 2-1 31q-18 18-55 16Z" fill="#52764a"/>
+<path d="m175 90 13 11m-19 24 12 10 38 11m14-61 32 17m-36 44 39-11" fill="none" stroke="#c4cfa3" stroke-width=".85"/>
+<path d="m177 94 3 3m-8 14 2 3m29-24 3 1m-18 41 4 1m16 5 3 1m34-15 2 2" stroke="#6b8555" stroke-width=".65"/>
+<!-- 85mm급 장포신을 연상시키는 포방패와 주포, 총구. -->
+<path d="m249 111 12-14 17 7 4 19-17 9-14-7Z" fill="url(#steel)" stroke="#304c34" stroke-width="1.4"/>
+<ellipse cx="269" cy="113" rx="8" ry="13" fill="#809967" stroke="#345437" stroke-width="1.2"/>
+<path d="m270 106 109-31 3 8-109 32Z" fill="url(#steel)" stroke="#2c4930" stroke-width="1.1"/>
+<path d="m280 105 89-25" stroke="#d0d8b1" stroke-width=".9"/><path d="m378 75 12-3 3 10-12 3Z" fill="#849d71" stroke="#304d32" stroke-width="1.2"/>
+<path d="m387 75 3-.6 2 6-3 .8Z" fill="#152e1f"/>
+<!-- 차량장 해치, 접이식 기관총, 관측창과 안테나. -->
+<ellipse cx="201" cy="90" rx="15" ry="7" fill="#2d4930" stroke="#b5c395" stroke-width="1.2"/><ellipse cx="201" cy="88" rx="11" ry="5" fill="#8ea46c"/><path d="m193 86 14 2" stroke="#d1d9ad" stroke-width=".7"/>
+<path d="m188 86-5-10 18-5 9 10Z" fill="#9bad7e" stroke="#3b5739"/>
+<ellipse cx="235" cy="94" rx="10" ry="5" fill="#405e3d" stroke="#acbc8b" stroke-width=".8"/><path d="m232 93 10 2" stroke="#c4cfa0" stroke-width=".8"/>
+<path d="m208 95 12-15m-7 10 4 6m2-14 15-5" fill="none" stroke="#29432d" stroke-width="2.3"/><path d="m221 81 12-4" stroke="#bbc9a2" stroke-width=".65"/>
+<path d="m178 110-17-45m0 0-3-8" fill="none" stroke="#c0d0aa" stroke-width=".85"/>
+<path d="m236 119 6-1v8l-6 1Zm10-2 6-1v8l-6 1Z" fill="#a9bd91"/><path d="m232 124 24-5" stroke="#2d4c31" stroke-width="2"/>
+<path d="m214 119 14 3-1 7-14-3Z" fill="#c4cda3" stroke="#3d5b3a" stroke-width=".7"/>
+<g fill="#d3d9b2"><circle cx="175" cy="128" r="1"/><circle cx="191" cy="132" r="1"/><circle cx="208" cy="137" r="1"/><circle cx="272" cy="128" r="1"/><circle cx="285" cy="183" r="1"/><circle cx="328" cy="171" r="1"/></g>
+</g></g>
+</defs>
+<rect x="4" y="5" width="352" height="224" rx="16" fill="url(#bg)" stroke="#779793" stroke-width="1.6"/><rect x="9" y="10" width="342" height="214" rx="12" fill="none" stroke="#b9c9b3" stroke-width=".45" opacity=".22"/>
+<text x="180" y="28" text-anchor="middle" fill="#dee4ca" font-family="Consolas,monospace" font-size="10" letter-spacing="1.8">KOREA 1950 · SURPRISE ADVANCE</text>
+
+<path d="M17 144 81 80l44 29 54-56 57 47 41-22 66 68v63H17Z" fill="#354e4a"/><path d="m21 150 73-35 50 30 54-39 65 31 80-16v88H17Z" fill="#4d6753"/>
+<path d="m170 209-17-31 23-24 31-15-16-24-22-10 5-13 10 10 24 14 13 25-31 19-15 24 23 25Z" fill="#8f9470"/>
+<path d="m171 94 14 10m7 12 14 14m-5 17-18 10m-13 20 7 15" stroke="#d0c49a" stroke-width="1" stroke-dasharray="5 4"/>
+<path d="M43 63v86" stroke="#aab395" stroke-width="2"/><path d="M45 65q26-12 54-3v31q-27-9-54 3Z" fill="#8b5149" stroke="#718879"/><path d="M45 65q26-12 54-3v6q-28-8-54 3Zm0 25q26-12 54-3v6q-27-9-54 3Z" fill="#426c80"/><circle cx="65" cy="78" r="9" fill="#e1d9b3"/><path d="m65 70 2 6h6l-5 4 2 6-5-4-5 4 2-6-5-4h6Z" fill="#9b5146"/>
+<use href="#column-tank" transform="translate(199 112) scale(.42)"/><use href="#column-tank" transform="translate(152 151) scale(.64)"/><use href="#column-tank" transform="translate(218 177) scale(.95)"/>
+<use href="#reserve-soldier" transform="translate(75 150) scale(.38)"/><use href="#reserve-soldier" transform="translate(116 130) scale(.265)"/><use href="#reserve-soldier" transform="translate(287 133) scale(.50)"/>
+<path d="m25 204 41-9-9-4 20 2-12 13 1-9m48 10 38-8-8-4 18 3-12 11 2-7" fill="none" stroke="#c9bb85" stroke-width="1.7"/>
+
+<path d="M21 212h14m-14 0v-14m318 14h-14m14 0v-14" fill="none" stroke="#b2bfa2" stroke-width=".6" opacity=".5"/></svg>

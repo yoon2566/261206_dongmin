@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>체스판 스타일 3D 예시</title>
+<style>
+body{margin:0;background:#0e1416;color:#efe9da;font:15px 'Malgun Gothic',sans-serif;overflow:hidden}
+#ui{position:fixed;left:16px;top:16px;background:#1b2224d9;border:1px solid #5b5446;border-radius:8px;padding:12px 14px;max-width:290px}
+#ui h1{font-size:17px;margin:0 0 6px}#ui p{margin:5px 0;color:#cfc6b4;line-height:1.5}
+#sel{color:#ffd76a}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head><body>
+<div id="ui"><h1>체스판 스타일 3D 예시</h1>
+<p>원본 유닛 그림을 체스 말 윗면에 붙였습니다. 말 모양은 종류별(보병=폰, 전차=룩, 포병=비숍, 차량=나이트 자리)로 다릅니다.</p>
+<p>말 클릭 → 이동 칸 표시 → 칸 클릭으로 이동. 드래그 회전, 휠 확대.</p>
+<p id="sel">선택: 없음</p></div>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x0e1416);
+const cam=new THREE.PerspectiveCamera(42,innerWidth/innerHeight,.1,200);cam.position.set(0,7.5,8.5);
+const r=new THREE.WebGLRenderer({antialias:true});r.setSize(innerWidth,innerHeight);r.setPixelRatio(devicePixelRatio);r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;document.body.appendChild(r.domElement);
+const ctl=new OrbitControls(cam,r.domElement);ctl.maxPolarAngle=1.4;ctl.enableDamping=true;
+scene.add(new THREE.HemisphereLight(0xfff4e0,0x20180f,.9));
+const sun=new THREE.DirectionalLight(0xfff1d6,1.8);sun.position.set(4,10,5);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-6,right:6,top:6,bottom:-6});scene.add(sun);
+const N=8,H=N/2;
+// 나무 테두리
+const frame=new THREE.Mesh(new THREE.BoxGeometry(N+.8,.35,N+.8),new THREE.MeshStandardMaterial({color:0x5a3a22,roughness:.6}));frame.position.y=-.2;frame.receiveShadow=true;scene.add(frame);
+const tiles=[];
+for(let x=0;x<N;x++)for(let z=0;z<N;z++){const light=(x+z)%2===0;const m=new THREE.Mesh(new THREE.BoxGeometry(1,.1,1),new THREE.MeshStandardMaterial({color:light?0xe9dcc0:0x7a5636,roughness:.35,metalness:.05}));m.position.set(x-H+.5,0,z-H+.5);m.receiveShadow=true;m.userData={x,z,base:m.material.color.getHex()};scene.add(m);tiles.push(m);}
+// 좌표 글자
+function label(t,x,z){const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');g.fillStyle='#e9dcc0';g.font='bold 40px serif';g.textAlign='center';g.textBaseline='middle';g.fillText(t,32,34);const s=new THREE.Mesh(new THREE.PlaneGeometry(.3,.3),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true}));s.rotation.x=-Math.PI/2;s.position.set(x,-.015,z);scene.add(s);}
+for(let i=0;i<N;i++){label('abcdefgh'[i],i-H+.5,H+.22);label(String(N-i),-H-.22,i-H+.5);}
+// 말 모양(선반 가공 프로필)
+const P={
+ pawn:[[0,0],[.36,0],[.36,.06],[.28,.1],[.2,.18],[.14,.36],[.2,.42],[.12,.48],[.26,.6],[0,.62]],
+ rook:[[0,0],[.38,0],[.38,.07],[.3,.12],[.25,.22],[.24,.62],[.33,.66],[.33,.82],[0,.82]],
+ bishop:[[0,0],[.37,0],[.37,.07],[.28,.12],[.18,.3],[.14,.6],[.22,.66],[.16,.72],[.27,.88],[0,.9]],
+ knight:[[0,0],[.38,0],[.38,.07],[.3,.12],[.27,.2],[.3,.5],[.34,.72],[0,.74]]
+};
+const loader=new THREE.TextureLoader();
+const kindOf=n=>n.startsWith('shock')||n.startsWith('atgm')?'pawn':n.startsWith('mbt')?'rook':n.startsWith('howitzer')?'bishop':'knight';
+const names={mbt_nato:'NATO 주력전차',shock_nato:'NATO 충격보병',howitzer_nato:'NATO 곡사포',aa_vehicle_nato:'NATO 대공차량',mbt_soviet:'바르샤바 주력전차',shock_soviet:'바르샤바 충격보병',apc_soviet:'바르샤바 장갑차',atgm_soviet:'바르샤바 대전차'};
+const move={pawn:1,rook:3,bishop:2,knight:2};
+const units=[['mbt_nato',3,6],['shock_nato',4,6],['howitzer_nato',2,7],['aa_vehicle_nato',5,7],['mbt_soviet',4,1],['shock_soviet',3,1],['apc_soviet',5,0],['atgm_soviet',2,0]];
+const pieces=[];
+for(const [n,x,z] of units){
+ const nato=n.endsWith('nato'),kind=kindOf(n),prof=P[kind];
+ const body=new THREE.Mesh(new THREE.LatheGeometry(prof.map(([a,b])=>new THREE.Vector2(a,b)),48),new THREE.MeshStandardMaterial({color:nato?0xf1ead8:0x2a2422,roughness:.3,metalness:.1}));body.castShadow=true;body.receiveShadow=true;
+ const top=prof[prof.length-1][1];
+ const ring=new THREE.Mesh(new THREE.TorusGeometry(.3,.025,12,48),new THREE.MeshStandardMaterial({color:nato?0x3c78d8:0xd84a3c,metalness:.4,roughness:.3}));ring.rotation.x=Math.PI/2;ring.position.y=.07;
+ const disc=new THREE.Mesh(new THREE.CylinderGeometry(.34,.34,.03,48),new THREE.MeshStandardMaterial({color:nato?0x3c78d8:0xd84a3c}));disc.position.y=top+.015;disc.castShadow=true;
+ const tex=loader.load('units/'+n+'.png',t=>{const a=t.image.width/t.image.height,s=.56;img.scale.set(a<1?s*a:s,a<1?s:s/a,1);});tex.colorSpace=THREE.SRGBColorSpace;
+ const img=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshStandardMaterial({map:tex,transparent:true,alphaTest:.05}));img.rotation.x=-Math.PI/2;if(!nato)img.rotation.z=Math.PI;img.position.y=top+.035;
+ const g=new THREE.Group();g.add(body,ring,disc,img);g.position.set(x-H+.5,.05,z-H+.5);g.userData={n,x,z,kind};scene.add(g);pieces.push(g);
+}
+const ray=new THREE.Raycaster(),mouse=new THREE.Vector2();let sel=null,targets=[];
+function clearHL(){for(const t of tiles)t.material.color.setHex(t.userData.base);targets=[];}
+function pick(e){mouse.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);ray.setFromCamera(mouse,cam);return ray.intersectObjects([...pieces,...tiles],true)[0];}
+let down;r.domElement.addEventListener('pointerdown',e=>down=[e.clientX,e.clientY]);
+r.domElement.addEventListener('pointerup',e=>{if(Math.hypot(e.clientX-down[0],e.clientY-down[1])>5)return;const h=pick(e);if(!h)return;
+ let o=h.object;while(o&&!o.userData.n&&o.parent!==scene)o=o.parent;
+ if(o&&o.userData.n){if(sel)sel.position.y=.05;sel=o;o.position.y=.25;clearHL();const {x,z,kind}=o.userData,m=move[kind];
+  for(const t of tiles){const d=Math.abs(t.userData.x-x)+Math.abs(t.userData.z-z);if(d>0&&d<=m&&!pieces.some(p=>p.userData.x===t.userData.x&&p.userData.z===t.userData.z)){t.material.color.setHex(0x6fb36a);targets.push(t);}}
+  document.getElementById('sel').textContent='선택: '+names[o.userData.n]+' (이동 '+m+'칸)';return;}
+ const t=h.object;if(sel&&targets.includes(t)){sel.userData.x=t.userData.x;sel.userData.z=t.userData.z;sel.userData.to=new THREE.Vector3(t.position.x,.05,t.position.z);clearHL();document.getElementById('sel').textContent='선택: 없음';sel=null;}
+});
+addEventListener('resize',()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();r.setSize(innerWidth,innerHeight);});
+(function loop(){requestAnimationFrame(loop);for(const p of pieces){const to=p.userData.to;if(to){p.position.lerp(to,.15);if(p.position.distanceTo(to)<.01){p.position.copy(to);delete p.userData.to;}}}ctl.update();r.render(scene,cam);})();
+</script></body></html>

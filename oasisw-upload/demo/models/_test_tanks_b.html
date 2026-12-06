@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>tanks_b 테스트</title>
+<style>body{margin:0;background:#20282a;overflow:hidden;font:12px sans-serif;color:#ddd}#info{position:fixed;left:8px;top:8px;background:#000a;padding:6px 8px;border-radius:4px}</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head><body><div id="info">로딩…</div>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {MODELS} from './tanks_b.js';
+const fac = new URLSearchParams(location.search).get('f') || 'nato';
+const r = new THREE.WebGLRenderer({antialias: true}); r.setSize(innerWidth, innerHeight); r.setPixelRatio(Math.min(devicePixelRatio, 2));
+r.outputColorSpace = THREE.SRGBColorSpace; r.toneMapping = THREE.ACESFilmicToneMapping; r.shadowMap.enabled = true; document.body.appendChild(r.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x9fb2b8);
+scene.environment = new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(), .04).texture;
+scene.add(new THREE.HemisphereLight(0xdfe9ff, 0x4a5530, .6));
+const sun = new THREE.DirectionalLight(0xffe6c4, 2.6); sun.position.set(6, 12, 4); sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096); Object.assign(sun.shadow.camera, {left: -6, right: 6, top: 6, bottom: -6}); scene.add(sun);
+const ids = Object.keys(MODELS), COLS = 7, errs = [];
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.MeshStandardMaterial({color: 0x7b9748, roughness: .95})); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+let tris = 0;
+ids.forEach((id, i) => {
+  const x = (i % COLS - (COLS - 1) / 2) * 1.25, z = (Math.floor(i / COLS) - 3) * 1.35;
+  const tile = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({color: 0x000000, transparent: true, opacity: .12})); tile.rotation.x = -Math.PI / 2; tile.position.set(x, .002, z); scene.add(tile);
+  try {
+    const o = MODELS[id](fac); o.position.x += x; o.position.z += z; scene.add(o);
+    o.traverse(m => { if (m.isMesh) tris += m.geometry.attributes.position.count / 3; });
+    const bb = new THREE.Box3().setFromObject(o), w = Math.max(bb.max.x - bb.min.x, bb.max.z - bb.min.z);
+    if (w > .901) errs.push(id + ' footprint ' + w.toFixed(2));
+  } catch (e) { errs.push(id + ': ' + e.message); console.error(id, e); }
+  const c = document.createElement('canvas'); c.width = 256; c.height = 40; const g = c.getContext('2d'); g.fillStyle = '#000b'; g.fillRect(0, 0, 256, 40); g.fillStyle = '#fff'; g.font = '20px sans-serif'; g.textAlign = 'center'; g.fillText(id, 128, 27);
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({map: new THREE.CanvasTexture(c), depthTest: false})); sp.scale.set(1.0, .16, 1); sp.position.set(x, .02, z + .62); scene.add(sp);
+});
+window.__errs = errs; window.__tris = tris;
+document.getElementById('info').textContent = `${ids.length} models, faction=${fac}, ~${Math.round(tris / 1000)}k tris` + (errs.length ? ' | ERR: ' + errs.join('; ') : '');
+const cam = new THREE.PerspectiveCamera(35, innerWidth / innerHeight, .05, 100); cam.position.set(0, 8, 9);
+const ctl = new OrbitControls(cam, r.domElement); ctl.target.set(0, 0, .5);
+window.__focus = (i, d = 1.6) => { const x = (i % COLS - (COLS - 1) / 2) * 1.25, z = (Math.floor(i / COLS) - 3) * 1.35; scene.children.forEach(o => { if (o.isSprite) o.visible = false; }); sun.position.set(x + 4, 10, z - 6); sun.target.position.set(x, 0, z); sun.target.updateMatrixWorld(); ctl.target.set(x, .15, z); cam.position.set(x + d * .8, d * .6, z - d); };
+window.__all = () => { ctl.target.set(0, 0, .5); cam.position.set(0, 8, 9); };
+(function loop(t) { requestAnimationFrame(loop); scene.traverse(o => o.userData.update?.(t / 1000)); ctl.update(); r.render(scene, cam); })(0);
+addEventListener('resize', () => { cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); r.setSize(innerWidth, innerHeight); });
+</script></body></html>

@@ -1,0 +1,2 @@
+// This image binding changes only the armored-echelon skill artwork.
+(function(){const image='assets/beta-skill-reference-rhine_mass_advance.svg?v=20261101-tank-riders-2';const get=getCampaignStrategies;getCampaignStrategies=function(...args){return get(...args).map(s=>s.id==='rhine_mass_advance'?{...s,image,imageSize:'detailed'}:s);};for(const s of CAMPAIGN_STRATEGIES.europe_total_war.people)if(s.id==='rhine_mass_advance'){s.image=image;s.imageSize='detailed';}})();

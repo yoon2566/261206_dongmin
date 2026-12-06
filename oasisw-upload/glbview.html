@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset="utf-8"><title>GLB check</title>
+<style>body{margin:0;background:#9fb3bf;overflow:hidden}#i{position:fixed;left:8px;top:8px;background:#000a;color:#fff;font:13px sans-serif;padding:6px}</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script></head><body><div id="i">loading…</div>
+<script type="module">
+import * as THREE from 'three';import {OrbitControls} from 'three/addons/controls/OrbitControls.js';import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+const r=new THREE.WebGLRenderer({antialias:true});r.setSize(innerWidth,innerHeight);r.toneMapping=THREE.ACESFilmicToneMapping;document.body.appendChild(r.domElement);
+const s=new THREE.Scene();s.background=new THREE.Color(0x9fb3bf);const c=new THREE.PerspectiveCamera(40,innerWidth/innerHeight,.1,300);c.position.set(0,14,14);
+const o=new OrbitControls(c,r.domElement);s.add(new THREE.HemisphereLight(0xffffff,0x445533,1.2));const d=new THREE.DirectionalLight(0xffffff,2);d.position.set(5,10,4);s.add(d);
+const L=new GLTFLoader(),t0=performance.now();const data=await (await fetch('glb/urban_data.json')).json();
+const map=await L.loadAsync('glb/urban_map.glb');s.add(map.scene);
+for(const u of data.units){const g=(await L.loadAsync(`glb/unit_${u.t}_${u.n}.glb`)).scene;g.position.set(u.px,u.hover||0,u.pz);g.rotation.y=u.ry;s.add(g);}
+document.getElementById('i').textContent=`loaded ${data.units.length} units in ${((performance.now()-t0)/1000).toFixed(1)}s`;window.__ok=true;
+(function f(){requestAnimationFrame(f);o.update();r.render(s,c)})();
+</script></body></html>

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>항공 유닛 모델 시험</title>
+<style>body{margin:0;background:#1a2022;overflow:hidden;font:12px 'Malgun Gothic',sans-serif}
+.lb{position:absolute;color:#f2efd8;background:#0009;padding:1px 5px;border-radius:3px;white-space:nowrap;transform:translate(-50%,0);pointer-events:none}
+#info{position:fixed;left:8px;top:8px;color:#cfd8c8;background:#0008;padding:6px 9px;border-radius:5px}</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head><body><div id="info">air.js 시험 — 드래그 회전 · 휠 확대 · ?f=warsaw 로 진영 바꾸기</div>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {MODELS} from './air.js';
+const Q = new URLSearchParams(location.search), fac = Q.get('f') || 'nato', LOW = Q.has('low'), ONLY = Q.get('only'), TOP = Q.has('top');
+const units = await fetch('../remaining-units.json').then(r => r.json()).catch(() => []);
+const name = id => (units.find(u => u.id === id) || {}).disp || id;
+const R = new THREE.WebGLRenderer({antialias: true}); R.setSize(innerWidth, innerHeight); R.setPixelRatio(Math.min(devicePixelRatio, 2));
+R.outputColorSpace = THREE.SRGBColorSpace; R.toneMapping = THREE.ACESFilmicToneMapping; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; document.body.appendChild(R.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0xa9bcc4);
+scene.environment = new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(), .04).texture;
+const cam = new THREE.PerspectiveCamera(36, innerWidth / innerHeight, .1, 100); cam.position.set(3.5, 7.5, 9.5);
+const ctl = new OrbitControls(cam, R.domElement); ctl.target.set(3.5, 0, 2); ctl.enableDamping = true;
+scene.add(new THREE.HemisphereLight(0xdfe9ff, 0x4a5530, .6));
+const sun = new THREE.DirectionalLight(0xffe6c4, 2.6); sun.position.set(6, 12, 5); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, {left: -10, right: 10, top: 10, bottom: -10}); sun.target.position.set(3.5, 0, 2); scene.add(sun, sun.target);
+const ids = Object.keys(MODELS).filter(id => !ONLY || ONLY.split(',').includes(id)), COLS = ONLY ? 3 : 6; const objs = [], labels = [];
+const tileM = [new THREE.MeshStandardMaterial({color: 0x6f8a45, roughness: 1}), new THREE.MeshStandardMaterial({color: 0x7d9850, roughness: 1})];
+ids.forEach((id, i) => { const x = (i % COLS) * 1.4, z = Math.floor(i / COLS) * 1.6;
+  const tile = new THREE.Mesh(new THREE.BoxGeometry(1, .04, 1), tileM[i % 2]); tile.position.set(x, -.02, z); tile.receiveShadow = true; scene.add(tile);
+  try { const o = MODELS[id](fac); o.position.set(x, LOW ? .3 : (o.userData.hover || 0), z); if (LOW) o.userData.shadow.visible = false; scene.add(o); objs.push(o);
+    const bb = new THREE.Box3().setFromObject(o.userData.model || o), sz = bb.getSize(new THREE.Vector3());
+    console.log(id, 'hover', o.userData.hover, 'size(x,y,z)', sz.toArray().map(v => v.toFixed(2)).join(','));
+  } catch (e) { console.error('build fail', id, e); }
+  const d = document.createElement('div'); d.className = 'lb'; d.textContent = `${name(id)} (${id})`; document.body.appendChild(d); labels.push([d, new THREE.Vector3(x, 0, z + .55)]);
+});
+window.__objs = objs;
+if (ONLY) { ctl.target.set(1.4, .2, .8); cam.position.set(TOP ? 1.4 : 2.4, TOP ? 5.2 : 3.4, TOP ? 1.0 : 5.0); }
+addEventListener('resize', () => { cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); R.setSize(innerWidth, innerHeight); });
+const clk = new THREE.Clock();
+R.setAnimationLoop(() => { const t = clk.getElapsedTime(); for (const o of objs) o.userData.update?.(t); ctl.update(); R.render(scene, cam);
+  for (const [d, p] of labels) { const v = p.clone().project(cam); d.style.left = (v.x * .5 + .5) * innerWidth + 'px'; d.style.top = (-v.y * .5 + .5) * innerHeight + 'px'; d.style.display = v.z < 1 ? '' : 'none'; } });
+</script></body></html>

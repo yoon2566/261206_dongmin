@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>냉전 유닛 3D 도감</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0f1517;color:#e8ecdc;font:13px 'Malgun Gothic',sans-serif;overflow:hidden;display:flex;height:100vh}
+#side{width:300px;min-width:300px;display:flex;flex-direction:column;background:#141d1b;border-right:1px solid #33443a}
+#side h1{font-size:16px;margin:12px 14px 6px;color:#f3f0dc}
+.row{display:flex;gap:6px;padding:4px 14px;flex-wrap:wrap}
+input,select,button{font:inherit;color:#e8ecdc;background:#0d1412;border:1px solid #3c5045;border-radius:5px;padding:5px 8px}
+input{flex:1}button{cursor:pointer}button.on{background:#2f5a46;border-color:#5f9b7c}button:disabled{opacity:.4;cursor:default}
+#cats{font-size:12px;color:#aab8aa;padding:4px 14px 6px;line-height:1.6}
+#cats b{color:#ffd76a;font-weight:normal}
+#list{flex:1;overflow:auto;border-top:1px solid #2a3a32}
+.it{padding:6px 14px;border-bottom:1px solid #1d2925;cursor:pointer;display:flex;justify-content:space-between;gap:8px}
+.it:hover{background:#1b2824}.it.sel{background:#2b3a33;color:#ffe9a0}
+.it .c{color:#7f8f84;font-size:11px;white-space:nowrap}.it.miss{color:#6d7a72}.it.miss .c::after{content:' · 미구현'}
+#view{flex:1;position:relative}
+#info{position:absolute;left:14px;top:14px;background:#141d1be6;border:1px solid #4d6152;border-radius:8px;padding:10px 14px;min-width:240px;pointer-events:none}
+#info h2{margin:0 0 4px;font-size:17px;color:#ffd76a}#info .dim{color:#8b998d}
+#info table{border-collapse:collapse;margin-top:6px}#info td{padding:1px 10px 1px 0}
+#hint{position:absolute;right:14px;bottom:12px;color:#8b998d;font-size:12px;pointer-events:none}
+#err{position:absolute;right:14px;top:14px;max-width:360px;color:#ff9b8a;font-size:12px;white-space:pre-wrap;pointer-events:none}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head><body>
+<div id="side">
+ <h1>냉전 유닛 3D 도감</h1>
+ <div class="row"><input id="q" placeholder="이름·id 검색"></div>
+ <div class="row"><select id="cat"><option value="">전체 분류</option></select>
+  <button id="fN" class="on">NATO</button><button id="fW">바르샤바</button></div>
+ <div class="row"><button id="grid">격자 보기</button><button id="spin" class="on">회전</button><label style="align-self:center;font-size:12px;color:#aab8aa"><input type="checkbox" id="onlyReg" style="flex:none"> 구현된 것만</label></div>
+ <div class="row"><button id="atk" disabled title="공격 동작이 있는 모델만">공격 시연</button></div>
+ <div id="cats"></div>
+ <div id="list"></div>
+</div>
+<div id="view"><div id="info">불러오는 중…</div><div id="err"></div><div id="hint">드래그 회전 · 휠 확대 · 우클릭 이동 · 바닥 사각형 = 보드 1칸</div></div>
+<script type="module">
+// 모델 모듈 목록: 새 분류 파일은 여기 이름만 추가 (models/<이름>.js). 없는 파일은 건너뛴다.
+const MODULES = ['artillery','structures','naval','tanks_a','tanks_b','infantry','air'];
+
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {MODELS as REG} from './models/registry.js';
+import {fitFootprint} from './models/kit.js';
+
+const $=id=>document.getElementById(id);
+const CAT_NAME={tank:'전차·차량',infantry:'보병',artillery:'포병',air:'항공',structure:'구조물',naval:'해군'};
+const errs=[];const logErr=(m)=>{errs.push(m);$('err').textContent=errs.slice(-6).join('\n')};
+
+// ── 데이터 ──
+const UNITS=await fetch('./remaining-units.json').then(r=>r.json()).catch(e=>{logErr('remaining-units.json 읽기 실패');return []});
+const BY_ID=Object.fromEntries(UNITS.map(u=>[u.id,u]));
+const ALL={}; // id → {builder, src}
+for(const m of MODULES){
+ try{const mod=await import(`./models/${m}.js`);
+  if(mod.MODELS&&mod.MODELS!==REG)for(const[id,b]of Object.entries(mod.MODELS)){const fn=typeof b==='function'?b:b?.builder;if(fn&&!ALL[id])ALL[id]={builder:fn,src:m}}
+ }catch(e){if(!/Failed to fetch|404|Importing a module script failed|error loading dynamically/i.test(String(e)))logErr(`${m}.js: ${e.message||e}`);else console.info('모듈 없음(건너뜀):',m)}}
+for(const[id,r]of Object.entries(REG))ALL[id]={builder:r.builder,src:r.meta?.cat||'registry',meta:r.meta};
+// JSON 에 없는 등록 모델도 목록에 보이게
+for(const id of Object.keys(ALL))if(!BY_ID[id]){const u={id,cat:ALL[id].meta?.cat||'etc',name:id,disp:id};UNITS.push(u);BY_ID[id]=u}
+
+// ── 렌더러 ──
+const view=$('view');
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;view.appendChild(renderer.domElement);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x1b2427);scene.fog=new THREE.Fog(0x1b2427,8,40);
+const pmrem=new THREE.PMREMGenerator(renderer);scene.environment=pmrem.fromScene(new RoomEnvironment(),.04).texture;
+const cam=new THREE.PerspectiveCamera(35,1,.01,200);cam.position.set(1.1,.85,1.3);
+const ctl=new OrbitControls(cam,renderer.domElement);ctl.target.set(0,.15,0);ctl.enableDamping=true;ctl.maxPolarAngle=1.5;ctl.minDistance=.3;ctl.maxDistance=30;
+scene.add(new THREE.HemisphereLight(0xdfe9ff,0x4a5530,.6));
+const sun=new THREE.DirectionalLight(0xffe6c4,2.6);sun.position.set(3,6,2.5);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.0003;sun.shadow.normalBias=.01;
+const sc=sun.shadow.camera;Object.assign(sc,{left:-1.2,right:1.2,top:1.2,bottom:-1.2,near:.5,far:20});scene.add(sun);scene.add(sun.target);
+// 바닥 원판 + 1칸 윤곽
+const ground=new THREE.Group();scene.add(ground);
+function makeGround(r){ground.clear();
+ const disc=new THREE.Mesh(new THREE.CircleGeometry(r,64),new THREE.MeshStandardMaterial({color:0x6c7b4a,roughness:.95}));disc.rotation.x=-Math.PI/2;disc.receiveShadow=true;ground.add(disc);
+ const edge=new THREE.Mesh(new THREE.RingGeometry(r,r+.03,64),new THREE.MeshBasicMaterial({color:0x3d4a2e}));edge.rotation.x=-Math.PI/2;edge.position.y=.001;ground.add(edge)}
+const tileMat=new THREE.LineBasicMaterial({color:0xffe27a,transparent:true,opacity:.8});
+function tileOutline(x,z){const h=.5,y=.004;const g=new THREE.BufferGeometry().setFromPoints([[-h,-h],[h,-h],[h,h],[-h,h]].map(([a,b])=>new THREE.Vector3(x+a,y,z+b)));return new THREE.LineLoop(g,tileMat)}
+function resize(){const w=view.clientWidth,h=view.clientHeight;renderer.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()}
+addEventListener('resize',resize);resize();
+
+// ── 상태 ──
+let fac='nato',cat='',sel=null,gridMode=false,spin=true;
+const holder=new THREE.Group();scene.add(holder);
+let live=[]; // 애니메이션 대상 루트
+let shown=[]; // 지금 보이는 모델 루트들 (공격 시연 대상)
+function attackers(){return shown.filter(o=>typeof o.userData.playAttack==='function')}
+function updAtk(){$('atk').disabled=!attackers().length}
+function buildOne(id){const e=ALL[id];if(!e)return null;
+ try{const o=e.builder(fac);if(!o||!o.isObject3D)throw new Error('Object3D 아님');if(o.userData.hover==null&&e.meta?.cat!=='air')fitFootprint(o,.9);
+  if(o.userData.hover!=null)o.position.y=o.userData.hover;o.traverse(c=>{if(c.isMesh){if(!c.material.transparent)c.castShadow=true;c.receiveShadow=true}});return o}
+ catch(err){logErr(`${id}: ${err.message}`);console.error(id,err);return null}}
+function dispose(){holder.traverse(o=>{if(o.isMesh)o.geometry.dispose()});holder.clear();live=[];shown=[];updAtk()}
+function collectLive(o){shown.push(o);o.traverse(c=>{if(typeof c.userData.update==='function')live.push(c)});updAtk()}
+
+function showSingle(id){gridMode=false;$('grid').classList.remove('on');dispose();makeGround(.95);holder.add(tileOutline(0,0));
+ const o=buildOne(id);if(o){holder.add(o);collectLive(o)}
+ Object.assign(sc,{left:-1.2,right:1.2,top:1.2,bottom:-1.2});sc.updateProjectionMatrix();sun.position.set(3,6,2.5);sun.target.position.set(0,0,0);
+ ctl.target.set(0,o?.userData.hover?Math.min(.6,o.userData.hover):.15,0);{const k=Math.max(1,1.25/cam.aspect)*.9;cam.position.set(1.1*k,.85*k+ctl.target.y*.5,1.3*k)}info(id,o)}
+function showGrid(){gridMode=true;$('grid').classList.add('on');dispose();
+ const ids=filtered().filter(u=>ALL[u.id]).map(u=>u.id);const n=ids.length,cols=Math.max(1,Math.ceil(Math.sqrt(n)));const sp=1.15;
+ const half=(cols-1)*sp/2,rows=Math.ceil(n/cols);makeGround(Math.max(1,Math.hypot(cols,rows)*sp*.6+.5));
+ ids.forEach((id,i)=>{const x=(i%cols)*sp-half,z=Math.floor(i/cols)*sp-(rows-1)*sp/2;holder.add(tileOutline(x,z));const o=buildOne(id);if(o){o.position.x+=x;o.position.z+=z;holder.add(o);collectLive(o)}});
+ const R=Math.max(cols,rows)*sp*.6+.6;Object.assign(sc,{left:-R,right:R,top:R,bottom:-R,far:40});sc.updateProjectionMatrix();sun.position.set(R*1.2,R*2.5,R);
+ ctl.target.set(0,0,0);cam.position.set(R*.9,R*1.1,R*1.4);
+ $('info').innerHTML=`<h2>격자 보기</h2><span class="dim">${cat?CAT_NAME[cat]||cat:'전체'} · ${fac==='nato'?'NATO':'바르샤바'} · 모델 ${n}개</span>`}
+function info(id,o){const u=BY_ID[id]||{id};const e=ALL[id];
+ $('info').innerHTML=`<h2>${u.disp||u.name||id}</h2><span class="dim">${id} · ${CAT_NAME[u.cat]||u.cat||''}${e?` · ${e.src}.js`:''}</span>`+
+ (e?.meta?.note?`<div class="dim">${e.meta.note}</div>`:'')+
+ `<table><tr><td>체력</td><td>${u.hp??'-'}</td></tr><tr><td>이동</td><td>${u.move??'-'}</td></tr><tr><td>사거리</td><td>${u.range??'-'}</td></tr></table>`+
+ (e?'':'<div style="color:#ff9b8a;margin-top:6px">아직 3D 모델 없음</div>')+(e&&!o?'<div style="color:#ff9b8a;margin-top:6px">빌드 오류 (콘솔 참고)</div>':'')}
+
+// ── 목록 UI ──
+const cats=[...new Set(UNITS.map(u=>u.cat))];
+for(const c of cats){const op=document.createElement('option');op.value=c;op.textContent=CAT_NAME[c]||c;$('cat').appendChild(op)}
+function counts(){$('cats').innerHTML=cats.map(c=>{const t=UNITS.filter(u=>u.cat===c),r=t.filter(u=>ALL[u.id]).length;return `${CAT_NAME[c]||c} <b>${r}</b>/${t.length}`}).join(' · ')+
+ ` · 합계 <b>${UNITS.filter(u=>ALL[u.id]).length}</b>/${UNITS.length}`}
+function filtered(){const q=$('q').value.trim().toLowerCase();return UNITS.filter(u=>(!cat||u.cat===cat)&&(!$('onlyReg').checked||ALL[u.id])&&(!q||u.id.toLowerCase().includes(q)||(u.disp||'').toLowerCase().includes(q)||(u.name||'').toLowerCase().includes(q)))}
+function renderList(){const L=filtered();$('list').innerHTML='';
+ for(const u of L){const d=document.createElement('div');d.className='it'+(ALL[u.id]?'':' miss')+(u.id===sel?' sel':'');d.innerHTML=`<span>${u.disp||u.name}</span><span class="c">${CAT_NAME[u.cat]||u.cat}</span>`;
+  d.onclick=()=>{sel=u.id;renderList();showSingle(u.id)};$('list').appendChild(d)}}
+$('q').oninput=renderList;$('onlyReg').onchange=renderList;
+$('cat').onchange=e=>{cat=e.target.value;renderList();if(gridMode)showGrid()};
+const setFac=f=>{fac=f;$('fN').classList.toggle('on',f==='nato');$('fW').classList.toggle('on',f==='warsaw');if(gridMode)showGrid();else if(sel)showSingle(sel)};
+$('fN').onclick=()=>setFac('nato');$('fW').onclick=()=>setFac('warsaw');
+$('grid').onclick=()=>{if(gridMode){if(sel)showSingle(sel);else{gridMode=false;$('grid').classList.remove('on');dispose()}}else showGrid()};
+$('spin').onclick=()=>{spin=!spin;$('spin').classList.toggle('on',spin)};
+$('atk').onclick=()=>{for(const o of attackers()){try{o.userData.playAttack?.()}catch(e){logErr(`playAttack: ${e.message}`)}}};
+counts();renderList();
+const first=UNITS.find(u=>ALL[u.id]);if(first){sel=first.id;renderList();showSingle(first.id)}else{makeGround(.95);$('info').textContent='등록된 모델이 없습니다'}
+
+// ── 루프 ──
+const clock=new THREE.Clock();let t=0;
+function loop(){const dt=Math.min(clock.getDelta(),.05);t+=dt;
+ if(spin&&!gridMode)holder.rotation.y+=dt*.35;
+ for(const o of live){try{o.userData.update?.(t,dt)}catch(e){}}
+ ctl.update();renderer.render(scene,cam);requestAnimationFrame(loop)}
+loop();
+window.__gal={scene,ALL,REG,showSingle,showGrid,buildOne};
+</script></body></html>

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>유닛 3D 배치 예시</title>
+<style>
+body{margin:0;background:#101a1d;color:#e6ecd8;font:15px 'Malgun Gothic',sans-serif;overflow:hidden}
+#ui{position:fixed;left:16px;top:16px;background:#1a2b2ecc;border:1px solid #47605a;border-radius:8px;padding:12px 14px;max-width:300px}
+#ui h1{font-size:17px;margin:0 0 8px}#ui p{margin:6px 0;color:#b9c8bf;line-height:1.5}
+button{margin:4px 4px 0 0;padding:8px 10px;border:1px solid #647865;background:#25403f;color:#eef1da;border-radius:6px;cursor:pointer;font:inherit}
+button.on{background:#5b7a3c}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head><body>
+<div id="ui"><h1>원본 유닛 그림 → 3D 판 배치 예시</h1>
+<p>게임 렌더러에서 뽑은 원본 유닛 그림 8개를 3D 격자판 위에 올렸습니다. 드래그로 회전, 휠로 확대.</p>
+<button id="flat" class="on">A. 눕히기 (보드게임 말)</button><button id="stand">B. 세우기 (항상 카메라 쪽)</button>
+<p id="note"></p></div>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x101a1d);
+const cam=new THREE.PerspectiveCamera(45,innerWidth/innerHeight,0.1,200);cam.position.set(0,6.5,7);
+const r=new THREE.WebGLRenderer({antialias:true});r.setSize(innerWidth,innerHeight);r.setPixelRatio(devicePixelRatio);r.shadowMap.enabled=true;document.body.appendChild(r.domElement);
+const ctl=new OrbitControls(cam,r.domElement);ctl.target.set(0,0,0);ctl.maxPolarAngle=1.45;
+scene.add(new THREE.HemisphereLight(0xdfe8d0,0x1a2420,1.1));const sun=new THREE.DirectionalLight(0xffffff,1.4);sun.position.set(5,10,4);sun.castShadow=true;scene.add(sun);
+const N=8,S=1;
+for(let x=0;x<N;x++)for(let z=0;z<N;z++){const m=new THREE.Mesh(new THREE.BoxGeometry(S*.96,.2,S*.96),new THREE.MeshStandardMaterial({color:(x+z)%2?0x6f7d4e:0x7c8a58}));m.position.set(x-N/2+.5,-.1,z-N/2+.5);m.receiveShadow=true;scene.add(m);}
+const units=[['mbt_nato',2,6],['shock_nato',4,6],['howitzer_nato',1,7],['aa_vehicle_nato',5,7],['mbt_soviet',5,1],['shock_soviet',3,1],['apc_soviet',6,0],['atgm_soviet',2,0]];
+const loader=new THREE.TextureLoader();const objs=[];
+for(const [name,x,z] of units){const tex=loader.load('units/'+name+'.png',t=>{const a=t.image.width/t.image.height;o.flat.scale.set(.95*a/Math.max(a,1),.95/Math.max(a,1),1);o.stand.scale.set(1.1*a,1.1,1);o.stand.position.y=.55;});tex.colorSpace=THREE.SRGBColorSpace;
+ const team=name.endsWith('nato')?0x3c78d8:0xd84a3c;
+ const g=new THREE.Group();g.position.set(x-N/2+.5,0,z-N/2+.5);
+ const base=new THREE.Mesh(new THREE.CylinderGeometry(.44,.46,.06,32),new THREE.MeshStandardMaterial({color:team}));base.position.y=.03;base.castShadow=true;g.add(base);
+ const flat=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshStandardMaterial({map:tex,transparent:true,alphaTest:.05}));flat.rotation.x=-Math.PI/2;flat.position.y=.07;
+ if(name.endsWith('soviet'))flat.rotation.z=Math.PI; // 적은 아래쪽을 향하게
+ g.add(flat);
+ const stand=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,alphaTest:.05}));stand.visible=false;g.add(stand);
+ scene.add(g);const o={flat,stand};objs.push(o);}
+function mode(m){for(const o of objs){o.flat.visible=m==='flat';o.stand.visible=m==='stand';}
+ document.getElementById('flat').classList.toggle('on',m==='flat');document.getElementById('stand').classList.toggle('on',m==='stand');
+ document.getElementById('note').textContent=m==='flat'?'원본이 위에서 내려다본 그림이라 판에 눕히는 쪽이 자연스럽습니다.':'세우면 위에서 본 그림이 그대로 서 있어 어색할 수 있습니다.';}
+document.getElementById('flat').onclick=()=>mode('flat');document.getElementById('stand').onclick=()=>mode('stand');mode('flat');
+addEventListener('resize',()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();r.setSize(innerWidth,innerHeight);});
+(function loop(){requestAnimationFrame(loop);ctl.update();r.render(scene,cam);})();
+</script></body></html>
