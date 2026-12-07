@@ -327,20 +327,6 @@ canvas { display: block; cursor: crosshair; }
     color:#f4e7c5; border:1px solid rgba(244,231,197,0.52); background:rgba(10,14,20,0.54);
     font:bold 14px 'Consolas', monospace; letter-spacing:2px;
 }
-.new-order-campaign-art {
-    position:relative; height:245px; overflow:hidden;
-    background:linear-gradient(145deg,rgba(8,10,13,.15),rgba(8,10,13,.86)),
-        repeating-linear-gradient(90deg,transparent 0 58px,rgba(210,190,145,.08) 59px 60px),
-        linear-gradient(135deg,#65635b 0 38%,#34383c 38% 67%,#171a1d 67%);
-}
-.new-order-campaign-art::before {
-    content:'✠'; position:absolute; left:50%; top:48%; transform:translate(-50%,-50%);
-    color:#d7d1c4; font:900 112px Georgia,serif; text-shadow:0 7px 0 #17191c,0 0 25px rgba(255,236,185,.24);
-}
-.new-order-campaign-art::after {
-    content:'BERLIN 1962  ·  BRUDER GEGEN BRUDER'; position:absolute; left:18px; top:18px;
-    color:#efe0bb; font-size:10px; letter-spacing:2px; border:1px solid #b49a68; padding:6px 8px; background:rgba(14,16,18,.72);
-}
 .vietnam-campaign-art {
     position:relative; height:245px; overflow:hidden;
     background:
@@ -500,7 +486,6 @@ canvas { display: block; cursor: crosshair; }
 <link rel="stylesheet" href="assets/game-ui.css?v=20261114-supply-map">
 <link rel="stylesheet" href="assets/tonkin-ui.css?v=20261019-mobile-assets">
 <link rel="stylesheet" href="assets/korean-campaign.css?v=20261119-prague-frame">
-<link rel="stylesheet" href="assets/new-order-lore.css?v=20261019-mobile-assets">
 <link rel="stylesheet" href="assets/campaign-strategies.css?v=20261019-mobile-assets">
 <link rel="stylesheet" href="assets/unit-passive-traits.css?v=20261019-mobile-assets">
 </head>
@@ -527,7 +512,6 @@ canvas { display: block; cursor: crosshair; }
                     <button type="button" class="home-encyclopedia-btn" onclick="openUnitEncyclopedia()">유닛 백과사전</button>
                     <button type="button" class="home-encyclopedia-btn" onclick="openCampaignUnitEncyclopedia()">캠페인 백과사전</button>
                 </div>
-                <a class="home-edition-link" href="cold-war-beta.html">베타 캠페인 열기</a>
             </div>
             <div class="home-version">SINGLE & MULTIPLAYER · TURN-BASED STRATEGY</div>
         </div>
@@ -622,7 +606,7 @@ canvas { display: block; cursor: crosshair; }
         <div class="encyclopedia-controls" id="encyclopediaSkillControls" hidden>
             <select id="encyclopediaSkillCampaign" aria-label="스킬 전역" onchange="renderUnitEncyclopedia()">
                 <option value="all">모든 전역</option><option value="skirmish">본부전·방어전</option>
-                <option value="chinese_civil_war">국공 내전</option><option value="slovak_spring">체코슬로바키아의 봄</option><option value="new_order">신질서</option><option value="vietnam_war">베트남 전쟁</option><option value="korean_war">한국전쟁</option><option value="europe_total_war">라인 강을 넘어라</option><option value="middle_east_1973">1973년 중동 전쟁</option>
+                <option value="chinese_civil_war">국공 내전</option><option value="slovak_spring">체코슬로바키아의 봄</option><option value="vietnam_war">베트남 전쟁</option><option value="korean_war">한국전쟁</option><option value="europe_total_war">라인 강을 넘어라</option><option value="middle_east_1973">1973년 중동 전쟁</option>
             </select>
             <select id="encyclopediaSkillMission" aria-label="스킬 임무" onchange="renderUnitEncyclopedia()">
                 <option value="all">모든 임무</option><option value="1">1번 임무</option><option value="2">2번 임무</option><option value="3">3번 임무</option><option value="4">4번 임무</option><option value="5">5번 임무</option>
@@ -643,7 +627,7 @@ canvas { display: block; cursor: crosshair; }
   <p style="color:#afc4bf;font-size:13px">전역별 실제 편성 · 유닛을 누르면 모델과 능력을 확대합니다. 이벤트 전용 병력은 따로 표시합니다.</p>
   <div class="encyclopedia-controls" style="display:flex;flex-wrap:wrap;gap:8px">
    <input id="campaignUnitSearch" aria-label="캠페인 유닛 검색" placeholder="유닛·장비·역할 검색" oninput="renderCampaignUnitEncyclopedia()">
-   <select id="campaignUnitCampaign" aria-label="전역" onchange="renderCampaignUnitEncyclopedia()"><option value="all">모든 전역</option><option value="chinese_civil_war">국공 내전</option><option value="korean_war">한국전쟁</option><option value="europe_total_war">라인 강을 넘어라</option><option value="middle_east_1973">1973년 중동 전쟁</option><option value="vietnam_war">베트남전</option><option value="slovak_spring">체코슬로바키아의 봄</option><option value="new_order">신질서</option><option value="soviet_afghan">소련·아프가니스탄 전쟁</option></select>
+   <select id="campaignUnitCampaign" aria-label="전역" onchange="renderCampaignUnitEncyclopedia()"><option value="all">모든 전역</option><option value="chinese_civil_war">국공 내전</option><option value="korean_war">한국전쟁</option><option value="europe_total_war">라인 강을 넘어라</option><option value="middle_east_1973">1973년 중동 전쟁</option><option value="vietnam_war">베트남전</option><option value="slovak_spring">체코슬로바키아의 봄</option><option value="soviet_afghan">소련·아프가니스탄 전쟁</option></select>
    <select id="campaignUnitMission" aria-label="임무" onchange="renderCampaignUnitEncyclopedia()"><option value="all">모든 임무</option><option value="1">1번</option><option value="2">2번</option><option value="3">3번</option><option value="4">4번</option><option value="5">5번</option></select>
    <select id="campaignUnitSide" aria-label="진영" onchange="renderCampaignUnitEncyclopedia()"><option value="all">양측 진영</option><option value="nationalist">제1 진영</option><option value="people">제2 진영</option></select>
    <select id="campaignUnitCategory" aria-label="병과" onchange="renderCampaignUnitEncyclopedia()"><option value="all">모든 병과</option><option value="infantry">보병·지원</option><option value="tank">전차·장갑차</option><option value="artillery">포병</option><option value="air">항공기</option><option value="naval">함선</option><option value="structure">시설</option></select>
@@ -711,21 +695,6 @@ canvas { display: block; cursor: crosshair; }
             <div class="campaign-mission available" data-campaign-id="slovak_spring" data-campaign-mission="3" onclick="selectCampaignMission(3, 'slovak_spring')"><strong>03</strong>프라하의 미로</div>
             <div class="campaign-mission available" data-campaign-id="slovak_spring" data-campaign-mission="4" onclick="selectCampaignMission(4, 'slovak_spring')"><strong>04</strong>루지네 봉쇄</div>
             <div class="campaign-mission available" data-campaign-id="slovak_spring" data-campaign-mission="5" onclick="selectCampaignMission(5, 'slovak_spring')"><strong>05</strong>마지막 새벽</div>
-        </div>
-        <div class="campaign-card" id="newOrderCampaign" onclick="selectCampaign('new_order')">
-            <img src="assets/campaign-tno-cover.png" alt="사용자 제공 TNO 신질서 로고">
-            <div class="campaign-card-shade">
-                <div class="campaign-number">ALTERNATE CAMPAIGN 01</div>
-                <div class="campaign-name">신질서</div>
-                <div class="campaign-desc">TNO 비역사 세계관. 독일 내전과 중국·일본의 대아 대전이 세계의 새 질서를 결정한다.</div>
-            </div>
-        </div>
-        <div class="campaign-missions" id="newOrderCampaignMissions" aria-label="신질서 임무 목록">
-            <div class="campaign-mission available" data-campaign-id="new_order" data-campaign-mission="1" onclick="selectCampaignMission(1, 'new_order')"><strong>01</strong>후계자의 새벽</div>
-            <div class="campaign-mission available" data-campaign-id="new_order" data-campaign-mission="2" onclick="selectCampaignMission(2, 'new_order')"><strong>02</strong>엘베강의 철로</div>
-            <div class="campaign-mission available" data-campaign-id="new_order" data-campaign-mission="3" onclick="selectCampaignMission(3, 'new_order')"><strong>03</strong>대아 대전 · 난징 전선</div>
-            <div class="campaign-mission available" data-campaign-id="new_order" data-campaign-mission="4" onclick="selectCampaignMission(4, 'new_order')"><strong>04</strong>대아 대전 · 상하이 결전</div>
-            <div class="campaign-mission available" data-campaign-id="new_order" data-campaign-mission="5" onclick="selectCampaignMission(5, 'new_order')"><strong>05</strong>게르마니아 최종전</div>
         </div>
         <div class="campaign-card" id="vietnamWarCampaign" onclick="selectCampaign('vietnam_war')">
             <img src="assets/campaign-vietnam-cover.png" alt="사용자 제공 베트남 전쟁 민간인 피해 기록사진">
@@ -1181,19 +1150,6 @@ canvas { display: block; cursor: crosshair; }
                     <span><span class="unit-name">체코 vz.59 무반동포 대전차보병대</span><span class="tag">체코 전용 대전차보병</span></span>
                     <span class="cost">160G</span>
                 </button>
-                <button class="buy-btn campaign-only" data-unit-type="tno_studentenbund" onclick="buyUnit('tno_studentenbund')" style="display:none;"><span><span class="unit-name">슈페어 학생동맹</span><span class="tag">저가 개혁파 보병</span></span><span class="cost">70G</span></button>
-                <button class="buy-btn campaign-only" data-unit-type="tno_reform_panzergrenadier" onclick="buyUnit('tno_reform_panzergrenadier')" style="display:none;"><span><span class="unit-name">개혁군 장갑척탄병</span><span class="tag">고기동 기계화보병</span></span><span class="cost">170G</span></button>
-                <button class="buy-btn campaign-only" data-unit-type="tno_leopard_proto" onclick="buyUnit('tno_leopard_proto')" style="display:none;"><span><span class="unit-name">레오파르트 시제전차대대</span><span class="tag">개혁정부 기동전차</span></span><span class="cost">340G</span></button>
-                <button class="buy-btn campaign-only" data-unit-type="tno_luchs_recon" onclick="buyUnit('tno_luchs_recon')" style="display:none;"><span><span class="unit-name">룩스 장갑정찰대</span><span class="tag">고속 정찰차량</span></span><span class="cost">210G</span></button>
-                <button class="buy-btn campaign-only" data-unit-type="tno_bormann_guard" onclick="buyUnit('tno_bormann_guard')" style="display:none;"><span><span class="unit-name">보어만 당근위대</span><span class="tag">방어형 보병</span></span><span class="cost">120G</span></button>
-                <button class="buy-btn campaign-only" data-unit-type="tno_goring_panzer" onclick="buyUnit('tno_goring_panzer')" style="display:none;"><span><span class="unit-name">괴링 국방군 기갑여단</span><span class="tag">중돌파 전차</span></span><span class="cost">420G</span></button>
-                <button class="buy-btn campaign-only" data-unit-type="tno_fallschirmjager" onclick="buyUnit('tno_fallschirmjager')" style="display:none;"><span><span class="unit-name">괴링 공군강하엽병</span><span class="tag">정예 고기동보병</span></span><span class="cost">190G</span></button>
-                <button class="buy-btn campaign-only" data-unit-type="tno_ss_sturmgruppe" onclick="buyUnit('tno_ss_sturmgruppe')" style="display:none;"><span><span class="unit-name">하이드리히 SS 돌격단</span><span class="tag">고화력 정예보병</span></span><span class="cost">230G</span></button>
-                <button class="buy-btn campaign-only" data-unit-type="tno_ordenspanzer" onclick="buyUnit('tno_ordenspanzer')" style="display:none;"><span><span class="unit-name">부르군트 기사단 기갑대</span><span class="tag">초중장갑 돌격전차</span></span><span class="cost">480G</span></button>
-                <button class="buy-btn campaign-only" data-unit-type="tno_speer_ho229" onclick="buyUnit('tno_speer_ho229')" style="display:none;"><span><span class="unit-name">슈페어 Ho 229 개혁전투비행단</span><span class="tag">고속 제공전투기</span></span><span class="cost">360G</span></button>
-                <button class="buy-btn campaign-only" data-unit-type="tno_speer_ar234" onclick="buyUnit('tno_speer_ar234')" style="display:none;"><span><span class="unit-name">슈페어 Ar 234 전술폭격비행단</span><span class="tag">고속 전술폭격기</span></span><span class="cost">410G</span></button>
-                <button class="buy-btn campaign-only" data-unit-type="tno_bormann_me262" onclick="buyUnit('tno_bormann_me262')" style="display:none;"><span><span class="unit-name">보어만 Me 262 요격비행단</span><span class="tag">중무장 요격전투기</span></span><span class="cost">350G</span></button>
-                <button class="buy-btn campaign-only" data-unit-type="tno_bormann_me264" onclick="buyUnit('tno_bormann_me264')" style="display:none;"><span><span class="unit-name">보어만 Me 264 중폭격비행단</span><span class="tag">장거리 전략폭격기</span></span><span class="cost">470G</span></button>
                 <button class="buy-btn" data-unit-type="shock" onclick="buyUnit('shock')">
                     <span><span class="unit-name">충격보병</span><span class="tag">보병</span></span>
                     <span class="cost">60G</span>
@@ -1400,8 +1356,6 @@ const SLOVAK_SPRING_MISSION_FOUR_TURN_LIMIT = 16;
 const SLOVAK_MISSION_FOUR_AIRFIELD_HP = 450;
 const SLOVAK_SPRING_MISSION_FIVE_TURN_LIMIT = 20;
 const SLOVAK_MISSION_FIVE_HQ_HP = 700;
-const NEW_ORDER_TURN_LIMITS = Object.freeze({ 1:12, 2:16, 3:18, 4:20, 5:22 });
-const NEW_ORDER_OBJECTIVE_HP = Object.freeze({ 1:360, 2:520, 3:600, 4:720, 5:850 });
 const VIETNAM_WAR_TURN_LIMITS = Object.freeze({ 1:12, 2:14, 3:16, 4:18, 5:22 });
 const VIETNAM_WAR_OBJECTIVE_HP = Object.freeze({ 1:420, 2:500, 3:600, 4:700, 5:850 });
 const VIETNAM_WAR_MISSION_MAPS = Object.freeze({ 1:'vietnam1_khe_sanh', 2:'vietnam2_mekong_delta', 3:'vietnam3_river_village', 4:'vietnam4_aircav', 5:'vietnam5_highlands' });
@@ -1426,7 +1380,6 @@ function getDefensePlayerTurnIncome() {
 function getCampaignTurnLimit(mission = campaignMission) {
     if (campaignId === 'korean_war') return ({1:12,2:16,3:18,4:20,5:22})[mission] || 16;
     if (campaignId === 'vietnam_war') return VIETNAM_WAR_TURN_LIMITS[mission] || 12;
-    if (campaignId === 'new_order') return NEW_ORDER_TURN_LIMITS[mission] || 12;
     if (campaignId === 'slovak_spring') return ({ 1:SLOVAK_SPRING_TURN_LIMIT, 2:SLOVAK_SPRING_MISSION_TWO_TURN_LIMIT, 3:SLOVAK_SPRING_MISSION_THREE_TURN_LIMIT, 4:SLOVAK_SPRING_MISSION_FOUR_TURN_LIMIT, 5:SLOVAK_SPRING_MISSION_FIVE_TURN_LIMIT })[mission] || SLOVAK_SPRING_TURN_LIMIT;
     if (mission === 1) return CAMPAIGN_MISSION_ONE_TURN_LIMIT;
     if (mission === 5) return CAMPAIGN_MISSION_FIVE_TURN_LIMIT;
@@ -1465,18 +1418,6 @@ function applyVietnamUSLossPenalty(lostUnits) {
         gold[unit.owner] = Math.max(0, gold[unit.owner] - deduction);
         addLog(`미군 전사 페널티: ${getUnitDisplayName(unit.type, unit.owner)} · 자금 -${deduction}G · 턴당 보급 추가 -${VIETNAM_US_LOSS_INCOME}G · 기본 보급 60% 보장 (누적 ${vietnamUSLosses[unit.owner]}개 부대 손실)`, unit.owner);
     }
-}
-
-const NEW_ORDER_MISSION_MAPS = { 1:'slovak3_prague_maze', 2:'slovak2_danube_blockade', 3:'campaign5_yangtze_crossing', 4:'new_order4_shanghai_siege', 5:'slovak5_final_dawn' };
-const NEW_ORDER_MISSION_TITLES = { 1:'후계자의 새벽', 2:'엘베강의 철로', 3:'대아 대전 · 난징 전선', 4:'대아 대전 · 상하이 결전', 5:'게르마니아 최종전' };
-const NEW_ORDER_OBJECTIVE_NAMES = { 1:'베를린 중앙방송청', 2:'마그데부르크 군수사령부', 3:'난징 대동아군 총사령부', 4:'상하이 대동아군 방위사령부', 5:'게르마니아 중앙통수부' };
-function getNewOrderMissionTitle(mission = campaignMission) { return NEW_ORDER_MISSION_TITLES[mission] || '후계자의 새벽'; }
-function getNewOrderObjectiveName(mission = campaignMission) { return NEW_ORDER_OBJECTIVE_NAMES[mission] || '베를린 중앙방송청'; }
-function getNewOrderEconomy(mission = campaignMission) {
-    const economy = ({ 1:[600,500,75,65], 2:[850,700,100,85], 3:[1000,900,110,100], 4:[1200,1100,125,115], 5:[1400,1250,140,125] })[mission] || [600,500,75,65];
-    const result = campaignSide === 'people' ? [economy[1],economy[0],economy[3],economy[2]] : [...economy];
-    if (campaignId === 'new_order' && campaignSide === 'people' && [3,4].includes(mission)) { result[0] += 100; result[2] += 10; }
-    return result;
 }
 
 const SLOVAK_SPRING_MISSION_MAPS = {
@@ -1766,19 +1707,6 @@ ah1g:{name:"AH-1G 코브라",category:'air',cost:310,hp:160,atk:100,move:7,range
     nva_vintage_aa:{name:'북베트남 구형 37mm 대공전차',category:'tank',cost:190,hp:110,atk:30,move:3,range:3,minRange:1,visSize:21,sym:'OLD_AA',atkNote:'지상30 / 항공145 · 1940년대식 가상 노획 장비'},
     aa_gun:{ name:'견인 대공포', category:'artillery', cost:170, hp:90, atk:35, move:1, range:3, minRange:1, visSize:18, sym:'AA', atkNote:'지상35 / 항공180 / 사거리1~3' },
     aa_vehicle:{ name:'기동 대공차량', category:'tank', cost:240, hp:145, atk:55, move:4, range:3, minRange:1, visSize:21, sym:'SPAAG', atkNote:'지상55 / 항공200 / 사거리1~3' },
-    tno_studentenbund:{ name:'슈페어 학생동맹', category:'infantry', cost:70, hp:85, atk:60, move:4, visSize:14, sym:'STU', atkNote:'TNO 개혁파 민병 · 저가 고기동 보병' },
-    tno_reform_panzergrenadier:{ name:'개혁군 장갑척탄병', category:'infantry', cost:170, hp:155, atk:90, move:4, range:2, minRange:1, visSize:16, sym:'RPG', atkNote:'TNO 개혁군 · 사거리1~2 · 균형형 기계화보병' },
-    tno_leopard_proto:{ name:'레오파르트 시제전차대대', category:'tank', cost:360, hp:285, atk:140, move:4, range:2, minRange:1, visSize:23, sym:'LEO', atkNote:'TNO 개혁정부 · 고속 주력전차 · 사거리1~2' },
-    tno_luchs_recon:{ name:'룩스 장갑정찰대', category:'tank', cost:220, hp:145, atk:65, move:6, range:2, minRange:1, visSize:18, sym:'LUX', atkNote:'TNO 개혁정부 · 초고속 정찰장갑차' },
-    tno_bormann_guard:{ name:'보어만 당근위대', category:'infantry', cost:120, hp:190, atk:70, move:2, visSize:16, sym:'BOR', atkNote:'TNO 보수파 · 높은 생존력의 거점방어 보병' },
-    tno_goring_panzer:{ name:'괴링 국방군 기갑여단', category:'tank', cost:450, hp:360, atk:165, move:3, range:2, minRange:1, visSize:25, sym:'GRG', atkNote:'TNO 군국파 · 중장갑 돌파전차 · 사거리1~2' },
-    tno_fallschirmjager:{ name:'괴링 공군강하엽병', category:'infantry', cost:190, hp:145, atk:100, move:4, visSize:15, sym:'FJ', atkNote:'TNO 군국파 · 정예 고기동보병' },
-    tno_ss_sturmgruppe:{ name:'하이드리히 SS 돌격단', category:'infantry', cost:230, hp:170, atk:175, move:4, visSize:16, sym:'SS', atkNote:'TNO SS파 · 고위험 고화력 돌격보병' },
-    tno_ordenspanzer:{ name:'부르군트 기사단 기갑대', category:'tank', cost:480, hp:470, atk:205, move:2, range:2, minRange:1, visSize:26, sym:'ORD', atkNote:'TNO SS파 · 초중장갑 돌격전차 · 사거리1~2' },
-    tno_speer_ho229:{ name:'슈페어 Ho 229 개혁전투비행단', category:'air', cost:360, hp:175, atk:125, move:7, range:3, minRange:1, visSize:23, sym:'HO', atkNote:'TNO 개혁파 제공전투기 · vs항공225 · 사거리1~3' },
-    tno_speer_ar234:{ name:'슈페어 Ar 234 전술폭격비행단', category:'air', cost:410, hp:210, atk:175, move:6, range:4, minRange:2, ignoresDef:true, visSize:25, sym:'AR', atkNote:'TNO 개혁파 전술폭격기 · 사거리2~4 · 지형 방어무시' },
-    tno_bormann_me262:{ name:'보어만 Me 262 요격비행단', category:'air', cost:350, hp:185, atk:130, move:6, range:3, minRange:1, visSize:23, sym:'262', atkNote:'TNO 보수파 요격전투기 · vs항공235 · 사거리1~3' },
-    tno_bormann_me264:{ name:'보어만 Me 264 중폭격비행단', category:'air', cost:500, hp:275, atk:170, move:5, range:5, minRange:2, ignoresDef:true, visSize:27, sym:'264', atkNote:'TNO 보수파 중폭격기 · 사거리2~5 · 지형 방어무시' },
     airborne:  { name:'공수대대', category:'infantry',  cost:170, hp:130, atk:70,  move:3, visSize:15, sym:'ABN', atkNote:'공중강습 / 공격70' },
     airborne_tank:{ name:'공수전차', category:'tank',    cost:250, hp:175, atk:95, move:3, visSize:19, sym:'M551', atkNote:'공수강습 / 경장갑 고화력' },
     howitzer: { name:'곡사포',   category:'artillery', cost:170, hp:70,  atk:80,  move:1, range:4, minRange:2, ignoresDef:true,  visSize:14, sym:'HZ', atkNote:'사거리2~4 / 방어무시' },
@@ -2067,38 +1995,6 @@ const MAPS = {
             [1,1,0,8,0,0,3,8,3,0,0,8,0,1,1],
         ],
     },
-    new_order4_shanghai_siege: {
-        name: '대아 대전 · 상하이 결전',
-        desc: '신질서 제4임무 · 황푸강 삼중 교량과 상하이 시가 방어선을 돌파하는 15×15 대아 대전 결전장',
-        terrainRules: [
-            { id:0, name:'평야', color:'#9B9B4B', defense:0,  shield:0,  moveCost:1,  passable:true },
-            { id:1, name:'숲',   color:'#2D5A27', defense:15, shield:0,  moveCost:2,  passable:true },
-            { id:2, name:'언덕', color:'#7B6B4A', defense:10, shield:0,  moveCost:2,  passable:true },
-            { id:3, name:'도시', color:'#4B5B6B', defense:20, shield:10, moveCost:1,  passable:true },
-            { id:4, name:'황푸강', color:'#236A91', defense:0, shield:0, moveCost:99, passable:false },
-            { id:5, name:'교량', color:'#8B7655', defense:5,  shield:0,  moveCost:1,  passable:true },
-            { id:6, name:'콘크리트 요새', color:'#596052', defense:50, shield:40, moveCost:2, passable:true },
-            { id:7, name:'시가 참호', color:'#5A432D', defense:50, shield:0, moveCost:1, passable:true },
-            { id:8, name:'간선도로', color:'#4A4D4F', defense:0, shield:0, moveCost:1, passable:true },
-        ],
-        data: [
-            [1,0,0,8,0,2,0,8,0,2,0,8,0,0,1],
-            [0,0,3,8,0,0,0,8,0,0,0,8,3,0,0],
-            [2,0,0,8,1,0,0,8,0,0,1,8,0,0,2],
-            [3,3,8,8,3,3,0,8,0,3,3,8,8,3,3],
-            [0,3,8,8,0,3,0,8,0,3,0,8,8,3,0],
-            [4,4,4,5,4,4,4,5,4,4,4,5,4,4,4],
-            [4,4,4,5,4,4,4,5,4,4,4,5,4,4,4],
-            [7,7,6,8,6,7,7,8,7,7,6,8,6,7,7],
-            [3,3,0,8,0,3,0,8,0,3,0,8,0,3,3],
-            [3,0,0,8,0,0,0,8,0,0,0,8,0,0,3],
-            [0,0,3,8,3,0,0,8,0,0,3,8,3,0,0],
-            [3,6,6,8,0,0,6,8,6,0,0,8,6,6,3],
-            [0,6,7,8,7,7,6,8,6,7,7,8,7,6,0],
-            [3,6,0,8,0,6,3,8,3,6,0,8,0,6,3],
-            [1,3,0,8,0,0,3,8,3,0,0,8,0,3,1],
-        ],
-    },
     vietnam1_khe_sanh: {
         name: '제네바선 정글 회랑',
         desc: '베트남 전쟁 제1임무 · 베트남 정부군과 인민군 보병부대가 정글, 고지, 마을을 사이에 두고 대치하는 15×15 전장',
@@ -2356,29 +2252,6 @@ const SLOVAK_SPRING_ROSTERS = {
     },
 };
 
-const NEW_ORDER_ROSTERS = {
-    1: {
-        nationalist:['tno_studentenbund','tno_reform_panzergrenadier','tno_luchs_recon','tno_leopard_proto','tno_speer_ho229','tno_speer_ar234','howitzer'],
-        people:['tno_bormann_guard','tno_bormann_me262','tno_bormann_me264','engineer','atgm','bmp2','medium','gvozdika'],
-    },
-    2: {
-        nationalist:['tno_studentenbund','tno_reform_panzergrenadier','tno_luchs_recon','tno_leopard_proto','tno_speer_ho229','tno_speer_ar234','logistics','m109','m163'],
-        people:['tno_bormann_guard','tno_goring_panzer','tno_fallschirmjager','tno_ss_sturmgruppe','tno_ordenspanzer','tno_bormann_me262','tno_bormann_me264','engineer','spetsnaz','atgm','bmp2','medium','mbt','gvozdika','bm27','shilka'],
-    },
-    3: {
-        nationalist:['national_assault','campaign_engineer','m3_scout','marine','m41a3','f86f','m42a1','howitzer','logistics'],
-        people:['people_elite','people_engineer','people_at','chi_ha','t38','type59','j5','zsu57','mortargun','logistics'],
-    },
-    4: {
-        nationalist:['national_assault','campaign_engineer','m3_scout','marine','m41a3','f86f','m42a1','howitzer','m109','logistics'],
-        people:['people_elite','people_engineer','people_at','t38','type59','j5','zsu57','bmp1_guards','mortargun','bm27','logistics'],
-    },
-    5: {
-        nationalist:['tno_studentenbund','tno_reform_panzergrenadier','tno_luchs_recon','tno_leopard_proto','tno_speer_ho229','tno_speer_ar234','logistics','m109','m163'],
-        people:['tno_bormann_guard','tno_goring_panzer','tno_fallschirmjager','tno_ss_sturmgruppe','tno_ordenspanzer','tno_bormann_me262','tno_bormann_me264','engineer','spetsnaz','atgm','bmp2','mbt','bm27','shilka'],
-    },
-};
-
 // 남쪽 미군 기지에서 출발하는 도로와 양측의 정글·고지.
 function buildVietnamRoadMap(mission) {
     const data = Array.from({length:15}, () => Array(15).fill(1));
@@ -2440,15 +2313,6 @@ const VIETNAM_WAR_UNIT_NAMES = {
 const VIETNAM_WAR_MISSION_THREE_UNIT_NAMES = {
     nationalist:{ deck_sailors:'미 해군 강변기지 경비대', campaign_engineer:'미 해군 강변 전투공병반', river_battleship:'함상 수병대 탑승 연안전함', logistics:'미 해군 강변 의무·보급반' },
     people:{ people_elite:'베트남 인민군 강변 침투대', militia:'인민군 강변 유격조', people_engineer:'인민군 도하 공병조', people_at:'인민군 경무장 화기조', recon:'인민군 침투정찰조', coastal_boat:'베트남 인민군 승선 공격정', logistics:'인민군 강변 보급조' },
-};
-
-const NEW_ORDER_UNIT_NAMES = {
-    nationalist:{ hq:'슈페어파 개혁사령부', tno_studentenbund:'슈페어 학생동맹', tno_reform_panzergrenadier:'슈페어 개혁군 장갑척탄병', tno_leopard_proto:'레오파르트 시제전차대대', tno_luchs_recon:'룩스 장갑정찰대', tno_speer_ho229:'슈페어 Ho 229 개혁전투비행단', tno_speer_ar234:'슈페어 Ar 234 전술폭격비행단', shock:'슈페어파 기계화척탄병', trench:'개혁파 베를린 수비대', recon:'슈페어파 정찰대', logistics:'라인 개혁군 군수대', apc:'슈페어파 HS.30', m3_bradley:'개혁파 시험형 보병전투차', medium:'슈페어파 레오파르트 대대', mbt:'슈페어파 E-50M 대대', howitzer:'슈페어파 FH70 포대', m109:'개혁파 PzH 자주포대', m163:'슈페어파 게파트 대공대' },
-    people:{ hq:'보어만파 당 사령부', tno_bormann_guard:'보어만 당근위대', tno_goring_panzer:'괴링 국방군 기갑여단', tno_fallschirmjager:'괴링 공군강하엽병', tno_ss_sturmgruppe:'하이드리히 SS 돌격단', tno_ordenspanzer:'부르군트 기사단 기갑대', tno_bormann_me262:'보어만 Me 262 요격비행단', tno_bormann_me264:'보어만 Me 264 중폭격비행단', engineer:'보어만파 돌격공병', spetsnaz:'보어만파 특수수색대', atgm:'보어만파 판처예거', bmp2:'보어만파 기갑척탄병차', medium:'보어만파 판터 II 대대', mbt:'보어만파 E-75 근위대대', gvozdika:'보어만파 베스페 자주포대', bm27:'보어만파 도너 로켓대', shilka:'보어만파 쿠겔블리츠 대공대' },
-};
-const NEW_ORDER_ASIA_UNIT_NAMES = {
-    nationalist:{ hq:'대동아군 방위사령부', national_assault:'일본제국 대륙보병연대', campaign_engineer:'일본군 야전공병대', m3_scout:'60식 장갑수송대', marine:'일본 해군육전대', m41a3:'61식 전차대대', f86f:'키카 개량형 전투비행단', m42a1:'타이세이 대공전차대', howitzer:'일본군 155mm 야포대', m109:'대아군 155mm 자주포대', logistics:'대륙병참대' },
-    people:{ people_elite:'중국 국민해방 정예대', people_engineer:'중국 도하공병대', people_at:'중국 대전차유격대', chi_ha:'노획 치하 전차대', t38:'중국 수륙전차대', type59:'59식 해방전차대', j5:'J-5 해방전투비행단', zsu57:'중국 대공전차대', bmp1_guards:'중국 기계화근위연대', mortargun:'중국 보병포대', bm27:'중국 해방로켓포대', logistics:'중국 전선군수대' },
 };
 
 const SLOVAK_SPRING_UNIT_NAMES = {
@@ -2728,8 +2592,6 @@ function getCampaignSideName(side) {
         if (campaignMission === 3) return side === 'nationalist' ? '미 해군 강변기지 수비대' : '베트남 인민군';
         return side === 'nationalist' ? '베트남 정부군' : '베트남 인민군·민족해방전선';
     }
-    if (campaignId === 'new_order' && [3, 4].includes(campaignMission)) return side === 'nationalist' ? '일본제국 대륙주둔군' : '중국 국민해방전선';
-    if (campaignId === 'new_order') return side === 'nationalist' ? '슈페어 개혁파' : '보어만 보수파';
     if (campaignId === 'slovak_spring') return side === 'nationalist' ? '체코슬로바키아 연방 개혁군' : '바르샤바 조약군';
     return side === 'nationalist' ? (campaignMission >= 2 ? '국민당군' : '중화 정규군') : '인민군';
 }
@@ -2752,7 +2614,6 @@ function getUnitModelPalette(unit) {
     if (gameMode === 'campaign') {
         const side = getCampaignSideForOwner(unit.owner);
         if (campaignId === 'vietnam_war') return side === 'nationalist' ? UNIT_MODEL_PALETTES.nato : UNIT_MODEL_PALETTES.soviet;
-        if (campaignId === 'new_order') return side === 'nationalist' ? UNIT_MODEL_PALETTES.nato : UNIT_MODEL_PALETTES.soviet;
         if (campaignId === 'slovak_spring') return side === 'nationalist' ? UNIT_MODEL_PALETTES.reform : UNIT_MODEL_PALETTES.soviet;
         return side === 'nationalist' ? UNIT_MODEL_PALETTES.nationalist : UNIT_MODEL_PALETTES.people;
     }
@@ -2766,15 +2627,6 @@ function getUnitDisplayName(type, owner) {
         const missionName = campaignMission === 3 ? VIETNAM_WAR_MISSION_THREE_UNIT_NAMES[vietnamSide]?.[type] : null;
         const vietnamName = missionName || VIETNAM_WAR_UNIT_NAMES[vietnamSide]?.[type];
         if (vietnamName) return vietnamName;
-    }
-    if (gameMode === 'campaign' && campaignId === 'new_order') {
-        if (type === 'hq') return getNewOrderObjectiveName();
-        if ([3, 4].includes(campaignMission)) {
-            const asiaName = NEW_ORDER_ASIA_UNIT_NAMES[getCampaignSideForOwner(owner)]?.[type];
-            if (asiaName) return asiaName;
-        }
-        const newOrderName = NEW_ORDER_UNIT_NAMES[getCampaignSideForOwner(owner)]?.[type];
-        if (newOrderName) return newOrderName;
     }
     if (gameMode === 'campaign' && campaignId === 'slovak_spring' && type === getSlovakObjectiveType()) return getSlovakObjectiveName();
     if (gameMode === 'campaign' && campaignId === 'slovak_spring') {
@@ -2794,10 +2646,10 @@ function getUnitDisplayName(type, owner) {
 
 function getCampaignRoster(side = campaignSide, mission = campaignMission) {
     if (campaignId === 'korean_war') return getKoreanRoster(side,mission);
-    const rosterTable = campaignId === 'vietnam_war' ? VIETNAM_WAR_ROSTERS : (campaignId === 'new_order' ? NEW_ORDER_ROSTERS : (campaignId === 'slovak_spring' ? SLOVAK_SPRING_ROSTERS : CAMPAIGN_MISSION_ROSTERS));
+    const rosterTable = campaignId === 'vietnam_war' ? VIETNAM_WAR_ROSTERS : (campaignId === 'slovak_spring' ? SLOVAK_SPRING_ROSTERS : CAMPAIGN_MISSION_ROSTERS);
     const roster = [...(rosterTable[mission]?.[side] || [])];
     if (!roster.includes('logistics')) roster.push('logistics');
-    if (campaignId === 'vietnam_war' || campaignId === 'slovak_spring' || campaignId === 'new_order') return roster;
+    if (campaignId === 'vietnam_war' || campaignId === 'slovak_spring') return roster;
     if (mission === 3 && ((side === 'nationalist' && campaignHeadquartersOutcome === 'defended') ||
         (side === 'people' && campaignHeadquartersOutcome === 'destroyed'))) {
         roster.push('light');
@@ -2829,9 +2681,6 @@ function getUnitPurchaseCost(type, owner = 'player') {
     if(type === 'dux') return 0;
     if (gameMode === 'campaign' && campaignId === 'vietnam_war' && type === 'marine' && getCampaignSideForOwner(owner) === 'nationalist') {
         return 180;
-    }
-    if (gameMode === 'campaign' && campaignId === 'new_order' && [3, 4].includes(campaignMission) && type === 'marine' && getCampaignSideForOwner(owner) === 'nationalist') {
-        return 150;
     }
     if (gameMode === 'campaign' && campaignId === 'slovak_spring' && getCampaignSideForOwner(owner) === 'nationalist' && CZECHOSLOVAK_DOMESTIC_ARMOR_TYPES.includes(type)) {
         return Math.max(1, Math.round((UNITS[type]?.cost ?? Infinity) * 0.9));
@@ -3543,7 +3392,7 @@ function isAttackHelicopter(unit) {
 }
 
 function isJetFighter(unit) {
-    return !!unit && ['f86f', 'j5', 'f4_phantom', 'mig21', 'tno_speer_ho229', 'tno_bormann_me262'].includes(unit.type);
+    return !!unit && ['f86f', 'j5', 'f4_phantom', 'mig21'].includes(unit.type);
 }
 
 function isVietnamEraAircraft(unit) {
@@ -3551,7 +3400,7 @@ function isVietnamEraAircraft(unit) {
 }
 
 function getJetAntiAirAttack(type) {
-    return ({ f86f:220, j5:200, f4_phantom:240, mig21:245, tno_speer_ho229:225, tno_bormann_me262:235 })[type] || 0;
+    return ({ f86f:220, j5:200, f4_phantom:240, mig21:245 })[type] || 0;
 }
 
 function hasCampaignCombatSkill(unit) {
@@ -3703,8 +3552,6 @@ function getEffectiveAtk(attacker, defender) {
     if (attacker.type === 'j5' && defender.category === 'air') base = 200 * difficultyMultiplier;
     if (attacker.type === 'f4_phantom' && defender.category === 'air') base = 240 * difficultyMultiplier;
     if (attacker.type === 'mig21' && defender.category === 'air') base = 245 * difficultyMultiplier;
-    if (attacker.type === 'tno_speer_ho229' && defender.category === 'air') base = 225 * difficultyMultiplier;
-    if (attacker.type === 'tno_bormann_me262' && defender.category === 'air') base = 235 * difficultyMultiplier;
     if (attacker.type === 'm41a3' && attacker.combatSkillActive && defender.category === 'tank') base += 45 * difficultyMultiplier;
     if (attacker.type === 'f86f' && attacker.combatSkillActive && defender.category === 'air') base += 100 * difficultyMultiplier;
     if (isAntiAirVehicle(attacker) &&
@@ -4313,7 +4160,6 @@ function openCampaignMenu() {
     document.getElementById('campaignOverlay').classList.add('show');
     document.getElementById('chineseCivilWarCampaign').classList.remove('selected');
     document.getElementById('slovakSpringCampaign').classList.remove('selected');
-    document.getElementById('newOrderCampaign').classList.remove('selected');
     document.getElementById('vietnamWarCampaign').classList.remove('selected');
     document.querySelectorAll('[data-campaign-mission]').forEach(card => card.classList.remove('selected'));
     selectedCampaignMission = null;
@@ -4331,20 +4177,19 @@ function closeCampaignMenu() {
 }
 
 function selectCampaign(selectedId) {
-    if (!['chinese_civil_war', 'slovak_spring', 'new_order', 'vietnam_war'].includes(selectedId)) return;
+    if (!['chinese_civil_war', 'slovak_spring', 'vietnam_war'].includes(selectedId)) return;
     campaignId = selectedId;
     selectCampaignMission(1, selectedId);
 }
 
 function selectCampaignMission(mission, selectedId = campaignId || 'chinese_civil_war') {
-    if (!['chinese_civil_war', 'slovak_spring', 'new_order', 'vietnam_war'].includes(selectedId)) return;
+    if (!['chinese_civil_war', 'slovak_spring', 'vietnam_war'].includes(selectedId)) return;
     if (![1, 2, 3, 4, 5].includes(mission)) return;
     if (selectedId === 'vietnam_war' && ![1, 2, 3, 4, 5].includes(mission)) return;
     campaignId = selectedId;
     selectedCampaignMission = mission;
     document.getElementById('chineseCivilWarCampaign').classList.toggle('selected', selectedId === 'chinese_civil_war');
     document.getElementById('slovakSpringCampaign').classList.toggle('selected', selectedId === 'slovak_spring');
-    document.getElementById('newOrderCampaign').classList.toggle('selected', selectedId === 'new_order');
     document.getElementById('vietnamWarCampaign').classList.toggle('selected', selectedId === 'vietnam_war');
     document.querySelectorAll('[data-campaign-mission]').forEach(card => {
         card.classList.toggle('selected', card.dataset.campaignId === selectedId && Number(card.dataset.campaignMission) === mission);
@@ -4355,14 +4200,6 @@ function selectCampaignMission(mission, selectedId = campaignId || 'chinese_civi
         const forceSummary = mission <= 2 ? '전차·중기갑 제한 · 보병전 중심' : mission >= 4 ? '한미 기동·항공지원 대 베트콩 은신·함정전' : '강변기지 경비대 대 인민군 강변 침투대';
         document.getElementById('campaignStatus').textContent = `제${mission}임무 「${getVietnamWarMissionTitle(mission)}」 · ${getVietnamWarObjectiveName(mission)} HP ${getVietnamWarObjectiveHp(mission)} · 15×15 전장 · ${getCampaignTurnLimit(mission)}턴 · ${forceSummary}`;
         startButton.textContent = '베트남 전쟁 진영 선택';
-        startButton.disabled = false;
-        startButton.style.opacity = '1';
-        startButton.style.cursor = 'pointer';
-    } else if (selectedId === 'new_order') {
-        const hp = NEW_ORDER_OBJECTIVE_HP[mission];
-        const economy = getNewOrderEconomy(mission);
-        document.getElementById('campaignStatus').textContent = `제${mission}임무 「${getNewOrderMissionTitle(mission)}」 · ${getNewOrderObjectiveName(mission)} HP ${hp} · ${getCampaignTurnLimit(mission)}턴 · 플레이어 ${economy[0]}G / AI ${economy[1]}G`;
-        startButton.textContent = [3, 4].includes(mission) ? '대아 대전 진영 선택' : '내전 진영 선택';
         startButton.disabled = false;
         startButton.style.opacity = '1';
         startButton.style.cursor = 'pointer';
@@ -4425,9 +4262,8 @@ function selectCampaignMission(mission, selectedId = campaignId || 'chinese_civi
 function openCampaignFactionSelect() {
     const validChineseMission = campaignId === 'chinese_civil_war' && [1, 2, 3, 4, 5].includes(selectedCampaignMission);
     const validSlovakMission = campaignId === 'slovak_spring' && [1, 2, 3, 4, 5].includes(selectedCampaignMission);
-    const validNewOrderMission = campaignId === 'new_order' && [1, 2, 3, 4, 5].includes(selectedCampaignMission);
     const validVietnamMission = campaignId === 'vietnam_war' && [1, 2, 3, 4, 5].includes(selectedCampaignMission);
-    if (!validChineseMission && !validSlovakMission && !validNewOrderMission && !validVietnamMission) return;
+    if (!validChineseMission && !validSlovakMission && !validVietnamMission) return;
     if (validVietnamMission) {
         const mission = selectedCampaignMission;
         const economy = getVietnamWarEconomy(mission);
@@ -4453,38 +4289,6 @@ function openCampaignFactionSelect() {
             document.getElementById('campaignPeopleDesc').innerHTML = `베트남 인민군 정규보병과 민족해방전선 유격대가 정글·마을·수로를 이용해 진격합니다. 전투는 보병과 박격포 중심입니다.<br><b>목표: ${turnLimit}턴 안에 정부군 사령부 파괴</b>`;
         }
         if (mission >= 3) document.getElementById('campaignNationalistDesc').innerHTML += '<br><b style="color:#ffab88">미군 전사 페널티: 부대마다 자금 -200G · 이후 턴당 보급 -25G 누적. 한국군·판매 제외, 보급 최저 0G.</b>';
-        document.getElementById('campaignOverlay').classList.remove('show');
-        document.getElementById('campaignFactionOverlay').classList.add('show');
-        return;
-    }
-    if (validNewOrderMission) {
-        const mission = selectedCampaignMission;
-        const economy = getNewOrderEconomy(mission);
-        document.getElementById('campaignFactionTitle').textContent = `신질서 · 제${mission}임무 진영 선택`;
-        document.getElementById('campaignFactionDetail').textContent = `${getNewOrderMissionTitle(mission)} · ${getNewOrderObjectiveName(mission)} HP ${NEW_ORDER_OBJECTIVE_HP[mission]} · 제한 ${getCampaignTurnLimit(mission)}턴 · 플레이어 ${economy[0]}G / AI ${economy[1]}G`;
-        const isAsiaWar = [3, 4].includes(mission);
-        document.getElementById('campaignNationalistName').textContent = isAsiaWar ? '일본제국 대륙주둔군' : '슈페어 개혁파';
-        document.getElementById('campaignPeopleName').textContent = isAsiaWar ? '중국 국민해방전선' : '보어만 보수파';
-        document.getElementById('campaignNationalistRole').textContent = isAsiaWar ? `${mission === 4 ? '상하이' : '난징'} 주둔군 · 방어군` : '슈페어 개혁파 · 방어군';
-        document.getElementById('campaignPeopleRole').textContent = isAsiaWar ? '중국 연합저항군 · 공격군' : '보어만 보수파 · 공격군';
-        document.getElementById('campaignNationalistDesc').innerHTML = mission === 5
-            ? '슈페어파 전 기갑·항공전력이 게르마니아에 집결합니다.<br><b>목표: 중앙통수부를 22턴 동안 사수</b>'
-            : (mission === 4
-            ? '난징 전선에서 후퇴한 일본군이 황푸강 교량과 상하이 시가를 요새화하고 자주포·대공전차·항공대를 집결시킵니다.<br><b>목표: 상하이 방위사령부를 20턴 동안 사수</b>'
-            : mission === 3
-            ? '일본 대륙주둔군과 해군육전대가 난징 방어권을 구축합니다.<br><b>목표: 난징 총사령부를 18턴 동안 사수</b>'
-            : mission === 1
-            ? '슈페어파가 베를린 방송을 장악해 개혁정부 수립을 선포합니다. 기계화척탄병과 레오파르트 전차로 보어만파의 반격을 저지하십시오.<br><b>목표: 베를린 중앙방송청을 12턴 동안 사수</b>'
-            : '슈페어파 라인 군수망과 시험형 보병전투차, E-50M 및 자주포로 엘베강 방어선을 유지합니다.<br><b>목표: 마그데부르크 군수사령부를 16턴 동안 사수</b>');
-        document.getElementById('campaignPeopleDesc').innerHTML = mission === 5
-            ? '보어만 당근위대·괴링 기갑여단·하이드리히 SS 돌격단이 총공세에 나섭니다.<br><b>목표: 22턴 안에 중앙통수부 파괴</b>'
-            : (mission === 4
-            ? '중국 국민해방전선이 59식 전차·기계화근위대·로켓포·J-5를 투입해 황푸강을 건너 상하이 최종 방어선을 공격합니다.<br><b>목표: 20턴 안에 상하이 방위사령부 파괴</b>'
-            : mission === 3
-            ? '중국 정예보병·공병·전차·전투기가 양쯔강을 건너 난징을 공격합니다.<br><b>목표: 18턴 안에 일본군 총사령부 파괴</b>'
-            : mission === 1
-            ? '보어만파 돌격공병과 판터 II 전차, 기갑척탄병차로 수도 중심부를 돌파하고 슈페어의 방송을 끊으십시오.<br><b>목표: 12턴 안에 베를린 중앙방송청 파괴</b>'
-            : '보어만파 E-75 근위전차와 도너 다연장로켓, 베스페 자주포로 슈페어의 엘베 군수회랑을 절단합니다.<br><b>목표: 16턴 안에 마그데부르크 군수사령부 파괴</b>');
         document.getElementById('campaignOverlay').classList.remove('show');
         document.getElementById('campaignFactionOverlay').classList.add('show');
         return;
@@ -4608,7 +4412,7 @@ function backToCampaignMenu() {
 
 function startCampaignMission(side) {
     if (side !== 'nationalist' && side !== 'people') return;
-    if (!['chinese_civil_war', 'slovak_spring', 'new_order', 'vietnam_war', 'soviet_afghan', 'europe_total_war', 'middle_east_1973'].includes(campaignId)) return;
+    if (!['chinese_civil_war', 'slovak_spring', 'vietnam_war', 'soviet_afghan', 'europe_total_war', 'middle_east_1973'].includes(campaignId)) return;
     campaignMission = selectedCampaignMission || 1;
     campaignSide = side;
     campaignTurnsElapsed = 0;
@@ -4618,8 +4422,6 @@ function startCampaignMission(side) {
     if(campaignId==='soviet_afghan')playerFaction=side==='nationalist'?'soviet':'nato';
     selectedMap = campaignId === 'vietnam_war'
         ? (VIETNAM_WAR_MISSION_MAPS[campaignMission] || 'vietnam1_khe_sanh')
-        : campaignId === 'new_order'
-        ? (NEW_ORDER_MISSION_MAPS[campaignMission] || 'slovak3_prague_maze')
         : campaignId === 'slovak_spring'
         ? (SLOVAK_SPRING_MISSION_MAPS[campaignMission] || 'slovak1_freedom_signal')
         : (CAMPAIGN_MISSION_MAPS[campaignMission] || 'urban');
@@ -4694,14 +4496,6 @@ function configureCampaignDeploymentZones() {
         const kheSanhDefense = { x1:3, y1:11, x2:11, y2:14 };
         Object.assign(DEPLOY_ZONE.player, campaignSide === 'nationalist' ? kheSanhDefense : northernJungle);
         Object.assign(DEPLOY_ZONE.enemy, campaignSide === 'nationalist' ? northernJungle : kheSanhDefense);
-        return;
-    }
-    if (campaignId === 'new_order') {
-        const largeNewOrderBattle = [3, 4, 5].includes(campaignMission);
-        const orderAdvance = { x1:0, y1:0, x2:largeNewOrderBattle ? 14 : 9, y2:2 };
-        const reformDefense = largeNewOrderBattle ? { x1:3, y1:11, x2:11, y2:14 } : { x1:1, y1:7, x2:8, y2:9 };
-        Object.assign(DEPLOY_ZONE.player, campaignSide === 'nationalist' ? reformDefense : orderAdvance);
-        Object.assign(DEPLOY_ZONE.enemy, campaignSide === 'nationalist' ? orderAdvance : reformDefense);
         return;
     }
     if (campaignId === 'slovak_spring') {
@@ -4897,9 +4691,8 @@ function initCampaignGame() {
     const validKoreanCampaign = campaignId === 'korean_war' && [1,2,3,4,5].includes(campaignMission);
     const validChineseCampaign = campaignId === 'chinese_civil_war' && [1, 2, 3, 4, 5].includes(campaignMission);
     const validSlovakCampaign = campaignId === 'slovak_spring' && [1, 2, 3, 4, 5].includes(campaignMission);
-    const validNewOrderCampaign = campaignId === 'new_order' && [1, 2, 3, 4, 5].includes(campaignMission);
     const validVietnamCampaign = campaignId === 'vietnam_war' && [1, 2, 3, 4, 5].includes(campaignMission);
-    if (gameMode !== 'campaign' || (!validExtendedCampaign && !validAfghanCampaign && !validKoreanCampaign && !validChineseCampaign && !validSlovakCampaign && !validNewOrderCampaign && !validVietnamCampaign) || !campaignSide) return;
+    if (gameMode !== 'campaign' || (!validExtendedCampaign && !validAfghanCampaign && !validKoreanCampaign && !validChineseCampaign && !validSlovakCampaign && !validVietnamCampaign) || !campaignSide) return;
     campaignLandlordOutcome = loadCampaignLandlordResult() || campaignLandlordOutcome;
     campaignAirfieldOutcome = loadCampaignAirfieldResult() || campaignAirfieldOutcome;
     stopFactionMusic();
@@ -4907,18 +4700,15 @@ function initCampaignGame() {
     gameSessionToken++;
     const slovakWideFinale = validSlovakCampaign && campaignMission === 5;
     const slovakTallMission = validSlovakCampaign && [4, 5].includes(campaignMission);
-    const largeNewOrderBattle = validNewOrderCampaign && [3, 4, 5].includes(campaignMission);
-    const coreWidth = validKoreanCampaign || validVietnamCampaign || (validChineseCampaign && campaignMission === 5) || slovakWideFinale || largeNewOrderBattle ? 15 : CAMPAIGN_GRID_SIZE;
-    const coreHeight = validKoreanCampaign || validVietnamCampaign || (validChineseCampaign && [4, 5].includes(campaignMission)) || slovakTallMission || largeNewOrderBattle ? 15 : CAMPAIGN_GRID_SIZE;
-    const widenCampaign = validChineseCampaign || validSlovakCampaign || validNewOrderCampaign;
+    const coreWidth = validKoreanCampaign || validVietnamCampaign || (validChineseCampaign && campaignMission === 5) || slovakWideFinale ? 15 : CAMPAIGN_GRID_SIZE;
+    const coreHeight = validKoreanCampaign || validVietnamCampaign || (validChineseCampaign && [4, 5].includes(campaignMission)) || slovakTallMission ? 15 : CAMPAIGN_GRID_SIZE;
+    const widenCampaign = validChineseCampaign || validSlovakCampaign;
     const afghanSize = validAfghanCampaign ? ({1:19,2:23,3:25,4:25,5:27}[campaignMission]) : null;
     configureBattlefieldSize(validExtendedCampaign?23:validAfghanCampaign?afghanSize:coreWidth + (widenCampaign ? 6 : 0), validExtendedCampaign?23:validAfghanCampaign?afghanSize:coreHeight + (widenCampaign ? 4 : 0));
     configureCampaignDeploymentZones();
 
     const missionMapKey = validExtendedCampaign ? campaignId+'_'+campaignMission : validAfghanCampaign ? (typeof getAfghanMissionMapKey==='function'?getAfghanMissionMapKey(campaignMission):'afghan_kabul') : validKoreanCampaign ? ('korea' + campaignMission) : validVietnamCampaign
         ? (VIETNAM_WAR_MISSION_MAPS[campaignMission] || 'vietnam1_khe_sanh')
-        : validNewOrderCampaign
-        ? (NEW_ORDER_MISSION_MAPS[campaignMission] || 'slovak3_prague_maze')
         : validSlovakCampaign
         ? (SLOVAK_SPRING_MISSION_MAPS[campaignMission] || 'slovak1_freedom_signal')
         : (CAMPAIGN_MISSION_MAPS[campaignMission] || 'urban');
@@ -4941,12 +4731,11 @@ function initCampaignGame() {
     units = [];
     unitIdCounter = 0;
     const slovakEconomy = getSlovakMissionEconomy();
-    const newOrderEconomy = getNewOrderEconomy();
     const vietnamEconomy = getVietnamWarEconomy(campaignMission);
     vietnamUSLosses = { player:0, enemy:0 };
     const slovakStartingGold = slovakEconomy[0];
-    const campaignPlayerStartingGold = validVietnamCampaign ? vietnamEconomy[0] : (validNewOrderCampaign ? newOrderEconomy[0] : (validSlovakCampaign ? slovakStartingGold : (campaignMission === 1 ? 400 : (campaignMission === 5 ? 500 : 300))));
-    const campaignEnemyStartingGold = validVietnamCampaign ? vietnamEconomy[1] : (validNewOrderCampaign ? newOrderEconomy[1] : (validSlovakCampaign ? slovakEconomy[1] : (campaignMission === 5 ? 500 : 300)));
+    const campaignPlayerStartingGold = validVietnamCampaign ? vietnamEconomy[0] : (validSlovakCampaign ? slovakStartingGold : (campaignMission === 1 ? 400 : (campaignMission === 5 ? 500 : 300)));
+    const campaignEnemyStartingGold = validVietnamCampaign ? vietnamEconomy[1] : (validSlovakCampaign ? slovakEconomy[1] : (campaignMission === 5 ? 500 : 300));
     gold = { player: campaignPlayerStartingGold, enemy: campaignEnemyStartingGold };
     if (validChineseCampaign && campaignMission === 5) {
         const peopleOwner = campaignSide === 'people' ? 'player' : 'enemy';
@@ -5028,61 +4817,6 @@ function initCampaignGame() {
             spawnUnit('people_engineer', northernOwner, 8, 1, { purchaseCost:0 });
             spawnUnit('militia', northernOwner, 5, 2, { purchaseCost:0 });
             spawnUnit('people_at', northernOwner, 9, 2, { purchaseCost:0 });
-        }
-    } else if (validNewOrderCampaign) {
-        const reformOwner = campaignSide === 'nationalist' ? 'player' : 'enemy';
-        const orderOwner = reformOwner === 'player' ? 'enemy' : 'player';
-        const objectiveHp = NEW_ORDER_OBJECTIVE_HP[campaignMission];
-        const objectiveX = [3, 4, 5].includes(campaignMission) ? 7 : 5;
-        const objectiveY = [3, 4, 5].includes(campaignMission) ? 13 : 8;
-        spawnUnit('hq', reformOwner, objectiveX, objectiveY, { hp:objectiveHp, maxHp:objectiveHp, newOrderObjective:true });
-        if (campaignMission === 3) {
-            spawnUnit('m41a3', reformOwner, 6, 12, { purchaseCost:0 });
-            spawnUnit('m42a1', reformOwner, 8, 12, { purchaseCost:0 });
-            spawnUnit('marine', reformOwner, 7, 11, { purchaseCost:0 });
-            spawnUnit('f86f', reformOwner, 5, 12, { purchaseCost:0 });
-            spawnUnit('type59', orderOwner, 7, 1, { purchaseCost:0 });
-            spawnUnit('people_elite', orderOwner, 6, 1, { purchaseCost:0 });
-            spawnUnit('people_engineer', orderOwner, 8, 1, { purchaseCost:0 });
-            spawnUnit('j5', orderOwner, 9, 1, { purchaseCost:0 });
-        } else if (campaignMission === 4) {
-            spawnUnit('m41a3', reformOwner, 6, 12, { purchaseCost:0 });
-            spawnUnit('marine', reformOwner, 7, 11, { purchaseCost:0 });
-            spawnUnit('m42a1', reformOwner, 8, 12, { purchaseCost:0 });
-            spawnUnit('f86f', reformOwner, 5, 12, { purchaseCost:0 });
-            spawnUnit('m109', reformOwner, 9, 12, { purchaseCost:0 });
-            spawnUnit('type59', orderOwner, 7, 1, { purchaseCost:0 });
-            spawnUnit('people_elite', orderOwner, 6, 1, { purchaseCost:0 });
-            spawnUnit('people_engineer', orderOwner, 8, 1, { purchaseCost:0 });
-            spawnUnit('j5', orderOwner, 5, 1, { purchaseCost:0 });
-            spawnUnit('bm27', orderOwner, 9, 1, { purchaseCost:0 });
-        } else if (campaignMission === 5) {
-            spawnUnit('tno_leopard_proto', reformOwner, 6, 12, { purchaseCost:0 });
-            spawnUnit('tno_reform_panzergrenadier', reformOwner, 7, 11, { purchaseCost:0 });
-            spawnUnit('tno_speer_ho229', reformOwner, 8, 12, { purchaseCost:0 });
-            spawnUnit('logistics', reformOwner, 5, 12, { purchaseCost:0 });
-            spawnUnit('tno_goring_panzer', orderOwner, 7, 1, { purchaseCost:0 });
-            spawnUnit('tno_ss_sturmgruppe', orderOwner, 6, 1, { purchaseCost:0 });
-            spawnUnit('tno_bormann_me264', orderOwner, 8, 1, { purchaseCost:0 });
-            spawnUnit('tno_ordenspanzer', orderOwner, 9, 1, { purchaseCost:0 });
-        } else if (campaignMission === 1) {
-            spawnUnit('tno_studentenbund', reformOwner, 4, 7, { purchaseCost:0 });
-            spawnUnit('tno_luchs_recon', reformOwner, 6, 7, { purchaseCost:0 });
-            spawnUnit('tno_leopard_proto', reformOwner, 5, 7, { purchaseCost:0 });
-            spawnUnit('tno_speer_ho229', reformOwner, 3, 7, { purchaseCost:0 });
-            spawnUnit('bmp2', orderOwner, 4, 1, { purchaseCost:0 });
-            spawnUnit('medium', orderOwner, 5, 1, { purchaseCost:0 });
-            spawnUnit('tno_bormann_guard', orderOwner, 6, 1, { purchaseCost:0 });
-            spawnUnit('tno_bormann_me262', orderOwner, 7, 1, { purchaseCost:0 });
-        } else {
-            spawnUnit('tno_reform_panzergrenadier', reformOwner, 4, 7, { purchaseCost:0 });
-            spawnUnit('tno_leopard_proto', reformOwner, 5, 7, { purchaseCost:0 });
-            spawnUnit('m109', reformOwner, 6, 7, { purchaseCost:0 });
-            spawnUnit('tno_speer_ar234', reformOwner, 3, 7, { purchaseCost:0 });
-            spawnUnit('tno_goring_panzer', orderOwner, 5, 1, { purchaseCost:0 });
-            spawnUnit('tno_fallschirmjager', orderOwner, 4, 1, { purchaseCost:0 });
-            spawnUnit('tno_ss_sturmgruppe', orderOwner, 6, 1, { purchaseCost:0 });
-            spawnUnit('tno_bormann_me264', orderOwner, 7, 1, { purchaseCost:0 });
         }
     } else if (validSlovakCampaign) {
         const reformistOwner = campaignSide === 'nationalist' ? 'player' : 'enemy';
@@ -5172,16 +4906,12 @@ function initCampaignGame() {
     document.getElementById('victoryOverlay').classList.remove('show');
     const missionTitle = validVietnamCampaign
         ? `제${campaignMission}임무 ${getVietnamWarMissionTitle()}`
-        : validNewOrderCampaign
-        ? `제${campaignMission}임무 ${getNewOrderMissionTitle()}`
         : validSlovakCampaign
         ? `제${campaignMission}임무 ${getSlovakMissionTitle()}`
         : (campaignMission === 5 ? '제5임무 양쯔강 도하전' : (campaignMission === 4 ? '제4임무 비행장 확보' : (campaignMission === 3 ? '제3임무 지주 호위전' : (campaignMission === 2 ? '제2임무 새로운 전장' : '제1임무 무기고 공방'))));
-    addLog(`${validVietnamCampaign ? '베트남 전쟁' : (validNewOrderCampaign ? '신질서' : (validSlovakCampaign ? '체코슬로바키아의 봄' : '국공 내전'))} · ${missionTitle} · ${getPlayerName()} 선택`, 'system');
+    addLog(`${validVietnamCampaign ? '베트남 전쟁' : (validSlovakCampaign ? '체코슬로바키아의 봄' : '국공 내전')} · ${missionTitle} · ${getPlayerName()} 선택`, 'system');
     addLog(validVietnamCampaign
         ? `전선 보급: 플레이어 ${vietnamEconomy[0]}G / AI ${vietnamEconomy[1]}G · 매턴 +${vietnamEconomy[2]}G / +${vietnamEconomy[3]}G`
-        : validNewOrderCampaign
-        ? `${[3, 4].includes(campaignMission) ? '대아 대전' : '내전'} 보급: 플레이어 ${newOrderEconomy[0]}G / AI ${newOrderEconomy[1]}G · 매턴 +${newOrderEconomy[2]}G / +${newOrderEconomy[3]}G`
         : validSlovakCampaign
         ? (campaignMission === 5
             ? `최종전 보급: 플레이어 ${slovakEconomy[0]}G / AI ${slovakEconomy[1]}G · 매턴 +${slovakEconomy[2]}G / +${slovakEconomy[3]}G · 블타바강 세 교량에서 결전이 시작됩니다.`
@@ -5213,21 +4943,6 @@ function initCampaignGame() {
             addLog('논·주택·숲과 두 교량을 활용하십시오. 증원은 각 진영의 후방 배치 구역에서 출발합니다.', 'system');
             addLog('편제: 경보병·정찰·공병·박격포·의무 보급 중심의 강변 전투입니다.', 'system');
             addLog('도하 규칙: 강은 통행 불가이며 두 교량으로 건넙니다. 공병으로 교량을 건설·제거할 수 있습니다.', 'system');
-        }
-        addLog(`생산 가능: ${getCampaignRoster().map(type => `${getUnitDisplayName(type, 'player')} ${getUnitPurchaseCost(type, 'player')}G`).join(' / ')}`, 'player');
-    } else if (validNewOrderCampaign) {
-        addLog(campaignSide === 'nationalist'
-            ? `목표: ${getNewOrderObjectiveName()}을 ${getCampaignTurnLimit()}턴 동안 방어하십시오.`
-            : `목표: ${getCampaignTurnLimit()}턴 안에 ${getNewOrderObjectiveName()}을 파괴하십시오.`, 'player');
-        if (campaignMission === 3) {
-            addLog('대아 대전 제1국면: 양쯔강의 세 도하로를 돌파하거나 봉쇄해 난징 대동아군 총사령부의 운명을 결정하십시오.', 'system');
-            addLog('일본군은 61식 전차·키카 개량형·대공포대로 종심 방어하고, 중국 저항군은 59식 전차·J-5·도하공병으로 북안에서 공세를 시작합니다.', 'system');
-        } else if (campaignMission === 4) {
-            addLog('대아 대전 제2국면: 황푸강의 세 교량과 상하이 시가 요새선을 돌파하거나 방어하십시오.', 'system');
-            addLog('일본군은 해군육전대·61식 전차·자주포·키카를 집결했고, 중국군은 59식 전차·기계화근위대·해방로켓포·J-5로 최종 공세에 나섭니다.', 'system');
-        } else if (campaignMission === 5) {
-            addLog('독일 내전 최종전: 슈페어 개혁파와 보어만 보수파가 게르마니아 중앙통수부를 두고 15×15 수도권 전장에서 결전을 벌입니다.', 'system');
-            addLog('양측 전차·기갑척탄병·전투기·폭격기가 모두 투입됩니다. 대공전차로 적 항공대를 먼저 억제하십시오.', 'system');
         }
         addLog(`생산 가능: ${getCampaignRoster().map(type => `${getUnitDisplayName(type, 'player')} ${getUnitPurchaseCost(type, 'player')}G`).join(' / ')}`, 'player');
     } else if (validSlovakCampaign) {
@@ -5727,7 +5442,7 @@ function getPlayerUnits() {
 }
 
 function isReconUnit(unit) {
-    return !!unit && (unit.type === 'recon' || unit.type === 'police' || unit.type === 'm3_scout' || unit.type === 'm3_bradley' || unit.type === 'brm1k' || unit.type === 'tno_luchs_recon');
+    return !!unit && (unit.type === 'recon' || unit.type === 'police' || unit.type === 'm3_scout' || unit.type === 'm3_bradley' || unit.type === 'brm1k');
 }
 
 function isReconRevealActive(observerOwner) {
@@ -5806,7 +5521,7 @@ function getReachableTiles(unit) {
             if (getUnitAt(nx, ny) && unit.category !== 'air') continue;
 
             const terrain = getTerrainDefinition(map[ny][nx].terrain);
-            const canFordRiver = (terrain.id === 4 && window.headquartersRiverArmor?.canFord(unit)) || gameMode === 'campaign' && [2, 3, 4, 5].includes(campaignMission) && ['people_elite', 'people_engineer', 't38', 'tno_nanjing_t38'].includes(unit.type) && terrain.id === 4;
+            const canFordRiver = (terrain.id === 4 && window.headquartersRiverArmor?.canFord(unit)) || gameMode === 'campaign' && [2, 3, 4, 5].includes(campaignMission) && ['people_elite', 'people_engineer', 't38'].includes(unit.type) && terrain.id === 4;
             const isNaval = unit.category === 'naval';
             if (isNaval && terrain.id !== 4) continue;
             const isBoardingLadder = isVietnamBoardingMission() && terrain.id === 5;
@@ -6742,7 +6457,7 @@ function buyUnit(type) {
         return;
     }
     if (gameMode !== 'campaign' && ['marine', 'rok_sf'].includes(type)) return;
-    if (gameMode !== 'campaign' && ['armory', 'landlord', 'airfield', 'police', 'militia', 'protester', 'people_saboteur', 'national_assault', 'campaign_engineer', 'deck_sailors', 'coastal_boat', 'river_battleship', 'm3_scout', 'people_elite', 'people_engineer', 'm32cev', 'mtu12', 'people_at', 'suicide_militia', 'chi_ha', 't38', 'bmp1_guards', 'polish_motor_rifle', 'soviet_motor_rifle', 'czech_t55_command', 'soviet_t62_guards', 'czech_at_infantry', 'm41a3', 'type59', 'f86f', 'j5', 'm42a1', 'zsu57', 'tno_studentenbund', 'tno_reform_panzergrenadier', 'tno_leopard_proto', 'tno_luchs_recon', 'tno_bormann_guard', 'tno_goring_panzer', 'tno_fallschirmjager', 'tno_ss_sturmgruppe', 'tno_ordenspanzer', 'tno_speer_ho229', 'tno_speer_ar234', 'tno_bormann_me262', 'tno_bormann_me264'].includes(type)) return;
+    if (gameMode !== 'campaign' && ['armory', 'landlord', 'airfield', 'police', 'militia', 'protester', 'people_saboteur', 'national_assault', 'campaign_engineer', 'deck_sailors', 'coastal_boat', 'river_battleship', 'm3_scout', 'people_elite', 'people_engineer', 'm32cev', 'mtu12', 'people_at', 'suicide_militia', 'chi_ha', 't38', 'bmp1_guards', 'polish_motor_rifle', 'soviet_motor_rifle', 'czech_t55_command', 'soviet_t62_guards', 'czech_at_infantry', 'm41a3', 'type59', 'f86f', 'j5', 'm42a1', 'zsu57'].includes(type)) return;
     if (type === 'engineer' && playerFaction !== 'soviet') return;
     if (type === 'spetsnaz' && playerFaction !== 'soviet') return;
     if (type === 'atgm' && playerFaction !== 'soviet') return;
@@ -7296,7 +7011,7 @@ function endTurn() {
                 if (checkVictory()) return;
             } else if (gameMode === 'campaign') {
                 campaignTurnsElapsed++;
-                const campaignObjectiveLabel = campaignId === 'korean_war' ? KOREAN_TITLES[campaignMission] : campaignId === 'vietnam_war' ? getVietnamWarMissionTitle() : (campaignId === 'new_order' ? getNewOrderMissionTitle() : (campaignId === 'slovak_spring' ? getSlovakMissionTitle() : (campaignMission === 5 ? '양쯔강 도하전' : (campaignMission === 4 ? '비행장 확보' : (campaignMission === 3 ? '지주 호위전' : (campaignMission === 2 ? '본부 공방' : '무기고 공방'))))));
+                const campaignObjectiveLabel = campaignId === 'korean_war' ? KOREAN_TITLES[campaignMission] : campaignId === 'vietnam_war' ? getVietnamWarMissionTitle() : (campaignId === 'slovak_spring' ? getSlovakMissionTitle() : (campaignMission === 5 ? '양쯔강 도하전' : (campaignMission === 4 ? '비행장 확보' : (campaignMission === 3 ? '지주 호위전' : (campaignMission === 2 ? '본부 공방' : '무기고 공방')))));
                 addLog(`${campaignObjectiveLabel} 진행: ${campaignTurnsElapsed}/${getCampaignTurnLimit()}턴`, 'system');
                 if (checkVictory()) return;
             }
@@ -7315,12 +7030,11 @@ function endTurn() {
             const pSP = strongpoints.filter(sp => sp.owner === 'player').length;
             const eSP = strongpoints.filter(sp => sp.owner === 'enemy').length;
             const slovakTurnEconomy = getSlovakMissionEconomy();
-            const newOrderTurnEconomy = getNewOrderEconomy();
             const vietnamTurnEconomy = getVietnamWarEconomy().slice();
             vietnamTurnEconomy[2] = getVietnamIncomeAfterLosses('player', vietnamTurnEconomy[2]);
             vietnamTurnEconomy[3] = getVietnamIncomeAfterLosses('enemy', vietnamTurnEconomy[3]);
-            const campaignPlayerIncome = gameMode === 'campaign' ? (campaignId === 'korean_war' ? (campaignSide === 'nationalist' ? (campaignMission>=3?95:55) : (campaignMission>=3?90:65)) : campaignId === 'vietnam_war' ? vietnamTurnEconomy[2] : (campaignId === 'new_order' ? newOrderTurnEconomy[2] : (campaignId === 'slovak_spring' ? slovakTurnEconomy[2] : 50))) : 0;
-            const campaignEnemyIncome = gameMode === 'campaign' && (campaignId === 'soviet_afghan' || campaignId === 'korean_war' || campaignId === 'vietnam_war' || campaignId === 'new_order' || campaignId === 'slovak_spring' || campaignMission >= 2) ? (campaignId === 'korean_war' ? (campaignSide === 'nationalist' ? (campaignMission>=3?90:65) : (campaignMission>=3?95:55)) : campaignId === 'vietnam_war' ? vietnamTurnEconomy[3] : (campaignId === 'new_order' ? newOrderTurnEconomy[3] : (campaignId === 'slovak_spring' ? slovakTurnEconomy[3] : 50))) : 0;
+            const campaignPlayerIncome = gameMode === 'campaign' ? (campaignId === 'korean_war' ? (campaignSide === 'nationalist' ? (campaignMission>=3?95:55) : (campaignMission>=3?90:65)) : campaignId === 'vietnam_war' ? vietnamTurnEconomy[2] : (campaignId === 'slovak_spring' ? slovakTurnEconomy[2] : 50)) : 0;
+            const campaignEnemyIncome = gameMode === 'campaign' && (campaignId === 'soviet_afghan' || campaignId === 'korean_war' || campaignId === 'vietnam_war' || campaignId === 'slovak_spring' || campaignMission >= 2) ? (campaignId === 'korean_war' ? (campaignSide === 'nationalist' ? (campaignMission>=3?90:65) : (campaignMission>=3?95:55)) : campaignId === 'vietnam_war' ? vietnamTurnEconomy[3] : (campaignId === 'slovak_spring' ? slovakTurnEconomy[3] : 50)) : 0;
             const playerTurnIncome = gameMode === 'campaign' ? campaignPlayerIncome : (gameMode === 'defense' ? getDefensePlayerTurnIncome() : BASE_INCOME);
             const enemyTurnIncome = gameMode === 'campaign' ? campaignEnemyIncome : (gameMode === 'defense' ? 300 : BASE_INCOME);
             const playerStrongpointIncome = gameMode === 'defense' || gameMode === 'campaign' ? 0 : pSP * STRONGPOINT_BONUS;
@@ -7331,8 +7045,6 @@ function endTurn() {
                 addLog(`턴 ${turnNum} - 방어전 보급 도착 (아군 +${playerTurnIncome}G · 적군 +${enemyTurnIncome}G)`, 'system');
             } else if (gameMode === 'campaign' && campaignId === 'vietnam_war') {
                 addLog(`턴 ${turnNum} - 베트남 전선 보급 도착 (플레이어 +${campaignPlayerIncome}G · AI +${campaignEnemyIncome}G)`, 'system');
-            } else if (gameMode === 'campaign' && campaignId === 'new_order') {
-                addLog(`턴 ${turnNum} - ${[3, 4].includes(campaignMission) ? '대아 대전 전선' : '독일 내전'} 보급 도착 (플레이어 +${campaignPlayerIncome}G · AI +${campaignEnemyIncome}G)`, 'system');
             } else if (gameMode === 'campaign' && campaignId === 'slovak_spring') {
                 addLog(`턴 ${turnNum} - 프라하-브라티슬라바 연방 보급 도착 (플레이어 +${campaignPlayerIncome}G · AI +${campaignEnemyIncome}G)`, 'system');
             } else if (gameMode === 'campaign' && campaignMission >= 2) {
@@ -7466,7 +7178,7 @@ function isUnitTypeAvailableToFaction(type, factionKey) {
     if (['nva_bofors','nva_vintage_aa','us_supply_truck','vietnam_medic'].includes(type)) return false;
     if (['us_aircav','rok_tiger','rok_whitehorse','rok_bluedragon','vc_guerrilla','vc_sapper','uh1c','ah1g'].includes(type)) return false;
     if (['marine', 'rok_sf'].includes(type)) return false;
-    if (['armory', 'landlord', 'airfield', 'police', 'militia', 'protester', 'people_saboteur', 'national_assault', 'campaign_engineer', 'deck_sailors', 'coastal_boat', 'river_battleship', 'm3_scout', 'people_elite', 'people_engineer', 'm32cev', 'mtu12', 'people_at', 'suicide_militia', 'chi_ha', 't38', 'bmp1_guards', 'polish_motor_rifle', 'soviet_motor_rifle', 'czech_t55_command', 'soviet_t62_guards', 'czech_at_infantry', 'm41a3', 'type59', 'f86f', 'j5', 'm42a1', 'zsu57', 'tno_studentenbund', 'tno_reform_panzergrenadier', 'tno_leopard_proto', 'tno_luchs_recon', 'tno_bormann_guard', 'tno_goring_panzer', 'tno_fallschirmjager', 'tno_ss_sturmgruppe', 'tno_ordenspanzer', 'tno_speer_ho229', 'tno_speer_ar234', 'tno_bormann_me262', 'tno_bormann_me264'].includes(type)) return false;
+    if (['armory', 'landlord', 'airfield', 'police', 'militia', 'protester', 'people_saboteur', 'national_assault', 'campaign_engineer', 'deck_sailors', 'coastal_boat', 'river_battleship', 'm3_scout', 'people_elite', 'people_engineer', 'm32cev', 'mtu12', 'people_at', 'suicide_militia', 'chi_ha', 't38', 'bmp1_guards', 'polish_motor_rifle', 'soviet_motor_rifle', 'czech_t55_command', 'soviet_t62_guards', 'czech_at_infantry', 'm41a3', 'type59', 'f86f', 'j5', 'm42a1', 'zsu57'].includes(type)) return false;
     const sovietOnly = ['engineer', 'spetsnaz', 'atgm', 'gvozdika', 'bm27', 'brm1k', 'shilka', 'bmp2', 'hind', 'to55', 'mig21', 'il28'];
     const natoOnly = ['airborne', 'airborne_tank', 'm109', 'm270', 'm3_bradley', 'm163', 'm901', 'cobra', 'm67', 'marine', 'rok_sf', 'f4_phantom', 'b52'];
     if (sovietOnly.includes(type)) return factionKey === 'soviet';
@@ -7490,30 +7202,6 @@ function chooseAIProduction() {
                     ? ['coastal_boat','people_elite','people_engineer','militia','people_at','recon','logistics']
                     : ['mig21','zsu57','medium','shilka','people_elite','people_at','people_engineer','light','il28','howitzer','mortargun']);
             const caps = { deck_sailors:4, coastal_boat:2, militia:3, national_assault:3, campaign_engineer:1, mig21:1, il28:1, zsu57:1, shilka:1, medium:2, light:1, airborne:1, people_elite:3, people_at:2, people_engineer:1, howitzer:1, mortargun:1, recon:1, logistics:1 };
-            return priorities.find(type => roster.includes(type) && current.filter(unit => unit.type === type).length < (caps[type] || 1) && gold.enemy >= getUnitPurchaseCost(type, 'enemy')) || null;
-        }
-        if (campaignId === 'new_order') {
-            const roster = getCampaignRoster(enemySide, campaignMission);
-            if ([3, 4].includes(campaignMission)) {
-                const asiaPriorities = enemySide === 'nationalist'
-                    ? ['f86f','m41a3','m42a1','m109','marine','national_assault','campaign_engineer','howitzer']
-                    : ['j5','type59','zsu57','bm27','bmp1_guards','people_elite','people_at','people_engineer','chi_ha','t38','mortargun'];
-                const asiaCaps = { f86f:1, j5:1, m41a3:2, type59:2, m42a1:1, zsu57:1, m109:1, bm27:1, bmp1_guards:2, marine:2, national_assault:3, people_elite:3, campaign_engineer:1, people_engineer:1, people_at:2, chi_ha:2, t38:2, howitzer:1, mortargun:2 };
-                return asiaPriorities.find(type => roster.includes(type) && current.filter(unit => unit.type === type).length < (asiaCaps[type] || 1) && gold.enemy >= getUnitPurchaseCost(type, 'enemy')) || null;
-            }
-            const priorities = enemySide === 'nationalist'
-                ? ['tno_speer_ho229','tno_speer_ar234','tno_leopard_proto','tno_reform_panzergrenadier','tno_luchs_recon','tno_studentenbund']
-                : ['tno_bormann_me262','tno_bormann_me264','tno_ordenspanzer','tno_goring_panzer','tno_ss_sturmgruppe','tno_fallschirmjager','tno_bormann_guard'];
-            const caps = { tno_speer_ho229:1, tno_speer_ar234:1, tno_bormann_me262:1, tno_bormann_me264:1, tno_leopard_proto:2, tno_reform_panzergrenadier:3, tno_luchs_recon:1, tno_studentenbund:3, tno_ordenspanzer:1, tno_goring_panzer:2, tno_ss_sturmgruppe:2, tno_fallschirmjager:2, tno_bormann_guard:3 };
-            const choice = priorities.find(type => roster.includes(type) && current.filter(unit => unit.type === type).length < caps[type] && gold.enemy >= UNITS[type].cost);
-            if (choice) return choice;
-        }
-        if (campaignId === 'new_order') {
-            const roster = getCampaignRoster(enemySide, campaignMission);
-            const priorities = enemySide === 'nationalist'
-                ? ['mbt','medium','m3_bradley','m109','m163','apc','shock','recon','trench','logistics']
-                : ['mbt','medium','bm27','gvozdika','shilka','bmp2','atgm','engineer','spetsnaz'];
-            const caps = { mbt:1, medium:2, m3_bradley:1, m109:1, bm27:1, gvozdika:1, m163:1, shilka:1, apc:2, bmp2:2, shock:3, engineer:2, atgm:2, recon:1, spetsnaz:1, trench:2, logistics:1 };
             return priorities.find(type => roster.includes(type) && current.filter(unit => unit.type === type).length < (caps[type] || 1) && gold.enemy >= getUnitPurchaseCost(type, 'enemy')) || null;
         }
         if (campaignId === 'slovak_spring') {
@@ -7819,31 +7507,6 @@ function checkVictory() {
                 ? `${getVietnamWarObjectiveName()}가 ${campaignTurnsElapsed + 1}턴째에 함락되었습니다. ${getCampaignSideName('people')}이 방어선을 돌파했습니다.`
                 : `${vietnamTurnLimit}턴 동안 ${getVietnamWarObjectiveName()}가 유지되었습니다. ${getCampaignSideName('nationalist')}이 방어에 성공했습니다.`;
             addLog(`베트남 전쟁 제${campaignMission}임무 ${playerWon ? '성공!' : '실패.'}`, 'system');
-            playVictoryMusic(playerWon ? playerFaction : (playerFaction === 'nato' ? 'soviet' : 'nato'));
-            document.getElementById('victoryOverlay').classList.add('show');
-            render();
-            updateUI();
-            return true;
-        }
-        if (campaignId === 'new_order') {
-            const campaignTurnLimit = getCampaignTurnLimit();
-            const reformOwner = campaignSide === 'nationalist' ? 'player' : 'enemy';
-            const objective = units.find(unit => unit.hp > 0 && unit.type === 'hq' && unit.owner === reformOwner && unit.newOrderObjective);
-            const objectiveDestroyed = !objective;
-            const reachedTurnLimit = campaignTurnsElapsed >= campaignTurnLimit;
-            // 초기 화면 전환·첫 렌더 과정에서 들어오는 승패 검사로 즉시 패배하는 현상을 막는다.
-            if (turnNum === 1 && campaignTurnsElapsed === 0) return false;
-            if (!objectiveDestroyed && !reachedTurnLimit) return false;
-            const playerWon = campaignSide === 'people' ? objectiveDestroyed : (!objectiveDestroyed && reachedTurnLimit);
-            gameOver = true;
-            const asiaWar = [3, 4].includes(campaignMission);
-            const asiaBattlefield = campaignMission === 4 ? '상하이' : '난징';
-            document.getElementById('victoryText').textContent = playerWon ? `${asiaWar ? '대아 대전' : '독일 내전'} 임무 성공!` : `${asiaWar ? '대아 대전' : '독일 내전'} 임무 실패...`;
-            document.getElementById('victoryText').style.color = playerWon ? getPlayerFaction().color : getEnemyFaction().color;
-            document.getElementById('victoryDetail').textContent = objectiveDestroyed
-                ? `${getNewOrderObjectiveName()}이 ${campaignTurnsElapsed + 1}턴째에 함락되었습니다. ${asiaWar ? `중국 국민해방전선이 ${asiaBattlefield} 방어권을 돌파했습니다.` : (campaignSide === 'people' ? '보어만파가 권력투쟁에서 우위를 확보했습니다.' : '슈페어파의 지휘망이 붕괴했습니다.')}`
-                : `${getCampaignTurnLimit()}턴 동안 ${getNewOrderObjectiveName()}이 유지되었습니다. ${asiaWar ? `일본 대륙주둔군이 ${asiaBattlefield} 방어선을 유지했습니다.` : (campaignSide === 'nationalist' ? '슈페어파가 개혁정부의 기반을 지켰습니다.' : '보어만파의 공세가 좌절되었습니다.')}`;
-            addLog(`신질서 제${campaignMission}임무 ${playerWon ? '성공!' : '실패.'}`, 'system');
             playVictoryMusic(playerWon ? playerFaction : (playerFaction === 'nato' ? 'soviet' : 'nato'));
             document.getElementById('victoryOverlay').classList.add('show');
             render();
@@ -8845,8 +8508,6 @@ function drawUnit(ctx, unit) {
         drawCzechCampaignFieldModel(ctx,cx,cy,s,unit.id===-999?'up':unit.facing||(unit.owner==='player'?'down':'up'),unit.type,getCampaignSideForOwner(unit.owner));
     } else if (typeof isChineseCivilWarInfantryModel === 'function' && isChineseCivilWarInfantryModel(unit)) {
         drawChineseCivilWarInfantry(ctx,cx,cy,s,unit.id===-999?'up':unit.facing||(unit.owner==='player'?'down':'up'),unit.type,getCampaignSideForOwner(unit.owner));
-    } else if (typeof isTnoJapaneseModel === 'function' && isTnoJapaneseModel(unit)) {
-        drawTnoJapaneseModel(ctx,cx,cy,s,unit.id===-999?'up':unit.facing||(unit.owner==='player'?'down':'up'),unit.type);
     } else if (typeof isGeneralArmyModel === 'function' && isGeneralArmyModel(unit.type)) {
         drawGeneralArmyModel(ctx,cx,cy,s,unit.id===-999?'up':unit.facing||(unit.owner==='player'?'down':'up'),unit);
     } else if (unit.type === 'ccw_soviet_t34') {
@@ -8857,7 +8518,7 @@ function drawUnit(ctx, unit) {
         drawNatoInfantryAddition(ctx,cx,cy,s,unit.id === -999 ? 'up' : (unit.owner === 'player' ? 'down' : 'up'),unit.type);
     } else if (typeof AFGHAN_UNITS !== 'undefined' && AFGHAN_UNITS[unit.type]) {
         drawAfghanUnit(ctx,cx,cy,s,unit);
-    } else if (unit.category === 'artillery' && typeof drawUpgradedArtillery === 'function' && !(gameMode === 'campaign' && campaignId === 'new_order' && ![3,4].includes(campaignMission)) && !(gameMode === 'campaign' && campaignId === 'slovak_spring' && unit.type === 'howitzer' && getCampaignSideForOwner(unit.owner) === 'nationalist')) {
+    } else if (unit.category === 'artillery' && typeof drawUpgradedArtillery === 'function' && !(gameMode === 'campaign' && campaignId === 'slovak_spring' && unit.type === 'howitzer' && getCampaignSideForOwner(unit.owner) === 'nationalist')) {
         drawUpgradedArtillery(ctx,cx,cy,s,unit.id === -999 ? 'up' : (unit.owner === 'player' ? 'down' : 'up'),unit);
     } else if (typeof COLD_WAR_AIR_DEFENSE !== 'undefined' && COLD_WAR_AIR_DEFENSE[unit.type]) {
         drawColdWarAirDefense(ctx,cx,cy,s,unit.id === -999 ? 'up' : (unit.owner === 'player' ? 'down' : 'up'),unit.type);
@@ -8871,8 +8532,6 @@ function drawUnit(ctx, unit) {
         drawNatoCoalitionUnit(ctx,cx,cy,s,unit.id === -999 ? 'up' : (unit.owner === 'player' ? 'down' : 'up'),unit.type);
     } else if (unit.type === 'vn_boarding_raider') {
         drawVietnamBoardingRaider(ctx,cx,cy,s,unit.owner === 'player' ? 'down' : 'up');
-    } else if (typeof TNO_ASIA_ADDITIONS !== 'undefined' && (TNO_ASIA_ADDITIONS[unit.type] || (gameMode === 'campaign' && campaignId === 'new_order' && [3,4].includes(campaignMission) && (['chi_ha','t38'].includes(unit.type) || (unit.type === 'people_engineer' && getCampaignSideForOwner(unit.owner) === 'people'))))) {
-        drawTnoAsiaAddition(ctx,cx,cy,s,unit.owner === 'player' ? 'down' : 'up',unit.type);
     } else if (unit.type.startsWith('kr_') || unit.type.startsWith('kp_') || unit.type.startsWith('cp_')) {
         drawKoreanUnitModel(ctx,cx,cy,s,unit.id===-999?'up':unit.facing||(unit.owner==='player'?'down':'up'),unit.type);
         drawKoreanSkillEffect(ctx,cx,cy,s,unit);
@@ -8887,10 +8546,7 @@ function drawUnit(ctx, unit) {
         const natoSymbols = { mbt:'M1', medium:unit.campaignPattonReinforcement ? 'M46' : 'M60', light:'M41 워커 불독' };
         const visualSymbol = factionKey === 'nato' ? natoSymbols[unit.type] : def.sym;
         const facing = isTankDestroyer(unit) ? unit.facing : (unit.owner === 'player' ? 'down' : 'up');
-        if (gameMode === 'campaign' && campaignId === 'new_order' && ![3, 4].includes(campaignMission)) {
-            if (unit.type.startsWith('tno_')) drawTnoGermanVehicleDetailed(ctx, cx, cy, s, facing, unit.type);
-            else drawTnoGermanVehicle(ctx, cx, cy, s, facing, unit.type, getCampaignSideForOwner(unit.owner));
-        } else if (unit.type === 'm901') {
+        if (unit.type === 'm901') {
             drawM901ITV(ctx, cx, cy, s, fc, facing);
         } else if (unit.type === 'm67' || unit.type === 'to55') {
             drawFlamethrowerTank(ctx, cx, cy, s, fc, facing, unit.type);
@@ -8949,11 +8605,7 @@ function drawUnit(ctx, unit) {
             if(unit.type.startsWith('rok_')) drawROKSpecialForces(ctx,cx,cy,s,fc,unit.owner==='player'?'down':'up');
             else drawVietnamInfantry(ctx,cx,cy,s,unit.owner==='player'?'down':'up',unit.type==='vc_sapper'?'people_engineer':unit.type==='vc_guerrilla'?'militia':'national_assault',unit.type.startsWith('vc_')?'people':'nationalist');
         } else
-        if (gameMode === 'campaign' && campaignId === 'new_order' && ![3, 4].includes(campaignMission)) {
-            const facing = unit.owner === 'player' ? 'down' : 'up';
-            if (unit.type.startsWith('tno_')) drawTnoGermanInfantryDetailed(ctx, cx, cy, s, facing, unit.type);
-            else drawTnoGermanInfantry(ctx, cx, cy, s, facing, unit.type, getCampaignSideForOwner(unit.owner));
-        } else if (gameMode === 'campaign' && campaignId === 'slovak_spring') {
+        if (gameMode === 'campaign' && campaignId === 'slovak_spring') {
             const facing = unit.owner === 'player' ? 'down' : 'up';
             drawCzechoslovakSpringInfantry(ctx, cx, cy, s, facing, unit);
         } else if (unit.type === 'deck_sailors') {
@@ -9011,9 +8663,6 @@ function drawUnit(ctx, unit) {
     } else if (unit.category === 'artillery') {
         if (unit.type === 'aa_gun' || unit.type === 'nva_bofors') {
             drawAntiAirBattery(ctx, cx, cy, s, unit.owner === 'player' ? 'down' : 'up', false);
-        } else if (gameMode === 'campaign' && campaignId === 'new_order' && ![3, 4].includes(campaignMission)) {
-            const facing = unit.owner === 'player' ? 'down' : 'up';
-            drawTnoGermanArtillery(ctx, cx, cy, s, facing, unit.type, getCampaignSideForOwner(unit.owner));
         } else if (unit.type === 'm109') {
             const facing = unit.owner === 'player' ? 'down' : 'up';
             drawM109A2(ctx, cx, cy, s, fc, facing);
@@ -9045,7 +8694,6 @@ function drawUnit(ctx, unit) {
         const facing = unit.owner === 'player' ? 'down' : 'up';
         if(['uh1c','ah1g'].includes(unit.type)) drawVietnamHelicopter(ctx,cx,cy,s,facing,unit.type);
         else if (isVietnamEraAircraft(unit)) drawVietnamEraAircraft(ctx, cx, cy, s, facing, unit.type);
-        else if (unit.type.startsWith('tno_')) drawTnoGermanAircraft(ctx, cx, cy, s, facing, unit.type);
         else if (isJetFighter(unit)) draw1950sJetFighter(ctx, cx, cy, s, facing, unit.type);
         else drawAttackHelicopter(ctx, cx, cy, s, fc, getFactionKeyForOwner(unit.owner), facing);
     } else if (unit.category === 'structure') {
@@ -9056,8 +8704,6 @@ function drawUnit(ctx, unit) {
         else if (campaignId === 'slovak_spring' && getCampaignSideForOwner(unit.owner) === 'nationalist') drawCzechoslovakBroadcastHeadquarters(ctx, cx, cy, s, unit);
         else if (gameMode === 'campaign' && campaignId === 'vietnam_war' && campaignMission === 3) drawShipBridgeCommandCenter(ctx, cx, cy, s, unit);
         else if (gameMode === 'campaign' && campaignId === 'vietnam_war') drawHeadquarters(ctx, cx, cy, s, fc, getFactionKeyForOwner(unit.owner));
-        else if (gameMode === 'campaign' && campaignId === 'new_order' && [3, 4].includes(campaignMission)) drawChineseCampaignHeadquarters(ctx, cx, cy, s, getCampaignSideForOwner(unit.owner));
-        else if (gameMode === 'campaign' && campaignId === 'new_order') drawHeadquarters(ctx, cx, cy, s, fc, getFactionKeyForOwner(unit.owner));
         else if (gameMode === 'campaign' && campaignId !== 'slovak_spring') drawChineseCampaignHeadquarters(ctx, cx, cy, s, getCampaignSideForOwner(unit.owner));
         else drawHeadquarters(ctx, cx, cy, s, fc, getFactionKeyForOwner(unit.owner));
     }
@@ -11368,178 +11014,6 @@ function drawTankDestroyerDirectionAndFlanks(ctx, scale) {
         ctx.lineTo(side * scale * 0.62, scale * 0.08);
         ctx.stroke();
     }
-}
-
-function drawTnoGermanAircraft(ctx,cx,cy,s,facing,type){return drawRebuiltCombatAircraft(ctx,cx,cy,s,facing,{model:({tno_speer_ho229:'ho229',tno_speer_ar234:'ar234',tno_bormann_me262:'me262',tno_bormann_me264:'me264'})[type],country:'tno_germany'});
-}
-
-function drawTnoGermanVehicleDetailed(ctx, cx, cy, s, facing, type) {
-    const isLuchs = type === 'tno_luchs_recon';
-    const isLeopard = type === 'tno_leopard_proto';
-    const isGoring = type === 'tno_goring_panzer';
-    const body = isLeopard ? '#68715f' : (isLuchs ? '#596b67' : (isGoring ? '#545b63' : '#24272a'));
-    const light = isLeopard ? '#879178' : (isLuchs ? '#78908b' : (isGoring ? '#747d87' : '#3d4145'));
-    const dark = isLeopard ? '#30382e' : (isLuchs ? '#293a38' : (isGoring ? '#292e34' : '#101214'));
-    const accent = isLeopard || isLuchs ? '#63b4aa' : (isGoring ? '#d5b25c' : '#a64040');
-    ctx.save();
-    ctx.translate(cx, cy);
-    if (facing === 'up') ctx.rotate(Math.PI);
-    ctx.shadowColor = 'rgba(0,0,0,.55)'; ctx.shadowBlur = 4; ctx.shadowOffsetY = 3;
-
-    if (isLuchs) {
-        ctx.fillStyle = dark; ctx.strokeStyle = '#111'; ctx.lineWidth = 1.2;
-        for (const side of [-1,1]) for (const yy of [-13,-4,5,14]) {
-            ctx.beginPath(); ctx.ellipse(side * 15, yy, 5.2, 4, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-            ctx.fillStyle = '#66706b'; ctx.beginPath(); ctx.arc(side * 15, yy, 1.5, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = dark;
-        }
-        ctx.fillStyle = body; ctx.strokeStyle = dark; ctx.beginPath();
-        ctx.moveTo(-13,-18); ctx.lineTo(10,-18); ctx.lineTo(14,-11); ctx.lineTo(14,16); ctx.lineTo(8,20); ctx.lineTo(-10,18); ctx.lineTo(-14,11); ctx.lineTo(-14,-12); ctx.closePath(); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = light; ctx.beginPath(); ctx.moveTo(-9,-13); ctx.lineTo(8,-13); ctx.lineTo(11,-7); ctx.lineTo(-11,-7); ctx.closePath(); ctx.fill();
-        ctx.fillStyle = '#253132'; ctx.fillRect(-7,-15,5,5); ctx.fillRect(2,-15,5,5);
-        ctx.fillStyle = light; ctx.strokeStyle = dark; ctx.beginPath(); ctx.ellipse(0,3,9,8,0,0,Math.PI*2); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = dark; ctx.fillRect(-1.5,-20,3,23); ctx.fillStyle = '#111'; ctx.fillRect(-1.2,-25,2.4,7);
-        ctx.strokeStyle = accent; ctx.lineWidth = 2; ctx.strokeRect(-9,10,18,5);
-        ctx.fillStyle = '#d6ebe7'; ctx.font = 'bold 5px Consolas'; ctx.textAlign='center'; ctx.fillText('L U C H S',0,14);
-    } else {
-        const halfW = isGoring || type === 'tno_ordenspanzer' ? 17 : 15;
-        ctx.fillStyle = '#17191a';
-        for (const side of [-1,1]) {
-            ctx.beginPath(); ctx.roundRect(side * (halfW - 3) - 4, -20, 8, 40, 4); ctx.fill();
-            ctx.fillStyle = '#4b4d49';
-            for (const yy of [-14,-7,0,7,14]) { ctx.beginPath(); ctx.arc(side*(halfW-3),yy,3,0,Math.PI*2); ctx.fill(); }
-            ctx.fillStyle = '#17191a';
-        }
-        ctx.fillStyle = body; ctx.strokeStyle = dark; ctx.lineWidth = 1.4; ctx.beginPath();
-        ctx.moveTo(-halfW+4,-20); ctx.lineTo(halfW-4,-20); ctx.lineTo(halfW-2,-13); ctx.lineTo(halfW-3,18); ctx.lineTo(-halfW+3,18); ctx.lineTo(-halfW+2,-13); ctx.closePath(); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = light; ctx.beginPath(); ctx.moveTo(-halfW+6,-17); ctx.lineTo(halfW-6,-17); ctx.lineTo(halfW-4,-8); ctx.lineTo(-halfW+4,-8); ctx.closePath(); ctx.fill();
-        ctx.fillStyle = dark; ctx.fillRect(-halfW+5,8,(halfW-5)*2,7);
-        ctx.fillStyle = light; ctx.strokeStyle = dark; ctx.beginPath();
-        if (isLeopard) { ctx.moveTo(-11,2); ctx.lineTo(-8,-8); ctx.lineTo(8,-10); ctx.lineTo(12,1); ctx.lineTo(8,9); ctx.lineTo(-9,8); }
-        else { ctx.moveTo(-13,3); ctx.lineTo(-10,-9); ctx.lineTo(10,-9); ctx.lineTo(14,2); ctx.lineTo(10,10); ctx.lineTo(-10,10); }
-        ctx.closePath(); ctx.fill(); ctx.stroke();
-        const gunLength = isGoring || type === 'tno_ordenspanzer' ? 30 : 27;
-        ctx.strokeStyle = dark; ctx.lineWidth = isGoring || type === 'tno_ordenspanzer' ? 5 : 4; ctx.beginPath(); ctx.moveTo(0,-4); ctx.lineTo(0,-gunLength); ctx.stroke();
-        ctx.strokeStyle = light; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(0,-5); ctx.lineTo(0,-gunLength); ctx.stroke();
-        ctx.fillStyle = dark; ctx.beginPath(); ctx.arc(-4,0,3.2,0,Math.PI*2); ctx.fill();
-        ctx.strokeStyle = accent; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.moveTo(-7,13); ctx.lineTo(7,13); ctx.stroke();
-        ctx.fillStyle = accent; ctx.font='bold 6px Consolas'; ctx.textAlign='center'; ctx.textBaseline='middle';
-        ctx.fillText(isLeopard ? 'LEO' : (isGoring ? 'GÖR' : 'ORD'),0,4);
-        if (type === 'tno_ordenspanzer') { ctx.strokeStyle='#8e3333'; ctx.lineWidth=1.4; ctx.strokeRect(-12,-16,24,31); }
-    }
-    ctx.restore();
-}
-
-function drawTnoGermanInfantryDetailed(ctx, cx, cy, s, facing, type) {
-    const reform = type === 'tno_studentenbund' || type === 'tno_reform_panzergrenadier';
-    const bormann = type === 'tno_bormann_guard';
-    const goring = type === 'tno_fallschirmjager';
-    const uniform = reform ? '#647469' : (bormann ? '#666342' : (goring ? '#59626d' : '#242629'));
-    const trim = reform ? '#70c1b3' : (bormann ? '#b49b55' : (goring ? '#8fb5d8' : '#a83d3d'));
-    ctx.save(); ctx.translate(cx,cy); if(facing==='up') ctx.rotate(Math.PI);
-    ctx.shadowColor='rgba(0,0,0,.5)'; ctx.shadowBlur=3; ctx.shadowOffsetY=2;
-    if (type === 'tno_reform_panzergrenadier') {
-        ctx.fillStyle='#2d322f'; ctx.fillRect(-17,7,34,7);
-        ctx.fillStyle=uniform; ctx.strokeStyle='#202420'; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(-16,5);ctx.lineTo(-12,-5);ctx.lineTo(13,-5);ctx.lineTo(17,5);ctx.lineTo(13,11);ctx.lineTo(-14,11);ctx.closePath();ctx.fill();ctx.stroke();
-        for(const x of [-11,11]){ctx.fillStyle='#171918';ctx.beginPath();ctx.arc(x,12,4,0,Math.PI*2);ctx.fill();ctx.fillStyle='#666';ctx.beginPath();ctx.arc(x,12,1.5,0,Math.PI*2);ctx.fill();}
-        ctx.fillStyle='#25302b';ctx.fillRect(-8,-3,16,6);ctx.strokeStyle=trim;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-6,6);ctx.lineTo(7,6);ctx.stroke();
-    }
-    const positions = type === 'tno_reform_panzergrenadier' ? [[-8,-9],[8,-9]] : [[-10,6],[0,-5],[10,6]];
-    positions.forEach(([x,y],index)=>{
-        ctx.fillStyle='#222';ctx.beginPath();ctx.ellipse(x,y+8,5,3,0,0,Math.PI*2);ctx.fill();
-        ctx.fillStyle=uniform;ctx.strokeStyle='#1c1e1d';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x-4,y+5);ctx.lineTo(x-3,y-3);ctx.lineTo(x+3,y-3);ctx.lineTo(x+5,y+6);ctx.closePath();ctx.fill();ctx.stroke();
-        ctx.fillStyle='#c3aa8b';ctx.beginPath();ctx.arc(x,y-6,3.2,0,Math.PI*2);ctx.fill();
-        ctx.fillStyle=reform?'#4f5b51':(goring?'#46515c':'#17191a');ctx.beginPath();ctx.arc(x,y-7,4,Math.PI,Math.PI*2);ctx.lineTo(x+4,y-6);ctx.lineTo(x-4,y-6);ctx.closePath();ctx.fill();
-        ctx.strokeStyle='#17191a';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x+2,y-1);ctx.lineTo(x+9,y-9);ctx.stroke();
-        ctx.strokeStyle=trim;ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(x-3,y);ctx.lineTo(x+3,y);ctx.stroke();
-        if(index===1 && type==='tno_studentenbund'){ctx.strokeStyle=trim;ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(x-2,y-10);ctx.lineTo(x-2,y-20);ctx.stroke();ctx.fillStyle=trim;ctx.fillRect(x-1,y-20,9,5);}
-    });
-    ctx.fillStyle='#e8e5d8';ctx.font='bold 5px Consolas';ctx.textAlign='center';ctx.fillText(type==='tno_studentenbund'?'STUDENTEN':(bormann?'BOR':(goring?'FJ':'SS')),0,19);
-    ctx.restore();
-}
-
-function drawTnoGermanInfantry(ctx, cx, cy, s, facing, type) {
-    const speer = ['tno_studentenbund','tno_reform_panzergrenadier'].includes(type);
-    const scale=s/23;ctx.save();ctx.translate(cx,cy);if(facing==='up')ctx.rotate(Math.PI);ctx.scale(scale,scale);
-    const uniform=speer?'#747966':'#4e5347', helmet=speer?'#858a76':'#363b32', accent=speer?'#d0b45e':'#8d2e27';
-    for(const [x,y] of [[-5,1],[0,-3],[5,2]]){
-        ctx.fillStyle='#c6a57f';ctx.beginPath();ctx.arc(x,y-4,1.8,0,Math.PI*2);ctx.fill();
-        ctx.fillStyle=helmet;ctx.beginPath();ctx.arc(x,y-4.5,2,Math.PI,Math.PI*2);ctx.fill();
-        ctx.fillStyle=uniform;ctx.fillRect(x-2,y-2,4,7);
-        ctx.strokeStyle='#171916';ctx.lineWidth=1.1;ctx.beginPath();ctx.moveTo(x+1,y);ctx.lineTo(x+5,y-5);ctx.stroke();
-    }
-    ctx.fillStyle=accent;ctx.fillRect(-8,7,16,1.4);
-    ctx.fillStyle='#eee7d9';ctx.font='bold 3px monospace';ctx.textAlign='center';ctx.fillText(speer?'SPEER':'BORMANN',0,12);ctx.restore();
-}
-
-function drawTnoGermanVehicle(ctx, cx, cy, s, facing, type, side = null) {
-    const speer = side ? side === 'nationalist' : ['tno_studentenbund','tno_reform_panzergrenadier','tno_leopard_proto','tno_luchs_recon'].includes(type);
-    const scout = type === 'tno_luchs_recon';
-    const carrier = ['bmp2','apc','m3_bradley'].includes(type);
-    const heavy = ['mbt','tno_ordenspanzer'].includes(type);
-    const scale = s / 27;
-    ctx.save(); ctx.translate(cx, cy); if (facing === 'up') ctx.rotate(Math.PI); ctx.scale(scale, scale);
-    const armor = speer ? '#777a6b' : '#56594d';
-    const armorLight = speer ? '#a0a28c' : '#767966';
-    const armorDark = speer ? '#343830' : '#252821';
-    const accent = speer ? '#d0b45e' : '#8d2e27';
-
-    // 독일식 겹침 전륜과 넓은 궤도
-    ctx.fillStyle='#171916'; ctx.fillRect(-12,-16,7,32); ctx.fillRect(5,-16,7,32);
-    ctx.strokeStyle='#78776b'; ctx.lineWidth=1;
-    for (const x of [-8.5,8.5]) for (let y=-12;y<=12;y+=6){ctx.beginPath();ctx.arc(x,y,2.35,0,Math.PI*2);ctx.fillStyle='#292c26';ctx.fill();ctx.stroke();}
-    ctx.fillStyle=armorDark; ctx.beginPath(); ctx.moveTo(-9,-15);ctx.lineTo(9,-15);ctx.lineTo(11,10);ctx.lineTo(7,15);ctx.lineTo(-7,15);ctx.lineTo(-11,10);ctx.closePath();ctx.fill();
-    ctx.fillStyle=armor; ctx.beginPath(); ctx.moveTo(-7.5,-13);ctx.lineTo(7.5,-13);ctx.lineTo(9,9);ctx.lineTo(5.5,13);ctx.lineTo(-5.5,13);ctx.lineTo(-9,9);ctx.closePath();ctx.fill();
-    ctx.strokeStyle=armorLight;ctx.lineWidth=.8;ctx.stroke();
-
-    if (scout) {
-        // 룩스 계열 8륜 장갑정찰차
-        ctx.fillStyle='#161816'; for(const x of [-10,10]) for(const y of [-10,-3,4,11]){ctx.beginPath();ctx.ellipse(x,y,2.2,3,0,0,Math.PI*2);ctx.fill();}
-        ctx.fillStyle=armorLight;ctx.fillRect(-6,-8,12,16);
-        ctx.fillStyle=armorDark;ctx.beginPath();ctx.arc(0,-1,4.3,0,Math.PI*2);ctx.fill();
-        ctx.fillStyle='#151713';ctx.fillRect(-.7,-14,1.4,14);
-        ctx.strokeStyle=accent;ctx.beginPath();ctx.arc(4,5,2.5,0,Math.PI*1.5);ctx.stroke();
-    } else if (carrier) {
-        // 각진 독일식 장갑척탄병차
-        ctx.fillStyle=armorLight;ctx.beginPath();ctx.moveTo(-6,-11);ctx.lineTo(6,-11);ctx.lineTo(7,6);ctx.lineTo(-7,6);ctx.closePath();ctx.fill();
-        ctx.fillStyle=armorDark;ctx.beginPath();ctx.arc(0,-4,3.2,0,Math.PI*2);ctx.fill();
-        ctx.fillRect(-.6,-14,1.2,10);
-        ctx.strokeStyle='#1a1b18';ctx.strokeRect(-5,7,10,4);
-    } else {
-        // 슈페어: 레오파르트형 낮은 용접포탑 / 보어만: 판터 계열 대형 포탑
-        ctx.fillStyle=armorLight;
-        ctx.beginPath();
-        if (speer){ctx.moveTo(-6,-8);ctx.lineTo(6,-8);ctx.lineTo(7,4);ctx.lineTo(4,8);ctx.lineTo(-4,8);ctx.lineTo(-7,4);}
-        else {ctx.moveTo(-7,-8);ctx.lineTo(7,-8);ctx.lineTo(8,5);ctx.lineTo(5,9);ctx.lineTo(-5,9);ctx.lineTo(-8,5);}
-        ctx.closePath();ctx.fill();ctx.strokeStyle=armorDark;ctx.stroke();
-        ctx.fillStyle=armorDark;ctx.beginPath();ctx.arc(0,0,heavy?3.8:3,0,Math.PI*2);ctx.fill();
-        ctx.fillStyle='#20221e';ctx.fillRect(heavy?-1:-.75,-22,heavy?2:1.5,16);
-        ctx.fillStyle='#0f100e';ctx.fillRect(heavy?-1.5:-1.15,-23,heavy?3:2.3,2.2);
-        if (heavy){ctx.fillStyle=armor;ctx.fillRect(-8,8,16,4);}
-    }
-
-    // 철십자형 전술 마킹과 진영 식별띠
-    ctx.fillStyle='#ece7da';ctx.fillRect(-1.1,9,2.2,6);ctx.fillRect(-3,11,6,2.2);
-    ctx.fillStyle='#171816';ctx.fillRect(-.55,9.5,1.1,5);ctx.fillRect(-2.5,11.55,5,1.1);
-    ctx.fillStyle=accent;ctx.fillRect(-6,13,12,1.2);
-    ctx.fillStyle='#f0e7cf';ctx.font='bold 3px monospace';ctx.textAlign='center';ctx.fillText(speer?'SPEER':'BORMANN',0,18);
-    ctx.restore();
-}
-
-function drawTnoGermanArtillery(ctx, cx, cy, s, facing, type, side) {
-    const speer = side === 'nationalist';
-    const scale=s/27;ctx.save();ctx.translate(cx,cy);if(facing==='up')ctx.rotate(Math.PI);ctx.scale(scale,scale);
-    const body=speer?'#777a6b':'#55594b', light=speer?'#a0a28c':'#777b68', accent=speer?'#d0b45e':'#8d2e27';
-    ctx.fillStyle='#181a17';ctx.fillRect(-11,-15,6,30);ctx.fillRect(5,-15,6,30);
-    for(const x of [-8,8])for(let y=-11;y<=11;y+=5.5){ctx.beginPath();ctx.arc(x,y,2,0,Math.PI*2);ctx.fillStyle='#353832';ctx.fill();ctx.strokeStyle='#79796c';ctx.stroke();}
-    ctx.fillStyle=body;ctx.fillRect(-7,-13,14,27);
-    if(type==='bm27'){
-        ctx.fillStyle=light;ctx.save();ctx.rotate(-.15);for(let x=-5;x<=5;x+=2.5)for(let y=-7;y<=3;y+=3.3){ctx.beginPath();ctx.arc(x,y,1,0,Math.PI*2);ctx.fill();}ctx.restore();
-    }else{
-        ctx.fillStyle=light;ctx.beginPath();ctx.moveTo(-7,-7);ctx.lineTo(7,-7);ctx.lineTo(6,7);ctx.lineTo(-6,7);ctx.closePath();ctx.fill();
-        ctx.fillStyle='#22241f';ctx.fillRect(-1,-22,2,-5);ctx.fillRect(-.7,-21,1.4,18);
-    }
-    ctx.fillStyle='#eee7d9';ctx.fillRect(-1,8,2,6);ctx.fillRect(-3,10,6,2);ctx.fillStyle=accent;ctx.fillRect(-6,13,12,1.2);
-    ctx.fillStyle='#f0e7cf';ctx.font='bold 3px monospace';ctx.textAlign='center';ctx.fillText(speer?'SPEER':'BORMANN',0,18);ctx.restore();
 }
 
 function drawTankModel(ctx, cx, cy, s, fc, sym, type, factionKey, facing, campaignUnitSide = null) {
@@ -14169,8 +13643,6 @@ function updateUI() {
     document.getElementById('modeDisplay').textContent = gameMode === 'campaign'
         ? (campaignId === 'vietnam_war'
             ? `베트남 전쟁 ${campaignMission}/5 · ${getVietnamWarMissionTitle()} ${campaignTurnsElapsed}/${campaignTurnLimit}턴 · 목표 ${campaignHeadquarters ? Math.max(0, campaignHeadquarters.hp) : 0}/${getVietnamWarObjectiveHp()}${campaignMission >= 3 ? ` · 미군 손실 ${vietnamUSLosses[campaignSide === 'nationalist' ? 'player' : 'enemy']}개 · 미군 보급 ${getVietnamIncomeAfterLosses(campaignSide === 'nationalist' ? 'player' : 'enemy', getVietnamWarEconomy()[campaignSide === 'nationalist' ? 2 : 3])}G/턴` : ''}`
-            : campaignId === 'new_order'
-            ? `신질서 ${campaignMission}/5 · ${getNewOrderMissionTitle()} ${campaignTurnsElapsed}/${campaignTurnLimit}턴 · 목표 ${campaignHeadquarters ? Math.max(0, campaignHeadquarters.hp) : 0}/${NEW_ORDER_OBJECTIVE_HP[campaignMission]}`
             : campaignId === 'slovak_spring'
             ? `체코슬로바키아의 봄 ${campaignMission}/5 · ${getSlovakMissionTitle()} ${campaignTurnsElapsed}/${campaignTurnLimit}턴 · 목표 ${slovakObjective ? Math.max(0, slovakObjective.hp) : 0}/${getSlovakObjectiveMaxHp()}`
             : (campaignMission === 5
@@ -14214,7 +13686,7 @@ function updateUI() {
         ti.style.border = '1px solid #555';
     } else if (turn === 'player') {
         ti.textContent = gameMode === 'campaign'
-            ? `${campaignId === 'korean_war' ? KOREAN_TITLES[campaignMission] : campaignId === 'vietnam_war' ? getVietnamWarMissionTitle() : (campaignId === 'new_order' ? getNewOrderMissionTitle() : (campaignId === 'slovak_spring' ? getSlovakMissionTitle() : (campaignMission === 5 ? '양쯔강 도하전' : (campaignMission === 4 ? '비행장 확보' : (campaignMission === 3 ? '지주 호위전' : (campaignMission === 2 ? '본부 공방' : '무기고 공방'))))))} ${campaignTurnsElapsed}/${campaignTurnLimit} · 턴 ${turnNum} - ${getPlayerName()}`
+            ? `${campaignId === 'korean_war' ? KOREAN_TITLES[campaignMission] : campaignId === 'vietnam_war' ? getVietnamWarMissionTitle() : (campaignId === 'slovak_spring' ? getSlovakMissionTitle() : (campaignMission === 5 ? '양쯔강 도하전' : (campaignMission === 4 ? '비행장 확보' : (campaignMission === 3 ? '지주 호위전' : (campaignMission === 2 ? '본부 공방' : '무기고 공방')))))} ${campaignTurnsElapsed}/${campaignTurnLimit} · 턴 ${turnNum} - ${getPlayerName()}`
             : (gameMode === 'defense'
                 ? `방어 ${defenseTurnsSurvived}/${defenseTurnLimit} · 턴 ${turnNum} - ${pf.name}`
                 : `턴 ${turnNum} - ${pf.name}`);
@@ -14497,7 +13969,7 @@ function updateUI() {
             const jetFighterStatusHtml = isJetFighter(u)
                 ? `<div class="stat-row"><span>제트 제공권</span><span class="stat-val" style="color:#9fdcff;">적 항공기 공격 ${getJetAntiAirAttack(u.type) + (u.type === 'f86f' && u.combatSkillActive ? 100 : 0)}</span></div><div style="font-size:10px;color:#b9c9e8;margin-top:3px;">고속 이동 · 적 항공기 요격에 특화</div>`
                 : '';
-            const bomberStatusHtml = ['b52', 'il28', 'tno_speer_ar234', 'tno_bormann_me264'].includes(u.type)
+            const bomberStatusHtml = ['b52', 'il28'].includes(u.type)
                 ? `<div class="stat-row"><span>폭격 임무</span><span class="stat-val" style="color:#ffd38d;">지형 방어 무시 · 최소 사거리 ${u.minRange}</span></div><div style="font-size:10px;color:#b9c9e8;margin-top:3px;">장거리 지상 타격에 특화 · 전투기의 요격과 대공화기에 취약</div>`
                 : '';
             const combatSkillRemaining = hasCampaignCombatSkill(u) ? Math.max(0, u.combatSkillNextReady - turnNum) : 0;
@@ -14537,8 +14009,8 @@ function updateUI() {
                         : `<div style="font-size:10px;color:#8390a5;margin-top:5px;">${u.type === 'ox_cart' ? '인접한 포병 1개 수송' : '인접한 보병·포병을 최대 3개 수송'}</div>`)
                 : '';
             const headquartersStatusHtml = u.type === 'hq'
-                ? (gameMode === 'campaign' && (campaignId === 'vietnam_war' || campaignId === 'new_order' || campaignId === 'slovak_spring' || [2, 5].includes(campaignMission))
-                    ? `<div class="stat-row"><span>캠페인 목표</span><span class="stat-val" style="color:#ffd38d;">${campaignSide === 'nationalist' ? `${getCampaignTurnLimit()}턴 동안 방어 (${campaignTurnsElapsed}/${getCampaignTurnLimit()})` : `${getCampaignTurnLimit()}턴 안에 파괴 (${campaignTurnsElapsed}/${getCampaignTurnLimit()})`}</span></div><div style="font-size:10px;color:#9fb0c8;margin-top:5px;">${campaignId === 'vietnam_war' ? `${getVietnamWarObjectiveName()} HP ${getVietnamWarObjectiveHp()}` : (campaignId === 'new_order' ? `${getNewOrderObjectiveName()} HP ${NEW_ORDER_OBJECTIVE_HP[campaignMission]}` : (campaignId === 'slovak_spring' ? `${getSlovakObjectiveName()} HP ${getSlovakObjectiveMaxHp()}` : (campaignMission === 5 ? `국민당군 최종 사령부 HP ${HEADQUARTERS_MODE_HQ_HP}` : `국민당군 본부 HP ${UNITS.hq.hp}`)))} · 이동·공격 불가</div>`
+                ? (gameMode === 'campaign' && (campaignId === 'vietnam_war' || campaignId === 'slovak_spring' || [2, 5].includes(campaignMission))
+                    ? `<div class="stat-row"><span>캠페인 목표</span><span class="stat-val" style="color:#ffd38d;">${campaignSide === 'nationalist' ? `${getCampaignTurnLimit()}턴 동안 방어 (${campaignTurnsElapsed}/${getCampaignTurnLimit()})` : `${getCampaignTurnLimit()}턴 안에 파괴 (${campaignTurnsElapsed}/${getCampaignTurnLimit()})`}</span></div><div style="font-size:10px;color:#9fb0c8;margin-top:5px;">${campaignId === 'vietnam_war' ? `${getVietnamWarObjectiveName()} HP ${getVietnamWarObjectiveHp()}` : (campaignId === 'slovak_spring' ? `${getSlovakObjectiveName()} HP ${getSlovakObjectiveMaxHp()}` : (campaignMission === 5 ? `국민당군 최종 사령부 HP ${HEADQUARTERS_MODE_HQ_HP}` : `국민당군 본부 HP ${UNITS.hq.hp}`))} · 이동·공격 불가</div>`
                     : '<div class="stat-row"><span>본부 규칙</span><span class="stat-val" style="color:#ff8d8d;">파괴 시 즉시 패배</span></div><div style="font-size:10px;color:#9fb0c8;margin-top:5px;">이동·공격 불가 · 지형 방어 미적용</div>')
                 : '';
             const armoryStatusHtml = u.type === 'armory'
@@ -14859,12 +14331,10 @@ animateSelection();
 </script>
 <script src="assets/korean-campaign.js?v=20261024-user-cover"></script>
 <script src="assets/hangang-event-music.js?v=20261118-fold-auto"></script>
-<script src="assets/tno-asia-units.js?v=20261121-transition"></script>
-<script src="assets/new-order-lore.js?v=20261019-mobile-assets"></script>
+<script src="assets/type59-tank-model.js?v=1"></script>
 <script src="assets/campaign-strategies.js?v=20261019-mobile-assets"></script>
 <script src="assets/hangang-spotify.js?v=20261119-warmup"></script>
 <script src="assets/chinese-campaign-music.js?v=20261118-ready-stop"></script>
-<script src="assets/tno-faction-skills.js?v=20261018-main-gun"></script>
 <script src="assets/skirmish-pace.js?v=20261128-doctrine"></script>
 <script src="assets/unit-passive-traits.js?v=20261019-mobile-assets"></script>
 <script src="assets/expanded-campaign-maps.js?v=20261019-mobile-assets"></script>
@@ -14872,8 +14342,6 @@ animateSelection();
 <script src="assets/coalition-expansion.js?v=20261019-mobile-assets"></script>
 <script src="assets/nato-coalition-units.js?v=20261019-mobile-assets"></script>
 <script src="assets/regional-campaign-balance.js?v=20261018-china-infantry"></script>
-<script src="assets/tno-internal-friction.js?v=20261019-mobile-assets"></script>
-<script src="assets/tno-mission-unique-skills.js?v=20261019-mobile-assets"></script>
 <script src="assets/korean-early-skills.js?v=20261024-adviser-jeep-v2"></script>
 <script src="assets/korean-late-skills.js?v=20261019-mobile-assets"></script>
 <script src="assets/warsaw-army-groups.js?v=bulgaria1-20261019-mobile-assets"></script>
@@ -15019,16 +14487,11 @@ drawTerrain=function(ctx){
 <script src="assets/korean-willys-jeep-model.js?v=5"></script>
 <script src="assets/m113-mortar-topdown.js?v=2"></script>
 <script src="assets/sas-navy-model.js?v=1"></script>
-<script src="assets/tno-finale-music.js?v=2"></script>
-<script src="assets/tno-finale-events.js?v=20261121-transition"></script>
-<script src="assets/event-review-bridge.js?v=1"></script>
 <script src="assets/event-music-warmup.js?v=1"></script>
 <script src="assets/super-event-flow.js?v=5"></script>
 <script src="assets/soviet-civil-war-news.js?v=4"></script>
 <script src="assets/news-sources-menu.js?v=2"></script>
 <script src="assets/hangang-news-flow.js?v=1"></script>
-<script src="assets/tno-successor-night-event.js?v=2"></script>
-<script src="assets/tno-campaign-news.js?v=1"></script>
 <script src="assets/retired-air-defense-units.js?v=1"></script>
 <script src="assets/infantry-roster-consolidation.js?v=1"></script>
 <script src="assets/armor-roster-consolidation.js?v=1"></script>

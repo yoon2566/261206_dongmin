@@ -49,7 +49,6 @@ button:focus-visible,input:focus-visible{outline:2px solid #edd894;outline-offse
 
 #chineseMusicPanel{margin:8px 0 14px;padding:10px;border:1px solid #8a744b;border-radius:6px;background:#141d1d;text-align:center;font-size:11px;color:#b7c4bc}#chineseMusicPanel[hidden]{display:none!important}#chineseMusicPanel iframe{display:block;max-width:100%;margin:0 auto 7px;border:0}#chineseMusicPanel button{padding:6px 14px;margin:3px;border:1px solid #a48750;border-radius:4px;background:#29281c;color:#ffe4aa;cursor:pointer}#chineseMusicPanel a{color:#b8d0bd}#chineseMusicStatus{margin:5px 0;line-height:1.5}
 
-#tnoFactionSkillsPanel{padding:12px;margin-bottom:12px;background:#17242a;border:1px solid #967947;border-radius:7px}#tnoFactionSkillsPanel[hidden]{display:none}#tnoFactionSkillsPanel h3{font-size:13px;color:#edce94;margin:0 0 8px}.tno-faction-skill button{width:100%;padding:8px;text-align:left;background:#343024;color:#ffe3ab;border:1px solid #a98a56;border-radius:4px;cursor:pointer}.tno-faction-skill button:disabled{opacity:.45;cursor:default}.tno-faction-skill p{color:#b7c4c6;font-size:11px;line-height:1.5;margin:5px 0 10px}.tno-skill-state{color:#a3dab4;font-size:11px}
 
 /* Phone campaign artwork: preserve proportions and keep cards inside the viewport. */
 @media(max-width:600px){

@@ -5,13 +5,10 @@ isEncyclopediaFactionUnit=function(type,faction){
  if(typeof AFGHAN_UNITS!=='undefined'&&AFGHAN_UNITS[type])return (faction==='nato'&&type.startsWith('af_mj_'))||(faction==='soviet'&&type.startsWith('af_su_'));
  return encyclopediaFactionAvailability(type,faction);
 };
-const ENCYCLOPEDIA_CAMPAIGNS={chinese_civil_war:'국공 내전',slovak_spring:'체코슬로바키아의 봄',new_order:'신질서',vietnam_war:'베트남 전쟁',korean_war:'한국전쟁',skirmish:'본부전·방어전'};
+const ENCYCLOPEDIA_CAMPAIGNS={chinese_civil_war:'국공 내전',slovak_spring:'체코슬로바키아의 봄',vietnam_war:'베트남 전쟁',korean_war:'한국전쟁',skirmish:'본부전·방어전'};
 function selectEncyclopediaSection(section){if(['units','skills'].includes(section)){encyclopediaSelectedSection=section;renderUnitEncyclopedia();}}
 function encyclopediaSkillImage(skill){
  if(skill.image)return skill.image.startsWith('assets/')?skill.image:'assets/'+skill.image;
- if(campaignId==='new_order'&&[1,2,5].includes(campaignMission)){
-  const art={industrial_armor:'skill-speer-armor-reform',front_reorganize:'skill-front-reorganization',reserve_mobilize:'skill-bormann-reserves',war_industry:'skill-bormann-party-control'}[skill.id];if(art)return 'assets/'+art+'.svg';
- }
  const art=skill.id==='civil_supplies'?'civil-supply-network':skill.id==='free_broadcast'?'skill-broadcast':skill.kind==='summon'?(skill.category==='tank'?'skill-armor':'skill-infantry'):['heal','fieldcare'].includes(skill.kind)?'skill-heal':['funds','resupply'].includes(skill.kind)?'skill-funds':skill.kind==='move'?'skill-move':'skill-infantry';
  return 'assets/'+art+'.svg';
 }
@@ -78,7 +75,7 @@ function openEncyclopediaSkillDescription(skill){
  const close=document.createElement('button');close.className='home-back-btn';close.textContent='백과사전으로 돌아가기';close.onclick=()=>{overlay.classList.remove('show');};box.appendChild(close);overlay.appendChild(box);overlay.classList.add('show');close.focus();
 }
 
-const CAMPAIGN_ARCHIVE_NAMES={chinese_civil_war:'국공 내전',korean_war:'한국전쟁',vietnam_war:'베트남전',slovak_spring:'체코슬로바키아의 봄',new_order:'신질서',soviet_afghan:'소련·아프가니스탄 전쟁',europe_total_war:'라인 강을 넘어라',middle_east_1973:'1973년 중동 전쟁'};
+const CAMPAIGN_ARCHIVE_NAMES={chinese_civil_war:'국공 내전',korean_war:'한국전쟁',vietnam_war:'베트남전',slovak_spring:'체코슬로바키아의 봄',soviet_afghan:'소련·아프가니스탄 전쟁',europe_total_war:'라인 강을 넘어라',middle_east_1973:'1973년 중동 전쟁'};
 function withCampaignArchiveContext(entry,work){
  const saved={gameMode,campaignId,campaignMission,campaignSide,playerFaction};
  try{gameMode='campaign';campaignId=entry.campaign;campaignMission=entry.mission||entry.missions?.[0]||1;campaignSide=entry.side;
@@ -96,19 +93,17 @@ function collectCampaignArchiveUnits(){
    const startingOnly=campaign==='europe_total_war'&&mission===2?(side==='nationalist'?['eu_nato_police','eu_nato_citizen','eu_nato_flak88','eu_weser_post']:['eu_ddr_rifle','eu_hu_mechanized']):[];
    if(campaign==='europe_total_war'&&mission===3)startingOnly.push('eu_objective_hq','eu_objective_camp');
    roster.push(...startingOnly);
-   if(campaign==='new_order'&&mission===3&&side==='people')roster.push('tno_nanjing_guard','tno_nanjing_61kai');
    for(const type of new Set(roster)){
     const def=UNITS[type];if(!def||type==='dux'||def.purchaseCategory==='supply')continue;
     const name=getUnitDisplayName(type,'player'),sideName=getCampaignSideName(side),eventOnly=!!def.eventOnly||startingOnly.includes(type);
     const key=[campaign,side,type,name,sideName,eventOnly].join('|'),old=entries.get(key);
     if(old){old.missions.push(mission);continue;}
     const settingNote=({me_israel_attack_heli:'[가상 개량 장비] 1973년 실제 편성을 재현한 장비가 아닙니다.',me_syria_gunship:'[가상 노획·개조 장비] 이 캠페인을 위한 창작 설정입니다.',eu_nato_t57:'[시제 장비의 가상 실전 배치] 유럽 가상전쟁 편성입니다.',eu_wp_object279:'[시제 장비의 가상 실전 배치] 유럽 가상전쟁 편성입니다.'})[type]||'';
-    const japaneseNote=campaign==='new_order'&&[3,4].includes(mission)&&side==='nationalist'&&typeof getTnoJapaneseModelDescription==='function'?getTnoJapaneseModelDescription(type):'';
     const chineseNote=campaign==='chinese_civil_war'&&def.category==='infantry'&&typeof getChineseCivilWarModelDescription==='function'?getChineseCivilWarModelDescription(type):'';
     const czechNote=campaign==='slovak_spring'&&['infantry','tank'].includes(def.category)&&typeof getCzechCampaignModelDescription==='function'?getCzechCampaignModelDescription(type,side):'';
     const aaProfile=typeof getCampaignAirDefenseProfile==='function'?getCampaignAirDefenseProfile({type,owner:'player'}):null;
     const aaNote=aaProfile?aaProfile.role+' · '+aaProfile.trait:'';
-    entries.set(key,{campaign,side,sideName,type,name,missions:[mission],category:def.purchaseCategory||def.category,eventOnly,startingOnly:startingOnly.includes(type),description:[settingNote,aaNote||czechNote||chineseNote||japaneseNote||def.description||def.atkNote||'지형과 다른 병과의 지원을 활용하는 전역 편성입니다.'].filter(Boolean).join(' ')});
+    entries.set(key,{campaign,side,sideName,type,name,missions:[mission],category:def.purchaseCategory||def.category,eventOnly,startingOnly:startingOnly.includes(type),description:[settingNote,aaNote||czechNote||chineseNote||def.description||def.atkNote||'지형과 다른 병과의 지원을 활용하는 전역 편성입니다.'].filter(Boolean).join(' ')});
    }
   });
  }

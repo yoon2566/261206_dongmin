@@ -74,7 +74,7 @@ const TRANSPORT_HELICOPTER_PLANS=Object.freeze([
  Object.freeze({id:'transport_mi8',name:'Mi-8T 수송헬기',coalition:'soviet',category:'air',status:'planned',capacity:3,passengers:'infantry',landing:'빈 평야·도로',role:'보병 대량 수송'})
 ]);
 
-// Campaign models follow the named vehicle, including the TNO/Czech reskins.
+// Campaign models follow the named vehicle, including the Czech reskins.
 const CAMPAIGN_AA_PROFILES={
  duster:{name:'M42 더스터',role:'개방형 포탑·쌍열 40mm·노출된 승조원',trait:'정지 대공 사격 +10',bonus:'stationary',barrels:2,radar:false},
  zsu57:{name:'ZSU-57-2',role:'넓은 개방형 포탑·긴 쌍열 57mm·대형 탄약함',trait:'지상 보병 상대 공격 +10',bonus:'infantry',barrels:2,radar:false},
@@ -90,8 +90,6 @@ const CAMPAIGN_AA_PROFILES={
 function getCampaignAirDefenseProfile(unit){
  if(gameMode!=='campaign'||!unit)return null;
  let key=({m42a1:'duster',zsu57:'zsu57',m163:'vulcan',shilka:'shilka',nva_vintage_aa:'vintage',aa_vehicle:'truck',coalition_gepard:'gepard',coalition_praga:'praga'})[unit.type];
- if(campaignId==='new_order'&&![3,4].includes(campaignMission)){if(unit.type==='m163')key='gepard';if(unit.type==='shilka')key='kugel';}
- if(campaignId==='new_order'&&[3,4].includes(campaignMission)&&unit.type==='m42a1')key='taisei';
  if(campaignId==='slovak_spring'&&unit.type==='zsu57'&&getCampaignSideForOwner(unit.owner)==='nationalist')key='praga';
  return CAMPAIGN_AA_PROFILES[key]||null;
 }

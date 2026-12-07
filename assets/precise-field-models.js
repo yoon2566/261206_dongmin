@@ -65,7 +65,7 @@ function drawRestoredCampaignModel(ctx,cx,cy,size,u){
  if(u.type==='hq'&&['middle_east_1973','europe_total_war'].includes(campaignId)){drawHeadquarters(ctx,cx,cy,size,getUnitModelPalette(u),getFactionKeyForOwner(u.owner));return true;}
  if(campaignId==='korean_war'&&u.category!=='structure'){drawKoreanUnitModelTopdown(ctx,cx,cy,size,facing,u.type);return true;}
  if(campaignId==='vietnam_war'&&typeof drawVietnamCampaignModelTopdown==='function')return drawVietnamCampaignModelTopdown(ctx,cx,cy,size,facing,u,getCampaignSideForOwner(u.owner));
- if(u.category==='infantry'&&['soviet_afghan','middle_east_1973','europe_total_war','new_order'].includes(campaignId)){
+ if(u.category==='infantry'&&['soviet_afghan','middle_east_1973','europe_total_war'].includes(campaignId)){
   const north=getFactionKeyForOwner(u.owner)==='soviet',at=/rpg|at_|_at$|bazooka/.test(u.type),recon=/recon|sniper/.test(u.type),engineer=/engineer/.test(u.type);
   const type=engineer?'kp_engineer':recon?'kr_recon':at?(north?'cp_captured_at':'kr_un_bazooka'):north?'kp_rifle':'kr_un_rifle';drawKoreanUnitModelTopdown(ctx,cx,cy,size,facing,type);return true;
  }

@@ -1,8 +1,6 @@
 // Aircraft markings are painted on the wings; models never draw their names.
 function getAircraftPaintCountry(type,fallback='ussr'){
  if(typeof COALITION_AIRCRAFT!=='undefined'&&COALITION_AIRCRAFT[type])return COALITION_AIRCRAFT[type].country;
- if(type.startsWith('tno_'))return 'tno_germany';
- if(gameMode==='campaign'&&campaignId==='new_order'&&[3,4].includes(campaignMission))return ['f86f','f4_phantom','b52'].includes(type)?'japan':'china';
  if(gameMode==='campaign'&&campaignId==='chinese_civil_war')return type==='f86f'?'roc':type==='j5'?'china':fallback;
  if(gameMode==='campaign'&&campaignId==='vietnam_war'&&['j5','mig21','il28'].includes(type))return 'vietnam';
  if(['cobra','uh1c','ah1g','f86f','f4_phantom','b52'].includes(type))return 'usa';
@@ -24,8 +22,8 @@ function drawAircraftWingFlag(ctx,x,y,w,h,country){
   for(let i=0;i<13;i++)box(0,i*h/13,w,h/13,i%2?'#e2dfcc':'#a44e48');box(0,0,w*.44,h*.55,'#3e587a');for(let row=0;row<3;row++)for(let col=0;col<3;col++)disc(w*(.08+col*.13),h*(.1+row*.16),h*.035,'#e7e4d4');
  }else if(country==='uk'){
   box(0,0,w,h,'#3e5477');line(0,0,w,h,'#e5e3d5',h*.26);line(0,h,w,0,'#e5e3d5',h*.26);line(0,0,w,h,'#a54a43',h*.1);line(0,h,w,0,'#a54a43',h*.1);box(w*.38,0,w*.24,h,'#e5e3d5');box(0,h*.34,w,h*.32,'#e5e3d5');box(w*.44,0,w*.12,h,'#a54a43');box(0,h*.42,w,h*.16,'#a54a43');
- }else if(['west_germany','east_germany','tno_germany'].includes(country)){
-  const colors=country==='tno_germany'?['#26322f','#e3e0cd','#a44c43']:['#26322f','#a64c42','#c8ad5e'];colors.forEach((c,i)=>box(0,i*h/3,w,h/3,c));
+ }else if(['west_germany','east_germany'].includes(country)){
+  const colors=['#26322f','#a64c42','#c8ad5e'];colors.forEach((c,i)=>box(0,i*h/3,w,h/3,c));
  }else if(country==='france'||country==='romania'){
   const colors=country==='france'?['#4c688e','#e6e3d3','#ae5149']:['#426d97','#d4b75e','#aa4b42'];colors.forEach((c,i)=>box(i*w/3,0,w/3,h,c));
  }else if(country==='poland'){box(0,h/2,w,h/2,'#ad4e49');}

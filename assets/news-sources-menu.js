@@ -19,10 +19,4 @@
     document.body.append(dialog);
     button.onclick = () => { frame.src = 'news-sources.html'; dialog.showModal(); };
     menu.append(button);
-    const review = document.createElement('button');
-    review.type = 'button';
-    review.className = 'home-encyclopedia-btn';
-    review.textContent = '베타 뉴스 확인';
-    review.onclick = () => { location.href = 'beta-news-review.html'; };
-    menu.append(review);
 })();

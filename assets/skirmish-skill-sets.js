@@ -20,7 +20,7 @@ const SKIRMISH_EXTRA_SKILLS = {
  spetsnaz_deployment:{faction:'soviet',name:'스페츠나츠 침투조',kind:'summon',type:'spetsnaz',count:2,cooldown:4,image:'skill-korea-frontline-reserves-v2-model.svg',description:'후방에 스페츠나츠 2개 증원 · 각각 HP 150 · 공격 85 · 빈칸 2개 필요 · 4턴마다 사용'},
  british_medical:{faction:'nato',name:'영국 야전병원',kind:'heal',category:'infantry',amount:45,cooldown:4,image:'skill-china-captured-medicine-model.svg',description:'모든 아군 보병 HP 45 회복 · 4턴마다 사용'},
  french_recon:{faction:'nato',name:'프랑스 기동정찰 지원',kind:'summon',type:'recon',count:2,cooldown:4,image:'skill-nato-airland-model.svg',description:'후방에 정찰차 2대 증원 · 빈칸 2개 필요 · 4턴마다 사용'},
- german_repair:{faction:'nato',name:'서독 기갑 정비대',kind:'heal',category:'tank',amount:60,cooldown:4,image:'skill-speer-armor-reform.svg',description:'모든 아군 전차·차량 HP 60 회복 · 4턴마다 사용'},
+ german_repair:{faction:'nato',name:'서독 기갑 정비대',kind:'heal',category:'tank',amount:60,cooldown:4,image:'skill-audit-west-german-repair-model.svg',description:'모든 아군 전차·차량 HP 60 회복 · 4턴마다 사용'},
  allied_artillery:{faction:'nato',name:'연합군 포병 증원',kind:'summon',type:'howitzer',count:1,cooldown:5,image:'skill-allied-howitzer-v5-model.svg',description:'후방에 견인포 1문 증원 · 빈칸 1개 필요 · 5턴마다 사용'},
  warsaw_medical:{faction:'soviet',name:'전선 의무지원',kind:'heal',category:'infantry',amount:50,cooldown:4,image:'skill-china-captured-medicine-model.svg',description:'모든 아군 보병 HP 50 회복 · 4턴마다 사용'},
  warsaw_supply:{faction:'soviet',name:'전방 탄약 수송',kind:'fund',amount:450,cooldown:4,image:'skill-warsaw-ammo-convoy-v2-model.svg',description:'즉시 보급 자금 450G 확보 · 4턴마다 사용'},

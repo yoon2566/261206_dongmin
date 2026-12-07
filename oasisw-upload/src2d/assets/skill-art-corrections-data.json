@@ -57,7 +57,7 @@
   },
   "서독 기갑 정비대": {
     "image": "assets/skill-audit-west-german-repair-model.svg",
-    "reason": "슈페어 세계관 전차 그림을 서독 기갑 정비와 회수 장면으로 분리"
+    "reason": "다른 전차 그림을 서독 기갑 정비와 회수 장면으로 분리"
   },
   "연합군 포병 증원": {
     "image": "assets/skill-allied-barrage-v2.svg",

@@ -1,2 +1,0 @@
-window.tnoFinaleMusic={"track":"0i7BD8xJY8LRBLBjzgKjNB","preview":"https://p.scdn.co/mp3-preview/7e998d93a99f4446628a2e3b596047c47930389b"};
-window.tnoMadagascarMusic={"track":"5G8xw1docX37uG8MCBJbTs","preview":"https://p.scdn.co/mp3-preview/5ffdd392c2c24c88ddcae4ce48e229bdf97d668e"};

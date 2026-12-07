@@ -1,41 +1,5 @@
 // スキル画像のみの対応表。戦闘効果・数値は変更しない。
 const CORRECTED_SKILL_ART={
-  "대륙군 기갑 증원": {
-    "image": "assets/skill-japan-armored-expansion-v2.svg",
-    "reason": "일본 전차와 궤도 장갑차의 기갑 증원 행렬로 재구성"
-  },
-  "일본 대륙군 기갑 증원": {
-    "image": "assets/skill-japan-armored-expansion-v2.svg",
-    "reason": "장갑수송차와 전차가 함께 진입하는 기갑 증원 장면으로 재구성"
-  },
-  "일본 병참망 동원": {
-    "image": "assets/skill-audit-japan-logistics-model.svg",
-    "reason": "단순 상자 아이콘을 병참 수송차·보급 장부 장면으로 교체"
-  },
-  "대륙 병참 의료 지원": {
-    "image": "assets/skill-audit-japan-medical-model.svg",
-    "reason": "기본 구급상자 아이콘을 야전 의료소와 환자 침상으로 교체"
-  },
-  "중국 해방군 총동원": {
-    "image": "assets/skill-audit-china-mobilization-model.svg",
-    "reason": "일반 보병 얼굴 아이콘을 두 개 보병 편성으로 교체"
-  },
-  "중국 후방 군수 지원": {
-    "image": "assets/skill-audit-china-logistics-model.svg",
-    "reason": "단순 상자 아이콘을 후방 보급·장부·자금으로 교체"
-  },
-  "국가안전부 군 현대화": {
-    "image": "assets/skill-china-dp28-model.svg",
-    "reason": "보병 얼굴 대신 효과에 명시된 DP-28 지원 그림으로 연결"
-  },
-  "트레슈코프의 군제개혁": {
-    "image": "assets/skill-audit-military-reform-model.svg",
-    "reason": "전차 정비 그림에만 의존하던 구도를 지상군 작전 계획으로 교체"
-  },
-  "에르하르트의 경제개혁": {
-    "image": "assets/skill-audit-economic-reform-model.svg",
-    "reason": "경제개혁에 잘못 사용된 참호 보병 그림을 공장·회계 장부·자금으로 교체"
-  },
   "야전 의무 지원": {
     "image": "assets/skill-audit-vietnam-field-medicine-model.svg",
     "reason": "단순 구급상자 아이콘을 야전 의료소와 치료 장면으로 교체"
@@ -58,7 +22,7 @@ const CORRECTED_SKILL_ART={
   },
   "서독 기갑 정비대": {
     "image": "assets/skill-audit-west-german-repair-model.svg",
-    "reason": "슈페어 세계관 전차 그림을 서독 기갑 정비와 회수 장면으로 분리"
+    "reason": "서독 기갑 정비와 회수 장면"
   },
   "연합군 포병 증원": {
     "image": "assets/skill-allied-barrage-v2.svg",

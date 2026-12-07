@@ -130,7 +130,6 @@
         switch (campaignId) {
         case 'korean_war': return [[campaignMission === 4 ? '평양 사령부' : '방어 목표', alive.find(u => u.koreanObjective)]];
         case 'vietnam_war': return [[getVietnamWarObjectiveName(), alive.find(u => u.owner === nationalOwner && u.vietnamObjective)]];
-        case 'new_order': return [[getNewOrderObjectiveName(), alive.find(u => u.owner === nationalOwner && u.newOrderObjective)]];
         case 'slovak_spring': return [[getSlovakObjectiveName(), alive.find(u => u.type === getSlovakObjectiveType())]];
         case 'chinese_civil_war': {
             const type = ['', 'armory', 'hq', 'landlord', 'airfield', 'hq'][campaignMission];

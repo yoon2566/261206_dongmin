@@ -1,5 +1,5 @@
 (function () {
-    const selector = '#tnoCampaignNews,#tnoSuccessorNightEvent,#hangangNewsOverlay,#hangangEventOverlay,#guoRuguiEvent,#nightOfBridgesEvent,#fuldaTragedyEvent,#pragueWestResponse,#tnoFinaleEvent,.hangang-event-backdrop';
+    const selector = '#hangangNewsOverlay,#hangangEventOverlay,#guoRuguiEvent,#nightOfBridgesEvent,#fuldaTragedyEvent,#pragueWestResponse,.hangang-event-backdrop';
     let session = null;
     let prepared = false;
     let visible = false;

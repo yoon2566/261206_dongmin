@@ -3,7 +3,7 @@
 // 2) "캠페인 초기화"는 지금 고른 캠페인의 기록만 지운다.
 // 3) 캠페인 전투가 시작되면 화면을 아군 부대 쪽으로 옮긴다.
 const CAMPAIGN_CLEARS_KEY='cold-war-campaign-clears';
-const CAMPAIGN_NAMES={chinese_civil_war:'국공 내전',korean_war:'한국전쟁',vietnam_war:'베트남 전쟁',slovak_spring:'체코슬로바키아의 봄',middle_east_1973:'1973년 중동 전쟁',soviet_afghan:'소련–아프가니스탄 전쟁',new_order:'신질서',europe_total_war:'라인 강을 넘어라'};
+const CAMPAIGN_NAMES={chinese_civil_war:'국공 내전',korean_war:'한국전쟁',vietnam_war:'베트남 전쟁',slovak_spring:'체코슬로바키아의 봄',middle_east_1973:'1973년 중동 전쟁',soviet_afghan:'소련–아프가니스탄 전쟁',europe_total_war:'라인 강을 넘어라'};
 
 function loadCampaignClears(){
  try{const v=JSON.parse(localStorage.getItem(CAMPAIGN_CLEARS_KEY)||'{}');return v&&typeof v==='object'&&!Array.isArray(v)?v:{};}catch{return {};}
