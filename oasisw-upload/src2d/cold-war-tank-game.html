@@ -6519,7 +6519,7 @@ function buyUnit(type) {
         return;
     }
 
-    if (['airborne','airborne_tank','bg_68_recon'].includes(type)) {
+    if (['airborne','airborne_tank','bg_68_recon','nato_de_paratroopers'].includes(type)) {
         if (actionMode === 'airborneDeploy' && pendingAirborneType === type) {
             clearSelection();
             addLog(`${getUnitDisplayName(type, 'player')} 투입을 취소했습니다.`, 'system');
@@ -6647,7 +6647,7 @@ function isValidAirborneTile(x, y) {
 function performAirborneDeployment(x, y) {
     if (gameOver || turn !== 'player' || actionMode !== 'airborneDeploy' || (playerFaction !== 'nato' && !(playerFaction === 'soviet' && pendingAirborneType === 'bg_68_recon')) || !isValidAirborneTile(x, y) || !isGroundDeploymentTile(x,y)) return;
     const type = pendingAirborneType;
-    if (!['airborne','airborne_tank','bg_68_recon'].includes(type)) return;
+    if (!['airborne','airborne_tank','bg_68_recon','nato_de_paratroopers'].includes(type)) return;
     if (!isUnitTypeAvailableToFaction(type,playerFaction)) return;
     const def = UNITS[type];
     const purchaseCost = getUnitPurchaseCost(type,'player');
@@ -13832,7 +13832,7 @@ function updateUI() {
         const def = UNITS[type];
         const purchaseCost = getUnitPurchaseCost(type, 'player');
         const factionLocked = !isUnitTypeAvailableToFaction(type, playerFaction);
-        const isAirDeployable = ['airborne','airborne_tank','bg_68_recon'].includes(type);
+        const isAirDeployable = ['airborne','airborne_tank','bg_68_recon','nato_de_paratroopers'].includes(type);
         const placementBlocked = isAirDeployable
             ? !getAllEmptyTiles().some(tile => isGroundDeploymentTile(tile.x,tile.y))
             : (def.category === 'naval' ? getNavalDeployTiles('player').length === 0 : deployFull);

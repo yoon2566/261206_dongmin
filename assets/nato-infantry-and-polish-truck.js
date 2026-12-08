@@ -1,6 +1,6 @@
 // Additional Cold War infantry: game-balanced formations, available in coalition skirmishes.
 const NATO_INFANTRY_ADDITIONS={
- nato_de_paratroopers:{name:'서독 공수보병 분대',country:'west_germany',category:'infantry',cost:145,hp:115,atk:65,move:4,range:2,minRange:1,visSize:19,sym:'FJ',role:'경량 기동보병 · 이동4',description:'G3 소총과 경량 군장을 갖춘 서독 공수보병. 일반 소총분대보다 빠르지만 체력이 낮습니다. 현재는 지상 배치하며 수송헬기 연동은 추후 추가 예정입니다.'},
+ nato_de_paratroopers:{name:'서독 공수보병 분대',country:'west_germany',category:'infantry',cost:145,hp:115,atk:65,move:4,range:2,minRange:1,visSize:19,sym:'FJ',role:'경량 기동보병 · 이동4',description:'G3 소총과 경량 군장을 갖춘 서독 공수보병. 일반 소총분대보다 빠르지만 체력이 낮습니다. 전장의 빈칸 어디에나 강하할 수 있습니다. 강하한 턴에는 이동할 수 없지만 공격은 할 수 있습니다.'},
  nato_uk_milan:{name:'영국 MILAN 대전차반',country:'uk',category:'infantry',cost:155,hp:85,atk:20,move:2,range:3,minRange:2,visSize:20,sym:'MILAN',role:'전차 상대 공격145 · 사거리2~3',description:'삼각대 발사기·조준기·예비 미사일을 운용하는 영국 대전차반. 전차 공격145, 기타 지상 공격20. 인접한 적은 공격할 수 없으며 보병의 호위가 필요합니다.'},
  nato_ca_mechanized:{name:'캐나다 기계화보병 분대',country:'canada',category:'infantry',cost:125,hp:140,atk:55,move:3,range:2,minRange:1,visSize:19,sym:'CA',role:'아군 차량 인접 시 공격+10 · 방어+10',description:'C1 계열 소총과 분대 화기를 갖춘 캐나다 기계화보병. 살아 있는 아군 전차·차량이 인접 1칸에 있으면 공격과 방어가 각각10 증가합니다. 장갑차에 탑승할 수 있지만 이 보병 자체가 수송차량은 아닙니다.'}
 };

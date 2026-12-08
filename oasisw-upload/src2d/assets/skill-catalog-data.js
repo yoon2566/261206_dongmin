@@ -3211,7 +3211,7 @@ window.skillCatalogData={
       "category": "infantry",
       "country": "west_germany",
       "group": "unit",
-      "description": "G3 소총과 경량 군장을 갖춘 서독 공수보병. 일반 소총분대보다 빠르지만 체력이 낮습니다. 현재는 지상 배치하며 수송헬기 연동은 추후 추가 예정입니다.",
+      "description": "G3 소총과 경량 군장을 갖춘 서독 공수보병. 일반 소총분대보다 빠르지만 체력이 낮습니다. 전장의 빈칸 어디에나 강하할 수 있습니다. 강하한 턴에는 이동할 수 없지만 공격은 할 수 있습니다.",
       "summary": "경량 기동보병 · 이동4",
       "passive": [
         "참호 숙련: 참호에서 추가 방어 +5"
