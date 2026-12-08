@@ -1,15 +1,16 @@
-// HQ and defense infantry share the vehicles' overhead perspective; campaigns retain their art.
+// HQ, defense and campaign infantry all share the vehicles' overhead perspective.
 (()=>{
  function draw(ctx,x,y,size,u){
-  if(!['headquarters','defense'].includes(gameMode)||!u||u.category!=='infantry'||/cavalry|horse/.test(u.type))return false;
+  if(!['headquarters','defense','campaign'].includes(gameMode)||!u||u.category!=='infantry'||/cavalry|horse/.test(u.type)||['kr_un_jeep','kp_motorcycle'].includes(u.type))return false;
+  const campaign=gameMode==='campaign',campaignSideKey=campaign&&typeof getCampaignSideForOwner==='function'?getCampaignSideForOwner(u.owner):null,westernSide=campaignSideKey==='nationalist';
   const name=UNITS[u.type]?.name||'',type=u.type,identity=type+' '+name;
-  const country=UNITS[type]?.country||({eu_nato_police:'west_germany',eu_nato_citizen:'west_germany',eu_ddr_rifle:'east_germany'})[type]||(getFactionKeyForOwner(u.owner)==='nato'?'usa':'ussr');
+  const country=UNITS[type]?.country||({eu_nato_police:'west_germany',eu_nato_citizen:'west_germany',eu_ddr_rifle:'east_germany'})[type]||(campaign&&campaignId!=='europe_total_war'?'campaign_'+campaignId+'_'+(westernSide?'west':'east'):getFactionKeyForOwner(u.owner)==='nato'?'usa':'ussr');
   const band=type.startsWith('band_'),guard=['wp_ro_guard','wp_hu_capital'].includes(type),m60=type==='inf_us_m60_team',ags=type==='inf_su_ags17',airborne=/airborne|공수/.test(identity),special=/spetsnaz|특전|특수전|마리네예거/.test(identity),sniper=type==='inf_su_svd';
   const role=band?'band':/recon|scout|정찰|시시/.test(identity)?'recon':/engineer|공병/.test(identity)?'engineer':/medic|의무|군의|치료/.test(identity)?'medic':/logistics|군수|보급/.test(identity)?'supply':sniper?'sniper':/ags17|유탄/.test(identity)?'grenade':/machine|기관총|mg_team|mag_team|m60_team/.test(identity)?'mg':/mortar|박격/.test(identity)?'mortar':/flame|화염/.test(identity)?'flame':/recoilless|무반동|대전차/.test(identity)?'at':'rifle';
   const inTrench=Number.isInteger(u.x)&&Number.isInteger(u.y)&&!!getFieldTrenchAt(u.x,u.y);
   const shock=type==='shock',trenchCrew=type==='trench',mountain=/mountain|alpini|산악/.test(identity),italian=mountain&&(UNITS[type]?.country==='italy'||/alpini|이탈리아/.test(identity));
   const french=UNITS[type]?.country==='france',british=UNITS[type]?.country==='uk',sas=type==='nato_uk_sas';
-  const nato=getFactionKeyForOwner(u.owner)==='nato';
+  const nato=campaign&&campaignId!=='europe_total_war'?(westernSide&&!['slovak_spring','soviet_afghan'].includes(campaignId)):getFactionKeyForOwner(u.owner)==='nato';
   const uniformProfiles={
    usa:['#718060','#a0ac85','#40583d','woodland'],ussr:['#918660','#b6ad81','#626442','solid'],
    uk:['#747952','#a9aa7b','#3e523d','dpm'],france:['#77816a','#aab196','#4c624b','solid'],
@@ -18,8 +19,15 @@
    hungary:['#7b7c5c','#acac84','#535c42','solid'],italy:['#687f78','#9eb0a0','#425e57','solid'],
    belgium:['#7e8962','#b5b18b','#4c6547','jigsaw'],sweden:['#59765c','#93a386','#36543d','solid'],
    norway:['#7e885f','#b0b28d','#496044','splinter'],finland:['#83947b','#bec7a3','#486952','leaf'],
-   bulgaria:['#99916c','#c1b68e','#69704c','splinter']
+   bulgaria:['#99916c','#c1b68e','#69704c','splinter'],
+   campaign_chinese_civil_war_west:['#8a8f6a','#b9bd97','#5c6247','solid'],campaign_chinese_civil_war_east:['#7f8a86','#b1bbb3','#55625e','solid'],
+   campaign_korean_war_west:['#788469','#b3bc9a','#4b604d','solid'],campaign_korean_war_east:['#7c8580','#b8c3b1','#4e625d','solid'],
+   campaign_vietnam_war_west:['#68805a','#a9b68c','#3e5d42','solid'],campaign_vietnam_war_east:['#666e60','#a5ac97','#414f45','solid'],
+   campaign_slovak_spring_west:['#82907a','#b7c4a7','#536958','solid'],campaign_slovak_spring_east:['#777f59','#afb78d','#4c5c42','solid'],
+   campaign_soviet_afghan_west:['#8c825d','#c2b68d','#5e6046','solid'],campaign_soviet_afghan_east:['#8f795c','#c7b092','#635440','solid'],
+   campaign_middle_east_1973_west:['#76805c','#a9b08a','#4a5a40','solid'],campaign_middle_east_1973_east:['#a3966c','#cbbf95','#73694a','solid']
   };
+  if(campaign&&type.startsWith('cp_'))uniformProfiles[country]=['#85866f','#c3c6ad','#59604e','solid'];
   const profile=uniformProfiles[country]||uniformProfiles[nato?'usa':'ussr'];
   const ink='#24372c',cloth=sas?'#343e43':band?(country==='uk'?'#a34f42':country==='usa'?'#41576b':country==='east_germany'?'#81877b':'#78805a'):profile[0],light=sas?'#758078':profile[1],dark=sas?'#1e2c30':profile[2],metal='#34473e',skin='#bda580';
 
@@ -28,6 +36,7 @@
   function rect(a,b,w,h,c){ctx.fillStyle=c;ctx.fillRect(a,b,w,h);}
   function line(a,b,c,d,color,w){ctx.strokeStyle=color;ctx.lineWidth=w||1;ctx.beginPath();ctx.moveTo(a,b);ctx.lineTo(c,d);ctx.stroke();}
   function nationalPatch(){
+   if(country.startsWith('campaign_'))return;
    const px=-6,py=-2.6,w=2.8,h=1.9;
    const red='#aa5149',white='#dedcc5',blue='#496680',gold='#c0aa63',green='#597b53';
    ctx.save();ctx.beginPath();ctx.rect(px,py,w,h);ctx.clip();
