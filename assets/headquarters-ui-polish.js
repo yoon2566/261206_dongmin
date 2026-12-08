@@ -20,8 +20,7 @@
  body.hq-command-layout .side-panel>.hq-periodic{order:8;padding:9px 12px}
  body.hq-command-layout .side-panel>.hq-objective h3,
  body.hq-command-layout #unitInfo h3{margin:0 0 5px}
- body.hq-command-layout .side-panel>.hq-production>.buy-section{max-height:320px;overflow-y:auto;overscroll-behavior:contain}
- @media(max-width:900px){body.hq-command-layout .side-panel>.hq-production>.buy-section{max-height:380px}}
+ body.hq-command-layout .side-panel>.hq-production>.buy-section{max-height:none;overflow:visible}
  `;document.head.appendChild(style);
  const base=updateUI;updateUI=function(...args){const result=base(...args);document.body.classList.toggle('hq-command-layout',gameMode==='headquarters');return result;};
 })();

@@ -1327,6 +1327,28 @@ canvas { display: block; cursor: crosshair; }
 <script>
 const canvas = document.getElementById('gameCanvas');
 const ctx = canvas.getContext('2d');
+// 고해상도 화면(휴대폰 등)에서 전장이 흐려지지 않도록 실제 픽셀 수만 늘린다. 게임 코드는 계속 논리 좌표를 쓴다.
+(function () {
+    const proto = HTMLCanvasElement.prototype;
+    const widthProp = Object.getOwnPropertyDescriptor(proto, 'width');
+    const heightProp = Object.getOwnPropertyDescriptor(proto, 'height');
+    if (!widthProp || !heightProp || !widthProp.set || !heightProp.set) return;
+    let logicalWidth = canvas.width, logicalHeight = canvas.height;
+    function applyResolution() {
+        const device = Math.min(Math.max(window.devicePixelRatio || 1, 1), 2);
+        const areaLimit = Math.sqrt(12000000 / Math.max(1, logicalWidth * logicalHeight));
+        const ratio = Math.max(1, Math.min(device, areaLimit));
+        canvas.__pixelRatio = ratio;
+        widthProp.set.call(canvas, Math.round(logicalWidth * ratio));
+        heightProp.set.call(canvas, Math.round(logicalHeight * ratio));
+        canvas.style.width = logicalWidth + 'px';
+        canvas.style.height = logicalHeight + 'px';
+        ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    }
+    Object.defineProperty(canvas, 'width', { configurable:true, get:() => logicalWidth, set(value) { logicalWidth = Number(value) || 0; applyResolution(); } });
+    Object.defineProperty(canvas, 'height', { configurable:true, get:() => logicalHeight, set(value) { logicalHeight = Number(value) || 0; applyResolution(); } });
+    applyResolution();
+})();
 const HEADQUARTERS_GRID_SIZE = 15;
 const DEFENSE_GRID_SIZE = 25;
 const CAMPAIGN_GRID_SIZE = 10;
