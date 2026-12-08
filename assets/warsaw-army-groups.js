@@ -3,7 +3,7 @@ const WARSAW_ADDED_UNITS={
  wp_su_d30:{name:'소련 D-30 122mm 곡사포대',country:'ussr',category:'artillery',cost:185,hp:85,atk:90,move:1,range:5,minRange:2,model:'d30',role:'장거리 견인포 · 사거리2~5 · 느린 이동',sym:'D30'},
  wp_pl_mech:{name:'폴란드 기계화보병',country:'poland',category:'infantry',cost:135,hp:155,atk:65,move:4,range:2,role:'기동 보병 · 거점 확보',sym:'PL'},
  wp_ro_guard:{name:'루마니아 근위대',country:'romania',category:'infantry',cost:150,hp:185,atk:65,move:3,range:2,role:'고체력 근위 보병',sym:'RO'},
- wp_hu_capital:{name:'헝가리 수도 방위대',country:'hungary',category:'infantry',cost:125,hp:170,atk:58,move:2,range:2,role:'저속 방어 보병',sym:'HU'},
+ wp_hu_capital:{name:'헝가리 수도 방위대',country:'hungary',category:'infantry',cost:125,hp:155,atk:58,move:2,range:2,role:'저속 방어 보병',sym:'HU'},
  wp_su_t55:{name:'소련 T-55A',country:'ussr',category:'tank',cost:200,hp:225,atk:95,move:3,range:2,model:'t55',role:'저가 주력전차',sym:'T55'},
  wp_su_t62:{name:'소련 T-62',country:'ussr',category:'tank',cost:255,hp:270,atk:120,move:3,range:2,model:'t62',role:'중거리 화력 전차',sym:'T62'},
  wp_su_t64:{name:'소련 T-64B',country:'ussr',category:'tank',cost:355,hp:315,atk:145,move:3,range:3,model:'t64',role:'소형 차체 · 장거리 화력',sym:'T64'},

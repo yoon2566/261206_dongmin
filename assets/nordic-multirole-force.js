@@ -4,7 +4,7 @@
     const additions = {
         nordic_se_strv104:{name:'스웨덴 Strv 104',country:'sweden',category:'tank',cost:350,hp:365,atk:145,move:3,range:3,minRange:1,visSize:25,sym:'104',model:'strv104',atkNote:'중장갑 주력전차 · 사거리3 · 이동3'},
         nordic_se_ikv91:{name:'스웨덴 Ikv 91',country:'sweden',category:'tank',cost:230,hp:150,atk:100,move:5,range:3,minRange:1,visSize:23,sym:'IKV',model:'ikv91',atkNote:'경장갑 화력지원 · 이동5 · 사거리3'},
-        nordic_se_mech_infantry:{name:'스웨덴 기계화소총분대',country:'sweden',category:'infantry',cost:175,hp:170,atk:80,move:3,range:2,minRange:1,visSize:17,sym:'SE',model:'nordic_rifle',atkNote:'전선 유지 · 전차 상대 공격 +35 · 별도 수송차 미포함'},
+        nordic_se_mech_infantry:{name:'스웨덴 기계화소총분대',country:'sweden',category:'infantry',cost:175,hp:155,atk:80,move:3,range:2,minRange:1,visSize:17,sym:'SE',model:'nordic_rifle',atkNote:'전선 유지 · 전차 상대 공격 +35 · 별도 수송차 미포함'},
         nordic_no_infantry:{name:'노르웨이 마리네예거',country:'norway',category:'infantry',cost:190,hp:135,atk:90,move:5,range:2,minRange:1,visSize:17,sym:'NO',model:'nordic_commando',atkNote:'정예 침투·정찰 · 지형 이동비용1 · 낮은 체력'},
         nordic_fi_infantry:{name:'핀란드 시시 정찰보병',country:'finland',category:'infantry',cost:165,hp:140,atk:75,move:4,range:2,minRange:1,visSize:17,sym:'FI',model:'nordic_sissi',atkNote:'정찰 · 숲에서 공격 +20·방어 +15'}
     };
