@@ -1454,6 +1454,7 @@ async function openGameQr(){
  const input=document.getElementById('gameQrUrl'),status=document.getElementById('gameQrStatus');input.value='';status.textContent='게임 접속 주소를 확인하는 중…';
  try{
   let target=document.querySelector('meta[name="game-share-url"]')?.content||'';
+  if(!validGameQrUrl(target))target=getEmbeddedHostUrl();
   if(!validGameQrUrl(target)){
    if(/^https?:$/.test(location.protocol)&&validGameQrUrl(location.href))target=location.href;
    else{const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),4000);try{const response=await fetch(QR_LOCAL_ORIGIN+'/__share',{signal:controller.signal});if(!response.ok)throw Error('server');target=(await response.json()).url;}finally{clearTimeout(timer);}}
@@ -1486,7 +1487,17 @@ function setGameShareStatus(message, isError = false) {
     status.style.color = isError ? '#ff9a9a' : '#a9bad3';
 }
 
+function getEmbeddedHostUrl() {
+    if (location.protocol !== 'blob:') return '';
+    try {
+        const host = window.parent && window.parent !== window ? window.parent.location.href : '';
+        return /^https?:\/\//i.test(host) ? host.split('#')[0] : '';
+    } catch (error) { return ''; }
+}
+
 function getShareableGameUrl() {
+    const hostedUrl = getEmbeddedHostUrl();
+    if (hostedUrl) return hostedUrl;
     if (!/^https?:$/i.test(location.protocol)) return '';
     const localOnlyHosts = ['localhost', '127.0.0.1', '0.0.0.0', '::1'];
     if (localOnlyHosts.includes(location.hostname.toLowerCase())) return '';
@@ -1527,6 +1538,11 @@ async function resolveGameShareUrl() {
     return target;
 }
 async function buildStandaloneGameHtml() {
+    if (location.protocol === 'blob:') {
+        const embedded = await fetch(location.href);
+        if (!embedded.ok) throw new Error('게임 파일을 준비하지 못했습니다.');
+        return await embedded.text();
+    }
     const target = new URL(/^https?:$/.test(location.protocol) ? location.href : await resolveGameShareUrl());
     target.pathname='/__download';target.search='';target.hash='';
     const response = await fetch(target.href);
