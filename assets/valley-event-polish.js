@@ -17,9 +17,6 @@
 #nightOfBridgesEvent #nightOfBridgesConfirm{min-height:36px!important;max-width:100%;padding:7px 30px!important;background:linear-gradient(#7a8573,#424f41)!important;border:3px solid #475044!important;border-top-color:#9ba58e!important;border-radius:2px!important;box-shadow:inset 0 0 0 1px #7a8770,0 1px 3px #000!important;font-size:15px!important;line-height:1.4;letter-spacing:0!important;text-shadow:1px 1px 2px #000}
 #nightOfBridgesEvent .hangang-event-sources{width:100%!important;max-width:100%!important;margin:6px 0 0!important;padding:5px 4px 0!important;border-top:1px solid #626e5b!important;font-size:12px;line-height:1.6;overflow-wrap:anywhere}
 #nightOfBridgesEvent .hangang-event-sources summary{padding:4px!important;text-align:right;cursor:pointer}
-#nightOfBridgesEvent iframe,#nightOfBridgesEvent #valleySpotifyEmbed{width:100%!important;max-width:100%!important;min-width:0!important}
-#nightOfBridgesEvent .valley-music-controls{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:8px}
-#nightOfBridgesEvent .valley-music-controls button,#nightOfBridgesEvent .valley-music-controls a{max-width:100%;font:inherit;padding:6px 10px;border:1px solid #718368;border-radius:2px;background:#263c2c;color:#e1e7d1;text-decoration:none}
 @keyframes valley-enter{from{opacity:0}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){#nightOfBridgesEvent .hangang-event-frame{animation:none}}
 @media(max-width:540px){#nightOfBridgesEvent[open]{width:calc(100vw - 14px)!important;max-width:calc(100vw - 14px)!important;max-height:calc(100dvh - 14px)!important}#nightOfBridgesEvent .hangang-event-frame{padding:5px 5px 9px!important}#nightOfBridgesEvent .hangang-event-photo img{height:clamp(150px,30dvh,240px)!important}#nightOfBridgesEvent .valley-event-brief{padding:4px 9px 10px!important}#nightOfBridgesEvent .hangang-event-photo .hangang-event-quote{padding:9px 9px 3px!important}}

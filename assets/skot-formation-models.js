@@ -1,10 +1,10 @@
 // Share the OT-64 hull across the troop carrier and closed support variants.
 unitModelRegistry.register('skot-formation-models', 796, function (ctx, x, y, size, unit) {
     const mounted = ['wp_pl_mech', 'ks_pl_skot'].includes(unit.type);
-    if (!mounted && unit.type !== 'aux_pl_skot') return false;
+    if (!mounted) return false;
 
     const {r, l, e, p, g} = skirmishModelTools(ctx);
-    const dark = '#334332', paint = mounted ? '#7d8765' : '#687859', edge = '#b0b794';
+    const dark = '#334332', paint = '#7d8765', edge = '#b0b794';
     ctx.save();
     ctx.translate(x, y);
     ctx.scale(size / 30, size / 30);
@@ -41,18 +41,12 @@ unitModelRegistry.register('skot-formation-models', 796, function (ctx, x, y, si
 
     for (const hatch of [-12,2]) {
         r(hatch,7,10,18,dark);
-        if (mounted) {
-            const hinge = hatch < 0 ? hatch - 3 : hatch + 10;
-            r(hinge,7,3,18,edge);
-            p([[hatch+2,16],[hatch+8,16],[hatch+9,22],[hatch+1,22]],'#738363');
-            e(hatch+5,15,2.3,2.2,'#b29c74');
-            e(hatch+5,13.5,2.8,1.9,'#57684d');
-            l(hatch+2,19,hatch+8,19,'#a7ad88',.65);
-        } else {
-            r(hatch+.6,7.7,8.8,16.6,paint);
-            l(hatch+1.5,9,hatch+8.5,9,edge,.6);
-            l(hatch+3,15,hatch+7,15,dark,.8);
-        }
+        const hinge = hatch < 0 ? hatch - 3 : hatch + 10;
+        r(hinge,7,3,18,edge);
+        p([[hatch+2,16],[hatch+8,16],[hatch+9,22],[hatch+1,22]],'#738363');
+        e(hatch+5,15,2.3,2.2,'#b29c74');
+        e(hatch+5,13.5,2.8,1.9,'#57684d');
+        l(hatch+2,19,hatch+8,19,'#a7ad88',.65);
     }
     r(-10,28,20,4,dark);
     l(0,28,0,32,edge,.65);

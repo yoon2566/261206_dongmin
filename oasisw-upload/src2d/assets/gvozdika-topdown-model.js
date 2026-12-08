@@ -1,11 +1,10 @@
 // 2S1: seven road wheels, rear turret, bore evacuator and double-baffle brake.
 // Reference: U.S. Army FM 100-2-3, 2S1 self-propelled howitzer.
 unitModelRegistry.register('gvozdika-topdown', 805, (ctx, x, y, size, unit) => {
-    if (!['gvozdika', 'aux_pl_2s1'].includes(unit.type)) return false;
+    if (unit.type !== 'gvozdika') return false;
 
-    const polish = unit.type === 'aux_pl_2s1';
     const {r, l, e, p, g} = skirmishModelTools(ctx);
-    const ink = '#29362b', shade = '#485640', paint = polish ? '#788263' : '#77835c', light = '#adb891';
+    const ink = '#29362b', shade = '#485640', paint = '#77835c', light = '#adb891';
     const facing = unit.id === -999 ? 'up' : unit.facing;
     ctx.save();
     ctx.translate(x, y);
@@ -57,7 +56,6 @@ unitModelRegistry.register('gvozdika-topdown', 805, (ctx, x, y, size, unit) => {
     r(-2.5,-21,5,9,shade);l(-1.5,-20,-1.5,-13,light,.6);
     p([[-2.8,-37],[2.8,-37],[3,-34],[2.4,-30],[-2.4,-30],[-3,-34]],shade);
     r(-2,-36,4,1.5,ink);r(-2,-33,4,1.4,ink);l(-2,-37,2,-37,light,.6);
-    if (polish) {r(-12,18,4,1.3,'#d2d4b4');r(-12,19.3,4,1.3,'#a46854');}
     ctx.restore();
     return true;
 });

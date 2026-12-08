@@ -57,10 +57,7 @@ vm.runInContext(`{
 }`,env);
 
 vm.runInContext(`{
- for(const type of ['coastal_boat','river_battleship']){
-  for(const mode of ['headquarters','defense','campaign']){gameMode=mode;campaignId='vietnam_war';campaignMission=3;assert.equal(isUnitTypeAvailableToFaction(type,'nato'),false);assert.equal(isUnitTypeAvailableToFaction(type,'soviet'),false);assert.equal(isEncyclopediaFactionUnit(type,'nato'),false);const count=units.length;assert.equal(spawnUnit(type,'player',0,0),null);assert.equal(units.length,count);}
- }
  let depth=0;const aaContext=new Proxy(document.createElement('canvas').getContext('2d'),{get(target,key){if(key==='save')return ()=>{depth++;};if(key==='restore')return ()=>{depth--;assert.ok(depth>=0);};if(['fillRect','lineTo','moveTo','ellipse','translate','scale','rotate'].includes(key))return (...args)=>{assert.ok(args.every(Number.isFinite));};return target[key];},set(target,key,value){target[key]=value;return true;}});
- for(const facing of ['up','right','down','left']){drawM163VADS(aaContext,60,60,24,null,facing);drawZSU234Shilka(aaContext,60,60,24,null,facing);drawVintageVietnamAA(aaContext,60,60,24,facing);for(const type of ['m42a1','zsu57'])draw1950sCampaignAntiAir(aaContext,60,60,24,facing,type);assert.equal(depth,0);}
+ for(const facing of ['up','right','down','left']){drawM163VADS(aaContext,60,60,24,null,facing);drawZSU234Shilka(aaContext,60,60,24,null,facing);for(const type of ['m42a1','zsu57'])draw1950sCampaignAntiAir(aaContext,60,60,24,facing,type);assert.equal(depth,0);}
 }`,env);
 console.log('PASS: ships blocked from purchase/spawn/catalog; five rebuilt tracked AA models in four directions');

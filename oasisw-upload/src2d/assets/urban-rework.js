@@ -1,20 +1,56 @@
+// 손으로 그린 시가지 배치. 범례: . 광장  T 공원  ^ 붕괴 건물·철도 잔해  # 건물 구역  x 바리케이드  + 도로
+// 구시가 광장에서 뻗는 불규칙한 가로망, 북동쪽 철도 조차장과 그 너머 텃밭, 남서쪽 공원을 둔다.
+const URBAN_DISTRICT_LAYOUTS={
+ 15:[
+  '...##^+#+#^TTTT',
+  '...#+++^+#^^TTT',
+  '.++++###+##^^TT',
+  '#+#++#^++.+^^^T',
+  '#^#+++#++#x##^^',
+  '#+++#x+++^++###',
+  '##^++^..+#+++++',
+  '##+#++...++#++#',
+  '+++++##..##^++#',
+  '##+++^#++x##+++',
+  '#^+^x##+.++^+^^',
+  'T#+#++++#++++##',
+  'TT#^#^+##^##+##',
+  'TTT###+##+++...',
+  'TTTT##+###^#...',
+ ],
+ 25:[
+  '...######+#######^^###TTT',
+  '...#^###^++++++###^^###TT',
+  '..++++#^#+#^#+++..#^^###T',
+  '##+##+^##++##+^#+##^^^^##',
+  '^#+^#+++#^x^^+##+####^^^^',
+  '#^+^#+#+##+++++++######^^',
+  '#++#x+++.++####+###^#^^#^',
+  '#+###++#T#++#^^++++####++',
+  '#+#++++#^#^+###+.#+#^##+#',
+  '++++##+x##^x^##+##++++++#',
+  'T##+.+++^##+##^+^#x##++++',
+  'TTT+##+++x+...#+#+++++###',
+  'TTT+##+##+^...+x+++#^#TT#',
+  'TTTTT#x#^+#...^##++##^^^#',
+  'TTTT++++^+##+^++++#^^#^^#',
+  'T^T^+##+^++#x##^x+##^^^^#',
+  'TTT#+^^+##^#+#^#+++^^^^^#',
+  'TT##+##+#^##+x+++++##^^#^',
+  '##+++##+++++++#^^#++++++#',
+  '##+^#^#+##^##+^#####x^^+#',
+  '+++###^+#TTT#++++###++++#',
+  'TT###+++TTT^T++#+^^###++#',
+  'TTT#^+##TTTT^#+#+++++++..',
+  'TT^T#+##TTT###+###^##^...',
+  'TTT##+####^^##+##^^###...',
+ ],
+};
 function buildUrbanDistrict(size){
- const middle=Math.floor(size/2),roads=new Set([3,size-4,middle]);if(size>=21){roads.add(7);roads.add(size-8);}
- return Array.from({length:size},(_,y)=>Array.from({length:size},(_,x)=>{
-  if((x<3&&y<3)||(x>=size-3&&y>=size-3))return 8;
-  if(roads.has(x)||roads.has(y)){
-   // 중앙 진입로 양쪽에 방어선을 두되 교차로와 후방 배치 구역은 비운다.
-   const barrier=x>3&&x<size-4&&y>3&&y<size-4&&((roads.has(x)&&!roads.has(y)&&(y===middle-2||y===middle+2))||(roads.has(y)&&!roads.has(x)&&(x===middle-2||x===middle+2)));
-   return barrier?7:8;
-  }
-  if(Math.abs(x-middle)<=1&&Math.abs(y-middle)<=1)return 0;
-  const hash=Math.min(y*size+x,(size-1-y)*size+size-1-x);
-  if(hash%13===0||hash%13===1)return 1;
-  if(hash%11===0||hash%5===0)return 2;
-  return 3;
- }));
+ const legend={'.':0,T:1,'^':2,'#':3,x:7,'+':8},rows=URBAN_DISTRICT_LAYOUTS[size]||URBAN_DISTRICT_LAYOUTS[15];
+ return rows.map(row=>[...row].map(ch=>legend[ch]));
 }
-MAPS.urban.name='시가지';MAPS.urban.desc='파괴된 건물 · 포탄 구덩이 · 모래주머니 바리케이드 · 중앙 광장';MAPS.urban.data=buildUrbanDistrict(15);
+MAPS.urban.name='시가지';MAPS.urban.desc='구시가 광장 · 불규칙한 가로망 · 철도 조차장 · 외곽 공원 · 바리케이드';MAPS.urban.data=buildUrbanDistrict(15);
 MAPS.urban.terrainRules=[{...TERRAIN[0],name:'훼손된 광장',color:'#888579'},{...TERRAIN[1],name:'훼손된 공원',color:'#55614b'},{...TERRAIN[2],name:'붕괴 건물·차량 잔해',color:'#726c61'},{...TERRAIN[3],name:'손상된 건물 구역',color:'#666b67',moveCost:2},{...TERRAIN[7],name:'바리케이드',color:'#42494c',defense:30,shield:10,moveCost:2},{...TERRAIN[8],name:'파손된 도로',color:'#424749'}];
 const urbanInitGame=initGame;
 initGame=function(){if(selectedMap==='urban'&&['headquarters','defense','multiplayer'].includes(gameMode))MAPS.urban.data=buildUrbanDistrict(gameMode==='defense'?DEFENSE_GRID_SIZE:HEADQUARTERS_GRID_SIZE);return urbanInitGame();};

@@ -28,27 +28,7 @@
         step(performance.now());
     }
     function sources() {
-        const result = [];
-        for (const audio of document.querySelectorAll('#localBattleAudio,#slovakArchiveAudio')) {
-            if (audio.paused || audio.ended) continue;
-            result.push({
-                volume:audio.volume, getVolume:()=>audio.volume, setVolume:value=>{audio.volume=value;},
-                pause:()=>audio.pause(), resume:()=>audio.play().catch(()=>{})
-            });
-        }
-        const players = [natoBattlePlayer,sovietBattlePlayer,campaignBattlePlayer,slovakBattlePlayer,
-            typeof chineseMusicPlayer === 'undefined' ? null : chineseMusicPlayer];
-        for (const player of players) {
-            try {
-                if (player?.getPlayerState?.() !== 1) continue;
-                result.push({
-                    volume:player.getVolume(), getVolume:()=>player.getVolume(),
-                    setVolume:value=>player.setVolume(value), pause:()=>player.pauseVideo(),
-                    resume:()=>player.playVideo()
-                });
-            } catch (_) {}
-        }
-        return result;
+        return [];
     }
     function prepare() {
         if (prepared && session === gameSessionToken) return;

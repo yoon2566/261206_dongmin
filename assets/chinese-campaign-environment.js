@@ -152,6 +152,108 @@ function drawChineseConnectedBridge(ctx,x,y,grid){
  // These tiles were objective-location markers, not waterways or bridges.
  const objectiveGround={campaign1_new_battlefield:[[7,9]],campaign2_new_battlefield:[[3,9],[4,9],[5,9]],campaign3_landlord_bridge:[[3,0]],campaign4_airfield:[[4,2],[5,2],[4,3],[5,3]]};
  if(typeof MAPS!=='undefined')for(const [key,cells]of Object.entries(objectiveGround))for(const [x,y]of cells)if(MAPS[key]?.data[y])MAPS[key].data[y][x]=0;
+// 국공 내전 1~5임무 최종 전장(확장 크기 그대로). 목표물·배치 좌표는 그대로 두고 지형만 다시 그렸다.
+// 기호: . 평야  T 숲  ^ 언덕  # 도시  ~ 강  = 교량  F 요새  X 참호  + 도로
+const CHINESE_CAMPAIGN_LAYOUTS={
+ // 제1임무 16×14: 북서 현성(縣城)과 황토 구릉, 요새선과 참호선, 무기고 교량 앞을 지나는 개울
+ campaign1_new_battlefield:[
+  '.#.T.^^..T..TT..',
+  '.##.^^^.T....T..',
+  '..#.^T^..T^...T.',
+  '##.^^.^.F.T^^..T',
+  '###.^^^.^^..^T..',
+  '#T#..^.^.F.T^..^',
+  '##TT..^T^T...T^.',
+  'TFT.F.TF.TF..F..',
+  '.T.##...T..T.T..',
+  '.XXXXXX.XXXX.XX.',
+  '....~~~=~~~...T.',
+  '~~=~.T...T.~~=~~',
+  '.T..#..^..#..T..',
+  '..T.##...^...T..'
+ ],
+ // 제2임무 16×14: 모래톱을 사이에 둔 두 물줄기와 세 도하로, 남안 참호·요새선, 본부 교량 뒤 관개수로
+ campaign2_new_battlefield:[
+  '..#..T....T..^T.',
+  '.##.....T..^....',
+  '....^..T..~~~~~~',
+  '~~=~~=~~=~..T...',
+  '.T..T..T..TT..T.',
+  '~~=~~=~~=~~..T..',
+  'XXXFFFXXXX.~~~~~',
+  'XX.FXF.XX...T..T',
+  'FF.....FF.T..^..',
+  'F.......F..T..T.',
+  '~~~~=~~~..T....^',
+  '.T....#.~~~~=~~~',
+  '..^.#..T..#..T..',
+  '.T...#...^...T..'
+ ],
+ // 제3임무 16×14: 운하가 흐르는 읍내와 지주 저택 다리, 동쪽에서 합류하는 강, 남쪽 숲
+ campaign3_landlord_bridge:[
+  '###.###.T..^^T..',
+  '#.#~#F#..T.^T..T',
+  '##.~##.#..T...T.',
+  '.#.=.#...^..T...',
+  'XX.~XXXX.XX..^..',
+  '.T.~..X....~=~~~',
+  'TT.~~~~=~~~...T.',
+  'TTT~TT..TT.T.TT.',
+  'TT.~TTT.TTT.TT.T',
+  'T.T~.TTTT.TT.TTT',
+  '.T.=.TT.TT.TT.T.',
+  '^T.~T.T.^.T.T.^T',
+  '.^.~.T.^.T.^.T..',
+  '^..~.^...T..^..T'
+ ],
+ // 제4임무 16×19: 동서 활주로와 격납고, 남쪽 방어선과 운하 교량 두 곳, 남쪽 마을 도로
+ campaign4_airfield:[
+  '..T.......T...T.',
+  '.++++++++++++...',
+  '..#+..+##...T.^.',
+  '..#+..+#..TT....',
+  '.++++++++....##.',
+  '.F..X+X..F..T...',
+  'XXX.F+F.XXX..XX.',
+  '..XXX+XX..XXXX..',
+  'T....+..^.....T.',
+  '~~~~~=~~..T.....',
+  '..#..+..~~~~=~~~',
+  '.##.T++++++++.T.',
+  '...^.+.T....+...',
+  'T.T..+...^..+.T.',
+  '...##+..T...+..^',
+  '.^...+.^....+..T',
+  'T..T.+.....#+#..',
+  '.T..#+#..T..+.T.',
+  '^...#+#...^.+...'
+ ],
+ // 제5임무 21×19: 동쪽으로 넓어지는 양쯔강과 세 도하로, 남안 강변 요새, 난징 성곽 시가지와 동쪽 쯔진산
+ campaign5_yangtze_crossing:[
+  'T..+..T+...+.TT...#.T',
+  '.#.+.^.+.^.+..T..T...',
+  '...+++++++++++++...T.',
+  '~~.+#..+..#+...T.~~~~',
+  '~~~=~~~=~~~=~~~~~~~~~',
+  '~~~=~~~=~~~=~~~~~~~~~',
+  '~~~=~~~=~~~=~~~~~~~~~',
+  'T.X+X~F+F~~+X~~~~~~~~',
+  'T^X+X^F+F.X+X.T.T.^.T',
+  '...+...+...+...^T..T.',
+  '##.+.T.+.T.+.^^T..^.^',
+  '#FF+..F+F..+^^T^.T...',
+  '.FX+++#+#+++^T^^..T..',
+  '....##F+F##.T^^T...^.',
+  'TT..###+##...TT.T....',
+  '...^.#.+....^...^..T.',
+  'T.^.T.^+^.T.T.^.T.T.^',
+  '.^.....+.....^.....^.',
+  '^T...T^+.T..^T.T.T^T.'
+ ]
+};
+if(typeof MAPS!=='undefined'){const legend={'.':0,'T':1,'^':2,'#':3,'~':4,'=':5,'F':6,'X':7,'+':8};for(const [key,rows]of Object.entries(CHINESE_CAMPAIGN_LAYOUTS))if(MAPS[key])MAPS[key].data=rows.map(row=>[...row].map(symbol=>legend[symbol]));}
+// 이미 최종 크기로 그린 전장은 자동 확장 없이 그대로 쓴다.
+if(typeof expandCampaignMapData==='function'){const expandChineseLayout=expandCampaignMapData;expandCampaignMapData=function(source,width,height,coreWidth,coreHeight){if(source?.length===height&&source.every(row=>row.length===width))return source.map(row=>row.slice());return expandChineseLayout(source,width,height,coreWidth,coreHeight);};}
  drawChineseCampaignStructure=function(ctx,cx,cy,size,u,west){return drawChineseSceneStructure(ctx,cx,cy,size,u,west);};
  if(typeof drawTerrain!=='function')return;const previousTerrain=drawTerrain;drawTerrain=function(ctx){if(gameMode!=='campaign'||campaignId!=='chinese_civil_war')return previousTerrain(ctx);for(let y=0;y<GRID_HEIGHT;y++)for(let x=0;x<GRID_WIDTH;x++)drawChineseLandscapeTile(ctx,x,y,CELL,map[y][x].terrain,map);};
 })();

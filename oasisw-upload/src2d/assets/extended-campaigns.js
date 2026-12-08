@@ -19,7 +19,7 @@ function extendedMap(id,mission){const n=23,d=Array.from({length:n},()=>Array(n)
 }
 for(const [id,c]of Object.entries(EXTENDED_CAMPAIGNS))for(let m=1;m<=5;m++)MAPS[id+'_'+m]={name:c.missions[m-1],data:extendedMap(id,m),...(id==='middle_east_1973'?{terrainRules:[{id:0,name:'사막 평지',color:'#b29c6e',defense:0,shield:0,moveCost:1,passable:true},{id:2,name:'암석 고원',color:'#8c8265',defense:20,shield:5,moveCost:2,passable:true},{id:3,name:'사막 취락',color:'#b6aa8a',defense:25,shield:5,moveCost:2,passable:true},{id:8,name:'사막 보급로',color:'#a39575',defense:0,shield:0,moveCost:1,passable:true}]}:{})};
 const EXTENDED_ROSTERS={
- europe_total_war:{nationalist:['shock','recon','trench','medium','mbt','apc','m109','m163','cobra'],people:['shock','recon','trench','medium','mbt','apc','gvozdika','aa_vehicle','hind']},
+ europe_total_war:{nationalist:['shock','recon','trench','medium','mbt','apc','m109','m163','cobra'],people:['shock','recon','trench','medium','mbt','apc','gvozdika','hind']},
  middle_east_1973:{nationalist:['shock','recon','trench','medium','m113','mortargun','aa_gun','f4_phantom'],people:['shock','recon','trench','af_su_t62','bmp1_guards','mortargun','aa_gun','mig21']}
 };
 // Only equipment already supported by the engine is used in this first version.
@@ -45,7 +45,7 @@ if(typeof ENCYCLOPEDIA_CAMPAIGNS!=='undefined')for(const [id,c]of Object.entries
 for(const [id,c]of Object.entries(EXTENDED_CAMPAIGNS)){
  const entry=document.createElement('section');entry.className='extended-campaign-entry';entry.dataset.campaign=id;
  const card=document.createElement('button');card.type='button';card.className='campaign-card';card.dataset.campaignId=id;card.setAttribute('aria-label',c.name+' 캠페인 선택');
- const art=document.createElement('img');art.src='assets/'+(id==='middle_east_1973'?'campaign-israel-cover.png':'campaign-rhine-cover.png');art.alt=id==='middle_east_1973'?'사용자가 제공한 이스라엘 전차 승무원 사진':'사용자가 제공한 유럽 군인과 국기 이미지 · 가상 전쟁 표지';
+ const art=document.createElement('img');art.src='assets/'+(id==='middle_east_1973'?'campaign-israel-cover-drawn.svg':'campaign-rhine-cover.jpg');art.alt=id==='middle_east_1973'?'골란 고원의 전차 진지 그림 (직접 제작)':'REFORGER 훈련의 M60A1 전차, 1986년 (미군 공식 사진) · 가상 전쟁 표지';
  const shade=document.createElement('div');shade.className='campaign-card-shade';
  const number=document.createElement('div');number.className='campaign-number';number.textContent=id==='middle_east_1973'?'CAMPAIGN 08 · 1973':'CAMPAIGN 07 · FICTIONAL';
  const title=document.createElement('div');title.className='campaign-name';title.textContent=c.name;
@@ -61,11 +61,10 @@ const extendedNames=getUnitDisplayName;getUnitDisplayName=function(type,owner){i
 function openNightOfBridgesEvent(preload=false){
  let dialog=document.getElementById('nightOfBridgesEvent');
  if(!dialog){dialog=document.createElement('dialog');dialog.id='nightOfBridgesEvent';dialog.setAttribute('aria-labelledby','nightOfBridgesTitle');
- dialog.innerHTML='<article class="hangang-event-frame"><h2 id="nightOfBridgesTitle" class="hangang-event-title">눈물의 계곡</h2><div class="hangang-event-photo"><img src="assets/valley-bridge-event.png" alt="사용자가 제공한 파괴된 교량 사진"><blockquote class="hangang-event-quote">현실주의자가 되기 위해서,<br>기적을 믿어야 한다.<cite>— 다비드 벤구리온</cite></blockquote></div><div class="hangang-event-actions"><button type="button" id="nightOfBridgesConfirm">이곳에서 물러설 수 없다.</button></div><details id="valleyMusicPanel" class="hangang-event-sources"><summary>♪ Spotify · העיר באפור</summary><div id="valleySpotifyEmbed"></div><div class="valley-music-controls"><button type="button" id="valleySpotifyPlay">▶ 재생</button><button type="button" id="valleySpotifyPause">Ⅱ 정지</button><a href="https://open.spotify.com/track/4FK9sSwoU0yHOamSlpf6kb" target="_blank" rel="noopener">Spotify에서 열기</a></div><p id="valleySpotifyStatus" role="status">Spotify 연결 중…</p></details></article>';
- document.body.appendChild(dialog);dialog.querySelector('#nightOfBridgesConfirm').onclick=()=>{stopValleySpotify();dialog.close();render();updateUI();};dialog.querySelector('#valleySpotifyPlay').onclick=()=>playValleySpotify();dialog.querySelector('#valleySpotifyPause').onclick=()=>stopValleySpotify();dialog.addEventListener('close',stopValleySpotify);}
- dialog.querySelector('#valleyMusicPanel').open=false;
- if(preload){playValleySpotify(false);return dialog;}
- if(!dialog.open){dialog.showModal();if(window.superEventFlow)window.superEventFlow.startMusic(()=>playValleySpotify());else playValleySpotify();}return dialog;
+ dialog.innerHTML='<article class="hangang-event-frame"><h2 id="nightOfBridgesTitle" class="hangang-event-title">눈물의 계곡</h2><div class="hangang-event-photo"><img src="assets/valley-bridge-event.png" alt="사용자가 제공한 파괴된 교량 사진"><blockquote class="hangang-event-quote">현실주의자가 되기 위해서,<br>기적을 믿어야 한다.<cite>— 다비드 벤구리온</cite></blockquote></div><div class="hangang-event-actions"><button type="button" id="nightOfBridgesConfirm">이곳에서 물러설 수 없다.</button></div></article>';
+ document.body.appendChild(dialog);dialog.querySelector('#nightOfBridgesConfirm').onclick=()=>{dialog.close();render();updateUI();};}
+ if(preload)return dialog;
+ if(!dialog.open)dialog.showModal();return dialog;
 }
 function maybeNightOfBridgesEvent(){
  if(!isExtendedCampaign()||campaignId!=='middle_east_1973'||campaignMission!==3||gameOver||turn!=='player'||turnNum<4)return false;
@@ -102,7 +101,6 @@ const extendedRegionalNames=getUnitDisplayName;getUnitDisplayName=function(type,
 
 
 
-extendedCardStyle.textContent+=`.bridges-event-music{margin:12px auto 0;max-width:420px;border-top:1px solid #69745f;padding-top:8px}.bridges-event-music p{font-size:12px;color:#cdd6be}.bridges-event-music button{padding:8px 16px;background:#364733;color:#eef0df;border:1px solid #879378;border-radius:4px;cursor:pointer;margin-bottom:10px}.bridges-event-music iframe{display:block;min-width:200px;border:0;width:100%;height:200px}`;
 
 // Syrian advantage and Israeli disruption belong only to mission 3, independent of the human side.
 const valleySetup=setupExtendedCampaignForces;
@@ -127,26 +125,6 @@ const valleyUnitNames=getUnitDisplayName;getUnitDisplayName=function(type,owner)
 const extendedTerrainArtwork=drawTerrain;drawTerrain=function(ctx){extendedTerrainArtwork(ctx);if(!isExtendedCampaign())return;for(let y=0;y<GRID_HEIGHT;y++)for(let x=0;x<GRID_WIDTH;x++)drawExtendedTerrainTile(ctx,x*CELL,y*CELL,CELL,map[y][x].terrain,map);};
 for(const [id,sides]of Object.entries(CAMPAIGN_STRATEGIES))if(EXTENDED_CAMPAIGNS[id])for(const [side,skills]of Object.entries(sides))for(const [i,skill]of skills.entries()){skill.image='assets/extended-skill-'+id+'-'+side+'-'+i+'.svg';skill.imageSize='detailed';}
 
-let valleySpotifyController=null,valleySpotifyApi=null,valleySpotifyLoading=false,valleySpotifyWanted=false,valleySpotifyCreating=false;
-function valleySpotifyStatus(message){const e=document.getElementById('valleySpotifyStatus');if(e)e.textContent=message;}
-function stopValleySpotify(){valleySpotifyWanted=false;if(valleySpotifyController)valleySpotifyController.pause();}
-function createValleySpotifyController(){
- if(!valleySpotifyApi||valleySpotifyController||valleySpotifyCreating)return;valleySpotifyCreating=true;
- valleySpotifyApi.createController(document.getElementById('valleySpotifyEmbed'),{uri:'spotify:track:4FK9sSwoU0yHOamSlpf6kb',width:'100%',height:152},controller=>{
- valleySpotifyController=controller;valleySpotifyCreating=false;
- controller.addListener('ready',()=>{valleySpotifyStatus('연결 완료 · 자동 재생이 막히면 재생을 누르세요. 계정에 따라 미리듣기만 제공될 수 있습니다.');if(valleySpotifyWanted&&document.getElementById('nightOfBridgesEvent')?.open)controller.play();else controller.pause();});
- controller.addListener('playback_update',event=>{const d=event.data;if(!valleySpotifyWanted){if(!d.isPaused)controller.pause();return;}valleySpotifyStatus(d.isBuffering?'불러오는 중…':d.isPaused?'정지 · 재생 버튼을 누르세요.':'재생 중 · '+Math.floor((d.position||0)/1000)+'초');});
- });
-}
-function playValleySpotify(wanted=true){
- valleySpotifyWanted=wanted;if(valleySpotifyController){if(wanted)valleySpotifyController.play();return;}
- if(!valleySpotifyApi&&window.eventSpotifyApi)valleySpotifyApi=window.eventSpotifyApi;
- if(!valleySpotifyApi&&typeof hangangSpotifyApi!=='undefined'&&hangangSpotifyApi)valleySpotifyApi=hangangSpotifyApi;
- if(valleySpotifyApi){createValleySpotifyController();return;}if(valleySpotifyLoading)return;valleySpotifyLoading=true;
- const previous=window.onSpotifyIframeApiReady;window.onSpotifyIframeApiReady=api=>{if(typeof previous==='function')previous(api);valleySpotifyApi=api;valleySpotifyLoading=false;createValleySpotifyController();};
- if(!document.querySelector('script[src="https://open.spotify.com/embed/iframe-api/v1"]')){const script=document.createElement('script');script.src='https://open.spotify.com/embed/iframe-api/v1';script.async=true;script.onerror=()=>{valleySpotifyLoading=false;script.remove();valleySpotifyStatus('연결 실패 · 재생 버튼으로 다시 시도하거나 Spotify에서 열어 주세요.');};document.head.appendChild(script);}
- setTimeout(()=>{if(!valleySpotifyController&&valleySpotifyWanted)valleySpotifyStatus('연결이 지연됩니다. 음악 영역을 열어 재생 버튼을 누르거나 Spotify에서 열어 주세요.');},10000);
-}
 extendedCardStyle.textContent+=`
 #nightOfBridgesEvent{padding:0;border:0;background:transparent;box-shadow:none;width:min(760px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto}
 #nightOfBridgesEvent .hangang-event-frame{width:100%;max-height:none;box-sizing:border-box}
@@ -154,11 +132,10 @@ extendedCardStyle.textContent+=`
 #nightOfBridgesEvent .hangang-event-photo{aspect-ratio:16/10;max-height:54dvh}
 #nightOfBridgesEvent .hangang-event-quote{font-size:clamp(13px,2vw,18px);line-height:1.7;bottom:12%;width:75%;padding:12px 16px}
 #nightOfBridgesEvent #nightOfBridgesConfirm{min-height:34px;padding:7px 24px;font-size:14px;border:2px solid #111b14;background:linear-gradient(#64715a,#354430)}
-#valleyMusicPanel summary{text-align:right;cursor:pointer}#valleySpotifyEmbed{margin:8px 0;min-height:0}.valley-music-controls{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}.valley-music-controls button{background:#30432f;color:#e8ebda;border:1px solid #7e8d70;border-radius:4px;padding:7px 12px;cursor:pointer}
 @media(max-width:540px){#nightOfBridgesEvent .hangang-event-quote{width:90%;padding:9px;font-size:13px}#nightOfBridgesEvent #nightOfBridgesTitle{width:90%}}
 `;
 
-// Prepare the third-mission music during setup so the event can start it immediately.
+// Prepare the third-mission event dialog during setup.
 const valleyPreloadInit=initCampaignGame;
 initCampaignGame=function(...args){
  const before=gameSessionToken;

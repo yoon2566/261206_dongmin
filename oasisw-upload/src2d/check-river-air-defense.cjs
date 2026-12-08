@@ -41,14 +41,13 @@ vm.runInContext(\`{
   gameMode='campaign';campaignId='vietnam_war';campaignMission=3;selectedMap=VIETNAM_WAR_MISSION_MAPS[3];campaignSide=side;playerFaction=side==='nationalist'?'nato':'soviet';initCampaignGame();
   if(selectedMap!=='vietnam3_river_village'||isVietnamBoardingMission()||isVietnamShipboardBattle())throw Error('Old deck logic active');
   if(units.some(u=>!getTerrainDefinition(map[u.y][u.x].terrain).passable))throw Error('Spawn in water');
-  if(units.some(u=>u.type==='coastal_boat'))throw Error('Boarding boats remained');
   if(units.find(u=>u.type==='hq').y!==13)throw Error('HQ on river');
   if(!getDeployTiles('player').length||!getDeployTiles('enemy').length)throw Error('No deployment');
   const q=[{x:7,y:1}],seen=new Set(['7,1']);while(q.length){const a=q.shift();for(const [dx,dy] of [[0,1],[0,-1],[1,0],[-1,0]]){const x=a.x+dx,y=a.y+dy,k=x+','+y;if(inBounds(x,y)&&!seen.has(k)&&getTerrainDefinition(map[y][x].terrain).passable){seen.add(k);q.push({x,y});}}}if(!seen.has('7,13'))throw Error('No land route to objective');
   turn='enemy';gold.enemy=1000;executeAI();render();
  }
  for(const spec of TRANSPORT_HELICOPTER_PLANS)if(UNITS[spec.id])throw Error('Unfinished transport on sale');
- gameMode='headquarters';campaignId='';playerFaction='nato';for(const type of ['howitzer','mortargun','m109','gvozdika','m270','bm27','aa_gun','aux_uk_l118','aux_cs_dana','aux_pl_2s1'])for(const owner of ['player','enemy'])drawUpgradedArtillery(ctx,100,100,50,'up',{...UNITS[type],type,owner});
+ gameMode='headquarters';campaignId='';playerFaction='nato';for(const type of ['howitzer','mortargun','m109','gvozdika','m270','bm27','aa_gun','aux_uk_l118','aux_cs_dana'])for(const owner of ['player','enemy'])drawUpgradedArtillery(ctx,100,100,50,'up',{...UNITS[type],type,owner});
 }\`,env);
 console.log('PASS: AA factions/modes/mixed filter/jet targets/damage/models; both river mission sides, passable spawns, ground routes, deployment and AI; artillery render branches; planned helicopters unavailable');
 `;

@@ -31,7 +31,7 @@ vm.runInContext(fs.readFileSync('assets/afghan-resistance-and-fortifications.js'
 vm.runInContext(`{
  gameMode='campaign';campaignId='soviet_afghan';campaignMission=2;campaignSide='people';playerFaction='nato';turn='player';gameOver=false;turnNum=1;
  configureBattlefieldSize(19,19);selectedMap='afghan_kabul';map=MAPS.afghan_kabul.data.map(row=>row.map(terrain=>({terrain})));units=[];gold={player:300,enemy:300};
- assert.ok(getCampaignRoster('people',1).includes('af_mj_at_rifle'));assert.ok(getCampaignRoster('people',5).includes('af_mj_engineer'));assert.ok(getCampaignRoster('nationalist',2).includes('af_su_grenadiers'));assert.ok(UNITS.af_su_grenadiers.name.includes('AGS-17'));
+ assert.ok(getCampaignRoster('people',5).includes('af_mj_engineer'));assert.ok(getCampaignRoster('nationalist',2).includes('af_su_grenadiers'));assert.ok(UNITS.af_su_grenadiers.name.includes('AGS-17'));
  map[5][5].terrain=2;map[5][6].terrain=0;map[5][7].terrain=0;
  const eng=spawnUnit('af_mj_engineer','player',5,5),tank=spawnUnit('af_su_t62','enemy',7,5);
  const defense=getTileDefenseBonus(eng,5,5);assert.equal(performAfghanEngineerWork(eng.id,'fortify',5,5),true);assert.equal(gold.player,265);assert.equal(map[5][5].terrain,2);assert.equal(getTileDefenseBonus(eng,5,5),defense+20);assert.equal(performAfghanEngineerWork(eng.id,'mine',6,5),false);
@@ -40,7 +40,6 @@ vm.runInContext(`{
  const hp=tank.hp;turn='enemy';const arrival=resolveVietnamMove(tank,6,5);assert.equal(arrival.x,6);assert.equal(tank.hp,hp-140);assert.equal(tank.hasMoved,true);assert.ok(tank.attacksUsed>0);assert.equal(getAfghanMineCount('player'),0);
  turn='player';eng.hasMoved=false;eng.attacksUsed=0;eng.hasAttacked=false;gold.player=0;assert.equal(performAfghanEngineerWork(eng.id,'mine',5,6),false);
  gold.player=100;map[6][5].afMine={owner:'enemy'};assert.equal(performAfghanEngineerWork(eng.id,'clear',5,6),true);assert.equal(map[6][5].afMine,undefined);
- const rifle=spawnUnit('af_mj_at_rifle','player',1,1);assert.ok(getEffectiveAtk(rifle,tank)>getEffectiveAtk(rifle,eng));assert.equal(canAttackTarget(rifle,{category:'air'}),false);
  gameMode='headquarters';eng.hasMoved=false;eng.attacksUsed=0;assert.equal(performAfghanEngineerWork(eng.id,'mine',5,6),false);
 }`,env);
 console.log('PASS: AGS-17 and Mujahideen rosters, engineer cost/action locks, mountain fortification defense, vehicle mine damage/consumption, clearing, insufficient funds and mode isolation');

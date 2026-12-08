@@ -38,8 +38,8 @@ vm.runInContext(`{
  gold.player=0;requestCrossArmySupport('air_de_f4f');assert.equal(requested,null);buyUnit=savedBuy;
  for(const size of [15,25]){
   const data=buildUrbanDistrict(size);assert.equal(data.length,size);assert.ok(data.every(row=>row.length===size));
-  for(let y=0;y<size;y++)for(let x=0;x<size;x++)assert.equal(data[y][x],data[size-1-y][size-1-x]);
-  const visited=new Set(['0,0']),queue=[[0,0]];while(queue.length){const [x,y]=queue.shift();for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+dx,ny=y+dy,k=nx+','+ny;if(data[ny]?.[nx]===8&&!visited.has(k)){visited.add(k);queue.push([nx,ny]);}}}
+  assert.notDeepEqual(data,data.map((row,y)=>row.map((_,x)=>data[size-1-y][size-1-x])),'hand-drawn urban layout should not be a 180-degree copy');
+  const visited=new Set(['0,0']),queue=[[0,0]];while(queue.length){const [x,y]=queue.shift();for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+dx,ny=y+dy,k=nx+','+ny;if([0,7,8].includes(data[ny]?.[nx])&&!visited.has(k)){visited.add(k);queue.push([nx,ny]);}}}
   assert.ok(visited.has((size-1)+','+(size-1)));
   for(const id of [0,1,2,3,7,8])assert.ok(data.flat().includes(id));
  }
@@ -47,4 +47,4 @@ vm.runInContext(`{
  assert.equal(MAPS.urban.terrainRules.find(t=>t.id===7).defense,30);
  assert.equal(MAPS.urban.terrainRules.find(t=>t.id===7).moveCost,2);
 }`,env);
-console.log('PASS: both army choices/factions/modes, starting formations, opposite-army air/key-unit support and cost guards; 15/25 urban symmetry, connected roads, five terrain types and building movement cost');
+console.log('PASS: both army choices/factions/modes, starting formations, opposite-army air/key-unit support and cost guards; 15/25 hand-drawn urban layouts, connected streets, five terrain types and building movement cost');

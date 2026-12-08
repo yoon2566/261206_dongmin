@@ -185,7 +185,6 @@ function drawAfghanInfantryRefined(ctx,cx,cy,size,type){
  ctx.save();ctx.translate(0,3);ctx.rotate(-.45);if(grenadier){line(0,1,-9,20,ink,2);line(0,1,10,20,ink,2);rect(-7,-4,13,8,'#687f4e');rect(4,-2,14,3,ink);rect(17,-3,3,5,'#3c5435');oval(-7,3,5,5,'#536d43');line(-5,-3,3,-3,light,.7);}
  else if(antiTank){line(-1,4,-9,20,ink,2);line(-1,4,11,20,ink,2);rect(-15,-5,31,7,'#68814c');rect(-16,-6,3,9,ink);rect(14,-6,4,9,ink);rect(0,2,4,8,ink);rect(-3,-9,8,3,'#31594d');line(-11,-4,11,-4,light,.7);}
  else if(type==='af_mj_engineer'){rect(-13,-2,25,3,'#8d704a');rect(8,-7,8,11,'#526653');line(-10,-5,12,9,'#3a4c39',2);oval(-9,6,5,3,'#73764e');rect(-15,10,9,7,'#5e6847');}
- else if(type==='af_mj_at_rifle'){rect(-16,-1,19,4,'#947147');rect(-4,-4,35,3,ink);rect(29,-5,6,5,'#4b5a45');line(19,-1,15,12,ink,1.5);line(19,-1,25,12,ink,1.5);rect(-3,1,5,8,'#516046');line(4,-3,27,-3,light,.7);}
  else if(stinger){rect(-15,-5,31,6,'#5b7548');rect(-16,-6,3,8,ink);rect(13,-6,4,8,ink);rect(-2,1,5,7,ink);rect(3,-8,5,2,'#334e34');line(-11,-4,10,-4,light,.7);}
  else if(rpg){rect(-14,-2,27,4,'#6f8052');ctx.fillStyle='#435d3b';ctx.beginPath();ctx.moveTo(13,-4);ctx.lineTo(22,0);ctx.lineTo(13,4);ctx.closePath();ctx.fill();rect(-15,-3,2,6,'#b3a073');rect(-2,2,3,5,ink);}
  else{rect(-12,-1,15,4,'#907148');rect(-6,-3,sniper?28:24,2,ink);rect(0,3,3,7,'#4e653b');if(sniper){rect(-1,-6,9,2.5,ink);line(1,-4,1,-2,light,.7);}}

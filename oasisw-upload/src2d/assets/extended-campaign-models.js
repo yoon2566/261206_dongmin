@@ -33,7 +33,7 @@ function drawExtendedCampaignUnit(ctx,cx,cy,size,u){
   if(u.type==='mortargun'){e(0,2,10,10,ink);e(0,2,8,8,base);l(-10,15,0,0,lit,2);l(10,15,0,0,lit,2);r(-3,-19,6,22,base);r(-3,-20,6,2,ink);}
   else {const aa=u.type==='aa_gun';for(const x of [-13,13]){e(x,6,4,7,ink);e(x,6,2,4,base);}p([[-9,-3],[9,-3],[11,12],[-11,12]],base);for(const x of [-1,1])l(x*4,7,x*20,27,base,3);r(-7,-8,14,10,lit);if(aa){for(const x of [-5,1]){r(x,-28,4,24,base);r(x,-30,4,3,ink);}}else{r(-3,-34,6,30,base);r(-4,-35,8,3,ink);}r(-15,-4,7,8,'#87845c');}
  }else{
-  const apc=['apc','m113','bmp2'].includes(u.type),aa=['aa_vehicle','m163'].includes(u.type),gun=['m109','gvozdika'].includes(u.type);
+  const apc=['apc','m113','bmp2'].includes(u.type),aa=['m163'].includes(u.type),gun=['m109','gvozdika'].includes(u.type);
   for(const x of [-17,12]){r(x,-24,5,49,ink);for(let y=-22;y<25;y+=3)l(x,y,x+5,y,lit,.7);for(let y=-16;y<=16;y+=8)e(x+2.5,y,1.5,2,base);}
   p([[-10,-26],[10,-26],[14,-17],[14,21],[10,24],[-10,24],[-14,21],[-14,-17]],base);p([[-10,-25],[10,-25],[13,-17],[-13,-17]],lit);
   for(let x=-9;x<11;x+=3)l(x,14,x,21,ink,.8);r(-10,-14,6,4,'#3b534d');
@@ -47,7 +47,7 @@ function drawExtendedCampaignUnit(ctx,cx,cy,size,u){
 }
 function extendedEquipmentProfile(u){
  const west=getFactionKeyForOwner(u.owner)==='nato',desert=campaignId==='middle_east_1973';
- const profiles={me_israel_attack_heli:'advanced_heli',me_syria_gunship:'old_gunship',medium:west?'m60':'t55',mbt:west?'abrams':'t72',af_su_t62:'t62',apc:west?'bradley':'btr80',bmp2:'bmp2',bmp1_guards:'bmp1',m109:'m109',gvozdika:'gvozdika',m163:'vulcan',aa_vehicle:'aa_truck',cobra:'cobra',hind:'hind',f4_phantom:'phantom',mig21:'mig21',mortargun:'mortar',aa_gun:west?'bofors':'s60',hq:desert?'desert_hq':'europe_hq'};
+ const profiles={me_israel_attack_heli:'advanced_heli',me_syria_gunship:'old_gunship',medium:west?'m60':'t55',mbt:west?'abrams':'t72',af_su_t62:'t62',apc:west?'bradley':'btr80',bmp2:'bmp2',bmp1_guards:'bmp1',m109:'m109',gvozdika:'gvozdika',m163:'vulcan',cobra:'cobra',hind:'hind',f4_phantom:'phantom',mig21:'mig21',mortargun:'mortar',aa_gun:west?'bofors':'s60',hq:desert?'desert_hq':'europe_hq'};
  return {kind:profiles[u.type]||u.category,west,desert,base:desert?(west?'#9c9c78':'#ad9865'):(west?'#607754':'#7b8358'),lit:desert?'#ded2a3':'#acb893',dark:'#26372b'};
 }
 function drawExtendedEquipment(ctx,cx,cy,size,u){

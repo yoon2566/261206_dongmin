@@ -2290,30 +2290,6 @@ window.skillCatalogData={
       "range": 1
     },
     {
-      "id": "coastal_boat",
-      "name": "연안 전투정",
-      "category": "naval",
-      "country": "",
-      "group": "unit",
-      "description": "기관총45 / 사거리1~2 / 물에서만 이동",
-      "summary": "기관총45 / 사거리1~2 / 물에서만 이동",
-      "passive": [],
-      "cost": 120,
-      "range": 2
-    },
-    {
-      "id": "river_battleship",
-      "name": "함상 수병대 탑승 연안전함",
-      "category": "naval",
-      "country": "",
-      "group": "unit",
-      "description": "함상 수병대 운용 / 주·부포75 / 사거리2~5 / 교량 옆 고정 배치",
-      "summary": "함상 수병대 운용 / 주·부포75 / 사거리2~5 / 교량 옆 고정 배치",
-      "passive": [],
-      "cost": 0,
-      "range": 5
-    },
-    {
       "id": "rok_sf",
       "name": "대한민국 특전사",
       "category": "infantry",

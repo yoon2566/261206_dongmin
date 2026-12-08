@@ -1,47 +1,66 @@
-// Dedicated 15×15 layouts for headquarters battles.
-const headquartersBattlefields = (() => {
-    const size = 15;
-    const empty = () => Array.from({length: size}, () => Array(size).fill(0));
-    function fill(grid, x1, y1, x2, y2, tile) {
-        for (let y = y1; y <= y2; y++) grid[y].fill(tile, x1, x2 + 1);
-    }
-    function paired(grid, x1, y1, x2, y2, tile) {
-        fill(grid, x1, y1, x2, y2, tile);
-        fill(grid, 14 - x2, 14 - y2, 14 - x1, 14 - y1, tile);
-    }
+// 손으로 그린 '원래' 혼합 지형. 범례: . 평야  T 숲  ^ 언덕  # 마을  + 도로
+// 15×15: 중앙 교차로 마을, 북동 숲 능선과 촌락, 남서 언덕과 촌락, 서·남동 숲. 본부전·멀티 공용.
+// 25×25: 방어전 전용. 중앙 장터 마을로 모이는 도로, 북동 대삼림, 남서 숲, 동쪽 낮은 능선.
+const ORIGINAL_FIELD_LAYOUTS={
+ 15:[
+  '.........TTT...',
+  '..++.#...TTTT^.',
+  '...+++....TT^^^',
+  'T....++....#.^^',
+  'TTT...+++..#.^.',
+  'TTT.....+++#.^.',
+  '.T.^..##+#.^^..',
+  '..^^..#++++....',
+  '....++++#.+..T.',
+  '.++++..+..++.TT',
+  '++^....+.T.+#..',
+  '^^^.#+++...++..',
+  '^^..#..^^T..+..',
+  'TTT...^.TTT....',
+  '.........TT....',
+ ],
+ 25:[
+  '.....TT..^^...+..TTTT....',
+  '..+++TTT^^..^^+.TTTTTTT..',
+  '....+##.#...^.+TTTTTTTTT.',
+  '....++++.#....+.TTTTTT^^.',
+  'T.....#+#....++#TTT.TT^^.',
+  'TT...^.+++..#+...TT..T^..',
+  'T..^^.^..+++.+........^^.',
+  '....^^^^..T+.+....###.^..',
+  '.....^^..TT+++..+++++#...',
+  '^..#..^..TT++...+.^#+++++',
+  '^^..#.....##+##.+^^^.##..',
+  '.^^+++++..##+++++^^^^.TT.',
+  '++++..#++++++##...^^^.TTT',
+  '..#....^^.##+#.#...^^..TT',
+  'TT....^^^...+.......^^...',
+  'TTTT..^^^^.+++.TT....^.#.',
+  'TTTTTT.....+.++TTT.......',
+  '.TTTTT...+++..+.T#......^',
+  'TTTTT...#+#...++++.....^^',
+  'TTTT...#++....^^.+#...TT.',
+  'TTT..^^.+##....^^+++.TTT.',
+  'T....^^^+.......^..++++..',
+  '...^..^^+..TTT..#..^TT...',
+  '....^...+..TTTT.....^....',
+  '........+................',
+ ],
+};
+function buildOriginalFields(size){
+ const legend={'.':0,T:1,'^':2,'#':3,'+':8},rows=ORIGINAL_FIELD_LAYOUTS[size]||ORIGINAL_FIELD_LAYOUTS[15];
+ return rows.map(row=>[...row].map(ch=>legend[ch]));
+}
+MAPS.original.data=buildOriginalFields(15);
+const originalFieldsInit=initGame;
+initGame=function(){if(selectedMap==='original'&&['headquarters','defense','multiplayer'].includes(gameMode))MAPS.original.data=buildOriginalFields(gameMode==='defense'?DEFENSE_GRID_SIZE:HEADQUARTERS_GRID_SIZE);return originalFieldsInit();};
 
-    const fields = empty();
-    paired(fields, 0, 4, 3, 6, 1);
-    paired(fields, 9, 3, 12, 5, 2);
-    paired(fields, 5, 5, 6, 6, 3);
-    paired(fields, 1, 2, 7, 2, 8);
-    paired(fields, 7, 2, 7, 7, 8);
-    fill(fields, 3, 7, 11, 7, 8);
-
-    const mountain = empty();
-    paired(mountain, 0, 3, 3, 5, 1);
-    paired(mountain, 8, 2, 12, 5, 2);
-    paired(mountain, 0, 6, 14, 8, 2);
-    for (const [left, right] of [[0, 2], [5, 6], [8, 9], [12, 14]]) {
-        fill(mountain, left, 7, right, 7, 11);
-    }
-    for (const x of [3, 4, 7, 10, 11]) fill(mountain, x, 5, x, 9, 8);
-    paired(mountain, 3, 5, 11, 5, 8);
-    paired(mountain, 1, 2, 7, 2, 8);
-    paired(mountain, 7, 2, 7, 5, 8);
-
-    const village = empty();
-    paired(village, 0, 4, 2, 6, 1);
-    paired(village, 5, 4, 7, 6, 3);
-    paired(village, 11, 4, 13, 5, 3);
-    paired(village, 1, 2, 10, 2, 8);
-    for (const x of [4, 10]) fill(village, x, 2, x, 12, 8);
-    // Carry the bend around the middle capture point, with crossings on both flanks.
-    const banks = [6, 6, 6, 6, 6, 5, 4, 5, 5, 6, 7, 7, 7, 7, 7];
-    banks.forEach((y, x) => fill(village, x, y, x, y + 1, x === 4 || x === 10 ? 5 : 4));
-    fill(village, 5, 7, 8, 7, 3);
-    return {original: fields, mountain, river_village: village};
-})();
+// 본부전(15×15)에서 initGame이 우선 사용하는 표. 각 맵 파일의 같은 손그림 배치를 가리킨다.
+const headquartersBattlefields = {
+    original: buildOriginalFields(15),
+    mountain: buildMountainBattlefield(15),
+    river_village: buildRiverVillageSkirmish(15),
+};
 
 (function () {
     const types = {

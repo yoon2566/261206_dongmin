@@ -23,7 +23,7 @@ CAMPAIGN_STRATEGIES.europe_total_war={nationalist:[
  {id:'rhine_artillery',name:'돌파 준비 사격',kind:'extended_barrage',cooldown:5,description:'현재 턴 대공부대를 제외한 포병 공격 +25%'}
 ]};
 for(const [id,sides]of Object.entries(CAMPAIGN_STRATEGIES))if(EXTENDED_CAMPAIGNS[id])for(const [side,skills]of Object.entries(sides))for(const [i,s]of skills.entries()){s.image='assets/extended-skill-'+id+'-'+side+'-'+i+'.svg';s.imageSize='detailed';}
-function isExtendedAA(u){return !!u&&(['aa_gun','aa_vehicle','m163','shilka'].includes(u.type)||isAntiAirVehicle(u));}
+function isExtendedAA(u){return !!u&&(['aa_gun','m163','shilka'].includes(u.type)||isAntiAirVehicle(u));}
 function extendedCombatUnits(owner){return units.filter(u=>u.hp>0&&u.owner===owner&&!u.transportId&&!['structure','naval'].includes(u.category)&&UNITS[u.type]?.purchaseCategory!=='supply');}
 function extendedSkillOn(owner,kind){return isExtendedCampaign()&&Object.values(campaignStrategyState[owner]||{}).some(s=>s.kind===kind&&turnNum<s.activeUntil);}
 const extendedDescription=strategyDescription;strategyDescription=function(s,owner='player'){return s.kind.startsWith('extended_')?s.description:extendedDescription(s,owner);};

@@ -2,7 +2,7 @@
 function fieldArtilleryProfile(u){
  const t=u.type,name=(UNITS[t]?.name||'')+' '+t;
  if(t==='ox_cart'||UNITS[t]?.purchaseCategory==='supply')return null;
- if(['m163','shilka','zsu57','m42a1','nva_vintage_aa','aa_vehicle'].includes(t))return ({m163:'vulcan',shilka:'shilka',zsu57:'zsu57',m42a1:'duster',nva_vintage_aa:'vintage_aa',aa_vehicle:'aa_truck'})[t];
+ if(['m163','shilka','zsu57','m42a1'].includes(t))return ({m163:'vulcan',shilka:'shilka',zsu57:'zsu57',m42a1:'duster'})[t];
  if(t==='m270')return 'm270';if(t==='bm27')return 'bm27';
  if(/dana/i.test(name))return 'dana';if(/m109/i.test(name))return 'm109';if(/gvozdika|2s1/i.test(name))return '2s1';
  if(t==='kp_su76')return 'su76';if(/d30|d-30/i.test(name))return 'd30';

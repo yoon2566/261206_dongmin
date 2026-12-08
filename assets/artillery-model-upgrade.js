@@ -1,7 +1,7 @@
 // Canvas-native artillery models shared by battlefield and encyclopedia previews.
 function drawUpgradedArtillery(ctx,cx,cy,size,facing,unit){
  const type=unit.type,faction=getFactionKeyForOwner(unit.owner),east=faction==='soviet';
- const model=type==='m270'?'mlrs':type==='bm27'?'uragan':type==='aux_cs_dana'?'dana':/m109|gvozdika|aux_pl_2s1/.test(type)?'spg':type==='mortargun'?'mortar':/aa_gun|nva_bofors/.test(type)?'aa':'towed';
+ const model=type==='m270'?'mlrs':type==='bm27'?'uragan':type==='aux_cs_dana'?'dana':/m109|gvozdika/.test(type)?'spg':type==='mortargun'?'mortar':/aa_gun|nva_bofors/.test(type)?'aa':'towed';
  ctx.save();ctx.translate(cx,cy);ctx.scale(size/23,size/23);ctx.rotate(({up:0,right:Math.PI/2,down:Math.PI,left:-Math.PI/2})[facing]||0);
  const dark='#26362b',base=east?'#6d8054':'#788773',light=east?'#b2b787':'#b8c3a8',metal='#abb5a4';
  const rect=(x,y,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(x,y,w,h);};

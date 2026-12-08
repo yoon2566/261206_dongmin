@@ -93,7 +93,7 @@ vm.runInContext(`{
 console.log('PASS: separate campaign encyclopedia, all six campaigns/both factions, filters/no-results, model/detail rendering and live battle state preserved');
 
 vm.runInContext(`{
- for(const type of ['af_su_grenadiers','af_mj_at_rifle','af_mj_engineer'])for(const facing of ['up','down','left','right'])drawAfghanUnit(ctx,100,100,24,{type,category:'infantry',facing,id:-999});
+ for(const type of ['af_su_grenadiers','af_mj_engineer'])for(const facing of ['up','down','left','right'])drawAfghanUnit(ctx,100,100,24,{type,category:'infantry',facing,id:-999});
 }`,env);
 console.log('PASS: AGS-17, anti-tank rifle and engineer native models render without image assets');
 

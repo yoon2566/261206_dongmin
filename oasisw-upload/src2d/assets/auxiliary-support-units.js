@@ -4,12 +4,8 @@ const AUXILIARY_UNITS={
  aux_uk_l118:{name:'영국 L118 경량포',country:'uk',coalition:'nato',category:'artillery',cost:155,hp:70,atk:70,move:2,range:4,minRange:2,model:'gun',role:'저가 지원포병 · 최소 사거리2',sym:'L118'},
  aux_ddr_rifle:{name:'동독 차량화소총 지원분대',country:'east_germany',coalition:'soviet',category:'infantry',cost:85,hp:115,atk:48,move:3,range:2,model:'rifle',role:'저가 보병 · 전선 보충',sym:'NVA'},
  aux_pl_at:{name:'폴란드 대전차 지원반',country:'poland',coalition:'soviet',category:'infantry',cost:120,hp:95,atk:32,move:2,range:2,model:'at',antiTank:40,role:'전차 상대 공격 +40 · 낮은 체력',sym:'PLAT'},
- aux_hu_light:{name:'헝가리 경보병 지원분대',country:'hungary',coalition:'soviet',category:'infantry',cost:75,hp:95,atk:42,move:4,range:2,model:'rifle',role:'저가 기동 보병 · 낮은 체력',sym:'HU'},
- aux_ro_mountain:{name:'루마니아 산악보병 지원대',country:'romania',coalition:'soviet',category:'infantry',cost:115,hp:125,atk:52,move:3,range:2,model:'rifle',hillDefense:10,role:'언덕 방어 +10 · 길목 엄호',sym:'MTN'},
- aux_pl_skot:{name:'폴란드 SKOT 지원장갑차',country:'poland',coalition:'soviet',category:'tank',cost:145,hp:160,atk:48,move:4,range:2,model:'skot',role:'8륜 지원장갑차 · 경화력',sym:'SKOT'},
  aux_cs_ot62:{name:'체코슬로바키아 OT-62 TOPAS',country:'czechoslovakia',coalition:'soviet',category:'tank',cost:140,hp:175,atk:35,move:3,range:2,model:'ot62',role:'궤도형 지원장갑차 · 저가 방어',sym:'OT62'},
  aux_hu_fug:{name:'헝가리 D-442 FUG 정찰차',country:'hungary',coalition:'soviet',category:'tank',cost:100,hp:100,atk:25,move:6,range:2,model:'fug',recon:true,role:'4륜 정찰 · 낮은 화력',sym:'FUG'},
- aux_pl_2s1:{name:'폴란드 2S1 고지크',country:'poland',coalition:'soviet',category:'artillery',cost:210,hp:125,atk:88,move:3,range:4,minRange:2,model:'2s1',role:'기동 지원포병 · 최소 사거리2',sym:'2S1'},
  aux_cs_dana:{name:'체코슬로바키아 vz.77 DANA',country:'czechoslovakia',coalition:'soviet',category:'artillery',cost:270,hp:120,atk:105,move:3,range:5,minRange:2,model:'dana',role:'차륜형 장거리 지원포 · 최소 사거리2',sym:'DANA'}
 };
 for(const [type,d] of Object.entries(AUXILIARY_UNITS)){

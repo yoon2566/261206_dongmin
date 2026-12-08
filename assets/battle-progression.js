@@ -105,11 +105,21 @@
   return reset(...args);
  };
  const fields=('gameMode gameEra playerFaction selectedMap defenseDifficulty campaignId campaignMission selectedCampaignMission campaignSide campaignTurnsElapsed campaignFiveBridgeheadEstablished campaignArmoryDestroyedByPeople campaignHeadquartersOutcome campaignLandlordOutcome campaignAirfieldOutcome map units gold turn turnNum unitIdCounter strongpoints fieldTrenches vietnamTemporaryBunkers vietnamTraps vietnamUSLosses selectedStrategicSkill strategicSkillNextReady enemyCampaignStrategicSkill enemyCampaignSkillNextReady campaignInfantryAttackBonus campaignInfantryAntiTankBonus artillerySupportActive infantryAssaultActive airLandBattleActive reconRevealUntil enemyMarinesNextReady enemyDefenseSkillNextReady defenseTurnsSurvived headquartersDestructionMarker logEntries gameOver campaignStrategyState campaignStrategyChoice campaignStrategyChoiceKey koreanScenario hangangEventStage hangangBlast afghanProgress afghanExtendedProgress battlePeriodicState battlefieldWrecks selectedBattleArmy enemyBattleArmy enemySecretSkill enemySecretReady enemySecretRevealed vietnamBribeLastTurn skirmishPace ww2SkillState ww2EnemySkill regionalBalanceRound').split(' ');
+ // Units removed from the roster; saves made before the removal are converted to their active equivalent on load.
+ const RETIRED_UNIT_MIGRATION={aa_vehicle:'aa_gun',nva_vintage_aa:'aa_gun',af_mj_at_rifle:'af_mj_rpg',aux_hu_light:'wp_hu_capital',aux_ro_mountain:'wp_ro_guard',aux_pl_skot:'wp_pl_mech',aux_pl_2s1:'gvozdika'};
+ function migrateRetiredUnits(list){
+  for(const u of list){
+   const to=u&&Object.hasOwn(RETIRED_UNIT_MIGRATION,u.type)?RETIRED_UNIT_MIGRATION[u.type]:null,def=to&&UNITS[to];
+   if(!def)continue;
+   u.type=to;u.category=def.category;u.atk=def.atk;u.moveRange=def.move;u.range=def.range||1;u.minRange=def.minRange||1;u.ignoresDefense=def.ignoresDef||false;
+   u.maxHp=def.hp;u.hp=Math.min(Number.isFinite(u.hp)?u.hp:def.hp,def.hp);
+  }
+ }
  function read(name){try{return eval(name);}catch(e){return undefined;}}
  function write(name,value){try{eval(name+'=value');}catch(e){/* era-specific state does not exist in the other game */}}
  function snapshot(){const state={};for(const name of fields){const value=read(name);if(value!==undefined)state[name]=value;}return {version:1,era:era(),savedAt:Date.now(),width:GRID_WIDTH,height:GRID_HEIGHT,zones:DEPLOY_ZONE,state};}
  function canSave(){return enabled()&&!gameOver&&turn==='player'&&!loading&&!actionMode&&!document.querySelector('dialog[open]')&&!document.querySelector('.overlay.show');}
- function save(slot='manual'){
+ function save(slot='manual'){if(slot!=='manual'&&window.firstBattleTutorial&&window.firstBattleTutorial.isActive())return false;
   if(!canSave()){if(slot==='manual')notice('전투 중 아군 턴에서 저장할 수 있습니다.');return false;}
   try{localStorage.setItem(key(slot),JSON.stringify(snapshot()));if(slot==='manual')notice('현재 전투를 저장했습니다.');return true;}catch(e){notice('저장 공간을 사용할 수 없습니다. 브라우저 저장 설정을 확인하세요.');return false;}
  }
@@ -121,6 +131,7 @@
   if(!['headquarters','defense','campaign'].includes(s.gameMode)||!['nato','soviet'].includes(s.playerFaction)||s.turn!=='player'||!Number.isInteger(saved.width)||!Number.isInteger(saved.height)||saved.width<3||saved.height<3||saved.width>64||saved.height>64||!Array.isArray(s.units)||s.units.length>2000||!Array.isArray(s.map)||s.map.length!==saved.height||s.map.some(r=>!Array.isArray(r)||r.length!==saved.width)){notice('저장 데이터가 올바르지 않습니다.');return false;}
   loading=true;clearTimeout(saveTimer);
   try{
+   migrateRetiredUnits(s.units);
    // Initialize scenario definitions first, then restore the exact saved turn without resetting actions.
    for(const name of fields)if(!['units','map'].includes(name)&&Object.hasOwn(s,name))write(name,s[name]);
    if(s.gameMode==='campaign')initCampaignGame();else initGame();

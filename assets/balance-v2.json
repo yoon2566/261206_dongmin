@@ -55,6 +55,5 @@
   "medium":{"cost":190,"hp":230,"atk":105,"move":3},
   "mbt":{"cost":305,"hp":330,"atk":145},
   "marine":{"hp":240,"atk":75},
-  "rok_sf":{"hp":240,"atk":100},
-  "coastal_boat":{"hp":125,"atk":50}
+  "rok_sf":{"hp":240,"atk":100}
 }

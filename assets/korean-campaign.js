@@ -195,26 +195,105 @@ updateUI=function(){
   }
  }
 };
-for(let mission=1;mission<=3;mission++){
- const data=Array.from({length:15},(_,y)=>Array.from({length:15},(_,x)=>{
-  if(mission===3){
-   if(y===6)return [3,7,11].includes(x)?5:4;
-   if([3,7,11].includes(x))return 8;
-   if(y===9&&[4,5,6,8,9,10].includes(x))return 7;
-   if(y>=12&&x>=6&&x<=9)return 3;
-   if(y>=3&&y<=8&&[0,1,5,9,13,14].includes(x))return 2;
-   return (x+y)%6===0?1:0;
-  }
-  if(mission===2&&[6,7,8,9].includes(y))return [4,7,10].includes(x)?5:4;
-  if([4,7,10].includes(x))return 8;
-  if(y===10&&[5,6,8,9].includes(x))return 7;
-  return (x+y)%7===0?1:0;
- }));
- MAPS[`korea${mission}`]={name:KOREAN_TITLES[mission],data};
-}
+// 한국전쟁 1~5임무 전장. 좌표 고정 요소(본부·배치·교량·증원 칸)는 그대로 두고 지형만 실제 전장에 맞춰 손으로 그렸다.
+// 기호: . 평야  T 숲  ^ 언덕  # 도시  ~ 강  = 교량  X 참호  + 도로
+const KOREAN_WAR_LAYOUTS={
+ // 의정부 회랑: 동두천·포천 두 침공로가 의정부에서 합류, 양옆 소요산·수락산·도봉산 능선, 창동 앞 참호선
+ 1:[
+  '^T.+..T+.T.+.^^',
+  '^..+#..+..#+..^',
+  'T..+...+...+.TT',
+  '^^.+..++^T.+#.^',
+  '^^.++++^^T++#T^',
+  '^T##+.^^T^+..^^',
+  '^^#.++^T^++.T^^',
+  '^T..T++.++.TT^^',
+  'T^.T.#+++#.T^^^',
+  '^^^T..#+#..T^^T',
+  '^^T..XX+XX.T^^.',
+  '^T..T..+..T.^T.',
+  '^T..#..+..#.T^.',
+  'T^..###+###..^T',
+  '^^..###+##...^^'
+ ],
+ // 한강: 서쪽으로 흐르는 강폭 4칸, 북안 서울 시가지·남산·용산, 남안 노량진 고지·영등포, 교량 3개(가운데 한강대교)
+ 2:[
+  '^^..##.+.##.^^T',
+  '^..###.+.###..^',
+  'T.+++++++++++.T',
+  '.###+#.+^^+#...',
+  '..##+##+T^+..T.',
+  '...#+..+..+.~~~',
+  '~~~~=~~=~~=~~~~',
+  '~~~~=~~=~~=~~~~',
+  '~~~~=~~=~~=~~~~',
+  '~~~~=~~=~~=~~~~',
+  '~~~.+XX+XX+....',
+  '###.+^^+..+.T^^',
+  '###++.^+..+.^^^',
+  '##..+++++++.^^T',
+  '#..T.##+##.T^^^'
+ ],
+ // 대구: 서쪽 낙동강과 북쪽 금호강 합류, 다부동 계곡 도로와 가산·팔공산 능선, 남쪽 대구 시가지와 앞산
+ 3:[
+  '~~.+.T^+^T.+T^^',
+  '~~.+T^^+.^.+.T^',
+  '~~.+.^.+.^.+.^^',
+  '~~.+^^T+T^^+.^^',
+  '~~T+^T.+.T^+#.^',
+  '~~.+..#+~~~+..T',
+  '~~~=~.~=~.~=~..',
+  '~~~+~~~+...+~~~',
+  '~~.+.T.+.T.+.T.',
+  '~.T+XXX+XXX+T.^',
+  '~..+...+...+.^^',
+  '~.T+##.+##.+.^^',
+  '~.^+++++++++.T^',
+  '~.^^###+###..^^',
+  '~T^^##.+.##.T^^'
+ ],
+ // 평양: 북동→남서로 흐르는 대동강과 서쪽 보통강, 북안 시가지·모란봉, 남쪽 사리원·중화 방면 도로
+ 4:[
+  '~.##+#####+^T..',
+  '~.##+#####+^^..',
+  '~.##+#X+X#+#T..',
+  '~+++++++++++++~',
+  '~.##+##+##+#~~~',
+  '~.T#+#.+~~+~~~~',
+  '~..~=~~=~~=~~~.',
+  '~~~~=~~=~~=~...',
+  '~~~~+..+..+..T.',
+  '~~.#+#.+.#+.TT^',
+  '..T.+..+..+.^^^',
+  '^..T+..+..+T^^T',
+  '^^..+..+..+..^^',
+  '^T.++..+..++.T^',
+  'T.++..T+T..++.T'
+ ],
+ // 장진호: 남북으로 긴 저수지 동안 도로, 서쪽 유담리 도로와 덕동 고개, 남쪽 하갈우리 철수기지·활주로
+ 5:[
+  '^T....T+..T.^^T',
+  '^^T....+.T..T^^',
+  '^^^.T~.+..T.^^^',
+  'T^^T.~~+T..^^T^',
+  '^^.T~~~+.T^^.^^',
+  '^.^~~~~+T^^T^.^',
+  '^^T^~~~+.T^^T^^',
+  'T^.^T~~+.T^T.^T',
+  '++^T..~+..T^^T^',
+  '^+++++++..T^^^T',
+  '^^T.XXX+XXX^^T^',
+  '^T.....+...^^T^',
+  'T....##+##.T^^T',
+  '.....#.+.#..T^^',
+  '..T++++++++..T^'
+ ]
+};
+const KOREAN_WAR_TERRAIN={'.':0,'T':1,'^':2,'#':3,'~':4,'=':5,'X':7,'+':8};
+for(let mission=1;mission<=5;mission++)MAPS[`korea${mission}`]={name:KOREAN_TITLES[mission],data:KOREAN_WAR_LAYOUTS[mission].map(row=>[...row].map(symbol=>KOREAN_WAR_TERRAIN[symbol]))};
 const koreanMenu=document.createElement('div');koreanMenu.className='korean-campaign-entry';
 koreanMenu.innerHTML=`<div class="campaign-card" id="koreanWarCampaign" role="button" tabindex="0" aria-label="한국전쟁 캠페인 선택" onclick="selectCampaignMission(1,'korean_war')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectCampaignMission(1,'korean_war')}">
- <img src="assets/campaign-korea-cover.png" alt="사용자 제공 한국전쟁 피란민과 전차 사진">
+ <img src="assets/campaign-korea-cover.jpg" alt="능선에서 포격하는 M4A3E8 전차, 1952년 (미 육군 통신대 사진)">
  <div class="campaign-card-shade"><div class="campaign-number">CAMPAIGN 04 · HOLD THE LINE</div><div class="campaign-name">한국전쟁</div><div class="campaign-desc">남침·한강·대구 방어전에서 평양 점령전과 장진호 전투까지. 국군·UN군과 인민군·중공군을 지휘한다.</div></div>
  </div><div class="campaign-missions" id="koreanWarCampaignMissions" aria-label="한국전쟁 임무 목록">${[1,2,3,4,5].map(n=>`<button type="button" class="campaign-mission available" data-campaign-id="korean_war" data-campaign-mission="${n}" onclick="selectCampaignMission(${n},'korean_war')"><strong>0${n}</strong>${KOREAN_TITLES[n]}</button>`).join('')}</div>`;
 document.getElementById('campaignStatus').before(koreanMenu);
@@ -369,26 +448,7 @@ render=function(){
 };
 
 // 제4·5임무: 공격 목표 전환과 중공군 포위전.
-MAPS.korea4={name:KOREAN_TITLES[4],data:Array.from({length:15},(_,y)=>Array.from({length:15},(_,x)=>{
- if(y>=6&&y<=7)return [4,7,10].includes(x)?5:4;
- if([4,7,10].includes(x)||y===3)return 8;
- if(y<=5&&x>=2&&x<=12)return (x+y)%4===0?7:3;
- if(y>=11)return 0;
- return x<=2||x>=12?2:(x+y)%3===0?1:0;
-}))};
-// 15×15 장진호 전장: 저수지 서안, 동쪽 협곡 도로, 남쪽 철수기지.
-const CHOSIN_LAKE=new Set(['5,3','5,4','6,4','5,5','6,5','5,6','6,6','6,7']);
-function getChosinRoadX(y){return y<6?7:y<9?8:7;}
-MAPS.korea5={name:KOREAN_TITLES[5],data:Array.from({length:15},(_,y)=>Array.from({length:15},(_,x)=>{
- if(CHOSIN_LAKE.has(x+','+y))return 4;
- if(x===getChosinRoadX(y)||(y===5||y===8)&&[7,8].includes(x))return 8;
- if(y>=12&&x>=5&&x<=9)return 3;
- if(y===10&&x>=4&&x<=10)return 7;
- if(y<=1||y>=11)return 0;
- if((x<=3||x>=11)&&(x+y)%4!==0)return 2;
- if((x===4||x===10)&&y>=3&&y<=9)return 1;
- return (x+y)%4===0?1:0;
-}))};
+// 평양·장진호 전장 지형은 위 KOREAN_WAR_LAYOUTS[4]·[5]에서 정의한다.
 const koreanLaterSetup=setupKoreanForces;
 setupKoreanForces=function(){
  if(campaignMission<4)return koreanLaterSetup();
@@ -496,8 +556,7 @@ drawTerrain=function(context){
  context.fillText('장진호 저수지',5.8*CELL,5.8*CELL);context.fillText('서쪽 포위 능선',1.8*CELL,7*CELL);context.fillText('동쪽 포위 능선',12.8*CELL,7*CELL);context.fillText('철수기지',7.5*CELL,14.9*CELL);
  context.restore();
 };
-const koreanMusicLabelUpdate=updateUI;
-updateUI=function(){koreanMusicLabelUpdate();if(gameMode==='campaign'&&campaignId==='korean_war')document.getElementById('factionMusicLabel').textContent='';};
+
 
 // All five Korean missions use the M8 Greyhound.
 const koreanM8OriginalArmorNote=UNITS.kr_legacy_armor.atkNote;

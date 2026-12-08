@@ -9,6 +9,62 @@ const riverVillageData=Array.from({length:15},(_,y)=>Array.from({length:15},(_,x
 }));
 MAPS.river_village={name:'강변 마을',desc:'논과 강변 주택, 정글과 두 교량을 이용하는 도하·우회 전장',data:riverVillageData,terrainRules:TERRAIN.slice(0,9).map(t=>({...t,...(t.id===0?{name:'논·밭',color:'#92955c'}:t.id===3?{name:'강변 마을',color:'#666a52'}:{})}))};
 MAPS.vietnam3_river_village={...MAPS.river_village,name:'강변 마을 방어전',data:riverVillageData.map(r=>[...r])};
+// 본부전·멀티(15×15)와 방어전(25×25)용 손으로 그린 강변 마을. 범례: . 논·밭  T 정글  ^ 언덕  # 강변 마을  ~ 강  = 교량  + 도로
+// 굽이치는 강 하나가 폭을 바꾸며 흐르고, 도로가 건너는 곳에만 교량이 있다. 마을은 교량 머리에 모인다.
+const RIVER_VILLAGE_SKIRMISH_LAYOUTS={
+ 15:[
+  '.............TT',
+  '........^.....T',
+  '..+++....^##...',
+  '..+.+++...+##~~',
+  'T.++..++..+#~~T',
+  'T#.+.##+#~=~~TT',
+  '...++##+~~+.T..',
+  '....+.~=~#++...',
+  '~T..+.~+##.+...',
+  '~~TT+~~+##.+.#.',
+  '.~~~=~.++..+.TT',
+  '..~~+...++++..T',
+  '..####....+++..',
+  'TT...^^........',
+  'TTT...^........',
+ ],
+ 25:[
+  '.........TT.....+...TTTTT',
+  '..+++....TTT....+....TTTT',
+  '..+.+...#.....^^+.....TTT',
+  'T.+.+++.....T..^++^....TT',
+  'TT+^..+#...T.....+.^....~',
+  'TT++^.+++.....#..+.....~~',
+  'T..+..TT+........++#..~~~',
+  'TT.+...T+++......#+#~~~~.',
+  'T.#+.#.T.#+.#....#+~~~...',
+  '..#++#~~~.++..T.T.=~~T.TT',
+  '...#+~~~~~#+.TTT.~=~T.TTT',
+  '~.~~=~~.~~#+#TT.~~+#..TTT',
+  '~~~~+#TT.~~+#..~~~+#...TT',
+  '~~~#+#TTT.~=#.~~~#+..#..T',
+  '.~T#+..T...=~~~~T.+++...T',
+  '..........#+~~~..T..+..TT',
+  'TT.....^^.#+##......+#TT.',
+  'TTT.....^..+++~~...++....',
+  'TTTT.........+.~.#.+.....',
+  'TTT..........++++..+..^#.',
+  'TTTT......TT..TT++++.^...',
+  'TTT......TTTT..#...++++..',
+  'TT......TTTTT............',
+  'TT......TTTT.............',
+  'T.......TT...............',
+ ],
+};
+function buildRiverVillageSkirmish(size){
+ const legend={'.':0,T:1,'^':2,'#':3,'~':4,'=':5,'+':8},rows=RIVER_VILLAGE_SKIRMISH_LAYOUTS[size]||RIVER_VILLAGE_SKIRMISH_LAYOUTS[15];
+ return rows.map(row=>[...row].map(ch=>legend[ch]));
+}
+MAPS.river_village.data=buildRiverVillageSkirmish(15);MAPS.river_village.desc='논과 강변 주택, 정글과 세 교량을 이용하는 도하·우회 전장';
+const riverVillageSkirmishInit=initGame;
+initGame=function(){if(selectedMap==='river_village'&&['headquarters','defense','multiplayer'].includes(gameMode))MAPS.river_village.data=buildRiverVillageSkirmish(gameMode==='defense'?DEFENSE_GRID_SIZE:HEADQUARTERS_GRID_SIZE);return riverVillageSkirmishInit();};
+{const card=document.querySelector('[onclick*="river_village"] .fdesc');if(card)card.innerHTML='굽이치는 강과 교량 세 곳<br>본부전 수륙전차 양측 배치';}
 
 const COLD_WAR_AIR_DEFENSE={
  coalition_gepard:{name:'서독 게파르트 대공전차',country:'west_germany',coalition:'nato',category:'tank',cost:285,hp:190,atk:35,move:4,range:3,airAtk:195,sym:'GEP',role:'레이더 대공 엄호 · 중전차 상대 취약'},

@@ -1,21 +1,55 @@
+// 손으로 그린 산악 배치. 범례: . 계곡 초지  T 침엽수림  ^ 바위 능선  A 급경사 절벽  + 고갯길
+// 15×15: 북동 암괴에서 남서로 굽어 내려가는 주능선, 중앙 안부(7,7)·북동 고개·남서 완경사 세 갈래 통과로.
+// 25×25: 북동 암괴, 중앙 바위 구릉, 남서 절벽 장벽과 협곡 하나. 방어전 진입로는 북쪽 계곡·중앙 구릉·서쪽 협곡.
+const MOUNTAIN_BATTLEFIELD_LAYOUTS={
+ 15:[
+  '......T.^^^^^A^',
+  '..++.T...^^^AA^',
+  '...+++..TT^^AA^',
+  'T..+.++..+++^^^',
+  'TT.+..++++A+^^^',
+  'T..+.T.+^A^+^..',
+  'T..++^^+A^^.T..',
+  '.TT.+^^++++..TT',
+  'TT..+^A^^^+..T.',
+  '.T.++^^^T.++..T',
+  '^^^+A^++...++TT',
+  'T^^++++.....+..',
+  'T^^^T..TT...+..',
+  'TT^T...^^T.....',
+  'TTT..^^^TT.....',
+ ],
+ 25:[
+  '.....TTT....TT.^^AAAAAAAA',
+  '.+++++........T^^^AAAA^AA',
+  '.+...+++++....TT^^^AAA^AA',
+  '.++...^^.++++..TT^^^^^^TA',
+  'T.+..^^^T...++++^^^A^^TT^',
+  'TT+...^^T....T^+++^A^TTTT',
+  'TT++...T....T^^^^++^^T..T',
+  'T..+.......TT^^^^^++T...T',
+  '...+.....TTT^^^^^^^+T..TT',
+  '...+....TTT^^^^^^^^++T.TT',
+  'TT.++....T^^T^^^^^^^+T..T',
+  'TTT.+.....^..A^^^^^^+..^^',
+  'TT..+....TTAA^TT^^^T++.^^',
+  '....+++TTAA^^T..TT...+..^',
+  '...TTT+AA^^^T........+T^^',
+  '..T^^A+A^^TT^^.......+T.^',
+  '.T^^^A++^T^^^^T......+.TT',
+  'T^^AA^^++T^^^TT..TT..++..',
+  '^AA^^^^T+++TT...TTTT..+..',
+  'A^^^^TTT..++++.TT..T..++.',
+  '^^^TTT.......++++......+.',
+  'TTTT.....TT.....++++...+.',
+  'TT.....TTTT....TTT.+++++.',
+  '.......TTT....TTTTT......',
+  '.........................',
+ ],
+};
 function buildMountainBattlefield(size){
- const mid=Math.floor(size/2),data=Array.from({length:size},(_,y)=>Array.from({length:size},(_,x)=>{
-  const key=Math.min(y*size+x,(size-1-y)*size+size-1-x),ridge=Math.abs(x+y-(size-1));
-  if(ridge<=1)return key%4===0?2:11;
-  if(ridge<=3)return 2;
-  return key%5<2?1:(key%5===2||key%7===0)?2:0;
- }));
- function stamp(x,y,type){if(x<0||y<0||x>=size||y>=size)return;if(type===0&&data[y][x]===8)return;data[y][x]=type;data[size-1-y][size-1-x]=type;}
- function trail(ax,ay,bx,by){
-  const steps=Math.max(Math.abs(bx-ax),Math.abs(by-ay));
-  for(let i=0;i<=steps;i++){const x=Math.round(ax+(bx-ax)*i/Math.max(1,steps)),y=Math.round(ay+(by-ay)*i/Math.max(1,steps));for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]])stamp(x+dx,y+dy,0);stamp(x,y,8);}
- }
- // 중앙 고갯길과 양측 우회로. 각 길을 회전 대칭으로 배치한다.
- const route=[[1,1],[mid-2,mid-3],[mid+2,mid+3],[size-2,size-2]];
- for(let i=1;i<route.length;i++)trail(...route[i-1],...route[i]);
- trail(2,2,3,3);trail(3,3,3,size-4);trail(3,size-4,size-4,size-4);trail(size-4,size-4,size-2,size-2);
- for(let y=0;y<3;y++)for(let x=0;x<3;x++){data[y][x]=0;data[size-1-y][size-1-x]=0;}
- return data;
+ const legend={'.':0,T:1,'^':2,A:11,'+':8},rows=MOUNTAIN_BATTLEFIELD_LAYOUTS[size]||MOUNTAIN_BATTLEFIELD_LAYOUTS[15];
+ return rows.map(row=>[...row].map(ch=>legend[ch]));
 }
 MAPS.mountain.data=buildMountainBattlefield(15);MAPS.mountain.desc='바위 능선 · 통행 불가 절벽 · 중앙 고개와 양측 우회로';
 MAPS.mountain.terrainRules=[{...TERRAIN[0],name:'계곡 초지',color:'#73816a'},{...TERRAIN[1],name:'산지 침엽수림',color:'#3e5b43'},{...TERRAIN[2],name:'바위 능선',color:'#777a66',defense:20,shield:5,moveCost:3},{...TERRAIN[8],name:'고갯길',color:'#8c8469'},{id:11,name:'급경사 절벽',color:'#525f56',defense:0,shield:0,moveCost:99,passable:false}];

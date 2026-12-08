@@ -368,9 +368,9 @@ function drawWorkbenchTank(ctx, cx, cy, s, facing, model, turretAngle = 0) {
 
 // Shared top-down tracked anti-aircraft mounts, distinct silhouettes and calibres.
 function drawRefinedTrackedAA(ctx,cx,cy,size,facing,type){
- const vulcan=type==='m163',radar=type==='shilka',vintage=type==='nva_vintage_aa',sov=radar||type==='zsu57';
+ const vulcan=type==='m163',radar=type==='shilka',sov=radar||type==='zsu57';
  ctx.save();ctx.translate(cx,cy);ctx.scale(size/23,size/23);ctx.rotate(({up:0,right:Math.PI/2,down:Math.PI,left:-Math.PI/2})[facing]||0);
- const ink='#26332b',paint=vintage?'#77765a':sov?'#71815a':'#8e895c',hi=vintage?'#b0a17a':sov?'#b2bc8b':'#c9ba8a';
+ const ink='#26332b',paint=sov?'#71815a':'#8e895c',hi=sov?'#b2bc8b':'#c9ba8a';
  const box=(x,y,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(x,y,w,h);};const line=(x,y,a,b,c,w=1)=>{ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(a,b);ctx.strokeStyle=c;ctx.lineWidth=w;ctx.stroke();};const oval=(x,y,rx,ry,c)=>{ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fillStyle=c;ctx.fill();};
  oval(1,4,23,29,'#10201855');
  for(const x of [-20,14]){box(x,-24,6,50,'#222e26');for(let y=-23;y<26;y+=2.5){box(x+.5,y,5,1.3,'#7f826b');line(x+.8,y,x+5,y,'#b0ad8c',.4);}for(let y=-19;y<24;y+=8){oval(x+3,y,2,2,'#58634b');}}
@@ -390,7 +390,6 @@ function drawRefinedTrackedAA(ctx,cx,cy,size,facing,type){
   box(-7,-12,14,6,paint);for(const x of [-7,7]){oval(x,1,2,3,'#b69c75');oval(x,-1,3,2,'#65714e');box(x-2,3,4,4,'#6f7d52');}box(-8,11,6,5,'#82774c');box(3,11,6,5,'#82774c');
  }
  for(const x of [-12,9]){box(x,22,3,3,'#9a6849');line(x,-14,x,14,hi,.5);}
- if(vintage){for(const [x,y]of [[-11,10],[8,-18],[-9,-8],[10,16]]){box(x,y,3,2,'#8d6042');line(x,y,x+2,y+3,'#3c4030',.8);}box(-11,11,7,8,'#4c5840');line(-10,12,-5,17,'#a58e62',1);line(12,4,9,8,ink,1.2);}
  ctx.restore();
 }
 

@@ -71,8 +71,6 @@ function updateNationalFormation(type,changes){
 updateNationalFormation('wp_pl_mech',{name:'폴란드 SKOT 기계화보병대',category:'tank',cost:120,hp:130,atk:50,move:4,visSize:24,role:'저가 차량화 편성 · 보병 탑승 모델',atkNote:'차량에 탑승한 보병을 포함한 단일 부대 · 별도 승하차 없음'});
 updateNationalFormation('wp_pl_t72',{cost:265,hp:285,atk:115});
 updateNationalFormation('aux_pl_at',{cost:90,hp:90,atk:28});
-updateNationalFormation('aux_pl_skot',{cost:115,hp:140,atk:40});
-updateNationalFormation('aux_pl_2s1',{cost:180,hp:110,atk:78});
 const polishMobilizedRifle={name:'폴란드 동원소총중대',country:'poland',category:'infantry',cost:55,hp:95,atk:40,move:3,range:2,minRange:1,visSize:18,sym:'PL',role:'저가 동원 보병 · 물량 보충',atkNote:'저렴한 가격 · 정예 보병보다 낮은 능력치'};
 UNITS.wp_pl_rifle={...polishMobilizedRifle};WARSAW_ADDED_UNITS.wp_pl_rifle=polishMobilizedRifle;FACTION_UNIT_NAMES.soviet.wp_pl_rifle=polishMobilizedRifle.name;
 COALITION_EXPANSION_CANDIDATES.push({id:'wp_pl_rifle',...polishMobilizedRifle,coalition:'soviet',status:'available'});

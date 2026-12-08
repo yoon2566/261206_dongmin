@@ -508,6 +508,7 @@ canvas { display: block; cursor: crosshair; }
                     <button type="button" class="home-campaign-btn" onclick="openCampaignMenu()">캠페인</button>
                 </div>
                 <div class="home-reference" role="group" aria-label="게임 안내 및 백과사전">
+                    <button type="button" class="home-encyclopedia-btn" style="border-color:#d8b86a;color:#f6e3a6;font-weight:800" onclick="startFirstBattleTutorial()">▶ 튜토리얼</button>
                     <button type="button" class="home-encyclopedia-btn" onclick="document.getElementById('quickGameGuide').showModal()">게임 방법</button>
                     <button type="button" class="home-encyclopedia-btn" onclick="openUnitEncyclopedia()">유닛 백과사전</button>
                     <button type="button" class="home-encyclopedia-btn" onclick="openCampaignUnitEncyclopedia()">캠페인 백과사전</button>
@@ -667,7 +668,7 @@ canvas { display: block; cursor: crosshair; }
         <div class="result" style="font-size:24px;color:#ead5aa;">캠페인 선택</div>
         <div class="detail">역사적 전역을 선택하세요</div>
         <div class="campaign-card" id="chineseCivilWarCampaign" onclick="selectCampaign('chinese_civil_war')">
-            <img src="assets/campaign-china-cover.png" alt="국공 내전 캠페인 대표 이미지">
+            <img src="assets/campaign-china-cover-drawn.svg" alt="국공 내전 캠페인 표지 그림 (직접 제작)">
             <div class="campaign-card-shade">
                 <div class="campaign-number">CAMPAIGN 01</div>
                 <div class="campaign-name">국공 내전</div>
@@ -682,7 +683,7 @@ canvas { display: block; cursor: crosshair; }
             <div class="campaign-mission available" data-campaign-id="chinese_civil_war" data-campaign-mission="5" onclick="selectCampaignMission(5, 'chinese_civil_war')"><strong>05</strong>양쯔강 도하전</div>
         </div>
         <div class="campaign-card" id="slovakSpringCampaign" onclick="selectCampaign('slovak_spring')">
-            <img src="assets/campaign-prague-cover.png" alt="사용자 제공 프라하 전차와 시민 사진">
+            <img src="assets/campaign-prague-cover.jpg" alt="1968년 프라하 거리의 소련 전차 (Anefo 사진)">
             <div class="campaign-card-shade">
                 <div class="campaign-number">CAMPAIGN 02</div>
                 <div class="campaign-name">체코슬로바키아의 봄</div>
@@ -697,7 +698,7 @@ canvas { display: block; cursor: crosshair; }
             <div class="campaign-mission available" data-campaign-id="slovak_spring" data-campaign-mission="5" onclick="selectCampaignMission(5, 'slovak_spring')"><strong>05</strong>마지막 새벽</div>
         </div>
         <div class="campaign-card" id="vietnamWarCampaign" onclick="selectCampaign('vietnam_war')">
-            <img src="assets/campaign-vietnam-cover.png" alt="사용자 제공 베트남 전쟁 민간인 피해 기록사진">
+            <img src="assets/campaign-vietnam-cover.jpg" alt="메콩 삼각주의 UH-1 헬기, 1970년 (미 공군 사진)">
             <div class="campaign-card-shade">
                 <div class="campaign-number">CAMPAIGN 03 · FOUNDATION</div>
                 <div class="campaign-name">베트남 전쟁</div>
@@ -918,11 +919,6 @@ canvas { display: block; cursor: crosshair; }
     <div class="overlay-box">
         <div class="result" id="victoryText"></div>
         <div class="detail" id="victoryDetail"></div>
-        <div id="victoryMusicLabel" style="font-size:11px;color:#c6d5ee;margin:-4px 0 10px;"></div>
-        <div id="natoVictoryPlayerWrap" style="display:none;margin:0 auto 16px;width:320px;">
-            <div id="natoVictoryPlayer"></div>
-            <a href="https://www.youtube.com/watch?v=kWV-fdfxMxY" target="_blank" rel="noopener" style="display:block;margin-top:6px;color:#9fc7ff;font-size:10px;line-height:1.4;">환희의 송가를 YouTube에서 열기</a>
-        </div>
         <button class="btn-restart" onclick="resetToFactionSelect()">홈으로</button>
         <button class="btn-restart" onclick="restartCurrentGame()" style="margin-left:8px;">재시작</button>
     </div>
@@ -940,7 +936,6 @@ canvas { display: block; cursor: crosshair; }
  </div>
 </div>
 
-<audio id="sovietVictoryAudio" preload="metadata" src="https://upload.wikimedia.org/wikipedia/commons/c/cd/The_Sacred_War.ogg"></audio>
 
 <div class="container">
     <div class="game-area">
@@ -977,26 +972,6 @@ canvas { display: block; cursor: crosshair; }
                 <button class="action-btn btn-end-turn" id="btnEndTurn" onclick="endTurn()">턴 종료</button>
             </div>
         </section>
-        <div id="factionMusicLabel" style="font-size:9px;color:#8192ad;text-align:center;margin:-6px 0 10px;"></div>
-        <button id="factionMusicButton" onclick="toggleFactionBattleMusic()" style="display:none;margin:-5px 0 10px;padding:6px;border:1px solid #7f694e;border-radius:4px;background:#2b241c;color:#e2c9a5;cursor:pointer;font:10px 'Consolas',monospace;">🔇 음악 끄기</button>
-        <div id="factionVideoPanel" style="display:none;margin:-4px 0 10px;padding:6px;background:#10172a;border:1px solid #394966;border-radius:5px;text-align:center;">
-            <div id="natoBattlePlayerWrap"><div id="natoBattlePlayer"></div></div>
-            <div id="sovietBattlePlayerWrap"><div id="sovietBattlePlayer"></div></div>
-            <div id="campaignBattlePlayerWrap"><div id="campaignBattlePlayer"></div></div>
-            <div id="slovakBattlePlayerWrap" style="display:none;">
-                <audio id="slovakArchiveAudio" controls loop preload="auto" style="width:100%;height:32px;">
-                    <source src="https://radiolodz.pl/wp-content/archiwum/files/42175-137a1b15095d9e12b2704a72af8619bd.ogg" type="audio/ogg">
-                    <source src="https://radiolodz.pl/wp-content/archiwum/files/42175-552723085a62259460f221514ebdf8db.m4a" type="audio/mp4">
-                </audio>
-            </div>
-            <div id="musicConnectionStatus" style="font-size:9px;color:#9aabc4;margin-top:5px;line-height:1.4;">YouTube 플레이어 연결 중...</div>
-            <a id="factionYoutubeLink" href="#" target="_blank" rel="noopener noreferrer" style="display:block;margin:6px 0;color:#e2c9a5;font-size:10px;">↗ 원본 YouTube 직접 열기</a>
-            <label style="display:block;padding:6px;border:1px dashed #526582;border-radius:4px;color:#b8c7dd;font-size:9px;cursor:pointer;line-height:1.4;">
-                YouTube가 차단되면 로컬 MP3/WAV 선택
-                <input type="file" accept="audio/*" onchange="useLocalBattleAudio(this.files[0])" style="display:block;width:100%;margin-top:5px;font-size:9px;color:#b8c7dd;">
-            </label>
-            <audio id="localBattleAudio" controls loop style="display:none;width:100%;height:32px;margin-top:6px;"></audio>
-        </div>
 
 
         <div class="info-box skill-panel" id="skillPanel" style="display:none;">
@@ -1024,7 +999,6 @@ canvas { display: block; cursor: crosshair; }
 <button class="buy-btn campaign-only" data-unit-type="uh1c" onclick="buyUnit('uh1c')" style="display:none"><span class="unit-name">UH-1C 무장 휴이</span><span class="cost">0G</span></button>
 <button class="buy-btn campaign-only" data-unit-type="ah1g" onclick="buyUnit('ah1g')" style="display:none"><span class="unit-name">AH-1G 코브라</span><span class="cost">0G</span></button>
                 <button class="buy-btn" data-unit-type="aa_gun" onclick="buyUnit('aa_gun')"><span class="unit-name">견인 대공포</span><span class="cost">170G</span></button>
-                <button class="buy-btn" data-unit-type="aa_vehicle" onclick="buyUnit('aa_vehicle')"><span class="unit-name">기동 대공차량</span><span class="cost">240G</span></button>
                 <button class="buy-btn campaign-only" data-unit-type="police" onclick="buyUnit('police')" style="display:none;">
                     <span><span class="unit-name">경찰대대</span><span class="tag">정찰·치안</span></span>
                     <span class="cost">60G</span>
@@ -1056,10 +1030,6 @@ canvas { display: block; cursor: crosshair; }
                 <button class="buy-btn campaign-only" data-unit-type="marine" onclick="buyUnit('marine')" style="display:none;">
                     <span><span class="unit-name">해병대</span><span class="tag">제4임무 특수보병</span></span>
                     <span class="cost">200G</span>
-                </button>
-                <button class="buy-btn campaign-only" data-unit-type="coastal_boat" onclick="buyUnit('coastal_boat')" style="display:none;">
-                    <span><span class="unit-name">연안 전투정</span><span class="tag">수로 전용 경무장정</span></span>
-                    <span class="cost">120G</span>
                 </button>
                 <button class="buy-btn campaign-only" data-unit-type="m3_scout" onclick="buyUnit('m3_scout')" style="display:none;">
                     <span><span class="unit-name">M3A1 장갑수색대</span><span class="tag">국민당군 기동정찰</span></span>
@@ -1125,7 +1095,6 @@ canvas { display: block; cursor: crosshair; }
 <button class="buy-btn campaign-only" data-unit-type="us_supply_truck" onclick="buyUnit('us_supply_truck')" style="display:none"><span class="unit-name">미군 M35 보급 트럭</span><span class="cost">100G</span></button>
 <button class="buy-btn" data-unit-type="dux" onclick="buyUnit('dux')" style="display:none;"><span><span class="unit-name">두체</span></span><span class="cost">0G</span></button>
 <button class="buy-btn campaign-only" data-unit-type="nva_bofors" onclick="buyUnit('nva_bofors')" style="display:none;"><span><span class="unit-name">북베트남 보포스 40mm 대공포</span><span class="tag">견인 방공</span></span><span class="cost">170G</span></button>
-<button class="buy-btn campaign-only" data-unit-type="nva_vintage_aa" onclick="buyUnit('nva_vintage_aa')" style="display:none;"><span><span class="unit-name">북베트남 구형 37mm 대공전차</span><span class="tag">구형 방공</span></span><span class="cost">190G</span></button>
                 <button class="buy-btn campaign-only" data-unit-type="zsu57" onclick="buyUnit('zsu57')" style="display:none;">
                     <span><span class="unit-name">ZSU-57-2</span><span class="tag">인민군 대공전차</span></span>
                     <span class="cost">270G</span>
@@ -1742,9 +1711,7 @@ ah1g:{name:"AH-1G 코브라",category:'air',cost:310,hp:160,atk:100,move:7,range
     vietnam_medic:{name:'야전 의무대',category:'infantry',cost:90,hp:85,atk:0,move:4,range:1,minRange:1,visSize:16,sym:'MEDIC',atkNote:'인접 아군 50HP 치료 · 함정 이동 불가 해제 · 이동 후 치료 가능 · 턴당1회'},
     us_supply_truck:{name:'미군 M35 보급 트럭',category:'tank',cost:100,hp:95,atk:0,move:5,range:1,minRange:1,visSize:20,sym:'SUPPLY',atkNote:'보급 수송 · 도로 북쪽 검문소 도착 +90G · 남쪽 기지에서 재적재'},
     nva_bofors:{name:'북베트남 보포스 40mm 대공포',category:'artillery',cost:170,hp:90,atk:35,move:3,range:3,minRange:1,visSize:18,sym:'BOFORS',atkNote:'지상35 / 항공180 / 이동3 · 게임용 노획 장비'},
-    nva_vintage_aa:{name:'북베트남 구형 37mm 대공전차',category:'tank',cost:190,hp:110,atk:30,move:3,range:3,minRange:1,visSize:21,sym:'OLD_AA',atkNote:'지상30 / 항공145 · 1940년대식 가상 노획 장비'},
     aa_gun:{ name:'견인 대공포', category:'artillery', cost:170, hp:90, atk:35, move:1, range:3, minRange:1, visSize:18, sym:'AA', atkNote:'지상35 / 항공180 / 사거리1~3' },
-    aa_vehicle:{ name:'기동 대공차량', category:'tank', cost:240, hp:145, atk:55, move:4, range:3, minRange:1, visSize:21, sym:'SPAAG', atkNote:'지상55 / 항공200 / 사거리1~3' },
     airborne:  { name:'공수대대', category:'infantry',  cost:155, hp:130, atk:70,  move:3, visSize:15, sym:'ABN', atkNote:'공중강습 / 공격70' },
     airborne_tank:{ name:'공수전차', category:'tank',    cost:225, hp:175, atk:95, move:3, visSize:19, sym:'M551', atkNote:'공수강습 / 경장갑 고화력' },
     howitzer: { name:'곡사포',   category:'artillery', cost:170, hp:70,  atk:80,  move:1, range:4, minRange:2, ignoresDef:true,  visSize:14, sym:'HZ', atkNote:'사거리2~4 / 방어무시' },
@@ -1773,8 +1740,6 @@ ah1g:{name:"AH-1G 코브라",category:'air',cost:310,hp:160,atk:100,move:7,range
     medium:   { name:'중형전차', category:'tank',      cost:190, hp:230, atk:105,  move:3, visSize:20, sym:'MT', atkNote:'균형형 전차' },
     mbt:      { name:'주력전차', category:'tank',      cost:305, hp:330, atk:145, move:3, visSize:24, sym:'MBT',atkNote:'중장갑 돌파전차' },
     marine:   { name:'미 해병대', category:'infantry', cost:0,   hp:240, atk:75, move:3, visSize:16, sym:'USMC', atkNote:"기본75 / 보병105·전차83 / 증원 전용" },
-    coastal_boat:{ name:'연안 전투정', category:'naval', cost:120, hp:125, atk:50, move:4, range:2, minRange:1, visSize:19, sym:'PB', atkNote:'기관총45 / 사거리1~2 / 물에서만 이동' },
-    river_battleship:{ name:'함상 수병대 탑승 연안전함', category:'naval', cost:0, hp:320, atk:75, move:0, range:5, minRange:2, ignoresDef:true, visSize:27, sym:'BB', atkNote:'함상 수병대 운용 / 주·부포75 / 사거리2~5 / 교량 옆 고정 배치' },
     rok_sf:   { name:'대한민국 특전사', category:'infantry', cost:0, hp:240, atk:100, move:3, visSize:16, sym:'ROK', atkNote:"기본100 / 보병140·전차110 / 공격헬기 피해 2배" },
 };
 
@@ -1792,8 +1757,6 @@ const FACTION_UNIT_NAMES = {
 
 FACTION_UNIT_NAMES.nato.aa_gun = '보포스 40mm 대공포';
 FACTION_UNIT_NAMES.soviet.aa_gun = 'ZU-23-2 23mm 대공포';
-FACTION_UNIT_NAMES.nato.aa_vehicle = 'M35 대공트럭';
-FACTION_UNIT_NAMES.soviet.aa_vehicle = '우랄 ZU-23-2 대공트럭';
 
 const FACTION = {
     nato:   { name:'NATO 연합군', color:'#C49A5A', light:'#D8B978', dark:'#6F542F', inner:'#92703E', turnBg:'#49351F', turnBorder:'#A67C42', zoneAlpha:0.2 },
@@ -2328,8 +2291,8 @@ fortifyVietnamNorthernApproach(MAPS.vietnam4_aircav.data,4);
 fortifyVietnamNorthernApproach(MAPS.vietnam5_highlands.data,5);
 
 const VIETNAM_WAR_ROSTERS = {
-    4:{nationalist:['vietnam_medic','us_supply_truck','us_aircav','rok_tiger','rok_whitehorse','campaign_engineer','recon','apc','howitzer','mortargun','uh1c','ah1g','f4_phantom','aa_gun','logistics'],people:['vietnam_medic',"people_engineer",'ox_cart','vc_guerrilla','vc_sapper','people_elite','people_at','recon','mortargun','nva_bofors','nva_vintage_aa','logistics']},
-    5:{nationalist:['vietnam_medic','us_supply_truck','us_aircav','rok_tiger','rok_whitehorse','rok_bluedragon','campaign_engineer','recon','apc','howitzer','mortargun','uh1c','ah1g','f4_phantom','b52','m42a1','logistics'],people:['vietnam_medic',"people_engineer",'ox_cart','vc_guerrilla','vc_sapper','people_elite','people_at','recon','mortargun','howitzer','nva_bofors','nva_vintage_aa','zsu57','logistics']},
+    4:{nationalist:['vietnam_medic','us_supply_truck','us_aircav','rok_tiger','rok_whitehorse','campaign_engineer','recon','apc','howitzer','mortargun','uh1c','ah1g','f4_phantom','aa_gun','logistics'],people:['vietnam_medic',"people_engineer",'ox_cart','vc_guerrilla','vc_sapper','people_elite','people_at','recon','mortargun','nva_bofors','logistics']},
+    5:{nationalist:['vietnam_medic','us_supply_truck','us_aircav','rok_tiger','rok_whitehorse','rok_bluedragon','campaign_engineer','recon','apc','howitzer','mortargun','uh1c','ah1g','f4_phantom','b52','m42a1','logistics'],people:['vietnam_medic',"people_engineer",'ox_cart','vc_guerrilla','vc_sapper','people_elite','people_at','recon','mortargun','howitzer','nva_bofors','zsu57','logistics']},
     1: {
         nationalist:['national_assault','campaign_engineer','airborne','recon','howitzer','mortargun','logistics'],
         people:['militia','people_elite','people_engineer','people_at','recon','howitzer','mortargun','logistics'],
@@ -2349,8 +2312,8 @@ const VIETNAM_WAR_UNIT_NAMES = {
     people:{ militia:'남베트남 민족해방전선 유격대', people_elite:'베트남 인민군 정규보병대', people_engineer:'베트남 인민군 특공공병대', people_at:'베트남 인민군 대전차조', recon:'인민군 정찰조', howitzer:'인민군 105mm 야포대', mortargun:'인민군 82mm 박격포대', zsu57:'인민군 ZSU-57-2 대공중대', logistics:'호찌민 보급로 지원대' },
 };
 const VIETNAM_WAR_MISSION_THREE_UNIT_NAMES = {
-    nationalist:{ deck_sailors:'미 해군 강변기지 경비대', campaign_engineer:'미 해군 강변 전투공병반', river_battleship:'함상 수병대 탑승 연안전함', logistics:'미 해군 강변 의무·보급반' },
-    people:{ people_elite:'베트남 인민군 강변 침투대', militia:'인민군 강변 유격조', people_engineer:'인민군 도하 공병조', people_at:'인민군 경무장 화기조', recon:'인민군 침투정찰조', coastal_boat:'베트남 인민군 승선 공격정', logistics:'인민군 강변 보급조' },
+    nationalist:{ deck_sailors:'미 해군 강변기지 경비대', campaign_engineer:'미 해군 강변 전투공병반', logistics:'미 해군 강변 의무·보급반' },
+    people:{ people_elite:'베트남 인민군 강변 침투대', militia:'인민군 강변 유격조', people_engineer:'인민군 도하 공병조', people_at:'인민군 경무장 화기조', recon:'인민군 침투정찰조', logistics:'인민군 강변 보급조' },
 };
 
 const SLOVAK_SPRING_UNIT_NAMES = {
@@ -2491,8 +2454,7 @@ function focusVietnamNavalSupport(behavior = 'smooth') {
     if (gameMode !== 'campaign' || campaignId !== 'vietnam_war' || campaignMission !== 3) return;
     const playerIsBoarding = isVietnamBoardingAttacker('player');
     const focusUnit = playerIsBoarding
-        ? (units.find(unit => unit.hp > 0 && unit.owner === 'player' && map[unit.y]?.[unit.x]?.terrain === 5) ||
-            units.find(unit => unit.hp > 0 && unit.owner === 'player' && unit.type === 'coastal_boat'))
+        ? units.find(unit => unit.hp > 0 && unit.owner === 'player' && map[unit.y]?.[unit.x]?.terrain === 5)
         : (units.find(unit => unit.hp > 0 && unit.type === 'deck_sailors' && getCampaignSideForOwner(unit.owner) === 'nationalist') ||
             units.find(unit => unit.hp > 0 && unit.type === 'hq' && unit.vietnamObjective));
     if (!focusUnit) {
@@ -2591,24 +2553,11 @@ let factionMusicContext = null;
 let factionMusicTimer = null;
 let factionMusicNodes = [];
 let factionMusicGeneration = 0;
-let natoBattlePlayer = null;
-let natoBattlePlayerReady = false;
 let pendingNatoBattleMusic = false;
-let sovietBattlePlayer = null;
-let sovietBattlePlayerReady = false;
 let pendingSovietBattleMusic = false;
-let campaignBattlePlayer = null;
-let campaignBattlePlayerReady = false;
-let slovakBattlePlayer = null;
-let slovakBattlePlayerReady = false;
 let pendingCampaignBattleMusic = false;
 let pendingSlovakBattleMusic = false;
-let natoVictoryPlayer = null;
-let natoVictoryPlayerReady = false;
 let pendingNatoVictoryMusic = false;
-let youtubeApiRequested = false;
-let localBattleAudioUrl = null;
-let localBattleAudioFaction = null;
 let multiplayerPeer = null;
 let multiplayerConnection = null;
 let multiplayerRole = null;
@@ -2828,28 +2777,11 @@ function hasNationalistArmoryCollapse(type, owner) {
 
 function stopVictoryMusic() {
     pendingNatoVictoryMusic = false;
-    if (natoVictoryPlayerReady && natoVictoryPlayer) {
-        try { natoVictoryPlayer.pauseVideo(); } catch (_) {}
-        try { natoVictoryPlayer.seekTo(0, true); } catch (_) {}
-    }
-    const natoPlayerWrap = document.getElementById('natoVictoryPlayerWrap');
-    if (natoPlayerWrap) natoPlayerWrap.style.display = 'none';
-    for (const id of ['sovietVictoryAudio']) {
-        const audio = document.getElementById(id);
-        if (!audio) continue;
-        audio.pause();
-        try { audio.currentTime = 0; } catch (_) {}
-    }
     activeVictoryAudio = null;
-    const label = document.getElementById('victoryMusicLabel');
-    if (label) label.textContent = '';
 }
 
 function setMusicConnectionStatus(message, isError = false) {
-    const status = document.getElementById('musicConnectionStatus');
-    if (!status) return;
-    status.textContent = message;
-    status.style.color = isError ? '#ff8d8d' : '#9aabc4';
+    // 음악 상태 표시 요소는 제거됨. 합성 음악 코드 호환용 무동작 함수.
 }
 
 function getCurrentBattleMusicKey() {
@@ -2956,461 +2888,33 @@ function playSlovakSpringProceduralFallback() {
     setMusicConnectionStatus('전용 배경음 「프라하-브라티슬라바 1968」 재생 중 · 오프라인 신스 트랙');
 }
 
-function playSlovakSpringBattleMusic() {
-    return;
-    if (playMatchingLocalBattleAudio('slovak_campaign')) return;
-    pendingSlovakBattleMusic = true;
-    pendingCampaignBattleMusic = false;
-    pendingNatoBattleMusic = false;
-    pendingSovietBattleMusic = false;
-    clearProceduralBattleMusic();
-    const button = document.getElementById('factionMusicButton');
-    if (button) button.textContent = '🔇 폴란드 제2공화국 최후의 방송 끄기';
-    const archiveAudio = document.getElementById('slovakArchiveAudio');
-    if (!archiveAudio) return;
-    archiveAudio.volume = 0.7;
-    archiveAudio.onplaying = () => setMusicConnectionStatus('1939년 9월 30일 폴란드 라디오 최후 방송 재생 중');
-    archiveAudio.onerror = () => {
-        setMusicConnectionStatus('폴란드 라디오 직접 음원 연결 실패 · 오프라인 예비 음악으로 전환', true);
-        playSlovakSpringProceduralFallback();
-    };
-    setMusicConnectionStatus('폴란드 라디오 최후 방송 직접 음원 연결 중...');
-    const attempt = archiveAudio.play();
-    if (attempt && typeof attempt.catch === 'function') {
-        attempt.catch(() => {
-            pendingSlovakBattleMusic = false;
-            if (button) button.textContent = '🔊 폴란드 제2공화국 최후의 방송 켜기';
-            setMusicConnectionStatus('자동재생이 차단되었습니다. 위의 ▶ 또는 음악 버튼을 눌러 재생하세요.', true);
-        });
-    }
-}
+function playSlovakSpringBattleMusic() {}
 
-function playMatchingLocalBattleAudio(faction) {
-    return false;
-    const audio = document.getElementById('localBattleAudio');
-    if (!audio || !localBattleAudioUrl || localBattleAudioFaction !== faction) return false;
-    audio.style.display = 'block';
-    audio.volume = 0.65;
-    const attempt = audio.play();
-    if (attempt && typeof attempt.catch === 'function') attempt.catch(() => {});
-    const button = document.getElementById('factionMusicButton');
-    if (button) button.textContent = '🔇 로컬 음악 끄기';
-    setMusicConnectionStatus(`로컬 음원 재생 중: ${audio.dataset.fileName || '선택한 파일'}`);
-    return true;
-}
-
-function useLocalBattleAudio(file) {
-    if (!file || !playerFaction) return;
-    stopFactionMusic();
-    if (localBattleAudioUrl) URL.revokeObjectURL(localBattleAudioUrl);
-    localBattleAudioUrl = URL.createObjectURL(file);
-    localBattleAudioFaction = getCurrentBattleMusicKey();
-    const audio = document.getElementById('localBattleAudio');
-    audio.src = localBattleAudioUrl;
-    audio.dataset.fileName = file.name;
-    playMatchingLocalBattleAudio(getCurrentBattleMusicKey());
-}
-
-function createFactionBattleMusicPlayers() {
-    if (!window.YT || !window.YT.Player) return;
-    if (!natoBattlePlayer) {
-        natoBattlePlayer = new window.YT.Player('natoBattlePlayer', {
-            width: '250',
-            height: '200',
-            videoId: 'm3lPV7qEA6A',
-            playerVars: {
-                autoplay: 0,
-                controls: 1,
-                disablekb: 1,
-                fs: 0,
-                loop: 1,
-                playlist: 'm3lPV7qEA6A',
-                playsinline: 1,
-                rel: 0
-            },
-            events: {
-                onReady: (event) => {
-                    natoBattlePlayerReady = true;
-                    event.target.getIframe().setAttribute('allow', 'autoplay; encrypted-media');
-                    event.target.getIframe().dataset.musicState = 'ready';
-                    event.target.setVolume(65);
-                    if (playerFaction === 'nato' && gameMode !== 'campaign') setMusicConnectionStatus('NATO YouTube 준비 완료 · ▶ 버튼으로 직접 재생할 수 있습니다.');
-                    if (pendingNatoBattleMusic && playerFaction === 'nato' && gameMode !== 'campaign' && !gameOver) {
-                        event.target.unMute();
-                        event.target.playVideo();
-                    }
-                },
-                onStateChange: (event) => {
-                    event.target.getIframe().dataset.musicState = String(event.data);
-                    event.target.getIframe().dataset.musicMuted = String(event.target.isMuted());
-                    event.target.getIframe().dataset.musicVolume = String(event.target.getVolume());
-                    if (playerFaction === 'nato' && gameMode !== 'campaign' && event.data === window.YT.PlayerState.PLAYING) setMusicConnectionStatus('NATO YouTube 음악 재생 중');
-                    if (window.YT && event.data === window.YT.PlayerState.ENDED && pendingNatoBattleMusic) {
-                        event.target.seekTo(0, true);
-                        event.target.playVideo();
-                    }
-                },
-                onError: (event) => {
-                    event.target.getIframe().dataset.musicState = 'error';
-                    if (playerFaction === 'nato' && gameMode !== 'campaign') setMusicConnectionStatus(`NATO YouTube 오류 ${event.data} · 아래에서 로컬 음원을 선택하세요.`, true);
-                    if (pendingNatoBattleMusic) addLog('NATO YouTube 배경음을 재생하지 못했습니다. 영상의 임베드 허용 상태와 인터넷 연결을 확인하세요.', 'system');
-                }
-            }
-        });
-    }
-
-    if (!sovietBattlePlayer) {
-        sovietBattlePlayer = new window.YT.Player('sovietBattlePlayer', {
-            width: '250',
-            height: '200',
-            videoId: 'iWuax0RDSXc',
-            playerVars: {
-                autoplay: 0,
-                controls: 1,
-                disablekb: 1,
-                fs: 0,
-                loop: 1,
-                playlist: 'iWuax0RDSXc',
-                playsinline: 1,
-                rel: 0
-            },
-            events: {
-                onReady: (event) => {
-                    sovietBattlePlayerReady = true;
-                    event.target.getIframe().setAttribute('allow', 'autoplay; encrypted-media');
-                    event.target.getIframe().dataset.musicState = 'ready';
-                    event.target.setVolume(65);
-                    if (playerFaction === 'soviet' && gameMode !== 'campaign') setMusicConnectionStatus('소련군 YouTube 준비 완료 · ▶ 버튼으로 직접 재생할 수 있습니다.');
-                    if (pendingSovietBattleMusic && playerFaction === 'soviet' && gameMode !== 'campaign') {
-                        event.target.unMute();
-                        event.target.playVideo();
-                    }
-                },
-                onStateChange: (event) => {
-                    event.target.getIframe().dataset.musicState = String(event.data);
-                    event.target.getIframe().dataset.musicMuted = String(event.target.isMuted());
-                    event.target.getIframe().dataset.musicVolume = String(event.target.getVolume());
-                    if (playerFaction === 'soviet' && gameMode !== 'campaign' && event.data === window.YT.PlayerState.PLAYING) setMusicConnectionStatus('소련군 YouTube 음악 재생 중');
-                    if (window.YT && event.data === window.YT.PlayerState.ENDED && pendingSovietBattleMusic) {
-                        event.target.seekTo(0, true);
-                        event.target.playVideo();
-                    }
-                },
-                onError: (event) => {
-                    event.target.getIframe().dataset.musicState = 'error';
-                    if (playerFaction === 'soviet' && gameMode !== 'campaign') setMusicConnectionStatus(`소련군 YouTube 오류 ${event.data} · 아래에서 로컬 음원을 선택하세요.`, true);
-                    if (pendingSovietBattleMusic) addLog('소련군 YouTube 배경음을 재생하지 못했습니다. 전용 실행기로 게임을 열어 주세요.', 'system');
-                }
-            }
-        });
-    }
-
-    if (!campaignBattlePlayer) {
-        campaignBattlePlayer = new window.YT.Player('campaignBattlePlayer', {
-            width: '250',
-            height: '200',
-            videoId: 'QZObjyHX9H0',
-            playerVars: {
-                autoplay: 0,
-                controls: 1,
-                disablekb: 1,
-                fs: 0,
-                loop: 1,
-                playlist: 'QZObjyHX9H0',
-                playsinline: 1,
-                rel: 0
-            },
-            events: {
-                onReady: (event) => {
-                    campaignBattlePlayerReady = true;
-                    event.target.getIframe().setAttribute('allow', 'autoplay; encrypted-media');
-                    event.target.getIframe().dataset.musicState = 'ready';
-                    event.target.setVolume(65);
-                    if (gameMode === 'campaign' && campaignId === 'chinese_civil_war') setMusicConnectionStatus('국공 내전 YouTube 준비 완료 · ▶ 버튼으로 직접 재생할 수 있습니다.');
-                    if (pendingCampaignBattleMusic && gameMode === 'campaign' && campaignId === 'chinese_civil_war' && !gameOver) {
-                        event.target.unMute();
-                        event.target.playVideo();
-                    }
-                },
-                onStateChange: (event) => {
-                    event.target.getIframe().dataset.musicState = String(event.data);
-                    event.target.getIframe().dataset.musicMuted = String(event.target.isMuted());
-                    event.target.getIframe().dataset.musicVolume = String(event.target.getVolume());
-                    if (gameMode === 'campaign' && campaignId === 'chinese_civil_war' && event.data === window.YT.PlayerState.PLAYING) setMusicConnectionStatus('국공 내전 음악 「황하를 지키자」 재생 중');
-                    if (window.YT && event.data === window.YT.PlayerState.ENDED && pendingCampaignBattleMusic) {
-                        event.target.seekTo(0, true);
-                        event.target.playVideo();
-                    }
-                },
-                onError: (event) => {
-                    event.target.getIframe().dataset.musicState = 'error';
-                    if (gameMode === 'campaign' && campaignId === 'chinese_civil_war') setMusicConnectionStatus(`국공 내전 YouTube 오류 ${event.data} · 아래에서 로컬 음원을 선택하세요.`, true);
-                    if (pendingCampaignBattleMusic) addLog('「황하를 지키자」 YouTube 배경음을 재생하지 못했습니다. 원본 링크나 로컬 음원을 이용하세요.', 'system');
-                }
-            }
-        });
-    }
-
-    if (!natoVictoryPlayer) {
-        natoVictoryPlayer = new window.YT.Player('natoVictoryPlayer', {
-            width: '320',
-            height: '180',
-            videoId: 'kWV-fdfxMxY',
-            playerVars: {
-                autoplay: 0,
-                controls: 1,
-                disablekb: 0,
-                fs: 1,
-                playsinline: 1,
-                rel: 0
-            },
-            events: {
-                onReady: (event) => {
-                    natoVictoryPlayerReady = true;
-                    event.target.getIframe().setAttribute('allow', 'autoplay; encrypted-media');
-                    event.target.setVolume(65);
-                    if (pendingNatoVictoryMusic) {
-                        event.target.unMute();
-                        event.target.playVideo();
-                    }
-                },
-                onError: (event) => {
-                    if (!pendingNatoVictoryMusic) return;
-                    const label = document.getElementById('victoryMusicLabel');
-                    if (label) label.textContent = `♪ 환희의 송가 · YouTube 재생 오류 ${event.data} · 아래 링크로 직접 재생하세요.`;
-                    addLog('NATO 승리 음악을 재생하지 못했습니다. 승리 화면의 YouTube 링크를 이용하세요.', 'system');
-                }
-            }
-        });
-    }
-}
-
-function loadFactionBattleMusicPlayers() {
-    return;
-    if (typeof window === 'undefined') return;
-
-    if (window.YT && window.YT.Player) {
-        createFactionBattleMusicPlayers();
-        return;
-    }
-    if (youtubeApiRequested) return;
-    youtubeApiRequested = true;
-
-    const previousReady = window.onYouTubeIframeAPIReady;
-    window.onYouTubeIframeAPIReady = () => {
-        if (typeof previousReady === 'function') previousReady();
-        createFactionBattleMusicPlayers();
-    };
-    const script = document.createElement('script');
-    script.src = 'https://www.youtube.com/iframe_api';
-    script.async = true;
-    document.head.appendChild(script);
-}
-
-function playNatoBattleMusic() {
-    return;
-    if (playMatchingLocalBattleAudio('nato')) return;
-    pendingNatoBattleMusic = true;
-    pendingSovietBattleMusic = false;
-    pendingCampaignBattleMusic = false;
-    loadFactionBattleMusicPlayers();
-    const button = document.getElementById('factionMusicButton');
-    if (button) button.textContent = '🔇 NATO 음악 끄기';
-    if (!natoBattlePlayerReady || !natoBattlePlayer) return;
-    try {
-        natoBattlePlayer.unMute();
-        natoBattlePlayer.setVolume(65);
-        natoBattlePlayer.playVideo();
-    } catch (_) {}
-}
-
-function playSovietBattleMusic() {
-    return;
-    if (playMatchingLocalBattleAudio('soviet')) return;
-    pendingSovietBattleMusic = true;
-    pendingNatoBattleMusic = false;
-    pendingCampaignBattleMusic = false;
-    loadFactionBattleMusicPlayers();
-    const button = document.getElementById('factionMusicButton');
-    if (button) button.textContent = '🔇 소련군 음악 끄기';
-    if (!sovietBattlePlayerReady || !sovietBattlePlayer) return;
-    try {
-        sovietBattlePlayer.unMute();
-        sovietBattlePlayer.setVolume(65);
-        sovietBattlePlayer.playVideo();
-    } catch (_) {}
-}
-
-function playCampaignBattleMusic() {
-    return;
-    if (playMatchingLocalBattleAudio('campaign')) return;
-    pendingCampaignBattleMusic = true;
-    pendingNatoBattleMusic = false;
-    pendingSovietBattleMusic = false;
-    loadFactionBattleMusicPlayers();
-    const button = document.getElementById('factionMusicButton');
-    if (button) button.textContent = '🔇 황하를 지키자 끄기';
-    if (!campaignBattlePlayerReady || !campaignBattlePlayer) return;
-    try {
-        campaignBattlePlayer.unMute();
-        campaignBattlePlayer.setVolume(65);
-        campaignBattlePlayer.playVideo();
-    } catch (_) {}
-}
-
+function playNatoBattleMusic() {}
+function playSovietBattleMusic() {}
+function playCampaignBattleMusic() {}
 function pauseFactionBattleMusic() {
     pendingNatoBattleMusic = false;
     pendingSovietBattleMusic = false;
     pendingCampaignBattleMusic = false;
     pendingSlovakBattleMusic = false;
-    for (const player of [natoBattlePlayer, sovietBattlePlayer, campaignBattlePlayer, slovakBattlePlayer]) {
-        if (!player) continue;
-        try { player.pauseVideo(); } catch (_) {}
-    }
-    const localAudio = document.getElementById('localBattleAudio');
-    if (localAudio) localAudio.pause();
-    const slovakArchiveAudio = document.getElementById('slovakArchiveAudio');
-    if (slovakArchiveAudio) slovakArchiveAudio.pause();
     if (getCurrentBattleMusicKey() === 'slovak_campaign') {
         factionMusicGeneration++;
         clearProceduralBattleMusic();
     }
-    const button = document.getElementById('factionMusicButton');
-    if (button) button.textContent = gameMode === 'campaign'
-        ? (campaignId === 'slovak_spring' ? '🔊 폴란드 제2공화국 최후의 방송 켜기' : '🔊 황하를 지키자 켜기')
-        : (playerFaction === 'soviet' ? '🔊 소련군 음악 켜기' : '🔊 NATO 음악 켜기');
 }
-
-function toggleFactionBattleMusic() {
-    stopFactionMusic(); stopVictoryMusic(); return;
-    const localAudio = document.getElementById('localBattleAudio');
-    const musicKey = getCurrentBattleMusicKey();
-    if (localAudio && localBattleAudioUrl && localBattleAudioFaction === musicKey) {
-        if (localAudio.paused) playMatchingLocalBattleAudio(musicKey);
-        else {
-            localAudio.pause();
-            document.getElementById('factionMusicButton').textContent = '🔊 로컬 음악 켜기';
-            setMusicConnectionStatus('로컬 음악 일시정지');
-        }
-        return;
-    }
-    const slovakArchiveAudio = document.getElementById('slovakArchiveAudio');
-    if (slovakArchiveAudio) {
-        slovakArchiveAudio.pause();
-        try { slovakArchiveAudio.currentTime = 0; } catch (_) {}
-    }
-    const isPlaying = musicKey === 'slovak_campaign'
-        ? pendingSlovakBattleMusic
-        : (musicKey === 'campaign'
-        ? pendingCampaignBattleMusic
-        : (playerFaction === 'soviet' ? pendingSovietBattleMusic : pendingNatoBattleMusic));
-    if (isPlaying) pauseFactionBattleMusic();
-    else if (musicKey === 'slovak_campaign') playSlovakSpringBattleMusic();
-    else if (musicKey === 'campaign') playCampaignBattleMusic();
-    else if (playerFaction === 'soviet') playSovietBattleMusic();
-    else playNatoBattleMusic();
-}
-
+function toggleFactionBattleMusic() { stopFactionMusic(); stopVictoryMusic(); }
 function stopFactionMusic() {
     factionMusicGeneration++;
     pendingNatoBattleMusic = false;
     pendingSovietBattleMusic = false;
     pendingCampaignBattleMusic = false;
     pendingSlovakBattleMusic = false;
-    if (natoBattlePlayerReady && natoBattlePlayer) {
-        try { natoBattlePlayer.pauseVideo(); } catch (_) {}
-        try { natoBattlePlayer.seekTo(0, true); } catch (_) {}
-    }
-    if (sovietBattlePlayerReady && sovietBattlePlayer) {
-        try { sovietBattlePlayer.pauseVideo(); } catch (_) {}
-        try { sovietBattlePlayer.seekTo(0, true); } catch (_) {}
-    }
-    if (campaignBattlePlayerReady && campaignBattlePlayer) {
-        try { campaignBattlePlayer.pauseVideo(); } catch (_) {}
-        try { campaignBattlePlayer.seekTo(0, true); } catch (_) {}
-    }
-    if (slovakBattlePlayerReady && slovakBattlePlayer) {
-        try { slovakBattlePlayer.pauseVideo(); } catch (_) {}
-        try { slovakBattlePlayer.seekTo(0, true); } catch (_) {}
-    }
-    const localAudio = document.getElementById('localBattleAudio');
-    if (localAudio) {
-        localAudio.pause();
-        try { localAudio.currentTime = 0; } catch (_) {}
-    }
-    const musicButton = document.getElementById('factionMusicButton');
-    if (musicButton) musicButton.textContent = gameMode === 'campaign'
-        ? (campaignId === 'slovak_spring' ? '🔊 폴란드 제2공화국 최후의 방송 켜기' : '🔊 황하를 지키자 켜기')
-        : (playerFaction === 'soviet' ? '🔊 소련군 음악 켜기' : '🔊 NATO 음악 켜기');
     clearProceduralBattleMusic();
 }
-
-function startFactionMusic(faction) {
-    stopFactionMusic();
-    return;
-    if (gameMode === 'campaign' && campaignId === 'slovak_spring') playSlovakSpringBattleMusic();
-    else if (gameMode === 'campaign') playCampaignBattleMusic();
-    else if (faction === 'nato') playNatoBattleMusic();
-    else playSovietBattleMusic();
-}
-
-function primeVictoryAudio() {
-    return;
-    if (victoryAudioPrimed) return;
-    victoryAudioPrimed = true;
-    loadFactionBattleMusicPlayers();
-    for (const id of ['sovietVictoryAudio']) {
-        const audio = document.getElementById(id);
-        if (!audio) continue;
-        audio.muted = true;
-        const attempt = audio.play();
-        if (attempt && typeof attempt.then === 'function') {
-            attempt.then(() => {
-                audio.pause();
-                try { audio.currentTime = 0; } catch (_) {}
-                audio.muted = false;
-            }).catch(() => { audio.muted = false; });
-        } else {
-            audio.muted = false;
-        }
-    }
-}
-
-function playVictoryMusic(winnerFaction) {
-    stopVictoryMusic(); return;
-    stopFactionMusic();
-    stopVictoryMusic();
-    const isNato = winnerFaction === 'nato';
-    const label = document.getElementById('victoryMusicLabel');
-    if (isNato) {
-        pendingNatoVictoryMusic = true;
-        const playerWrap = document.getElementById('natoVictoryPlayerWrap');
-        if (playerWrap) playerWrap.style.display = 'block';
-        if (label) label.textContent = '♪ 환희의 송가 — NATO 승리 음악';
-        loadFactionBattleMusicPlayers();
-        if (natoVictoryPlayerReady && natoVictoryPlayer) {
-            try {
-                natoVictoryPlayer.unMute();
-                natoVictoryPlayer.setVolume(65);
-                natoVictoryPlayer.seekTo(0, true);
-                natoVictoryPlayer.playVideo();
-            } catch (_) {
-                addLog('NATO 승리 음악 자동 재생이 차단되었습니다. 승리 화면에서 ▶ 버튼을 누르세요.', 'system');
-            }
-        }
-        return;
-    }
-    const audio = document.getElementById('sovietVictoryAudio');
-    if (!audio) return;
-    audio.volume = 0.62;
-    audio.muted = false;
-    activeVictoryAudio = audio;
-    if (label) label.textContent = '♪ 성스러운 전쟁';
-    const attempt = audio.play();
-    if (attempt && typeof attempt.catch === 'function') {
-        attempt.catch(() => addLog('승리 음악을 재생하지 못했습니다. 네트워크 연결을 확인하세요.', 'system'));
-    }
-}
+function startFactionMusic(faction) { stopFactionMusic(); }
+function primeVictoryAudio() {}
+function playVictoryMusic(winnerFaction) { stopVictoryMusic(); }
 
 function isInfantryAssaultEligible(unit) {
     return infantryAssaultActive && turn === 'player' && playerFaction === 'soviet' &&
@@ -3418,7 +2922,7 @@ function isInfantryAssaultEligible(unit) {
 }
 
 function isAntiAirVehicle(unit) {
-    return !!unit && ['m163', 'shilka', 'm42a1', 'zsu57', 'aa_gun', 'aa_vehicle', 'nva_bofors', 'nva_vintage_aa'].includes(unit.type);
+    return !!unit && ['m163', 'shilka', 'm42a1', 'zsu57', 'aa_gun', 'nva_bofors'].includes(unit.type);
 }
 
 function isCampaignAntiAirVehicle(unit) {
@@ -3567,8 +3071,8 @@ function getEffectiveAtk(attacker, defender) {
     if (attacker.campaignNationalistCollapse) return 20;
     let base = attacker.atk;
     const difficultyMultiplier = getUnitDifficultyMultiplier(attacker);
-    if (defender.category === 'air' && ['nva_bofors','nva_vintage_aa'].includes(attacker.type)) base = (attacker.type === 'nva_bofors' ? 180 : 145) * difficultyMultiplier;
-    if (defender.category === 'air' && ['aa_gun','aa_vehicle'].includes(attacker.type)) base = (attacker.type === 'aa_gun' ? 180 : 200) * difficultyMultiplier;
+    if (defender.category === 'air' && attacker.type === 'nva_bofors') base = 180 * difficultyMultiplier;
+    if (defender.category === 'air' && ['aa_gun','ks_pl_skot_aa'].includes(attacker.type)) base = (attacker.type === 'aa_gun' ? 180 : 200) * difficultyMultiplier;
     if (isFlamethrowerTerrainBonus(attacker, defender)) base = attacker.atk * 2;
     if (attacker.type === 'mountain' && attacker.mountainAntiTankMode) {
         base = (defender.category === 'tank' ? MOUNTAIN_ANTI_TANK_ATTACK : MOUNTAIN_ANTI_PERSONNEL_ATTACK) * difficultyMultiplier;
@@ -4156,16 +3660,13 @@ function renderUnitEncyclopedia() {
         vietnam_medic:'직접 전장에 배치하는 비무장 야전 의무대. 인접한 아군 한 부대의 HP를 50 회복하고 함정 이동 불가를 해제합니다. 이동 후 치료할 수 있으며 턴당 한 번, 자신은 치료할 수 없습니다. 치료받은 부대는 다음 자기 턴부터 이동할 수 있습니다.',
         us_supply_truck:'미군 전용 비무장 보급 트럭. 도로를 따라 북쪽 0~5행 검문소에 도착하면 90G를 전달합니다. 남쪽 기지(5~9열, 11~14행)로 돌아와 무료 재적재하며, 같은 트럭의 다음 배송은 3턴 뒤 가능합니다. 공병과 정찰대로 지뢰·매복을 확인하세요.',
         nva_bofors:'북베트남 전용 게임용 노획 보포스 40mm 대공포. 항공기를 견제하는 저렴한 견인 방공 유닛입니다. 실전 배치를 재현한 설정은 아닙니다.',
-        nva_vintage_aa:'손상된 LFV식 궤도 차체의 적재함에 단장 37mm 대공포를 얹은 가상 야전 개조 차량. 녹슨 철판과 노출된 승조원이 특징이며 장갑과 기동력이 낮습니다.',
         aa_gun:'긴 사거리로 항공기를 견제하는 견인 대공포입니다. 이동이 느리고 체력이 낮아 보호 병력과 함께 배치하세요.',
-        aa_vehicle:'트럭 위에 대공포를 탑재한 기동 방공부대입니다. 이동하는 전선을 따라 항공 위협을 견제하세요.',
         m67:'화염 공격으로 지형지물 위의 적을 상대하는 전차입니다. 짧은 사거리 때문에 접근 경로가 중요합니다.',
         to55:'화염방사 장비를 갖춘 전차입니다. 지형지물 위 적에게 강하지만 접근 중 피해를 주의하세요.',
         apc:'보병을 수송하는 장갑차입니다. 탑승 병력과 함께 전선을 이동하며 하차 위치를 신중히 고르세요.',
         hq:'본부전·방어전의 핵심 목표 시설입니다. 기동 병력과 지원부대로 접근로를 방어하세요.',
         suicide_militia:'주변 3×3의 적과 아군 전투 유닛을 자신과 함께 파괴합니다. 아군과 거리를 두고 운용하세요.',
-        deck_sailors:'베트남 함상전에서 갑판을 방어하는 수병 전투조입니다. 함교 접근로를 지키세요.',
-        coastal_boat:'수상에서 움직이는 전투정입니다. 수로와 해상 접근로를 활용하는 부대입니다.'
+        deck_sailors:'베트남 함상전에서 갑판을 방어하는 수병 전투조입니다. 함교 접근로를 지키세요.'
     };
     const defaults = {infantry:'지상 전선에서 전투·정찰·지원 역할을 맡는 병력입니다. 아래 특성과 사거리를 확인해 편성하세요.',tank:'기동과 장갑을 활용하는 지상 차량입니다. 보병·포병과 함께 운용하고 대전차 화기를 주의하세요.',artillery:'사거리와 화력을 활용하는 지원 병과입니다. 최소 사거리와 이동 능력을 확인해 위치를 잡으세요.',air:'높은 기동력으로 전장에 개입하는 항공 전력입니다. 적 대공 병력의 사거리 밖에서 접근하세요.',naval:'수상 전장에서 운용하는 함선입니다. 배치 가능한 수역과 전용 임무 규칙을 확인하세요.',structure:'전장 목표나 방어 시설입니다. 캠페인마다 유지·파괴 조건이 달라집니다.'};
     const container = document.getElementById('encyclopediaEntries'); container.replaceChildren();
@@ -4686,9 +4187,6 @@ function resetToFactionSelect() {
     playerFaction = null;
     defenseTurnsSurvived = 0;
     headquartersDestructionMarker = null;
-    document.getElementById('factionMusicLabel').textContent = '';
-    document.getElementById('factionMusicButton').style.display = 'none';
-    document.getElementById('factionVideoPanel').style.display = 'none';
     selectedMap = null;
     selectedStrategicSkill = null;
     strategicSkillNextReady = 1;
@@ -6495,7 +5993,7 @@ function buyUnit(type) {
         return;
     }
     if (gameMode !== 'campaign' && ['marine', 'rok_sf'].includes(type)) return;
-    if (gameMode !== 'campaign' && ['armory', 'landlord', 'airfield', 'police', 'militia', 'protester', 'people_saboteur', 'national_assault', 'campaign_engineer', 'deck_sailors', 'coastal_boat', 'river_battleship', 'm3_scout', 'people_elite', 'people_engineer', 'm32cev', 'mtu12', 'people_at', 'suicide_militia', 'chi_ha', 't38', 'bmp1_guards', 'polish_motor_rifle', 'soviet_motor_rifle', 'czech_t55_command', 'soviet_t62_guards', 'czech_at_infantry', 'm41a3', 'type59', 'f86f', 'j5', 'm42a1', 'zsu57'].includes(type)) return;
+    if (gameMode !== 'campaign' && ['armory', 'landlord', 'airfield', 'police', 'militia', 'protester', 'people_saboteur', 'national_assault', 'campaign_engineer', 'deck_sailors', 'm3_scout', 'people_elite', 'people_engineer', 'm32cev', 'mtu12', 'people_at', 'suicide_militia', 'chi_ha', 't38', 'bmp1_guards', 'polish_motor_rifle', 'soviet_motor_rifle', 'czech_t55_command', 'soviet_t62_guards', 'czech_at_infantry', 'm41a3', 'type59', 'f86f', 'j5', 'm42a1', 'zsu57'].includes(type)) return;
     if (type === 'engineer' && playerFaction !== 'soviet') return;
     if (type === 'spetsnaz' && playerFaction !== 'soviet') return;
     if (type === 'atgm' && playerFaction !== 'soviet') return;
@@ -7213,10 +6711,10 @@ function isUnitTypeAvailableToFaction(type, factionKey) {
     if (gameMode === 'campaign') {
         return getCampaignRoster().includes(type);
     }
-    if (['nva_bofors','nva_vintage_aa','us_supply_truck','vietnam_medic'].includes(type)) return false;
+    if (['nva_bofors','us_supply_truck','vietnam_medic'].includes(type)) return false;
     if (['us_aircav','rok_tiger','rok_whitehorse','rok_bluedragon','vc_guerrilla','vc_sapper','uh1c','ah1g'].includes(type)) return false;
     if (['marine', 'rok_sf'].includes(type)) return false;
-    if (['armory', 'landlord', 'airfield', 'police', 'militia', 'protester', 'people_saboteur', 'national_assault', 'campaign_engineer', 'deck_sailors', 'coastal_boat', 'river_battleship', 'm3_scout', 'people_elite', 'people_engineer', 'm32cev', 'mtu12', 'people_at', 'suicide_militia', 'chi_ha', 't38', 'bmp1_guards', 'polish_motor_rifle', 'soviet_motor_rifle', 'czech_t55_command', 'soviet_t62_guards', 'czech_at_infantry', 'm41a3', 'type59', 'f86f', 'j5', 'm42a1', 'zsu57'].includes(type)) return false;
+    if (['armory', 'landlord', 'airfield', 'police', 'militia', 'protester', 'people_saboteur', 'national_assault', 'campaign_engineer', 'deck_sailors', 'm3_scout', 'people_elite', 'people_engineer', 'm32cev', 'mtu12', 'people_at', 'suicide_militia', 'chi_ha', 't38', 'bmp1_guards', 'polish_motor_rifle', 'soviet_motor_rifle', 'czech_t55_command', 'soviet_t62_guards', 'czech_at_infantry', 'm41a3', 'type59', 'f86f', 'j5', 'm42a1', 'zsu57'].includes(type)) return false;
     const sovietOnly = ['engineer', 'spetsnaz', 'atgm', 'gvozdika', 'bm27', 'brm1k', 'shilka', 'bmp2', 'hind', 'to55', 'mig21', 'il28'];
     const natoOnly = ['airborne', 'airborne_tank', 'm109', 'm270', 'm3_bradley', 'm163', 'm901', 'cobra', 'm67', 'marine', 'rok_sf', 'f4_phantom', 'b52'];
     if (sovietOnly.includes(type)) return factionKey === 'soviet';
@@ -7231,15 +6729,15 @@ function chooseAIProduction() {
         if (getCampaignRoster(enemySide, campaignMission).includes('logistics') && current.every(unit => unit.type !== 'logistics') && gold.enemy >= UNITS.logistics.cost) return 'logistics';
         if (campaignId === 'vietnam_war') {
             const roster = getCampaignRoster(enemySide, campaignMission);
-            if(campaignMission>=4){const order=enemySide==='nationalist'?['vietnam_medic','us_supply_truck','recon','campaign_engineer','us_aircav','rok_tiger','uh1c','ah1g','f4_phantom','rok_whitehorse','rok_bluedragon','b52','apc','howitzer','aa_gun']:['vietnam_medic','ox_cart','people_engineer','vc_sapper','vc_guerrilla','people_elite','people_at','nva_bofors','nva_vintage_aa','mortargun','zsu57'];return order.find(type=>roster.includes(type)&&current.filter(u=>u.type===type).length<(['vc_guerrilla','us_aircav'].includes(type)?3:type==='vc_sapper'?2:1)&&gold.enemy>=getUnitPurchaseCost(type,'enemy'))||null;}
+            if(campaignMission>=4){const order=enemySide==='nationalist'?['vietnam_medic','us_supply_truck','recon','campaign_engineer','us_aircav','rok_tiger','uh1c','ah1g','f4_phantom','rok_whitehorse','rok_bluedragon','b52','apc','howitzer','aa_gun']:['vietnam_medic','ox_cart','people_engineer','vc_sapper','vc_guerrilla','people_elite','people_at','nva_bofors','mortargun','zsu57'];return order.find(type=>roster.includes(type)&&current.filter(u=>u.type===type).length<(['vc_guerrilla','us_aircav'].includes(type)?3:type==='vc_sapper'?2:1)&&gold.enemy>=getUnitPurchaseCost(type,'enemy'))||null;}
             const priorities = enemySide === 'nationalist'
                 ? (campaignMission === 3
                     ? ['deck_sailors','campaign_engineer','logistics']
                     : ['airborne','national_assault','recon','campaign_engineer','howitzer','mortargun'])
                 : (campaignMission === 3
-                    ? ['coastal_boat','people_elite','people_engineer','militia','people_at','recon','logistics']
+                    ? ['people_elite','people_engineer','militia','people_at','recon','logistics']
                     : ['mig21','zsu57','medium','shilka','people_elite','people_at','people_engineer','light','il28','howitzer','mortargun']);
-            const caps = { deck_sailors:4, coastal_boat:2, militia:3, national_assault:3, campaign_engineer:1, mig21:1, il28:1, zsu57:1, shilka:1, medium:2, light:1, airborne:1, people_elite:3, people_at:2, people_engineer:1, howitzer:1, mortargun:1, recon:1, logistics:1 };
+            const caps = { deck_sailors:4, militia:3, national_assault:3, campaign_engineer:1, mig21:1, il28:1, zsu57:1, shilka:1, medium:2, light:1, airborne:1, people_elite:3, people_at:2, people_engineer:1, howitzer:1, mortargun:1, recon:1, logistics:1 };
             return priorities.find(type => roster.includes(type) && current.filter(unit => unit.type === type).length < (caps[type] || 1) && gold.enemy >= getUnitPurchaseCost(type, 'enemy')) || null;
         }
         if (campaignId === 'slovak_spring') {
@@ -7298,7 +6796,7 @@ function chooseAIProduction() {
     }
     const enemyFactionKey = playerFaction === 'nato' ? 'soviet' : 'nato';
     if (units.some(unit => unit.owner === 'player' && unit.hp > 0 && unit.category === 'air')) {
-        if (!current.some(unit => ['aa_vehicle','m163','shilka'].includes(unit.type)) && gold.enemy >= UNITS.aa_vehicle.cost) return 'aa_gun';
+        if (!current.some(unit => ['m163','shilka'].includes(unit.type)) && gold.enemy >= 240) return 'aa_gun';
         if (!current.some(unit => unit.type === 'aa_gun') && gold.enemy >= UNITS.aa_gun.cost) return 'aa_gun';
     }
     const planned = AI_BUILD_PLAN.find(item =>
@@ -8577,8 +8075,7 @@ function drawUnit(ctx, unit) {
         drawWorkbenchHeadquarters(ctx,cx,cy,s,'nato');
     } else if (unit.category === 'naval') {
         const facing = unit.owner === 'player' ? 'down' : 'up';
-        if (unit.type === 'river_battleship') drawRiverBattleship(ctx, cx, cy, s, facing);
-        else drawCoastalCombatBoat(ctx, cx, cy, s, facing, getCampaignSideForOwner(unit.owner));
+        drawCoastalCombatBoat(ctx, cx, cy, s, facing, getCampaignSideForOwner(unit.owner));
     } else if (unit.category === 'tank') {
         const factionKey = getFactionKeyForOwner(unit.owner);
         const natoSymbols = { mbt:'M1', medium:unit.campaignPattonReinforcement ? 'M46' : 'M60', light:'M41 워커 불독' };
@@ -8612,10 +8109,6 @@ function drawUnit(ctx, unit) {
             drawM3BradleyCavalry(ctx, cx, cy, s, fc, facing);
         } else if (unit.type === 'brm1k') {
             drawBRM1K(ctx, cx, cy, s, fc, facing);
-        } else if (unit.type === 'nva_vintage_aa') {
-            drawVintageVietnamAA(ctx,cx,cy,s,facing);
-        } else if (unit.type === 'aa_vehicle') {
-            drawAntiAirBattery(ctx, cx, cy, s, facing, true);
         } else if (unit.type === 'm163') {
             drawM163VADS(ctx, cx, cy, s, fc, facing);
         } else if (unit.type === 'shilka') {
@@ -8956,113 +8449,6 @@ function drawCoastalCombatBoat(ctx, cx, cy, s, facing, campaignSideKey = 'nation
 
     ctx.fillStyle = '#eef4ee'; ctx.font = 'bold 4px Consolas, monospace';
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('PB', 0, 22);
-    ctx.restore();
-}
-
-function drawRiverBattleship(ctx, cx, cy, s, facing) {
-    ctx.save();
-    ctx.translate(cx, cy);
-    ctx.scale(s / 27, s / 27);
-    const direction = facing === 'down' ? 1 : -1;
-
-    // 좁은 강에서도 전함 실루엣이 분명하게 보이는 긴 선체와 항적
-    ctx.strokeStyle = 'rgba(218,244,248,0.75)'; ctx.lineWidth = 1.4;
-    ctx.beginPath(); ctx.moveTo(-27, 10); ctx.quadraticCurveTo(0, 16, 27, 9); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(-24, 13); ctx.quadraticCurveTo(0, 19, 24, 13); ctx.stroke();
-    ctx.fillStyle = '#222c34';
-    ctx.beginPath();
-    ctx.moveTo(-27, 4); ctx.lineTo(-21, -8); ctx.lineTo(19, -8);
-    ctx.lineTo(27, -1); ctx.lineTo(21, 10); ctx.lineTo(-22, 10); ctx.closePath(); ctx.fill();
-    ctx.strokeStyle = '#9aa6aa'; ctx.lineWidth = 1; ctx.stroke();
-    ctx.fillStyle = '#7f3238';
-    ctx.beginPath(); ctx.moveTo(-24, 6); ctx.lineTo(23, 5); ctx.lineTo(21, 10); ctx.lineTo(-22, 10); ctx.closePath(); ctx.fill();
-    ctx.fillStyle = '#68757a';
-    ctx.beginPath(); ctx.moveTo(-22, 1); ctx.lineTo(-18, -6); ctx.lineTo(18, -6); ctx.lineTo(23, -1); ctx.lineTo(19, 4); ctx.lineTo(-20, 5); ctx.closePath(); ctx.fill();
-
-    // 선수·선미 주포탑 두 기와 이중 포신
-    for (const turret of [{x:-15, aim:-1}, {x:16, aim:1}]) {
-        ctx.fillStyle = '#3d484e';
-        ctx.beginPath(); ctx.ellipse(turret.x, -3.2, 5.2, 4, 0, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = '#aab2b2'; ctx.lineWidth = 0.7; ctx.stroke();
-        ctx.strokeStyle = '#20272b'; ctx.lineWidth = 2.1; ctx.lineCap = 'round';
-        ctx.beginPath();
-        ctx.moveTo(turret.x + turret.aim * 2, -4.2); ctx.lineTo(turret.x + turret.aim * 12, -10.5);
-        ctx.moveTo(turret.x + turret.aim * 2, -2.2); ctx.lineTo(turret.x + turret.aim * 12, -8.5); ctx.stroke();
-        ctx.strokeStyle = '#9ba5a6'; ctx.lineWidth = 0.65;
-        ctx.beginPath();
-        ctx.moveTo(turret.x + turret.aim * 2, -4.2); ctx.lineTo(turret.x + turret.aim * 12, -10.5);
-        ctx.moveTo(turret.x + turret.aim * 2, -2.2); ctx.lineTo(turret.x + turret.aim * 12, -8.5); ctx.stroke();
-    }
-
-    // 중앙 함교, 전투지휘소, 연돌과 층층이 쌓인 상부구조
-    ctx.fillStyle = '#899397'; ctx.fillRect(-9, -8.5, 18, 8);
-    ctx.fillStyle = '#aab0ad'; ctx.fillRect(-6.5, -13.5, 13, 5.5);
-    ctx.fillStyle = '#182d3a';
-    for (let x = -5; x <= 4; x += 3) ctx.fillRect(x, -12.5, 2, 1.5);
-    ctx.fillStyle = '#343c40';
-    ctx.beginPath(); ctx.roundRect(-4.2, -18, 4.5, 6.5, 1); ctx.fill();
-    ctx.fillStyle = '#1d2428';
-    ctx.beginPath(); ctx.roundRect(1.2, -17, 4.2, 6, 1); ctx.fill();
-    ctx.fillStyle = 'rgba(45,45,42,0.55)';
-    ctx.beginPath(); ctx.ellipse(3, -20, 4.5, 2.2, -0.2, 0, Math.PI * 2); ctx.fill();
-
-    // 격자 마스트와 레이더
-    ctx.strokeStyle = '#30393d'; ctx.lineWidth = 0.8;
-    ctx.beginPath(); ctx.moveTo(-5, -13); ctx.lineTo(-2, -27); ctx.lineTo(1, -13); ctx.moveTo(-4.2, -17); ctx.lineTo(0, -17); ctx.moveTo(-3.4, -21); ctx.lineTo(-0.8, -21); ctx.stroke();
-    ctx.fillStyle = '#bdc5c2';
-    ctx.beginPath(); ctx.ellipse(-2, -26, 5, 1.5, 0, 0, Math.PI * 2); ctx.fill();
-    ctx.strokeStyle = '#444e51'; ctx.stroke();
-
-    // 양현 부포, 구명정, 난간과 함번
-    ctx.fillStyle = '#313a3e';
-    for (const x of [-10, 10]) {
-        ctx.beginPath(); ctx.arc(x, 0, 2.2, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = '#20272b'; ctx.lineWidth = 1.3;
-        ctx.beginPath(); ctx.moveTo(x, -1); ctx.lineTo(x + direction * 5, -5); ctx.stroke();
-    }
-    ctx.fillStyle = '#c5aa79';
-    ctx.beginPath(); ctx.ellipse(-8, -7.6, 4, 1.3, 0, 0, Math.PI * 2); ctx.fill();
-    ctx.beginPath(); ctx.ellipse(9, -7.6, 4, 1.3, 0, 0, Math.PI * 2); ctx.fill();
-    ctx.strokeStyle = '#c3cbca'; ctx.lineWidth = 0.55;
-    ctx.beginPath(); ctx.moveTo(-21, -8.5); ctx.lineTo(20, -8.5); ctx.stroke();
-    ctx.fillStyle = '#edf1e9'; ctx.font = 'bold 4.8px Consolas, monospace';
-    ctx.textAlign = 'center'; ctx.fillText('64', 20, 2.5);
-
-    // 함상 수병대: 주포 장전조, 함교 통신조, 양현 기관총조를 갑판 위에 배치한다.
-    const sailors = [
-        {x:-12, y:1.5, role:'gun'}, {x:-7.5, y:2.2, role:'loader'},
-        {x:-1.5, y:1.8, role:'radio'}, {x:4.5, y:2.1, role:'signal'},
-        {x:10.5, y:1.5, role:'gun'}, {x:14.2, y:2.4, role:'loader'},
-    ];
-    for (const sailor of sailors) {
-        ctx.fillStyle = sailor.role === 'radio' || sailor.role === 'signal' ? '#31506f' : '#243b59';
-        ctx.beginPath(); ctx.roundRect(sailor.x - 1.25, sailor.y - 0.3, 2.5, 4.2, 0.7); ctx.fill();
-        ctx.fillStyle = '#e8e7dc';
-        ctx.beginPath(); ctx.arc(sailor.x, sailor.y - 1.1, 1.35, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#f5f4e9';
-        ctx.beginPath(); ctx.arc(sailor.x, sailor.y - 1.55, 1.45, Math.PI, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = '#17212a'; ctx.lineWidth = 0.65;
-        ctx.beginPath(); ctx.moveTo(sailor.x - 0.8, sailor.y + 1); ctx.lineTo(sailor.x - 2.3, sailor.y + 3.2); ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(sailor.x + 0.8, sailor.y + 1); ctx.lineTo(sailor.x + 2.3, sailor.y + 3.2); ctx.stroke();
-    }
-    // 양현 수병이 운용하는 기관총과 함교 통신 안테나.
-    ctx.strokeStyle = '#151d22'; ctx.lineWidth = 1.25;
-    for (const x of [-11, 11]) {
-        ctx.beginPath(); ctx.moveTo(x, 0.8); ctx.lineTo(x + direction * 5.5, -3.5); ctx.stroke();
-    }
-    ctx.strokeStyle = '#d7dfdf'; ctx.lineWidth = 0.65;
-    ctx.beginPath(); ctx.moveTo(-1.5, 0.2); ctx.lineTo(-1.5, -7.8); ctx.stroke();
-    ctx.fillStyle = '#d8ecff'; ctx.font = 'bold 4.2px Consolas, monospace';
-    ctx.fillText('함상 수병대 12', 0, 8.2);
-
-    // 선미 성조기와 고정 배치 닻 표식
-    ctx.strokeStyle = '#242c31'; ctx.lineWidth = 0.7;
-    ctx.beginPath(); ctx.moveTo(-20, -7); ctx.lineTo(-20, -17); ctx.stroke();
-    ctx.fillStyle = '#e8e5dc'; ctx.fillRect(-20, -17, 8, 4.5);
-    ctx.fillStyle = '#b7373b'; ctx.fillRect(-20, -17, 8, 0.8); ctx.fillRect(-20, -15.4, 8, 0.8); ctx.fillRect(-20, -13.8, 8, 0.8);
-    ctx.fillStyle = '#2c4f79'; ctx.fillRect(-20, -17, 3.2, 2.2);
-    ctx.fillStyle = '#e8d393'; ctx.font = 'bold 5px Consolas, monospace';
-    ctx.fillText('⚓ BB', 0, 14.5);
     ctx.restore();
 }
 
@@ -11325,9 +10711,6 @@ function drawAntiAirBattery(ctx,cx,cy,s,facing,mobile) {
 
 // 지형과 표적별 베트남전 함정 설정.
 const VIETNAM_TRAP_TYPES = Object.freeze({ground:Object.freeze({name:'바닥 함정',cost:15,damage:60,enabled:true}),wood_mace:Object.freeze({name:'나무 철퇴 함정',cost:25,damage:85,enabled:true,terrain:1,target:'infantry'}),mine:Object.freeze({name:'대전차 지뢰',cost:25,damage:120,enabled:true,terrain:8,target:'tank'})});
-function drawVintageVietnamAA(ctx,cx,cy,s,facing){
-    return drawRefinedTrackedAA(ctx,cx,cy,s,facing,'nva_vintage_aa');
-}
 function isVietnamTrapBattle(){return gameMode==='campaign'&&campaignId==='vietnam_war'&&campaignMission>=4;}
 function layVietnamTraps(unit,type='ground'){
  const def=VIETNAM_TRAP_TYPES[type];
@@ -13236,10 +12619,9 @@ function drawVietnamNavalUnit(ctx, cx, cy, s, facing, type) {
     ctx.moveTo(-s * 1.05, s * 0.38); ctx.quadraticCurveTo(-s * 1.3, 0, -s * 1.58, s * 0.18);
     ctx.stroke();
 
-    const isBattleship = type === 'river_battleship';
-    const hullLength = isBattleship ? 1.22 : 1.02;
-    const hullHalfHeight = isBattleship ? 0.45 : 0.38;
-    ctx.fillStyle = isBattleship ? '#46545f' : '#315365';
+    const hullLength = 1.02;
+    const hullHalfHeight = 0.38;
+    ctx.fillStyle = '#315365';
     ctx.strokeStyle = '#18242b';
     ctx.lineWidth = Math.max(1.2, s * 0.075);
     ctx.beginPath();
@@ -13257,47 +12639,14 @@ function drawVietnamNavalUnit(ctx, cx, cy, s, facing, type) {
     ctx.strokeStyle = '#8b4b3d';
     ctx.lineWidth = Math.max(1, s * 0.055);
     ctx.beginPath(); ctx.moveTo(-s * 0.92, s * hullHalfHeight * 0.7); ctx.lineTo(s * 0.72, s * hullHalfHeight * 0.82); ctx.stroke();
-    ctx.fillStyle = isBattleship ? '#9a8665' : '#78847d';
+    ctx.fillStyle = '#78847d';
     ctx.beginPath();
     ctx.moveTo(s * 0.78, 0); ctx.lineTo(s * 0.5, -s * hullHalfHeight * 0.55);
     ctx.lineTo(-s * 0.72, -s * hullHalfHeight * 0.48); ctx.lineTo(-s * 0.82, 0);
     ctx.lineTo(-s * 0.72, s * hullHalfHeight * 0.48); ctx.lineTo(s * 0.5, s * hullHalfHeight * 0.55);
     ctx.closePath(); ctx.fill();
 
-    if (isBattleship) {
-        // 장갑 함교와 굴뚝, 마스트.
-        ctx.fillStyle = '#5f6d75';
-        ctx.strokeStyle = '#202a30';
-        ctx.lineWidth = 1;
-        ctx.fillRect(-s * 0.23, -s * 0.27, s * 0.52, s * 0.54);
-        ctx.strokeRect(-s * 0.23, -s * 0.27, s * 0.52, s * 0.54);
-        ctx.fillStyle = '#283238';
-        ctx.fillRect(-s * 0.16, -s * 0.34, s * 0.16, s * 0.68);
-        ctx.strokeStyle = '#d4dde0';
-        ctx.lineWidth = Math.max(1, s * 0.045);
-        ctx.beginPath(); ctx.moveTo(s * 0.04, -s * 0.12); ctx.lineTo(s * 0.04, -s * 0.88); ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(-s * 0.18, -s * 0.62); ctx.lineTo(s * 0.25, -s * 0.62); ctx.stroke();
-        ctx.fillStyle = '#e9edf0';
-        ctx.fillRect(s * 0.04, -s * 0.84, s * 0.22, s * 0.12);
-        ctx.fillStyle = '#34598c';
-        ctx.fillRect(s * 0.04, -s * 0.78, s * 0.11, s * 0.06);
-
-        // 함수·함미의 쌍열 주포탑.
-        for (const turretX of [-0.56, 0.52]) {
-            ctx.fillStyle = '#697780';
-            ctx.strokeStyle = '#1b252b';
-            ctx.beginPath(); ctx.ellipse(s * turretX, 0, s * 0.19, s * 0.23, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-            ctx.strokeStyle = '#252f35';
-            ctx.lineWidth = Math.max(1.8, s * 0.08);
-            for (const gunY of [-0.07, 0.07]) {
-                ctx.beginPath(); ctx.moveTo(s * (turretX + 0.08), s * gunY); ctx.lineTo(s * (turretX + 0.54), s * gunY); ctx.stroke();
-            }
-        }
-        ctx.fillStyle = '#151d22';
-        for (const x of [-0.72, -0.42, 0.4, 0.7]) {
-            ctx.beginPath(); ctx.arc(s * x, s * 0.34, Math.max(1, s * 0.035), 0, Math.PI * 2); ctx.fill();
-        }
-    } else {
+    {
         // 경비정의 소형 조타실, 전방 기관총, 안테나.
         ctx.fillStyle = '#d2d6ca';
         ctx.strokeStyle = '#26343a';
@@ -13695,27 +13044,6 @@ function updateUI() {
         : (gameMode === 'defense'
             ? `방어전 ${defenseDifficultyName} · ${defenseTurnsSurvived}/${defenseTurnLimit}턴 · HQ ${playerHq ? Math.max(0, playerHq.hp) : 0}/450`
             : (gameMode === 'multiplayer' ? `멀티플레이 본부전 · ${multiplayerRole === 'host' ? '방장 NATO 연합군' : '참가자 바르샤바 조약군'}` : '본부전 · 적 본부 파괴'));
-    document.getElementById('factionMusicLabel').textContent = gameOver
-        ? ''
-        : (gameMode === 'campaign'
-            ? (campaignId === 'slovak_spring' ? '♪ 폴란드 제2공화국 최후의 방송' : '♪ 황하를 지키자')
-            : (playerFaction === 'nato' ? '♪ 흑갈색의 헤이즐넛' : '♪ 붉은 군대는 가장 강력하다'));
-    document.getElementById('factionMusicButton').style.display = gameOver ? 'none' : 'block';
-    document.getElementById('factionVideoPanel').style.display = gameOver ? 'none' : 'block';
-    document.getElementById('natoBattlePlayerWrap').style.display = gameMode !== 'campaign' && playerFaction === 'nato' ? 'block' : 'none';
-    document.getElementById('sovietBattlePlayerWrap').style.display = gameMode !== 'campaign' && playerFaction === 'soviet' ? 'block' : 'none';
-    document.getElementById('campaignBattlePlayerWrap').style.display = gameMode === 'campaign' && campaignId === 'chinese_civil_war' ? 'block' : 'none';
-    document.getElementById('slovakBattlePlayerWrap').style.display = gameMode === 'campaign' && campaignId === 'slovak_spring' ? 'block' : 'none';
-    const youtubeLink = document.getElementById('factionYoutubeLink');
-    youtubeLink.style.display = '';
-    youtubeLink.href = gameMode === 'campaign'
-        ? (campaignId === 'slovak_spring' ? 'https://www.youtube.com/watch?v=EEz_jHcC6vg' : 'https://www.youtube.com/watch?v=QZObjyHX9H0')
-        : (playerFaction === 'nato'
-            ? 'https://www.youtube.com/watch?v=m3lPV7qEA6A'
-            : 'https://www.youtube.com/watch?v=iWuax0RDSXc');
-    youtubeLink.textContent = gameMode === 'campaign'
-        ? (campaignId === 'slovak_spring' ? '↗ 「폴란드 제2공화국 최후의 방송」 YouTube 직접 열기' : '↗ 「황하를 지키자」 YouTube 직접 열기')
-        : '↗ 원본 YouTube 직접 열기';
 
     if (gameOver) {
         ti.textContent = '게임 종료';
@@ -13992,7 +13320,7 @@ function updateUI() {
                 ? `<div class="stat-row"><span>비행 특성</span><span class="stat-val">지형·유닛 통과 · 지형 방어 0</span></div><div style="font-size:10px;color:#9fdcff;margin-top:5px;">일반 전차·장갑차·포병의 공격 대상이 되지 않음</div><div style="font-size:10px;color:#ffb28d;margin-top:3px;">대공전차의 특화 공격에 취약</div>`
                 : '';
             const navalUnitStatusHtml = u.category === 'naval'
-                ? `<div class="stat-row"><span>수상 특성</span><span class="stat-val">${u.type === 'river_battleship' ? '교량 인접 고정 전함 · 이동 불가' : '강·연안에서만 이동 가능'}</span></div>${u.type === 'river_battleship' ? `<div class="stat-row"><span>탑승 병력</span><span class="stat-val" style="color:#d8f5ff;">함상 수병대 ${u.embarkedSailors || 12}명</span></div><div style="font-size:10px;color:#8edcff;margin-top:5px;">주포 장전조 · 양현 기관총조 · 함교 통신조 · 사거리 2~5 지형 방어 무시</div>` : '<div style="font-size:10px;color:#8edcff;margin-top:5px;">수병 2명 갑판 탑승 · 수로 이동비용 1 · 육지와 교량 진입 불가</div>'}`
+                ? `<div class="stat-row"><span>수상 특성</span><span class="stat-val">강·연안에서만 이동 가능</span></div><div style="font-size:10px;color:#8edcff;margin-top:5px;">수병 2명 갑판 탑승 · 수로 이동비용 1 · 육지와 교량 진입 불가</div>`
                 : '';
             const antiAirStatusHtml = isAntiAirVehicle(u)
                 ? `<div class="stat-row"><span>대공 사격</span><span class="stat-val" style="color:#9fdcff;">적 항공기 공격 ${u.type === 'm42a1' ? u.atk + 140 : (u.type === 'zsu57' ? u.atk + 135 : u.atk + 100)}</span></div><div style="font-size:10px;color:#b9c9e8;margin-top:3px;">항공기 공격 가능 · 보병·경장갑에도 화력 보너스</div>`
@@ -14361,18 +13689,13 @@ function animateSelection() {
     animFrame = requestAnimationFrame(animateSelection);
 }
 
-loadFactionBattleMusicPlayers();
-
 organizePurchaseButtons();
 render();
 animateSelection();
 </script>
 <script src="assets/korean-campaign.js?v=20261024-user-cover"></script>
-<script src="assets/hangang-event-music.js?v=20261118-fold-auto"></script>
 <script src="assets/type59-tank-model.js?v=1"></script>
 <script src="assets/campaign-strategies.js?v=20261019-mobile-assets"></script>
-<script src="assets/hangang-spotify.js?v=20261119-warmup"></script>
-<script src="assets/chinese-campaign-music.js?v=20261118-ready-stop"></script>
 <script src="assets/skirmish-pace.js?v=20261128-doctrine"></script>
 <script src="assets/unit-passive-traits.js?v=20261019-mobile-assets"></script>
 <script src="assets/expanded-campaign-maps.js?v=20261019-mobile-assets"></script>
@@ -14409,6 +13732,7 @@ animateSelection();
 <script src="assets/skirmish-infantry-data.js?v=20261128-13"></script>
 <script src="assets/skirmish-infantry-expansion.js?v=20261019-mobile-assets"></script>
 <script src="assets/afghan-resistance-and-fortifications.js?v=20261019-mobile-assets"></script>
+<script src="assets/vietnam-afghan-terrain.js?v=20261208-1"></script>
 <script>
 // Ships are retained as data for compatibility, but excluded from play and catalogs.
 const landOnlyCampaignRoster=getCampaignRoster;
@@ -14457,7 +13781,6 @@ drawTerrain=function(ctx){
 <script src="assets/fulda-urban-map.js?v=20261031-1"></script>
 <script src="assets/fulda-cathedral.js?v=20261031-1"></script>
 <script src="assets/fulda-tragedy-event.js?v=20261118-preload"></script>
-<script src="assets/fulda-lacrimosa-spotify.js?v=20261121-transition"></script>
 <script src="assets/europe-air-wings.js?v=20261101-1"></script>
 <script src="assets/unit-model-registry.js?v=20261103-1"></script>
 <script src="assets/europe-reserve-armor.js?v=20261114-range"></script>
@@ -14525,7 +13848,6 @@ drawTerrain=function(ctx){
 <script src="assets/korean-willys-jeep-model.js?v=5"></script>
 <script src="assets/m113-mortar-topdown.js?v=2"></script>
 <script src="assets/sas-navy-model.js?v=1"></script>
-<script src="assets/event-music-warmup.js?v=1"></script>
 <script src="assets/super-event-flow.js?v=5"></script>
 <script src="assets/soviet-civil-war-news.js?v=4"></script>
 <script src="assets/news-sources-menu.js?v=2"></script>
@@ -14547,6 +13869,11 @@ drawTerrain=function(ctx){
 <script src="assets/guard-unit-skills.js?v=20261129-1"></script>
 <script src="assets/quick-start.js?v=20261206-2"></script>
 <script src="assets/campaign-progress.js?v=20261206-2"></script>
+<script src="assets/first-battle-tutorial.js?v=20261208-1"></script>
+<script src="assets/engineer-and-forest-rules.js?v=20261208-1"></script>
+<script src="assets/eu-me-battlefield-terrain.js?v=20261208-1"></script>
+<script src="assets/campaign-uniform-corrections.js?v=20261208-1"></script>
+<script src="assets/korean-map-scenery.js?v=20261208-1"></script>
 </body>
 </html>
 

@@ -16,7 +16,7 @@ function chineseEquipmentPen(ctx,west){
 }
 function drawChineseTrackedVehicle(ctx,cx,cy,size,u,west){
  const type=u.type,small=type==='t38',chi=type==='chi_ha',bmp=type==='bmp1_guards',bridge=type==='mtu12',recovery=type==='m32cev';
- const aa=['m42a1','zsu57','aa_vehicle'].includes(type),light=['m41a3','light','t38'].includes(type);
+ const aa=['m42a1','zsu57'].includes(type),light=['m41a3','light','t38'].includes(type);
  ctx.save();ctx.translate(cx,cy);ctx.scale(size/(small?25:29),size/(small?25:29));ctx.rotate(({up:0,right:Math.PI/2,down:Math.PI,left:-Math.PI/2})[u.id===-999?'up':u.facing]||0);
  const {c,r,l,e,p,g,hatch,crate,roundel}=chineseEquipmentPen(ctx,west),w=small?12:chi?15:18,len=small?23:chi?28:32;
  e(2,7,w+8,len+2,'#10271d55');
