@@ -30,7 +30,7 @@ getWarsawConfusionTurnLimit=function(unit){return gameMode==='campaign'&&campaig
 const regionalConfusionMultiplier=getWarsawConfusionMultiplier;
 getWarsawConfusionMultiplier=function(unit){return gameMode==='campaign'&&campaignId==='slovak_spring'?.9:regionalConfusionMultiplier(unit);};
 const regionalMovement=getEffectiveMoveRange;
-getEffectiveMoveRange=function(unit){const normal=regionalMovement(unit);return gameMode==='campaign'&&campaignId==='slovak_spring'&&campaignMission===3&&turnNum>=4&&turnNum<=5&&isSlovakWarsawUnit(unit)&&!unit.trapImmobilized?normal+1:normal;};
+getEffectiveMoveRange=function(unit){const normal=regionalMovement(unit);return gameMode==='campaign'&&campaignId==='slovak_spring'&&campaignMission===3&&turnNum>=4&&turnNum<=5&&isSlovakWarsawUnit(unit)&&!unit.trapImmobilized&&!unit.tankDestroyerEntrenched?normal+1:normal;};
 const regionalInitCampaign=initCampaignGame;
 initCampaignGame=function(){
  regionalBalanceRound=null;regionalInitCampaign();

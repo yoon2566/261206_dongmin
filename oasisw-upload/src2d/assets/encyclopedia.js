@@ -138,6 +138,10 @@ function collectCampaignArchiveUnits(){
   if(campaign==='soviet_afghan'&&typeof AFGHAN_UNITS==='undefined')continue;
   for(const mission of missions)for(const side of ['nationalist','people'])withCampaignArchiveContext({campaign,mission,side},()=>{
    const roster=[...getCampaignRoster(side,mission)];
+   // Include this reward only in the archive. It must never enter the shop or normal AI roster.
+   const captured=campaign==='chinese_civil_war'&&mission===5&&side==='people'
+    ? getCampaignStrategies('player').find(s=>s.kind==='summon'&&s.unitType==='ccw_captured_m4') : null;
+   if(captured)roster.push(captured.unitType);
    const startingOnly=campaign==='europe_total_war'&&mission===2?(side==='nationalist'?['eu_nato_police','eu_nato_citizen','eu_nato_flak88','eu_weser_post']:['eu_ddr_rifle','eu_hu_mechanized']):[];
    if(campaign==='europe_total_war'&&mission===3)startingOnly.push('eu_objective_hq','eu_objective_camp');
    roster.push(...startingOnly);
@@ -152,6 +156,7 @@ function collectCampaignArchiveUnits(){
     const aaProfile=typeof getCampaignAirDefenseProfile==='function'?getCampaignAirDefenseProfile({type,owner:'player'}):null;
     const aaNote=aaProfile?aaProfile.role+' · '+aaProfile.trait:'';
     entries.set(key,{campaign,side,sideName,type,name,missions:[mission],category:def.purchaseCategory||def.category,eventOnly,startingOnly:startingOnly.includes(type),description:[settingNote,aaNote||czechNote||chineseNote||def.description||def.atkNote||'지형과 다른 병과의 지원을 활용하는 전역 편성입니다.'].filter(Boolean).join(' ')});
+    if(captured?.unitType===type)entries.get(key).skillOnly=true;
    }
   });
  }
@@ -165,6 +170,9 @@ function drawCampaignArchiveModel(canvas,entry){
  const ctx=canvas.getContext('2d'),def=UNITS[entry.type];if(!ctx||!def)return;
  ctx.clearRect(0,0,canvas.width,canvas.height);ctx.fillStyle='#13252a';ctx.fillRect(0,0,canvas.width,canvas.height);
  withCampaignArchiveContext(entry,()=>{
+  // In the collection show the reward art without the in-battle HP counter.
+  if(entry.skillOnly&&typeof drawChineseRewardModel==='function'&&
+     drawChineseRewardModel(ctx,canvas.width/2,canvas.height*.53,Math.min(canvas.width,canvas.height)*.34,{type:entry.type,id:-999,owner:'player'},entry.side))return;
   ctx.save();try{const scale=Math.min(canvas.width,canvas.height)*.31/((def.visSize||24)+12);ctx.translate(canvas.width/2,canvas.height*.46);ctx.scale(scale,scale);ctx.translate(-CELL/2,-CELL/2);
    drawUnit(ctx,{...def,type:entry.type,id:-999,owner:'player',x:0,y:0,facing:'up',hp:def.hp,maxHp:def.hp,moveRange:def.move,attacksUsed:0,hasMoved:false,cargo:[]});
   }finally{ctx.restore();}
@@ -173,7 +181,7 @@ function drawCampaignArchiveModel(canvas,entry){
 function openCampaignArchiveDetail(entry){
  const def=UNITS[entry.type];
  document.getElementById('unitDetailTitle').textContent=entry.name;
- document.getElementById('unitDetailDescription').textContent=[CAMPAIGN_ARCHIVE_NAMES[entry.campaign]+' · '+entry.sideName+' · '+entry.missions.join('·')+'번 임무',entry.startingOnly?'초기 배치 전용 · 일반 구매 불가':entry.eventOnly?'이벤트 전용 · 일반 구매 불가':def.cost+'G · HP '+def.hp+' · 공격 '+def.atk+' · 이동 '+def.move+' · 사거리 '+(def.minRange||1)+'~'+(def.range||1),entry.description,def.atkNote].filter(Boolean).join('\n\n');
+ document.getElementById('unitDetailDescription').textContent=[CAMPAIGN_ARCHIVE_NAMES[entry.campaign]+' · '+entry.sideName+' · '+entry.missions.join('·')+'번 임무',entry.skillOnly?'전략 스킬 전용 · 일반 구매 불가':entry.startingOnly?'초기 배치 전용 · 일반 구매 불가':entry.eventOnly?'이벤트 전용 · 일반 구매 불가':def.cost+'G · HP '+def.hp+' · 공격 '+def.atk+' · 이동 '+def.move+' · 사거리 '+(def.minRange||1)+'~'+(def.range||1),entry.description,def.atkNote].filter(Boolean).join('\n\n');
  drawCampaignArchiveModel(document.getElementById('unitDetailCanvas'),entry);document.getElementById('unitDetailOverlay').classList.add('show');
 }
 function openCampaignUnitEncyclopedia(){
@@ -195,7 +203,7 @@ function renderCampaignUnitEncyclopedia(){
  for(const entry of filtered){const def=UNITS[entry.type],card=document.createElement('article');card.className='encyclopedia-card';card.tabIndex=0;card.setAttribute('role','button');card.setAttribute('aria-label',entry.name+' 모델과 설명');card.onclick=()=>openCampaignArchiveDetail(entry);card.onkeydown=event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();openCampaignArchiveDetail(entry);}};
   const model=document.createElement('canvas');model.width=320;model.height=220;model.style.cssText='width:100%;height:160px;object-fit:contain;display:block;border-radius:5px';model.setAttribute('aria-label',entry.name+' 모델');drawCampaignArchiveModel(model,entry);card.appendChild(model);
   const title=document.createElement('h3');title.textContent=entry.name;card.appendChild(title);
-  for(const text of [CAMPAIGN_ARCHIVE_NAMES[entry.campaign]+' · '+entry.sideName+' · '+entry.missions.join('·')+'번',entry.startingOnly?'초기 배치 전용 · 일반 구매 불가':entry.eventOnly?'이벤트 전용 · 일반 구매 불가':def.cost+'G · HP '+def.hp+' · 공격 '+def.atk+' · 이동 '+def.move,entry.description]){const p=document.createElement('p');p.textContent=text;card.appendChild(p);}grid.appendChild(card);
+  for(const text of [CAMPAIGN_ARCHIVE_NAMES[entry.campaign]+' · '+entry.sideName+' · '+entry.missions.join('·')+'번',entry.skillOnly?'전략 스킬 전용 · 일반 구매 불가':entry.startingOnly?'초기 배치 전용 · 일반 구매 불가':entry.eventOnly?'이벤트 전용 · 일반 구매 불가':def.cost+'G · HP '+def.hp+' · 공격 '+def.atk+' · 이동 '+def.move,entry.description]){const p=document.createElement('p');p.textContent=text;card.appendChild(p);}grid.appendChild(card);
  }
  document.getElementById('campaignUnitCount').textContent=filtered.length?filtered.length+'개 전역 편성 · 현재 임무 목록 기준':'조건에 맞는 캠페인 유닛이 없습니다.';
 }

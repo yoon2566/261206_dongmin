@@ -49,7 +49,7 @@ function drawChineseTrackedVehicle(ctx,cx,cy,size,u,west){
   for(const x of [-10,7]){r(x,3,3,7,'#8f8055');for(let y=4;y<9;y+=1.5)l(x+.5,y,x+2.5,y,'#c4b785',.5);}hatch(-5,5,2.3);hatch(5,6,2.3);
   ctx.beginPath();ctx.arc(9,-20,3,0,Math.PI*2);ctx.strokeStyle=c.metal;ctx.lineWidth=.6;ctx.stroke();
  }else{
-  const offset=small?4:chi?2:0,t34=type==='ccw_soviet_t34'||type==='kp_t34';
+  const offset=small?4:chi?2:0,t34=type==='kp_t34';
   if(small){p([[offset-6,-11],[offset-3,-15],[offset+5,-13],[offset+7,-5],[offset+4,0],[offset-5,-1]],c.base);l(offset,-10,offset,-25,c.ink,1.7);hatch(-5,-8,2);}
   else if(chi){
    p([[-7,-13],[-2,-18],[8,-15],[12,-7],[8,3],[-6,3],[-10,-5]],c.shade);p([[-6,-12],[-2,-16],[7,-14],[9,-7],[6,-2],[-6,-2]],c.base);hatch(1,-8,4);
@@ -132,8 +132,24 @@ function drawChineseCampaignStructure(ctx,cx,cy,size,u,west){
  }
  ctx.restore();
 }
+function drawChineseRewardModel(ctx,cx,cy,size,u,side){
+ const model=u.type==='ccw_captured_m4'?'kr_un_sherman':
+  u.type==='medium'&&side==='nationalist'&&[4,5].includes(campaignMission)?'kr_un_pershing':null;
+ if(!model)return false;
+ const facing=u.id===-999?'up':u.facing||(u.owner==='player'?'down':'up');
+ drawKoreanUnitModel(ctx,cx,cy,size,facing,model);
+ // 공용 차체의 흰 별 대신 국공 내전에서 쓰는 각 진영의 표식을 그린다.
+ const pen=chineseEquipmentPen(ctx,side==='nationalist');
+ ctx.save();ctx.translate(cx,cy);ctx.rotate(({up:0,right:Math.PI/2,down:Math.PI,left:-Math.PI/2})[facing]||0);
+ ctx.scale(size/25,size/25);
+ pen.e(-3,1,4.4,4.4,pen.c.ink);
+ pen.roundel(-3,1,4.1);
+ ctx.restore();
+ return true;
+}
 function drawChineseCampaignEquipment(ctx,cx,cy,size,u,side){
  if(!u||u.category==='infantry')return false;
+ if(drawChineseRewardModel(ctx,cx,cy,size,u,side))return true;
  const west=side==='nationalist',definition=typeof UNITS!=='undefined'?UNITS[u.type]:null;
  if(definition?.purchaseCategory==='supply'){drawChineseSupplyEquipment(ctx,cx,cy,size,u,west);return true;}
  if(u.category==='structure'){drawChineseCampaignStructure(ctx,cx,cy,size,u,west);return true;}

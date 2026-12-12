@@ -16,7 +16,7 @@ function spawnSkillReinforcements(id,s,owner){
 function executeBalancedLegacySkill(id,owner){if(!isSkillSetBattle())return false;const s=BALANCED_LEGACY_SKILLS[id];if(!s||s.faction!==getFactionKeyForOwner(owner)||(id==='rok_intervention'&&gameMode!=='defense'))return false;if(s.kind==='fund')gold[owner]+=s.amount;else if(!spawnSkillReinforcements(id,s,owner))return false;addLog((owner==='player'?'아군':'적군')+' 스킬: '+s.description,owner);return true;}
 // 본부전·방어전: 선택지는 확대하되 전투에는 스킬 하나만 가져간다.
 const SKIRMISH_EXTRA_SKILLS = {
- rok_special_deployment:{faction:'nato',name:'대한민국 특전사 파견',kind:'summon',type:'rok_sf',count:1,cooldown:4,image:'skill-rok-intervention-model.svg',description:'후방에 대한민국 특전사 1개 증원 · HP 240 · 공격 100 · 빈칸 1개 필요 · 4턴마다 사용 · 가상 설정'},
+ rok_special_deployment:{faction:'nato',name:'한국 특전사 파견(가상)',kind:'summon',type:'rok_sf',count:1,cooldown:4,image:'skill-rok-intervention-model.svg',description:'후방에 대한민국 특전사 1개 증원 · HP 240 · 공격 100 · 빈칸 1개 필요 · 4턴마다 사용 · 가상 설정'},
  spetsnaz_deployment:{faction:'soviet',name:'스페츠나츠 침투조',kind:'summon',type:'spetsnaz',count:2,cooldown:4,image:'skill-korea-frontline-reserves-v2-model.svg',description:'후방에 스페츠나츠 2개 증원 · 각각 HP 150 · 공격 85 · 빈칸 2개 필요 · 4턴마다 사용'},
  british_medical:{faction:'nato',name:'영국 야전병원',kind:'heal',category:'infantry',amount:45,cooldown:4,image:'skill-china-captured-medicine-model.svg',description:'모든 아군 보병 HP 45 회복 · 4턴마다 사용'},
  french_recon:{faction:'nato',name:'프랑스 기동정찰 지원',kind:'summon',type:'recon',count:2,cooldown:4,image:'skill-nato-airland-model.svg',description:'후방에 정찰차 2대 증원 · 빈칸 2개 필요 · 4턴마다 사용'},
@@ -43,7 +43,7 @@ let enemySecretSkill=null, enemySecretReady=1, enemySecretRevealed=false;
 function isSkillSetBattle(){return ['headquarters','defense'].includes(gameMode);}
 function skillSetOverlay(faction){return document.getElementById(faction==='nato'?'skillOverlay':'sovietSkillOverlay');}
 function readSkillSetCards(faction){return [...skillSetOverlay(faction).querySelectorAll('.skill-card')];}
-function getSkillSetIds(faction){return readSkillSetCards(faction).map(card=>card.dataset.skillId).filter(id=>id!=='rok_intervention'||gameMode==='defense');}
+function getSkillSetIds(faction){return readSkillSetCards(faction).map(card=>card.dataset.skillId).filter(id=>id!=='rok_intervention'||gameMode==='defense').filter(id=>id!=='rok_special_deployment'||gameMode!=='defense');}// 효과가 같은 한국 특전사 스킬은 방어전에는 '방어 증원', 본부전에는 '파견' 하나만 보인다.
 function skillSetName(id){return SKIRMISH_EXTRA_SKILLS[id]?.name||document.querySelector(`[data-skill-id="${id}"] .fname`)?.textContent||id;}
 function refreshSkillSetPicker(faction){
  const overlay=skillSetOverlay(faction);
@@ -140,7 +140,7 @@ initGame=function(){
  enemySecretSkill=null;enemySecretReady=1;enemySecretRevealed=false;
  if(isSkillSetBattle()){
   const faction=playerFaction==='nato'?'soviet':'nato';
-  const pool=Object.keys(SKIRMISH_EXTRA_SKILLS).filter(id=>SKIRMISH_EXTRA_SKILLS[id].faction===faction);
+  const pool=getSkillSetIds(faction).filter(id=>Object.hasOwn(SKIRMISH_EXTRA_SKILLS,id));
   enemySecretSkill=pool[Math.floor(Math.random()*pool.length)];
  }
  return skillSetInit();

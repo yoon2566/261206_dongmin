@@ -1,0 +1,177 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="280" viewBox="0 0 420 280" role="img" aria-label="폴란드 동원 예비대 · 철도 집결지에서 트럭 짐칸을 내리는 예비군"><title>폴란드 동원 예비대</title>
+<defs>
+<linearGradient id="prs-bg" x2="0" y2="1"><stop stop-color="#293e43"/><stop offset="1" stop-color="#102923"/></linearGradient>
+<linearGradient id="prs-canvas" x2="1" y2="1"><stop stop-color="#b4b28a"/><stop offset=".5" stop-color="#8a9168"/><stop offset="1" stop-color="#56684a"/></linearGradient>
+<linearGradient id="prs-olive" x2="0" y2="1"><stop stop-color="#a4b082"/><stop offset="1" stop-color="#5d734a"/></linearGradient>
+<linearGradient id="prs-coat" x2="1" y2="1"><stop stop-color="#9a9e70"/><stop offset=".55" stop-color="#737c52"/><stop offset="1" stop-color="#4f5a3c"/></linearGradient>
+<linearGradient id="prs-helmet" x2="0" y2="1"><stop stop-color="#9aab7e"/><stop offset=".5" stop-color="#617b50"/><stop offset="1" stop-color="#374f37"/></linearGradient>
+<linearGradient id="prs-glass" x2="1" y2="1"><stop stop-color="#b5c8b6"/><stop offset="1" stop-color="#526f68"/></linearGradient>
+<clipPath id="prs-frame"><rect x="3" y="3" width="414" height="274" rx="15"/></clipPath>
+<clipPath id="prs-opening"><path d="M251 148V98Q253 87 264 86H274Q285 87 285 98V148Z"/></clipPath>
+</defs>
+<rect x="2" y="2" width="416" height="276" rx="16" fill="url(#prs-bg)"/>
+<g clip-path="url(#prs-frame)">
+<!-- distant treeline on the right -->
+<path d="M240 174V150Q254 136 268 148Q282 132 298 146Q316 128 334 144Q352 132 368 148Q386 136 402 150Q412 144 420 150V174Z" fill="#20392c" opacity=".85"/>
+<!-- depot building behind the truck -->
+<g stroke="#2a3f33" stroke-width="1.4" stroke-linejoin="round">
+<rect x="8" y="72" width="238" height="104" fill="#3a5244"/>
+<path d="M2 76 28 50H228L252 76Z" fill="#5d7160"/>
+<path d="M30 54H226" stroke="#8da08a" stroke-width="1"/>
+<path d="M14 98H48V176H14Z" fill="#2a4033"/>
+<path d="M14 98 48 176M48 98 14 176M31 98V176" stroke="#4d6553" stroke-width="1"/>
+<g fill="#7f9a86"><rect x="16" y="80" width="12" height="10"/><rect x="38" y="80" width="12" height="10"/><rect x="62" y="80" width="12" height="10"/><rect x="86" y="80" width="12" height="10"/></g>
+</g>
+<!-- ground and rail siding -->
+<path d="M0 174 420 170V280H0Z" fill="#425940"/>
+<path d="M0 232Q200 224 420 236V280H0Z" fill="#334a36"/>
+<g fill="#2c3f2f"><rect x="296" y="176" width="6" height="10"/><rect x="314" y="176" width="6" height="10"/><rect x="332" y="176" width="6" height="10"/><rect x="350" y="176" width="6" height="10"/><rect x="368" y="176" width="6" height="10"/><rect x="386" y="176" width="6" height="10"/><rect x="404" y="176" width="6" height="10"/><rect x="2" y="176" width="6" height="10"/></g>
+<path d="M0 178H420M0 184H420" stroke="#8a8f76" stroke-width="1.5"/>
+<!-- Polish flag on a pole -->
+<path d="M404 46V206" stroke="#b7c3a1" stroke-width="2.6"/>
+<circle cx="404" cy="44" r="3" fill="#d5d3b0"/>
+<path d="M402 50C388 46 370 54 350 49V64C370 69 388 61 402 65Z" fill="#e4e0cc" stroke="#7f8f78" stroke-width=".8"/>
+<path d="M402 65C388 61 370 69 350 64V79C370 84 388 76 402 80Z" fill="#b84a3e" stroke="#6e2f2a" stroke-width=".8"/>
+<ellipse cx="404" cy="206" rx="7" ry="2.5" fill="#1d3226"/>
+<!-- ============ TRUCK (facing left, rear to the right) ============ -->
+<g stroke="#2a4132" stroke-width="1.4" stroke-linejoin="round">
+<ellipse cx="156" cy="214" rx="152" ry="8" fill="#10271e" opacity=".6" stroke="none"/>
+<rect x="40" y="166" width="210" height="14" fill="#24372b"/>
+<!-- canvas-covered cargo body -->
+<path d="M106 148V96Q108 82 124 82H232Q244 82 246 94V148Z" fill="url(#prs-canvas)"/>
+<path d="M140 84V146M174 84V146M208 84V146" stroke="#5e6d4a" stroke-width="2"/>
+<path d="M143 86V144M177 86V144M211 86V144" stroke="#c4c29a" stroke-width=".9"/>
+<path d="M112 88Q170 80 240 88" fill="none" stroke="#c9c7a0" stroke-width="1"/>
+<path d="M116 146v-6m30 6v-6m30 6v-6m30 6v-6m30 6v-6" stroke="#3c4d35" stroke-width="1.2"/>
+<path d="M106 146H244V178H106Z" fill="#5b6e46"/>
+<path d="M106 156H244M106 167H244" stroke="#3e5034" stroke-width="1.2"/>
+<path d="M107 148H243" stroke="#a5b085" stroke-width="1"/>
+<!-- rear face of canvas with open back -->
+<path d="M244 148V92Q246 78 262 77H276Q292 78 292 92V148Z" fill="#a9ab82"/>
+<path d="M251 148V98Q253 87 264 86H274Q285 87 285 98V148Z" fill="#142219"/>
+<path d="M247 146 249 96Q252 82 266 81" fill="none" stroke="#d0cda5" stroke-width="1"/>
+<rect x="242" y="146" width="52" height="8" fill="#4c5e3c"/>
+<!-- tailgate let down, hanging, with step -->
+<path d="M244 154H294L296 182H246Z" fill="#6b7f50"/>
+<path d="M245 163H295M246 172H296" stroke="#455a39" stroke-width="1.2"/>
+<path d="M264 182V190M278 182V190" stroke="#24372b" stroke-width="1.6"/>
+<rect x="260" y="189" width="22" height="3.5" fill="#24372b"/>
+<!-- cab -->
+<path d="M54 100 98 96 106 100 108 176H54Z" fill="url(#prs-olive)"/>
+<path d="M60 106 96 103 97 128 60 132Z" fill="url(#prs-glass)"/>
+<path d="M66 110 78 109 64 124M84 107 92 107 76 124" stroke="#dce3cd" stroke-width="1" opacity=".6" fill="none"/>
+<path d="M62 136H102V170H62Z" fill="none" stroke="#3f5639"/>
+<path d="M92 150h6" stroke="#2a4132" stroke-width="2.4"/>
+<rect x="68" y="142" width="12" height="4" fill="#e4e0cc" stroke-width=".6"/><rect x="68" y="146" width="12" height="4" fill="#b84a3e" stroke-width=".6"/>
+<path d="M54 110 44 106" stroke="#2a4132" stroke-width="1.6"/><rect x="40" y="102" width="5" height="9" fill="#526d58"/>
+<!-- bonnet, grille, bumper -->
+<path d="M20 138 56 132 58 176 18 178Z" fill="url(#prs-olive)"/>
+<path d="M22 140 55 135" stroke="#c2cda2" stroke-width="1"/>
+<path d="M12 141 21 139 21 178 12 179Z" fill="#4c623f"/>
+<path d="M14.5 146V174M17.5 146V174" stroke="#24372b" stroke-width="1.2"/>
+<circle cx="20" cy="152" r="4.2" fill="#d7d4a7"/>
+<rect x="6" y="174" width="22" height="7" fill="#3a4d34"/>
+<!-- fenders -->
+<path d="M42 182Q44 166 66 164Q88 166 90 182" fill="#5b7048"/>
+<path d="M146 180Q148 166 168 164Q190 166 192 180Z" fill="#4c5e3c"/>
+<path d="M192 180Q194 166 214 164Q236 166 238 180Z" fill="#4c5e3c"/>
+<!-- wheels -->
+<g><circle cx="66" cy="194" r="19" fill="#1d2c22"/><circle cx="66" cy="194" r="12" fill="#3c5238"/><circle cx="66" cy="194" r="6.5" fill="#94a574"/><circle cx="66" cy="194" r="2.5" fill="#526b45"/></g>
+<g><circle cx="168" cy="194" r="19" fill="#1d2c22"/><circle cx="168" cy="194" r="12" fill="#3c5238"/><circle cx="168" cy="194" r="6.5" fill="#94a574"/><circle cx="168" cy="194" r="2.5" fill="#526b45"/></g>
+<g><circle cx="214" cy="194" r="19" fill="#1d2c22"/><circle cx="214" cy="194" r="12" fill="#3c5238"/><circle cx="214" cy="194" r="6.5" fill="#94a574"/><circle cx="214" cy="194" r="2.5" fill="#526b45"/></g>
+<path d="M51 183 54 180M80 180l3 3M153 182l3-3M182 179l3 3M199 182l3-3M228 179l3 3" stroke="#718260" stroke-width="1"/>
+</g>
+<!-- ============ RESERVIST 1: inside the truck, handing out kit ============ -->
+<g clip-path="url(#prs-opening)" stroke="#2c4030" stroke-width="1.3" stroke-linejoin="round">
+<path d="M253 122Q268 113 285 122L288 150H250Z" fill="#6a744c"/>
+<path d="M262 120 268 128 274 120" fill="none" stroke="#a7a77c" stroke-width="1"/>
+<path d="M260 106H276V115L272 120H264L260 115Z" fill="#b5a47f"/>
+<path d="M263 110h3m4 0h3" stroke="#5e6346" stroke-width="1"/>
+<path d="M256 107Q256 91 268 90Q280 91 280 107L283 109Q268 112 253 109Z" fill="url(#prs-helmet)"/>
+<path d="M260 99Q263 93 270 93" fill="none" stroke="#c1c9a5" stroke-width="1"/>
+<path d="M260 134H280Q286 134 286 141Q286 148 280 148H260Q254 148 254 141Q254 134 260 134Z" fill="#a39b72"/>
+<path d="M266 134v14M274 134v14" stroke="#6f6747" stroke-width="1"/>
+</g>
+<!-- kit bag already unloaded on the ground -->
+<g stroke="#2c4030" stroke-width="1.3">
+<ellipse cx="259" cy="218" rx="26" ry="3.5" fill="#0e261d" opacity=".5" stroke="none"/>
+<path d="M246 198H272Q282 198 282 207Q282 216 272 216H246Q236 216 236 207Q236 198 246 198Z" fill="#a39b72"/>
+<path d="M252 198v18M266 198v18" stroke="#6f6747" stroke-width="1.2"/>
+<path d="M240 201Q238 207 240 213" fill="none" stroke="#c9c19a" stroke-width="1"/>
+</g>
+<!-- ============ RESERVIST 2: climbing down the tailgate (field cap) ============ -->
+<g stroke="#2c4030" stroke-width="1.4" stroke-linejoin="round">
+<ellipse cx="314" cy="220" rx="15" ry="3" fill="#0e261d" opacity=".6" stroke="none"/>
+<path d="M304 176 326 96" stroke="#2f4435" stroke-width="4" stroke-linecap="round"/>
+<path d="M300 186 306 166" stroke="#8d673f" stroke-width="6" stroke-linecap="round"/>
+<!-- right leg reaching the ground -->
+<path d="M298 166H310L318 211 306 213Z" fill="#4f5c3c"/>
+<path d="M303 209H318L323 215V219H303Z" fill="#28362b"/>
+<!-- left leg on the step -->
+<path d="M286 160 300 166 284 178 274 172Z" fill="#4f5c3c"/>
+<path d="M274 172 284 178 277 189 267 187Z" fill="#4f5c3c"/>
+<path d="M263 185H278V192H261Z" fill="#28362b"/>
+<!-- greatcoat -->
+<path d="M286 124 316 126 323 183 302 179 283 177Z" fill="url(#prs-coat)"/>
+<path d="M301 128V178" stroke="#3d4a30" stroke-width="1"/>
+<rect x="284" y="154" width="37" height="5.5" fill="#6e5a3c"/>
+<rect x="298" y="154" width="6" height="5.5" fill="#c1ab65"/>
+<circle cx="297" cy="138" r="1.3" fill="#c1ab65" stroke="none"/><circle cx="297" cy="147" r="1.3" fill="#c1ab65" stroke="none"/>
+<path d="M292 124 301 132 310 125" fill="#5a6442"/>
+<!-- left arm up, gripping the truck -->
+<path d="M287 128 296 132 295 101 286 99Z" fill="#5f6a45"/>
+<circle cx="290" cy="96" r="4.2" fill="#c3b18a"/>
+<!-- right arm down -->
+<path d="M314 128 322 132 327 160 319 162Z" fill="url(#prs-coat)"/>
+<circle cx="323" cy="164" r="4" fill="#c3b18a"/>
+<!-- head and rogatywka field cap -->
+<path d="M294 104H312V116L307 122H299L294 116Z" fill="#c3b18a"/>
+<path d="M298 111h3m4 0h3M300 118h6" stroke="#6e7150" stroke-width="1"/>
+<path d="M292 103 293 93 286 85 302 88 318 83 312 93 313 103Z" fill="#6f7a50"/>
+<path d="M290 102H315L317 106H291Z" fill="#2f3d2a"/>
+<path d="M302 88 302 101" stroke="#4d5839" stroke-width="1"/>
+<circle cx="302" cy="95" r="1.8" fill="#e4e0cc" stroke="none"/>
+</g>
+<!-- ============ RESERVIST 3: on the ground, rifle and kit bag ============ -->
+<g stroke="#2c4030" stroke-width="1.5" stroke-linejoin="round">
+<ellipse cx="362" cy="242" rx="30" ry="5" fill="#0e261d" opacity=".6" stroke="none"/>
+<!-- slung rifle behind the body, muzzle up -->
+<path d="M338 126 349 206" stroke="#2f4435" stroke-width="4.5" stroke-linecap="round"/>
+<path d="M348 200 353 236" stroke="#8d673f" stroke-width="7" stroke-linecap="round"/>
+<!-- legs and boots -->
+<path d="M346 226H358V234H346Z" fill="#4f5c3c"/>
+<path d="M364 226H376V234H364Z" fill="#4f5c3c"/>
+<path d="M344 233H359V241H340V237Z" fill="#28362b"/>
+<path d="M363 233H378L383 238V241H363Z" fill="#28362b"/>
+<!-- greatcoat -->
+<path d="M344 170Q362 164 380 170L388 230Q362 234 336 230Z" fill="url(#prs-coat)"/>
+<path d="M362 174V231" stroke="#3d4a30" stroke-width="1.1"/>
+<rect x="339" y="196" width="46" height="6" fill="#6e5a3c"/>
+<rect x="358" y="196" width="8" height="6" fill="#c1ab65"/>
+<circle cx="357" cy="183" r="1.5" fill="#c1ab65" stroke="none"/><circle cx="357" cy="212" r="1.5" fill="#c1ab65" stroke="none"/><circle cx="367" cy="183" r="1.5" fill="#c1ab65" stroke="none"/><circle cx="367" cy="212" r="1.5" fill="#c1ab65" stroke="none"/>
+<path d="M346 176 374 206" stroke="#5c5236" stroke-width="2.6"/>
+<path d="M350 169 362 180 374 169 370 165H354Z" fill="#5a6442"/>
+<!-- left arm holding the rifle sling -->
+<path d="M344 173 335 180 333 210 342 212 346 188Z" fill="url(#prs-coat)"/>
+<circle cx="338" cy="214" r="4.2" fill="#c3b18a"/>
+<!-- right arm up to the kit bag -->
+<path d="M377 172 388 177 393 157 384 154Z" fill="url(#prs-coat)"/>
+<!-- kit bag on the shoulder -->
+<path d="M368 160 400 150Q409 148 411 156Q412 165 404 168L372 177Q364 179 363 171Q362 162 368 160Z" fill="#a39b72"/>
+<path d="M380 156 384 172M392 152 396 169" stroke="#6f6747" stroke-width="1.2"/>
+<path d="M404 151Q407 158 405 167" fill="none" stroke="#5c5236" stroke-width="1.2"/>
+<path d="M370 163Q376 160 384 158" fill="none" stroke="#cfc7a0" stroke-width="1"/>
+<circle cx="389" cy="164" r="4.4" fill="#c3b18a"/>
+<!-- head and rounded steel helmet -->
+<path d="M351 144H373V158L367 166H357L351 158Z" fill="#c3b18a"/>
+<path d="M355 151h4m6 0h4M361 152l-1 5 3 1M357 161h10" fill="none" stroke="#6e7150" stroke-width="1"/>
+<path d="M344 148Q344 123 362 122Q380 123 380 148L384 151Q362 156 340 151Z" fill="url(#prs-helmet)"/>
+<path d="M350 136Q355 127 366 127" fill="none" stroke="#c1c9a5" stroke-width="1.2"/>
+<path d="M345 149Q362 153 379 149" fill="none" stroke="#99a57a" stroke-width="1"/>
+</g>
+</g>
+<rect x="2" y="2" width="416" height="276" rx="16" fill="none" stroke="#819b83" stroke-width="2"/>
+<text x="20" y="26" fill="#d8dcc4" font-family="sans-serif" font-size="12" letter-spacing="1">폴란드 동원 예비대</text>
+<path d="M20 34H400" stroke="#819b83" stroke-width="1" opacity=".6"/>
+<text x="400" y="266" text-anchor="end" fill="#b3c29f" font-family="sans-serif" font-size="8" letter-spacing="1.5">POLISH RESERVES · MOBILISATION MUSTER</text>
+</svg>

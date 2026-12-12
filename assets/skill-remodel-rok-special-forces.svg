@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="280" viewBox="0 0 420 280" role="img" aria-label="대한민국 특전사 파견 · 야간 공수 강하 후 무릎 쏴 자세의 특전사 대원">
+<title>대한민국 특전사 파견</title>
+<defs>
+ <linearGradient id="rsf-sky" x2="0" y2="1"><stop stop-color="#1f3640"/><stop offset=".55" stop-color="#2a4448"/><stop offset="1" stop-color="#122a25"/></linearGradient>
+ <linearGradient id="rsf-glow" x2="0" y2="1"><stop offset="0" stop-color="#b59a62" stop-opacity="0"/><stop offset=".7" stop-color="#b59a62" stop-opacity=".22"/><stop offset="1" stop-color="#b59a62" stop-opacity="0"/></linearGradient>
+ <linearGradient id="rsf-chute" x2="0" y2="1"><stop stop-color="#c2c59c"/><stop offset="1" stop-color="#77875e"/></linearGradient>
+ <linearGradient id="rsf-canopy-ground" x2="1" y2="1"><stop stop-color="#b3b78c"/><stop offset=".55" stop-color="#8b9a6b"/><stop offset="1" stop-color="#55684a"/></linearGradient>
+ <pattern id="rsf-camo" patternUnits="userSpaceOnUse" width="34" height="28">
+  <rect width="34" height="28" fill="#74814f"/>
+  <path d="M1 5q6-5 13-1 4 5-3 8-9 2-10-7Z" fill="#43563a"/>
+  <path d="M18 2q9 0 12 6-3 5-10 3-5-3-2-9Z" fill="#a1a774"/>
+  <path d="M6 17q7-3 12 1l7 4-6 3-9-2q-6-2-4-6Z" fill="#2f3d2a"/>
+  <path d="M24 13q6-1 9 3-1 5-7 4-4-3-2-7Z" fill="#4c613f"/>
+  <path d="M-2 23q4-2 6 1-1 4-5 3Z" fill="#a1a774"/>
+ </pattern>
+ <clipPath id="rsf-frame"><rect x="2" y="2" width="416" height="276" rx="15"/></clipPath>
+ <g id="rsf-chute-jumper">
+  <path d="M-37 0L-3 36M-19 1L-2 36M0 1V36M19 1L2 36M37 0L3 36" stroke="#c6ccae" stroke-width=".8" opacity=".85"/>
+  <path d="M-37 0Q-34-40 0-42 34-40 37 0Q28-4 19 1 10-4 0 1-10-4-19 1-28-4-37 0Z" fill="url(#rsf-chute)" stroke="#33493a" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M0-42Q-13-26-19 1M0-42V1M0-42Q13-26 19 1M-6-41Q-30-26-37 0M6-41Q30-26 37 0" fill="none" stroke="#56694f" stroke-width="1"/>
+  <path d="M-14-36Q-4-41 6-40" fill="none" stroke="#e0e1c4" stroke-width="1.6" opacity=".7"/>
+  <g stroke="#14241f" stroke-linecap="round"><path d="M-4 44L-3 35M4 44L3 35" stroke-width="2.2"/><path d="M-3 55L-5 67M3 55L5 67" stroke-width="3.6"/></g>
+  <circle cy="39" r="3.8" fill="#14241f"/><path d="M-5 42h10l1 14H-6Z" fill="#14241f"/>
+ </g>
+ <g id="rsf-trigram"><path d="M-1.8-1.25h3.6M-1.8 0h3.6M-1.8 1.25h3.6" stroke="#111" stroke-width=".8"/></g>
+</defs>
+<rect x="2" y="2" width="416" height="276" rx="15" fill="url(#rsf-sky)"/>
+<g clip-path="url(#rsf-frame)">
+ <rect x="2" y="110" width="416" height="100" fill="url(#rsf-glow)"/>
+ <g fill="#d6dcbf" opacity=".7"><circle cx="160" cy="52" r="1"/><circle cx="214" cy="66" r=".8"/><circle cx="236" cy="45" r="1.1"/><circle cx="392" cy="48" r="1"/><circle cx="402" cy="88" r=".8"/><circle cx="30" cy="96" r=".9"/><circle cx="150" cy="100" r=".8"/><circle cx="268" cy="92" r=".9"/><circle cx="84" cy="44" r=".8"/></g>
+ <!-- crescent moon -->
+ <path d="M56.14 54.17A10 10 0 1 0 67.18 67.97A9 9 0 0 1 56.14 54.17Z" fill="#e2dfbd" opacity=".9"/>
+ <!-- transport aircraft, flying left; jumpers trail behind it -->
+ <g transform="translate(600 0) scale(-1 1)" fill="#10222a" stroke="#5f7f76" stroke-width="1" stroke-linejoin="round">
+  <path d="M258 53L254 40H263L277 50Z"/>
+  <path d="M250 54L262 52L268 55L253 57Z"/>
+  <path d="M256 54Q262 49 276 49H332Q344 50 348 56Q344 61 332 61H284Q270 61 262 58Z"/>
+  <path d="M296 50H314L301 71H287Z"/>
+  <ellipse cx="303" cy="57" rx="6" ry="2.6"/><ellipse cx="296" cy="66" rx="6" ry="2.6"/>
+  <path d="M310 53V61M303 62V70" stroke="#9fb3a7" stroke-width=".9"/>
+  <path d="M336 52.5L343 54" stroke="#8fb0a8" stroke-width="1.3"/>
+ </g>
+ <circle cx="252" cy="55" r="1.3" fill="#d9705a"/>
+ <!-- descending parachutes -->
+ <use href="#rsf-chute-jumper" transform="translate(352 106) scale(.76)"/>
+ <use href="#rsf-chute-jumper" transform="translate(118 92) scale(.55)"/>
+ <!-- low hills and ground -->
+ <path d="M2 182Q60 160 122 172Q184 150 252 168Q322 152 418 170V278H2Z" fill="#1d3631"/>
+ <path d="M2 202Q90 184 170 196Q262 182 340 194Q390 188 418 196V278H2Z" fill="#2e4938"/>
+ <path d="M2 228Q120 214 222 222Q322 215 418 224V278H2Z" fill="#3d553e"/>
+ <path d="M2 252Q140 244 260 250Q350 246 418 252V278H2Z" fill="#2f4532"/>
+ <g stroke="#6d8460" stroke-width="1.2" fill="none" stroke-linecap="round"><path d="M290 236l3-8m1 8l4-7m2 7l1-6"/><path d="M342 230l2-7m2 7l4-6"/><path d="M22 250l2-7m2 7l4-6"/><path d="M380 242l-2-7m4 7l1-6"/></g>
+</g>
+<!-- collapsed parachute canopy on the ground behind the soldier -->
+<g stroke="#33493a" stroke-width="1.4" stroke-linejoin="round">
+ <path d="M150 228L170 176M152 230L174 182M148 226L166 172M150 232L178 190" stroke="#d2d6b8" stroke-width="1" fill="none"/>
+ <path d="M154 229Q128 196 76 190Q46 187 31 198Q36 204 27 210Q34 216 24 223Q32 229 25 236Q36 240 33 245Q74 250 116 243Q142 238 154 229Z" fill="url(#rsf-canopy-ground)"/>
+ <path d="M154 229L31 198M154 229L27 210M154 229L24 223M154 229L25 236M154 229L33 245M154 229Q100 212 52 190" fill="none" stroke="#5e7150" stroke-width="1"/>
+ <path d="M40 194Q70 186 104 196Q132 206 148 224" fill="none" stroke="#e4e4c8" stroke-width="2" opacity=".75"/>
+ <path d="M62 228Q90 224 118 232M70 240Q100 236 126 238" fill="none" stroke="#4d603f" stroke-width="1.2" opacity=".7"/>
+</g>
+<!-- ground shadow -->
+<ellipse cx="204" cy="244" rx="72" ry="6" fill="#0c231b" opacity=".6"/>
+<!-- kneeling ROK special forces soldier -->
+<g stroke="#22331f" stroke-width="1.5" stroke-linejoin="round">
+ <!-- rucksack with bedroll -->
+ <path d="M148 148Q154 136 178 138L184 198L158 202Q144 178 148 148Z" fill="#4c5e40"/>
+ <ellipse cx="164" cy="141" rx="16" ry="6.5" fill="#62724b"/>
+ <path d="M152 170H180M154 186H182" stroke="#36472f" stroke-width="2"/>
+ <!-- far leg, knee on the ground -->
+ <path d="M168 188L196 194L198 232Q198 243 188 243H152L150 228L178 226Z" fill="url(#rsf-camo)"/>
+ <path d="M136 224L154 226L156 244H134Q131 233 136 224Z" fill="#23291f"/>
+ <!-- near leg, foot planted forward -->
+ <path d="M182 188L240 180Q255 186 251 200L196 211Z" fill="url(#rsf-camo)"/>
+ <path d="M234 188L252 190L254 233H236Z" fill="url(#rsf-camo)"/>
+ <ellipse cx="246" cy="192" rx="8.5" ry="7.5" fill="#3c4a33"/>
+ <path d="M232 229H255Q268 233 270 244H230Z" fill="#23291f"/>
+ <path d="M231 241H269" stroke="#55604a" stroke-width="1"/>
+ <!-- torso -->
+ <path d="M174 142Q196 132 218 136Q231 144 226 162L216 204L178 206Q167 176 174 142Z" fill="url(#rsf-camo)"/>
+ <path d="M207 139L222 202" stroke="#bdb38a" stroke-width="3.5"/>
+ <path d="M176 196L219 193L219 203L177 206Z" fill="#4a3f2c"/>
+ <rect x="196" y="195" width="7" height="7" fill="#b9a764" stroke-width="1"/>
+ <!-- far sleeve -->
+ <path d="M214 142Q229 145 233 161L231 175L216 172Z" fill="url(#rsf-camo)"/>
+ <!-- neck and head -->
+ <path d="M196 124H210L212 139L196 141Z" fill="#b8a681"/>
+ <path d="M190 102Q204 96 218 102L221 118Q219 129 210 133H198Q190 127 189 116Z" fill="#c3b18a"/>
+ <path d="M188 104H194V124L189 118Z" fill="#2b2b22" stroke="none"/>
+ <ellipse cx="195" cy="116" rx="3" ry="4.5" fill="#b29f79" stroke-width="1"/>
+ <path d="M199 119L219 115M199 125L209 123" stroke="#46593a" stroke-width="3" opacity=".85"/>
+ <path d="M207 106L215 105M209 110.5H215" stroke="#33301f" stroke-width="1.5" stroke-linecap="round"/>
+ <path d="M219 111L223 118L219 119" fill="none" stroke="#7a6c4c" stroke-width="1"/>
+ <path d="M211 127H217" stroke="#6f6248" stroke-width="1.2"/>
+ <!-- black beret, badge over the left eye -->
+ <path d="M187 104Q175 96 183 87Q198 76 216 82Q226 88 221 101Z" fill="#131617" stroke="#8a9a8c" stroke-width="1.4"/>
+ <path d="M186 101Q204 96 222 99L222 105Q204 102 187 106Z" fill="#090b0c" stroke="#8a9a8c" stroke-width="1.2"/>
+ <path d="M188 88Q198 81 211 82" fill="none" stroke="#4a5452" stroke-width="2" stroke-linecap="round"/>
+ <path d="M211 89H218V94L214.5 97.5L211 94Z" fill="#c9b56a" stroke="#3f3a22" stroke-width=".8"/>
+ <!-- rifle held at the ready -->
+ <g fill="#1f2a25" stroke="#0d1411" stroke-width="1">
+  <path d="M192 152L212 154L214 168L190 172Q186 162 192 152Z"/>
+  <path d="M210 152L248 149L249 160L212 165Z"/>
+  <path d="M220 149L222 144H238L240 148Z"/>
+  <path d="M230 161L240 160L244 180L235 181Z"/>
+  <path d="M216 163L224 162L222 176L215 175Z"/>
+  <path d="M247 149L277 147L277 157L248 160Z"/>
+  <path d="M275 150L300 148V152L275 154Z"/>
+  <path d="M268 147L269 139H273V147Z"/>
+  <path d="M298 146.5H305V153.5H298Z"/>
+ </g>
+ <path d="M196 155L246 151M250 150L275 148" stroke="#6b7e6e" stroke-width=".9"/>
+ <!-- far hand on the pistol grip -->
+ <path d="M213 161Q220 157 227 161L226 172Q219 175 213 171Z" fill="#c3b18a" stroke-width="1.2"/>
+ <!-- near arm supporting the handguard -->
+ <path d="M178 146Q194 134 212 142L222 180Q212 192 200 186Z" fill="url(#rsf-camo)"/>
+ <path d="M203 176L248 152L259 162L216 191Z" fill="url(#rsf-camo)"/>
+ <path d="M244 150Q252 144 261 150L261 162Q252 166 246 162Z" fill="#c3b18a" stroke-width="1.2"/>
+ <path d="M249 151V159M254 150V160" stroke="#8f7f5c" stroke-width=".8"/>
+</g>
+<!-- Taegukgi shoulder patch -->
+<g transform="translate(199 157) rotate(-22) scale(.9)">
+ <rect x="-12.5" y="-8.5" width="25" height="17" rx="1.5" fill="#f3f1e6" stroke="#1b2219" stroke-width="1.2"/>
+ <circle r="4" fill="#1c4f9c"/>
+ <path d="M-4 0A4 4 0 0 1 4 0A2 2 0 0 0 0 0A2 2 0 0 1-4 0Z" fill="#c8202f"/>
+ <use href="#rsf-trigram" transform="translate(-8.3 -5) rotate(-59)"/>
+ <use href="#rsf-trigram" transform="translate(8.3 -5) rotate(59)"/>
+ <use href="#rsf-trigram" transform="translate(-8.3 5) rotate(59)"/>
+ <use href="#rsf-trigram" transform="translate(8.3 5) rotate(-59)"/>
+</g>
+<!-- frame, title, caption -->
+<rect x="2" y="2" width="416" height="276" rx="15" fill="none" stroke="#819b83" stroke-width="2"/>
+<text x="20" y="26" fill="#d8dcc4" font-family="sans-serif" font-size="12" font-weight="bold" letter-spacing="1">대한민국 특전사 파견</text>
+<path d="M20 35H400" stroke="#8da9a0" stroke-width="1" opacity=".55"/>
+<text x="400" y="267" fill="#b3c29f" text-anchor="end" font-family="sans-serif" font-size="8" letter-spacing="1.5">ROK SPECIAL FORCES · AIRBORNE INSERTION</text>
+</svg>

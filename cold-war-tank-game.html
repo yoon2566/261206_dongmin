@@ -700,7 +700,7 @@ canvas { display: block; cursor: crosshair; }
             <div class="campaign-card-shade">
                 <div class="campaign-number">CAMPAIGN 02</div>
                 <div class="campaign-name">체코슬로바키아의 봄</div>
-                <div class="campaign-desc">프라하와 브라티슬라바의 개혁 방송망을 지키려는 연방 개혁군과 바르샤바 조약군의 가상 충돌</div>
+                <div class="campaign-desc">1968년 체코슬로바키아군이 바르샤바 조약군에 무력으로 저항했다고 가정한 대체역사입니다.</div>
             </div>
         </div>
         <div class="campaign-missions" id="slovakCampaignMissions" aria-label="체코슬로바키아의 봄 임무 목록">
@@ -863,7 +863,7 @@ canvas { display: block; cursor: crosshair; }
             </div>
             <div class="faction-card nato skill-card" id="rokInterventionSkillCard" onclick="selectStrategicSkill('rok_intervention')">
                 <div class="skill-icon"><img src="assets/skill-rok-intervention-model.svg" alt="" width="200" height="138" style="display:block;width:100%;max-width:200px;height:auto;margin:0 auto;"></div>
-                <div class="fname">대한민국의 개입</div>
+                <div class="fname">한국 특전사 방어 증원(가상)</div>
                 <div class="skill-desc">방어전 전용 · 3턴마다 사용<br>후방에 HP 500 · 공격 300<br>대한민국 특전사 2개 소환</div>
             </div>
         </div>
@@ -877,7 +877,7 @@ canvas { display: block; cursor: crosshair; }
         <div class="faction-cards">
             <div class="faction-card soviet skill-card" onclick="selectStrategicSkill('ploiesti_oil')">
                 <div class="skill-icon"><img src="assets/skill-soviet-ploiesti-oil.svg" alt="" width="200" height="138" style="display:block;width:100%;max-width:200px;height:auto;margin:0 auto;"></div>
-                <div class="fname">플로이에슈티의 석유</div>
+                <div class="fname">바쿠의 석유</div>
                 <div class="skill-desc">3턴마다 사용 가능<br>사용 즉시 연료 보급 자금 750G 지원</div>
             </div>
             <div class="faction-card soviet skill-card" onclick="selectStrategicSkill('iron_mass')">
@@ -1762,7 +1762,7 @@ ah1g:{name:"AH-1G 코브라",category:'air',cost:310,hp:160,atk:100,move:7,range
     rok_sf:   { name:'대한민국 특전사', category:'infantry', cost:0, hp:240, atk:100, move:3, visSize:16, sym:'ROK', atkNote:"기본100 / 보병140·전차110 / 공격헬기 피해 2배" },
 };
 
-const CAMPAIGN_M46_STATS = Object.freeze({
+const CAMPAIGN_M26_STATS = Object.freeze({
     hp: 240,
     maxHp: 240,
     atk: 110,
@@ -2645,7 +2645,7 @@ function getUnitDisplayName(type, owner) {
     if (gameMode === 'campaign' && campaignId === 'chinese_civil_war' && campaignMission === 3 && type === 'landlord') return '보호 대상 지주';
     if (gameMode === 'campaign' && campaignId === 'chinese_civil_war' && campaignMission === 4 && type === 'airfield') return '국민당군 비행장';
     if (gameMode === 'campaign' && campaignId === 'chinese_civil_war' && [4, 5].includes(campaignMission) && type === 'marine' && getCampaignSideForOwner(owner) === 'nationalist') return '국민당군 해병대';
-    if (gameMode === 'campaign' && campaignId === 'chinese_civil_war' && [4, 5].includes(campaignMission) && type === 'medium') return 'M46 Patton';
+    if (gameMode === 'campaign' && campaignId === 'chinese_civil_war' && [4, 5].includes(campaignMission) && type === 'medium' && getCampaignSideForOwner(owner) === 'nationalist') return 'M26 퍼싱';
     const factionKey = getFactionKeyForOwner(owner);
     return FACTION_UNIT_NAMES[factionKey]?.[type] || UNITS[type].name;
 }
@@ -2781,7 +2781,7 @@ function resetCampaignProgress() {
     selectedCampaignMission = 1;
     document.getElementById('chineseCivilWarCampaign').classList.add('selected');
     selectCampaignMission(1);
-    document.getElementById('campaignStatus').textContent = '캠페인 진행 초기화 완료 · 경전차·패튼·산악사단·비행장 연계 보너스 초기화 · 제1임무부터 시작';
+    document.getElementById('campaignStatus').textContent = '캠페인 진행 초기화 완료 · 경전차·퍼싱·산악사단·비행장 연계 보너스 초기화 · 제1임무부터 시작';
 }
 
 function hasPeopleArmoryMomentum(type, owner) {
@@ -3798,7 +3798,7 @@ function selectCampaignMission(mission, selectedId = campaignId || 'chinese_civi
         startButton.style.cursor = 'pointer';
     } else if (mission === 4) {
         const outcomeText = campaignLandlordOutcome === 'protected'
-            ? '국민당군 시작 패튼 배치'
+            ? '국민당군 M26 퍼싱 1대 배치'
             : (campaignLandlordOutcome === 'destroyed' ? '인민군 산악사단 생산 가능' : '제3임무 결과 없음 · 연계 보너스 없음');
         document.getElementById('campaignStatus').textContent = `제4임무 「비행장 확보」 · 비행장 HP 100 · ${getCampaignTurnLimit(mission)}턴 공방 · ${outcomeText}`;
         startButton.textContent = '진영·스킬 선택';
@@ -3856,7 +3856,7 @@ function openCampaignFactionSelect() {
         const isSlovakMissionThree = selectedCampaignMission === 3;
         const isSlovakMissionFour = selectedCampaignMission === 4;
         const isSlovakMissionFive = selectedCampaignMission === 5;
-        document.getElementById('campaignFactionTitle').textContent = `체코슬로바키아의 봄 · 제${selectedCampaignMission}임무 진영 선택`;
+        document.getElementById('campaignFactionTitle').textContent = `체코슬로바키아의 봄 · 대체역사 · 제${selectedCampaignMission}임무 진영 선택`;
         document.getElementById('campaignFactionDetail').textContent = isSlovakMissionFive
             ? '제5임무: 마지막 새벽 · 연방 중앙방송국 HP 700 · 15×15 전장 · 플레이어 1100G / AI 850G · 제한 20턴'
             : (isSlovakMissionFour
@@ -3913,13 +3913,13 @@ function openCampaignFactionSelect() {
         ? (campaignHeadquartersOutcome === 'destroyed' ? '<br><b style="color:#ffb08b;">제2임무 본부 파괴 성공: PT-76 생산 가능 · 120G</b>' : '<br>제2임무 본부 파괴 실패 또는 결과 없음: PT-76 미해금')
         : '';
     const nationalistAirfieldBonus = isMissionFour
-        ? (campaignLandlordOutcome === 'protected' ? '<br><b style="color:#9edbff;">제3임무 지주 보호 성공: M46 패튼 1대가 시작 병력으로 배치</b>' : '<br>제3임무 지주 보호 실패 또는 결과 없음: 시작 패튼 없음')
+        ? (campaignLandlordOutcome === 'protected' ? '<br><b style="color:#9edbff;">제3임무 지주 보호 성공: M26 퍼싱 1대가 시작 병력으로 배치</b>' : '<br>제3임무 지주 보호 실패 또는 결과 없음: 시작 퍼싱 없음')
         : '';
     const peopleAirfieldBonus = isMissionFour
         ? (campaignLandlordOutcome === 'destroyed' ? '<br><b style="color:#ffb08b;">제3임무 지주 파괴 성공: 산악사단 생산 가능 · 200G</b>' : '<br>제3임무 지주 파괴 실패 또는 결과 없음: 산악사단 미해금')
         : '';
     const enemyPattonWarning = isMissionFour && campaignLandlordOutcome === 'protected'
-        ? '<br><b style="color:#ffd38d;">주의: 지주 보호 결과로 국민당군에 M46 패튼 1대 배치 · 적 유닛은 3칸 접근 또는 정찰 전까지 숨겨짐</b>'
+        ? '<br><b style="color:#ffd38d;">주의: 지주 보호 결과로 국민당군에 M26 퍼싱 1대 배치 · 적 유닛은 3칸 접근 또는 정찰 전까지 숨겨짐</b>'
         : '';
     const nationalistFinalBonus = isMissionFive
         ? (campaignAirfieldOutcome === 'protected' ? '<br><b style="color:#9edbff;">제4임무 비행장 방어 성공: F-86F 세이버 1개 편대가 시작 배치</b>' : '<br>제4임무 비행장 상실 또는 결과 없음: 시작 F-86F 없음')
@@ -3942,7 +3942,7 @@ function openCampaignFactionSelect() {
     document.getElementById('campaignNationalistRole').textContent = 'NATO 역할 · 방어군';
     document.getElementById('campaignPeopleRole').textContent = '소련 역할 · 공격군';
     document.getElementById('campaignNationalistDesc').innerHTML = isMissionFive
-        ? `최종 방어군: 경찰대대 · 국민 돌격대 · 공병중대 · M3A1 장갑수색대<br>1950년대 전력: M41A3 260G · F-86F 340G · M42A1 더스터 250G<br>M32B1 공병제거차량 180G · 인접 교량·야전 참호 제거<br>해병대 · 곡사포 생산 가능 · 이전 임무 결과에 따라 M41·M46 Patton 해금<br>공병부대는 양쯔강 교량을 제거해 도하로를 차단${nationalistFinalBonus}<br>선택 스킬: 미국의 개입 / 중일전의 기억<br><br><b>목표: HP 600 최종 사령부를 20턴 방어</b>`
+        ? `최종 방어군: 경찰대대 · 국민 돌격대 · 공병중대 · M3A1 장갑수색대<br>1950년대 전력: M41A3 260G · F-86F 340G · M42A1 더스터 250G<br>M32B1 공병제거차량 180G · 인접 교량·야전 참호 제거<br>해병대 · 곡사포 생산 가능 · 이전 임무 결과에 따라 M41·M26 퍼싱 해금<br>공병부대는 양쯔강 교량을 제거해 도하로를 차단${nationalistFinalBonus}<br>선택 스킬: 미국의 개입 / 중일전의 기억<br><br><b>목표: HP 600 최종 사령부를 20턴 방어</b>`
         : (isMissionFour
         ? `기본 보병: 경찰대대 60G · 국민 돌격대 100G · 공병중대 40G<br>M3A1 장갑수색대 140G · HP 130 · 이동 5 · 전장 정찰<br>1950년대 전력: M41A3 260G · F-86F 340G · M42A1 더스터 250G<br>고유 유닛: 해병대 200G · HP ${CAMPAIGN_FOUR_NATIONALIST_MARINE_HP} · 기본 공격 ${UNITS.marine.atk} · 보병 공격 105 · 전차 공격 83 · 지속 위장${nationalistAirfieldBonus}<br>선택 스킬: 미국의 개입 / 중일전의 기억<br><br><b>목표: HP 100 비행장을 15턴 방어</b>`
         : (isMissionThree
@@ -3951,7 +3951,7 @@ function openCampaignFactionSelect() {
             ? `경찰대대 60G<br>국민 돌격대 100G · HP 140 · 공격 50 · 사거리 2<br>공병중대 40G · 교량 파괴<br>M3A1 장갑수색대 140G · 기동정찰${nationalistCollapseNotice}<br><br><b>목표: 남쪽 방어선 중앙 교량의 본부를 10턴 방어</b>`
             : `경찰대대 생산: 60G<br>충격보병과 같은 전투 스탯<br>정찰대대와 같은 탐지 능력<br><br><b>목표: 교량 위 HP ${CHINESE_ARMORY_HP} 무기고를 20턴 방어</b>`)));
     document.getElementById('campaignPeopleDesc').innerHTML = isMissionFive
-        ? `최종 공격군: 민병대 · 인민 정예중대 · 인민 공병분대 · 대전차유격대<br>1950년대 전력: 59식 300G · J-5 330G · ZSU-57-2 270G<br>MTU-12 교량전차 200G · 인접 빈 강에 기계화 교량 설치<br>치하 · T-38 · BMP-1 · 보병포 생산 가능 · 이전 임무 결과에 따라 PT-76·산악사단 해금<br>인민 정예중대·공병분대·T-38은 강을 직접 도하하며 공병차량은 새 교량을 건설${peopleFinalBonus}<br>선택 스킬: 소련의 개입 / 지주 탄압<br><br><b>목표: 20턴 안에 강 남쪽 HP 600 최종 사령부 파괴</b>`
+        ? `최종 공격군: 민병대 · 인민 정예중대 · 인민 공병분대 · 대전차유격대<br>1950년대 전력: 59식 300G · J-5 330G · ZSU-57-2 270G<br>MTU-12 교량전차 200G · 인접 빈 강에 기계화 교량 설치<br>치하 · T-38 · BMP-1 · 보병포 생산 가능 · 이전 임무 결과에 따라 PT-76·산악사단 해금<br>인민 정예중대·공병분대·T-38은 강을 직접 도하하며 공병차량은 새 교량을 건설${peopleFinalBonus}<br>선택 스킬: 미제 전차 노획 / 소련의 대전차 지원<br><br><b>목표: 20턴 안에 강 남쪽 HP 600 최종 사령부 파괴</b>`
         : (isMissionFour
         ? `기본 보병: 시위대 10G · 민병대 40G · 인민 정예중대 90G · 인민 공병분대 60G<br>인민 대전차유격대 120G · HP 90 · 사거리 2 · 전차 공격 150<br>자폭 민병대 250G · HP 50 · 이동 6 · 이동 후 주변 3×3 전투 유닛 즉시 파괴<br>1950년대 전력: 59식 300G · J-5 330G · ZSU-57-2 270G<br>전차: 치하 90G · T-38 100G · 이 임무에서 HP·공격력 10% 감소<br>BMP-1 근위연대 200G · HP 190 · 기본 공격 75 · 보병·경장갑 125 · 약화 면역${peopleAirfieldBonus}${enemyPattonWarning}<br>선택 스킬: 소련의 개입 / 지주 탄압<br><br><b>목표: 15턴 안에 HP 100 비행장 파괴</b>`
         : (isMissionThree
@@ -4441,8 +4441,8 @@ function initCampaignGame() {
         });
         if (campaignLandlordOutcome === 'protected') {
             spawnUnit('medium', nationalistOwner, 3, 4, {
-                campaignPattonReinforcement: true,
-                ...CAMPAIGN_M46_STATS,
+                campaignPershingReinforcement: true,
+                ...CAMPAIGN_M26_STATS,
             });
         }
     } else if (campaignMission === 3) {
@@ -4534,12 +4534,12 @@ function initCampaignGame() {
     } else if (campaignMission === 4 && campaignSide === 'nationalist') {
         addLog(`목표: HP ${UNITS.airfield.hp} 국민당군 비행장을 ${getCampaignTurnLimit()}턴 동안 방어하십시오.`, 'player');
         addLog(`생산 가능: ${getCampaignRoster().map(type => `${getUnitDisplayName(type, 'player')} ${getUnitPurchaseCost(type, 'player')}G`).join(' / ')}`, 'player');
-        if (campaignLandlordOutcome === 'protected') addLog('제3임무 지주 보호 보너스: M46 패튼 1대가 비행장 방어군에 합류했습니다.', 'player');
+        if (campaignLandlordOutcome === 'protected') addLog('제3임무 지주 보호 보너스: M26 퍼싱 1대가 비행장 방어군에 합류했습니다.', 'player');
     } else if (campaignMission === 4) {
         addLog(`목표: ${getCampaignTurnLimit()}턴 안에 HP ${UNITS.airfield.hp} 국민당군 비행장을 파괴하십시오.`, 'player');
         addLog(`생산 가능: ${getCampaignRoster().map(type => `${getUnitDisplayName(type, 'player')} ${getUnitPurchaseCost(type, 'player')}G`).join(' / ')}`, 'player');
         if (campaignLandlordOutcome === 'destroyed') addLog('제3임무 지주 파괴 보너스: 산악사단 생산이 해금되었습니다.', 'player');
-        if (campaignLandlordOutcome === 'protected') addLog('적 증원 확인: 국민당군 M46 패튼 1대가 배치되었습니다. 3칸 안에 접근하거나 정찰하면 위치가 공개됩니다.', 'enemy');
+        if (campaignLandlordOutcome === 'protected') addLog('적 증원 확인: 국민당군 M26 퍼싱 1대가 배치되었습니다. 3칸 안에 접근하거나 정찰하면 위치가 공개됩니다.', 'enemy');
     } else if (campaignMission === 3 && campaignSide === 'nationalist') {
         addLog(`목표: 북쪽 도시 교량에 있는 HP ${UNITS.landlord.hp} 지주를 ${getCampaignTurnLimit()}턴 동안 보호하십시오.`, 'player');
         addLog(`생산 가능: ${getCampaignRoster().map(type => `${getUnitDisplayName(type, 'player')} ${getUnitPurchaseCost(type, 'player')}G`).join(' / ')}`, 'player');
@@ -4666,7 +4666,7 @@ function initGame() {
         } else if (getFactionKeyForOwner('enemy') === 'soviet') {
             addLog('적 특수 능력: 코메콘 긴급 원조 · 2턴마다 적군 자금 +1000G', 'enemy');
         } else {
-            addLog('적 특수 능력: 대한민국의 개입 · 3턴마다 HP 500 / 공격 300 특전사 2개 증원', 'enemy');
+            addLog('적 특수 능력: 한국 특전사 방어 증원(가상) · 3턴마다 HP 500 / 공격 300 특전사 2개 증원', 'enemy');
         }
     } else {
         addLog(`본부전: 양측 본부 HP는 ${HEADQUARTERS_MODE_HQ_HP}입니다. 적 본부를 먼저 파괴하면 승리합니다.`, 'system');
@@ -6246,19 +6246,19 @@ function useStrategicSkill() {
         addLog('미 해병대 2개 부대가 후방에 도착했습니다!', 'player');
     } else if (selectedStrategicSkill === 'rok_intervention') {
         if (gameMode !== 'defense') {
-            addLog('대한민국의 개입은 방어전에서만 사용할 수 있습니다.', 'system');
+            addLog('한국 특전사 방어 증원(가상)은 방어전에서만 사용할 수 있습니다.', 'system');
             updateUI();
             return;
         }
         const tiles = getDeployTiles('player');
         if (tiles.length < 2) {
-            addLog('대한민국의 개입 실패: 후방 배치 공간이 2칸 필요합니다.', 'system');
+            addLog('한국 특전사 방어 증원(가상) 실패: 후방 배치 공간이 2칸 필요합니다.', 'system');
             updateUI();
             return;
         }
         for (const tile of tiles.slice(0, 2)) spawnUnit('rok_sf', 'player', tile.x, tile.y);
         strategicSkillNextReady = turnNum + 3;
-        addLog('대한민국의 개입! 대한민국 특전사 2개 부대가 후방에 도착했습니다.', 'player');
+        addLog('한국 특전사 방어 증원(가상)! 대한민국 특전사 2개 부대가 후방에 도착했습니다.', 'player');
     } else if (selectedStrategicSkill === 'airland_battle') {
         airLandBattleActive = true;
         strategicSkillNextReady = turnNum + 4;
@@ -6284,7 +6284,7 @@ function useStrategicSkill() {
     } else if (selectedStrategicSkill === 'ploiesti_oil') {
         gold.player += 750;
         strategicSkillNextReady = turnNum + 3;
-        addLog('플로이에슈티의 석유! 연료 보급 자금 +750G', 'player');
+        addLog('바쿠의 석유! 연료 보급 자금 +750G', 'player');
     } else if (selectedStrategicSkill === 'ura_assault') {
         infantryAssaultActive = true;
         strategicSkillNextReady = turnNum + 3;
@@ -6879,7 +6879,7 @@ function useAIDefenseFactionSkill() {
         if (tiles.length < 2) return false;
         for (const tile of tiles.slice(0, 2)) spawnUnit('rok_sf', 'enemy', tile.x, tile.y);
         enemyDefenseSkillNextReady = turnNum + 3;
-        addLog('적 NATO가 대한민국의 개입을 사용했습니다! 대한민국 특전사 2개 부대가 후방에 도착했습니다.', 'enemy');
+        addLog('적 NATO가 한국 특전사 방어 증원(가상)을 사용했습니다! 대한민국 특전사 2개 부대가 후방에 도착했습니다.', 'enemy');
         return true;
     }
 
@@ -7094,7 +7094,7 @@ function checkVictory() {
             document.getElementById('victoryText').style.color = playerWon ? getPlayerFaction().color : getEnemyFaction().color;
             document.getElementById('victoryDetail').textContent = objectiveDestroyed
                 ? `${getVietnamWarObjectiveName()}가 ${campaignTurnsElapsed + 1}턴째에 함락되었습니다. ${getCampaignSideName('people')}이 방어선을 돌파했습니다.`
-                : `${vietnamTurnLimit}턴 동안 ${getVietnamWarObjectiveName()}가 유지되었습니다. ${getCampaignSideName('nationalist')}이 방어에 성공했습니다.`;
+                : `${vietnamTurnLimit}턴 동안 ${getVietnamWarObjectiveName()}가 유지되었습니다. ${(n=>n+((n.charCodeAt(n.length-1)-0xAC00)%28?'이':'가'))(getCampaignSideName('nationalist'))} 방어에 성공했습니다.`;
             addLog(`베트남 전쟁 제${campaignMission}임무 ${playerWon ? '성공!' : '실패.'}`, 'system');
             playVictoryMusic(playerWon ? playerFaction : (playerFaction === 'nato' ? 'soviet' : 'nato'));
             document.getElementById('victoryOverlay').classList.add('show');
@@ -7148,16 +7148,16 @@ function checkVictory() {
         document.getElementById('victoryText').style.color = playerWon ? getPlayerFaction().color : getEnemyFaction().color;
         if (playerWon) {
             document.getElementById('victoryDetail').textContent = campaignSide === 'nationalist'
-                ? `국민당군이 ${objectiveName}를 지키며 ${campaignTurnLimit}턴의 공세를 버텨냈습니다.`
-                : `인민군이 ${campaignTurnsElapsed + 1}턴째에 ${objectiveName}를 파괴했습니다.`;
+                ? `국민당군이 ${objectiveName}${(objectiveName.charCodeAt(objectiveName.length-1)-0xAC00)%28?'을':'를'} 지키며 ${campaignTurnLimit}턴의 공세를 버텨냈습니다.`
+                : `인민군이 ${campaignTurnsElapsed + 1}턴째에 ${objectiveName}${(objectiveName.charCodeAt(objectiveName.length-1)-0xAC00)%28?'을':'를'} 파괴했습니다.`;
             addLog(`국공 내전 제${missionNumber}임무 성공!`, 'system');
             playVictoryMusic(playerFaction);
         } else {
             document.getElementById('victoryDetail').textContent = campaignSide === 'nationalist'
                 ? ([2, 5].includes(campaignMission)
-                    ? `${objectiveName}가 ${campaignTurnsElapsed + 1}턴째에 파괴되었습니다. 파괴자: ${getHeadquartersDestroyerText('player')}`
-                    : `${objectiveName}가 ${campaignTurnsElapsed + 1}턴째에 파괴되었습니다.`)
-                : `${campaignTurnLimit}턴 안에 ${objectiveName}를 파괴하지 못했습니다.`;
+                    ? `${objectiveName}${(objectiveName.charCodeAt(objectiveName.length-1)-0xAC00)%28?'이':'가'} ${campaignTurnsElapsed + 1}턴째에 파괴되었습니다. 파괴자: ${getHeadquartersDestroyerText('player')}`
+                    : `${objectiveName}${(objectiveName.charCodeAt(objectiveName.length-1)-0xAC00)%28?'이':'가'} ${campaignTurnsElapsed + 1}턴째에 파괴되었습니다.`)
+                : `${campaignTurnLimit}턴 안에 ${objectiveName}${(objectiveName.charCodeAt(objectiveName.length-1)-0xAC00)%28?'을':'를'} 파괴하지 못했습니다.`;
             addLog(`국공 내전 제${missionNumber}임무 실패.`, 'system');
             playVictoryMusic(playerFaction === 'nato' ? 'soviet' : 'nato');
         }
@@ -8070,7 +8070,7 @@ function drawUnit(ctx, unit) {
         ctx.fillText('함포지원함', cx, cy - s - 9);
     }
 
-    if (unit.campaignPattonReinforcement) {
+    if (unit.campaignPershingReinforcement) {
         ctx.strokeStyle = '#ffd166';
         ctx.lineWidth = 2.5;
         ctx.setLineDash([5, 3]);
@@ -8082,7 +8082,7 @@ function drawUnit(ctx, unit) {
         ctx.font = 'bold 8px Consolas, monospace';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'bottom';
-        ctx.fillText('M46 증원', cx, cy - s - 9);
+        ctx.fillText('M26 증원', cx, cy - s - 9);
     }
 
     if (typeof unitModelRegistry!=='undefined'&&unitModelRegistry.draw(ctx,cx,cy,s,unit)) {
@@ -8099,8 +8099,8 @@ function drawUnit(ctx, unit) {
         drawChineseCivilWarInfantry(ctx,cx,cy,s,unit.id===-999?'up':unit.facing||(unit.owner==='player'?'down':'up'),unit.type,getCampaignSideForOwner(unit.owner));
     } else if (typeof isGeneralArmyModel === 'function' && isGeneralArmyModel(unit.type)) {
         drawGeneralArmyModel(ctx,cx,cy,s,unit.id===-999?'up':unit.facing||(unit.owner==='player'?'down':'up'),unit);
-    } else if (unit.type === 'ccw_soviet_t34') {
-        drawKoreanUnitModel(ctx,cx,cy,s,unit.owner === 'player' ? 'down' : 'up','kp_t34');
+    } else if (gameMode === 'campaign' && campaignId === 'chinese_civil_war' && typeof drawChineseRewardModel === 'function' && drawChineseRewardModel(ctx,cx,cy,s,unit,getCampaignSideForOwner(unit.owner))) {
+        // 공용 모델 레지스트리가 없는 미리보기에서도 국공 내전 보상 모델을 사용한다.
     } else if (typeof drawExpandedInfantry === 'function' && ((typeof SKIRMISH_INFANTRY_UNITS !== 'undefined' && SKIRMISH_INFANTRY_UNITS[unit.type]) || unit.type === 'formation_warsaw_engineer')) {
         drawExpandedInfantry(ctx,cx,cy,s,unit.id===-999?'up':unit.facing||'up',unit.type);
     } else if (typeof NATO_INFANTRY_ADDITIONS !== 'undefined' && NATO_INFANTRY_ADDITIONS[unit.type]) {
@@ -8131,7 +8131,7 @@ function drawUnit(ctx, unit) {
         drawCoastalCombatBoat(ctx, cx, cy, s, facing, getCampaignSideForOwner(unit.owner));
     } else if (unit.category === 'tank') {
         const factionKey = getFactionKeyForOwner(unit.owner);
-        const natoSymbols = { mbt:'M1', medium:unit.campaignPattonReinforcement ? 'M46' : 'M60', light:'M41 워커 불독' };
+        const natoSymbols = { mbt:'M1', medium:unit.campaignPershingReinforcement ? 'M26' : 'M60', light:'M41 워커 불독' };
         const visualSymbol = factionKey === 'nato' ? natoSymbols[unit.type] : def.sym;
         const facing = isTankDestroyer(unit) ? unit.facing : (unit.owner === 'player' ? 'down' : 'up');
         if (unit.type === 'm901') {
@@ -13157,8 +13157,8 @@ function updateUI() {
         const hasSpace = requiredDeploySpace === 0 || getDeployTiles('player').length >= requiredDeploySpace;
         const skillNames = {
             intervention: '미국의 개입', marines: '미 해병대 증원', close_air_support: '근접항공지원', airland_battle: '공지전 교리',
-            ploiesti_oil: '플로이에슈티의 석유', iron_mass: '견고한 무쇠덩어리', ura_assault: '우라 돌격',
-            rok_intervention: '대한민국의 개입', china_intervention: '코메콘 긴급 원조',
+            ploiesti_oil: '바쿠의 석유', iron_mass: '견고한 무쇠덩어리', ura_assault: '우라 돌격',
+            rok_intervention: '한국 특전사 방어 증원(가상)', china_intervention: '코메콘 긴급 원조',
             campaign_us_intervention: '미국의 개입', campaign_war_memory: '중일전의 기억',
             campaign_soviet_intervention: '소련의 개입', campaign_landlord_repression: '지주 탄압',
         };
@@ -13173,7 +13173,7 @@ function updateUI() {
             : isRokIntervention ? '대한민국 특전사 2개 소환'
             : isCloseAirSupport ? '근접항공지원 요청'
             : isAirLandBattle ? '공지전 교리 발동'
-            : isArtillery ? '플로이에슈티의 석유 사용'
+            : isArtillery ? '바쿠의 석유 사용'
             : isIronMass ? '중형전차 2대 소환'
             : '우라 돌격 사용';
         if (actionMode === 'closeAirSupport') {
@@ -13348,8 +13348,8 @@ function updateUI() {
             const campaignFourMarineStatusHtml = u.campaignFourNationalistMarine
                 ? `<div class="stat-row"><span>제4임무 편제</span><span class="stat-val" style="color:#9edbff;">국민당군 해병대 · HP ${CAMPAIGN_FOUR_NATIONALIST_MARINE_HP}</span></div>`
                 : '';
-            const campaignPattonStatusHtml = u.campaignPattonReinforcement
-                ? `<div class="stat-row"><span>제3임무 보너스</span><span class="stat-val" style="color:#ffd38d;">M46 증원 · HP ${CAMPAIGN_M46_STATS.hp} / 공격 ${CAMPAIGN_M46_STATS.atk} / 이동 ${CAMPAIGN_M46_STATS.moveRange}</span></div>`
+            const campaignPershingStatusHtml = u.campaignPershingReinforcement
+                ? `<div class="stat-row"><span>제3임무 보너스</span><span class="stat-val" style="color:#ffd38d;">M26 증원 · HP ${CAMPAIGN_M26_STATS.hp} / 공격 ${CAMPAIGN_M26_STATS.atk} / 이동 ${CAMPAIGN_M26_STATS.moveRange}</span></div>`
                 : '';
             const protesterStealthHtml = u.type === 'protester'
                 ? '<div class="stat-row"><span>은폐 특성</span><span class="stat-val" style="color:#b9a8ff;">정찰 면역 · 3칸 접근 탐지</span></div><div style="font-size:10px;color:#aeb5c4;margin-top:4px;">전장 정찰로는 공개되지 않지만 국민당군 유닛이 3칸 안에 접근하면 보입니다.</div>'
@@ -13518,7 +13518,7 @@ function updateUI() {
                     ${campaignCollapseStatusHtml}
                     ${campaignFourTankStatusHtml}
                     ${campaignFourMarineStatusHtml}
-                    ${campaignPattonStatusHtml}
+                    ${campaignPershingStatusHtml}
                     ${protesterStealthHtml}
                     ${reconActionHtml}
                     ${cargoRowsHtml}
@@ -13756,14 +13756,14 @@ animateSelection();
 </script>
 <script src="assets/korean-campaign.js?v=20261212-han3"></script>
 <script src="assets/type59-tank-model.js?v=1"></script>
-<script src="assets/campaign-strategies.js?v=20261212-turn"></script>
+<script src="assets/campaign-strategies.js?v=20261212-ccw5-capture"></script>
 <script src="assets/skirmish-pace.js?v=20261212-text"></script>
 <script src="assets/unit-passive-traits.js?v=20261212-pass2"></script>
 <script src="assets/expanded-campaign-maps.js?v=20261019-mobile-assets"></script>
 <script src="assets/vietnam-phase-skills.js?v=20261020-front-reference"></script>
 <script src="assets/coalition-expansion.js?v=20261019-mobile-assets"></script>
 <script src="assets/nato-coalition-units.js?v=20261019-mobile-assets"></script>
-<script src="assets/regional-campaign-balance.js?v=20261212-mission-ui"></script>
+<script src="assets/regional-campaign-balance.js?v=20261212-td"></script>
 <script src="assets/korean-early-skills.js?v=20261024-adviser-jeep-v2"></script>
 <script src="assets/korean-late-skills.js?v=20261019-mobile-assets"></script>
 <script src="assets/warsaw-army-groups.js?v=bulgaria1-20261019-mobile-assets"></script>
@@ -13772,18 +13772,18 @@ animateSelection();
 <script src="assets/coalition-national-models.js?v=20261106-aa-fix"></script>
 <script src="assets/romanian-royal-guard-model.js?v=20261019-mobile-assets"></script>
 <script src="assets/unit-active-skills.js?v=20261212-active"></script>
-<script src="assets/encyclopedia.js?v=20261212-active"></script>
+<script src="assets/encyclopedia.js?v=20261212-ccw5-capture"></script>
 <script src="assets/river-village-and-air-defense.js?v=20261018-aa-models"></script>
-<script src="assets/skirmish-skill-sets.js?v=20261019-mobile-assets"></script>
+<script src="assets/skirmish-skill-sets.js?v=20261212-names2"></script>
 <script src="assets/artillery-model-upgrade.js?v=20261019-mobile-assets"></script>
 <script src="assets/soviet-d30-artillery.js?v=20261019-mobile-assets"></script>
 <script src="assets/nato-infantry-and-polish-truck.js?v=20261019-mobile-assets"></script>
-<script src="assets/china-late-skill-art.js?v=20261019-mobile-assets"></script>
+<script src="assets/china-late-skill-art.js?v=20261212-m4"></script>
 <script src="assets/formations-and-wreckage.js?v=20261019-mobile-assets"></script>
 <script src="assets/army-selection.js?v=20261019-mobile-assets"></script>
 <script src="assets/urban-rework.js?v=20261019-mobile-assets"></script>
 <script src="assets/tactical-ai.js?v=20261019-mobile-assets"></script>
-<script src="assets/skill-art-corrections.js?v=20261019-mobile-assets"></script>
+<script src="assets/skill-art-corrections.js?v=20261212-names"></script>
 <script src="assets/mountain-rework.js?v=20261019-mobile-assets"></script>
 <script src="assets/afghan-kabul-campaign.js?v=20261024-user-cover"></script>
 <script src="assets/afghan-soviet-strategies.js?v=20261019-mobile-assets"></script>
@@ -13871,7 +13871,7 @@ drawTerrain=function(ctx){
 <script src="assets/towed-howitzer-model.js?v=20261103-crew-2"></script>
 <script src="assets/infantry-gun-model.js?v=20261104-1"></script>
 <script src="assets/chinese-civil-war-infantry.js?v=20261114-shared"></script>
-<script src="assets/chinese-campaign-equipment.js?v=20261104-1"></script>
+<script src="assets/chinese-campaign-equipment.js?v=20261212-ccw-armor"></script>
 <script src="assets/chinese-campaign-environment.js?v=20261104-6"></script>
 <script src="assets/skirmish-detailed-personnel.js?v=20261117-overhead"></script>
 <script src="assets/individual-unit-pouches.js?v=20261105-no-pouches"></script>
@@ -13902,7 +13902,7 @@ drawTerrain=function(ctx){
 <script src="assets/bradley-series-models.js?v=2"></script>
 <script src="assets/campaign-infantry-shared-style.js?v=2"></script>
 <script src="assets/guo-rugui-event.js?v=20261121-transition"></script>
-<script src="assets/prague-west-response.js?v=20261121-transition"></script>
+<script src="assets/prague-west-response.js?v=20261212-stale"></script>
 <script src="assets/gvozdika-topdown-model.js?v=1"></script>
 <script src="assets/m109a2-model.js?v=2"></script>
 <script src="assets/west-german-paratrooper-model.js?v=3"></script>
@@ -13939,6 +13939,7 @@ drawTerrain=function(ctx){
 <script src="assets/campaign-aerial-personnel.js?v=4"></script>
 <script src="assets/campaign-aerial-heavy.js?v=3"></script>
 <script src="assets/mobile-front-hq.js?v=3"></script>
+<script src="assets/czech-landmarks-vector.js?v=1"></script>
 </body>
 </html>
 

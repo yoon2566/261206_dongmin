@@ -16,7 +16,7 @@ function getCampaignStrategies(owner='player'){
    const early={
     us_aid:{name:'후방 보급 분배',kind:'resupply',amount:60,healing:15,cooldown:4,image:'assets/skill-china-rear-supply-model.svg',imageSize:'detailed'},
     national_rally:{name:'임시 방어진지',kind:'defense',amount:8,cooldown:4,image:'assets/skill-china-field-defense-model.svg',imageSize:'detailed'},
-    people_mobilize:{name:'소련의 노획 무기 인계',kind:'infantryattack',amount:10,cooldown:4,image:'assets/skill-china-dp28-model.svg',imageSize:'detailed'},
+    people_mobilize:{name:'노획 경화기 보급',kind:'infantryattack',amount:10,cooldown:4,image:'assets/skill-china-dp28-model.svg',imageSize:'detailed'},
     soviet_at:{name:'노획 의약품',kind:'fieldcare',amount:20,cooldown:4,image:'assets/skill-china-captured-medicine-model.svg',imageSize:'detailed'}
    };
    Object.assign(item,early[skill.id]);
@@ -46,12 +46,16 @@ function getStrategyReinforcementType(skill,owner){
 function strategyDescription(skill,owner='player'){
  if(skill.kind==='resupply')return '즉시 '+skill.amount+'G · 부상 보병 1개 +'+skill.healing+'HP';
  if(skill.kind==='defense')return '다음 자기 턴 시작까지 보병 방어 +'+skill.amount;
- if(skill.kind==='infantryattack')return 'DP-28 경기관총 지원 · 이번 턴 보병 공격 +'+skill.amount;
+ if(skill.kind==='infantryattack')return '노획 경기관총 보급 · 이번 턴 보병 공격 +'+skill.amount;
  if(skill.kind==='infantrymove')return '이번 턴 보병 이동 +1 · 이동 완료 부대의 행동은 회복하지 않음';
  if(skill.kind==='fieldcare')return '부상 보병 1개 +'+skill.amount+'HP · 본부·차량 제외';
  if(skill.kind==='funds')return '즉시 '+skill.amount+'G 지원';
  if(skill.kind==='heal')return '부상 아군 최대 4개 +'+skill.amount+'HP · 체력 비율이 낮은 부대 우선 · 본부 제외';
- if(skill.kind==='summon'){const type=getStrategyReinforcementType(skill,owner);return (type?getUnitDisplayName(type,owner):'배치 가능한 병력')+' '+skill.count+'개 무료 증원 · 후방 빈칸 필요 · 도착 턴 행동 불가 · 같은 스킬 생존 증원 최대 6개';}
+ if(skill.kind==='summon'){
+  const type=getStrategyReinforcementType(skill,owner);
+  if(type==='ccw_captured_m4')return getUnitDisplayName(type,owner)+' '+skill.count+'대 무료 증원 · 후방 빈칸 1곳 필요 · 다음 턴부터 행동 · 가상 설정';
+  return (type?getUnitDisplayName(type,owner):'배치 가능한 병력')+' '+skill.count+'개 무료 증원 · 후방 빈칸 필요 · 도착 턴 행동 불가 · 같은 스킬 생존 증원 최대 6개';
+ }
  if(skill.kind==='move')return '이번 턴 지상군 이동 +'+skill.amount+' · 이동 완료 부대는 행동 회복 없음';
  if(skill.kind==='lightarms')return '이번 턴 보병 공격 +'+skill.amount+' · 소총·기관총 보급';
  if(skill.kind==='antitank')return '이번 턴 보병의 전차 상대 공격 +'+skill.amount;
@@ -108,6 +112,10 @@ function updateCampaignStrategyPanel(){
   const card=document.createElement('div');card.className='campaign-strategy-card';
   const button=document.createElement('button');button.className='unit-action-btn';const remaining=Math.max(0,(campaignStrategyState.player[skill.id]?.ready||1)-turnNum);
   button.textContent=skill.name+(remaining?' · '+remaining+'턴 대기':' · 사용');button.disabled=!canUseCampaignStrategy(skill.id);button.addEventListener('click',()=>useCampaignStrategy(skill.id));
+  if(skill.unitType==='ccw_captured_m4'&&button.disabled){
+   if(!remaining&&turn==='player'&&!gameOver&&!getDeployTiles('player').length)button.textContent=skill.name+' · 후방 빈칸 없음';
+   button.style.opacity='1';button.style.color='#c7d1c2';button.style.borderStyle='dashed';
+  }
   const detail=document.createElement('p');detail.textContent=strategyDescription(skill)+' · '+skill.cooldown+'턴마다 사용';card.appendChild(button);card.appendChild(detail);campaignStrategyPanel.appendChild(card);
  }
 }

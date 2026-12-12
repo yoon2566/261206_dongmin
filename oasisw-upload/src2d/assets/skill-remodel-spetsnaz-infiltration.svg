@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="280" viewBox="0 0 420 280" role="img" aria-label="스페츠나츠 침투조 · 밤 강을 고무보트로 건너는 두 대원">
+<title>스페츠나츠 침투조</title>
+<defs>
+<linearGradient id="sp-bg" x2="0" y2="1"><stop stop-color="#263b42"/><stop offset="1" stop-color="#0f2622"/></linearGradient>
+<linearGradient id="sp-water" x2="0" y2="1"><stop stop-color="#33585a"/><stop offset="1" stop-color="#10302b"/></linearGradient>
+<linearGradient id="sp-boat" x2="0" y2="1"><stop stop-color="#55654f"/><stop offset=".45" stop-color="#36443a"/><stop offset="1" stop-color="#1a261f"/></linearGradient>
+<linearGradient id="sp-beam" gradientUnits="userSpaceOnUse" x1="75" y1="89" x2="220" y2="54"><stop stop-color="#e6e4c0" stop-opacity=".42"/><stop offset="1" stop-color="#e6e4c0" stop-opacity="0"/></linearGradient>
+<pattern id="sp-camo" width="26" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(-20)">
+<rect width="26" height="22" fill="#64744b"/>
+<path d="M2 3q6-3 10 1t-2 6-8-2Z" fill="#3c4c33"/><path d="M17 1q5 0 6 3t-4 3-3-4Z" fill="#3c4c33"/>
+<path d="M14 11q7-2 9 3t-5 5-6-3Z" fill="#8a8f64"/><path d="M4 14q4 0 5 3t-4 3-3-3Z" fill="#8a8f64"/>
+</pattern>
+<mask id="sp-moon-mask"><rect width="420" height="280" fill="#000"/><circle cx="362" cy="68" r="17" fill="#fff"/><circle cx="371" cy="61" r="15" fill="#000"/></mask>
+<clipPath id="sp-frame"><rect x="3" y="3" width="414" height="274" rx="15"/></clipPath>
+</defs>
+<rect x="2" y="2" width="416" height="276" rx="16" fill="url(#sp-bg)" stroke="#819b83" stroke-width="2"/>
+<g clip-path="url(#sp-frame)">
+<!-- night sky: stars, crescent moon, distant searchlight -->
+<g fill="#cfd6b8" opacity=".6"><circle cx="146" cy="54" r="1"/><circle cx="258" cy="48" r="1.1"/><circle cx="300" cy="90" r=".9"/><circle cx="324" cy="50" r="1"/><circle cx="398" cy="104" r="1"/><circle cx="244" cy="98" r=".8"/><circle cx="118" cy="104" r=".8"/></g>
+<circle cx="362" cy="68" r="30" fill="#e4e2bd" opacity=".045"/>
+<circle cx="362" cy="68" r="17" fill="#e4e2bd" mask="url(#sp-moon-mask)"/>
+<path d="M75 89 215 44 226 64Z" fill="url(#sp-beam)"/>
+<!-- far bank tree line and watchtower -->
+<path d="M3 152V130Q14 118 26 126Q36 110 50 120Q62 112 74 124Q90 116 104 128Q122 120 140 132Q170 126 200 136Q240 130 280 138Q320 128 350 134Q380 122 417 130V152Z" fill="#13281f"/>
+<g stroke="#0d1e18" stroke-width="2.2" fill="none"><path d="M54 128 58 96M72 128 68 96M56 112h14m-13 8 12-14m-12 0 12 14"/></g>
+<path d="M50 87 63 79 76 87Z" fill="#0d1e18"/><rect x="52" y="86" width="22" height="11" fill="#0f211b"/>
+<circle cx="74" cy="91" r="8" fill="#e6e4c0" opacity=".22"/><circle cx="74" cy="91" r="3" fill="#ecebc8"/>
+<!-- river -->
+<path d="M3 150H417V280H3Z" fill="url(#sp-water)"/>
+<path d="M3 150.5H417" stroke="#4a6d63" stroke-width="1.2" opacity=".7"/>
+<g stroke="#6c958a" stroke-width="1.3" stroke-linecap="round" opacity=".45"><path d="M28 166h40M118 160h30M196 164h46M292 158h30M60 186h26M70 252h40M176 250h60M262 244h44M226 262h30M120 270h40"/></g>
+<!-- wake and boat shadow -->
+<g stroke="#7fa295" stroke-width="1.4" stroke-linecap="round" fill="none" opacity=".55"><path d="M92 214 40 205M92 225 34 238M84 219 60 219"/></g>
+<ellipse cx="214" cy="229" rx="124" ry="7" fill="#0a1d19" opacity=".55"/>
+<!-- inflatable boat: far tube (behind crew) -->
+<path d="M114 186H296Q318 182 332 175L337 181Q318 190 298 194H112Z" fill="#26332a" stroke="#141f19" stroke-width="1.2"/>
+<!-- paddler (rear): rucksack with radio whip, hooded camo smock -->
+<g stroke="#223326" stroke-width="1.5" stroke-linejoin="round">
+<path d="M134 158Q122 122 110 96" fill="none" stroke="#8a9a80" stroke-width="1.3"/>
+<rect x="126" y="156" width="20" height="38" rx="5" fill="#3d4a34"/><path d="M129 168h14" stroke="#5b6a4c"/>
+<path d="M140 197Q137 166 152 150L180 145Q193 168 187 197Z" fill="url(#sp-camo)"/>
+<path d="M144 178 187 176 188 187 143 189Z" fill="#45523a"/><path d="M150 177v11m12-12v11m12-11v11" stroke="#6b7853" stroke-width="1"/>
+<path d="M163 141Q159 107 182 104Q203 105 203 126L199 146 168 150Z" fill="url(#sp-camo)"/>
+<ellipse cx="188" cy="128" rx="9.5" ry="11.5" fill="#a8987a"/>
+<ellipse cx="188" cy="128" rx="10.5" ry="12.5" fill="none" stroke="#3a4a31" stroke-width="2"/>
+<path d="M181 123l14-2M180 132l13-1" stroke="#3d4d33" stroke-width="2" opacity=".85"/>
+<circle cx="193" cy="125" r="1.4" fill="#18241d" stroke="none"/><path d="M189 137h6" stroke="#5a5a44" stroke-width="1"/>
+</g>
+<!-- bowman (front): far arm, smock, soft cap with red star -->
+<g stroke-linecap="round" stroke-linejoin="round" fill="none">
+<path d="M284 156 306 170 326 153" stroke="#223326" stroke-width="11"/><path d="M284 156 306 170 326 153" stroke="#55653f" stroke-width="8"/>
+</g>
+<g stroke="#223326" stroke-width="1.5" stroke-linejoin="round">
+<path d="M252 197Q249 168 258 152L284 149Q297 170 292 197Z" fill="url(#sp-camo)"/>
+<path d="M254 182 292 180 293 190 253 192Z" fill="#45523a"/><path d="M262 181v10m12-11v10" stroke="#6b7853" stroke-width="1"/>
+<ellipse cx="277" cy="134" rx="9" ry="10" fill="#2f3b2a"/>
+<ellipse cx="285" cy="134" rx="10" ry="11.5" fill="#a8987a"/>
+<path d="M279 129l13-1M278 138l12 0" stroke="#3d4d33" stroke-width="2" opacity=".85"/>
+<circle cx="292" cy="131" r="1.4" fill="#18241d" stroke="none"/><path d="M289 142h5" stroke="#5a5a44" stroke-width="1"/>
+<path d="M270 127Q270 106 285 104Q299 105 299 120L309 123Q301 127 296 125L272 128Z" fill="#4b5a3c"/>
+<path d="M272 121Q286 118 299 120" fill="none" stroke="#6f7f57" stroke-width="1.2"/>
+</g>
+<path d="M286 106.5L287.06 109.54 290.28 109.61 287.71 111.56 288.65 114.64 286 112.8 283.35 114.64 284.29 111.56 281.72 109.61 284.94 109.54Z" fill="#c8372d"/>
+<!-- suppressed AK-style rifle aimed at the reeds -->
+<g stroke="#141c18" stroke-width="1" stroke-linejoin="round">
+<path d="M268 156 290 149 292 156 272 164Z" fill="#86633d"/>
+<path d="M292 155h6l-2 12-6-1Z" fill="#3a3a2e"/>
+<path d="M300 155h10q2 11 8 19l-10 4q-6-11-8-23Z" fill="#2e3933"/>
+<rect x="290" y="146" width="30" height="9" rx="1" fill="#2a3530"/>
+<rect x="320" y="144" width="16" height="3" fill="#2a3530"/>
+<rect x="320" y="147" width="16" height="7" rx="2" fill="#86633d"/>
+<rect x="336" y="144.5" width="27" height="10" rx="3" fill="#202a25"/>
+<path d="M339 147h21" stroke="#5d6e66" stroke-width="1.2"/>
+</g>
+<!-- bowman near arm, hands, sleeve patch -->
+<g stroke-linecap="round" stroke-linejoin="round" fill="none">
+<path d="M266 156 262 178 293 162" stroke="#223326" stroke-width="12"/><path d="M266 156 262 178 293 162" stroke="#5e6e47" stroke-width="9"/>
+</g>
+<rect x="259" y="160" width="10" height="10" rx="2" fill="#556340" stroke="#24352a"/>
+<path d="M264 161.8L264.76 163.95 267.04 164.01 265.24 165.4 265.88 167.59 264 166.3 262.12 167.59 262.76 165.4 260.96 164.01 263.24 163.95Z" fill="#c8372d"/>
+<g fill="#3c4533" stroke="#1e2b22" stroke-width="1.2"><circle cx="294" cy="161" r="5"/><circle cx="326" cy="153" r="5"/></g>
+<!-- paddler arms and paddle -->
+<g stroke-linecap="round" stroke-linejoin="round" fill="none">
+<path d="M172 152 186 163 193 144M158 154 148 176 160 188" stroke="#223326" stroke-width="12"/>
+<path d="M172 152 186 163 193 144M158 154 148 176 160 188" stroke="#5e6e47" stroke-width="9"/>
+</g>
+<!-- boat near tube (covers crew's legs) -->
+<path d="M112 194H296Q322 188 336 180Q345 186 339 200Q331 224 300 226H114Q92 226 92 210Q92 194 112 194Z" fill="url(#sp-boat)" stroke="#121c16" stroke-width="1.5"/>
+<path d="M112 197.5H296Q318 192 333 184" fill="none" stroke="#8a9c84" stroke-width="2" opacity=".55"/>
+<path d="M118 205q12 8 24 0t24 0 24 0 24 0 24 0 24 0 24 0 24 0" fill="none" stroke="#9c9e7c" stroke-width="1.3"/>
+<g fill="#7a7d62"><circle cx="118" cy="205" r="1.8"/><circle cx="166" cy="205" r="1.8"/><circle cx="214" cy="205" r="1.8"/><circle cx="262" cy="205" r="1.8"/><circle cx="310" cy="205" r="1.8"/></g>
+<path d="M100 216H322" stroke="#101a15" stroke-width="1.2"/>
+<path d="M96 221H331Q326 229 300 229H112Q98 229 96 221Z" fill="#173a38" opacity=".5"/>
+<!-- paddle, blade dipping into the water -->
+<path d="M226 100 116 246" stroke="#1d1a14" stroke-width="6" stroke-linecap="round"/>
+<path d="M226 100 116 246" stroke="#6e5536" stroke-width="3.6" stroke-linecap="round"/>
+<path d="M219.6 95.2 232.4 104.8" stroke="#3a2f22" stroke-width="4" stroke-linecap="round"/>
+<ellipse cx="121.5" cy="238.7" rx="6.5" ry="17" transform="rotate(37 121.5 238.7)" fill="#5d4a30" stroke="#1d1a14" stroke-width="1.2" opacity=".7"/>
+<ellipse cx="134" cy="225" rx="13" ry="3" fill="none" stroke="#a6c2b4" stroke-width="1.2" opacity=".8"/>
+<g fill="#3c4533" stroke="#1e2b22" stroke-width="1.2"><circle cx="193" cy="144" r="5"/><circle cx="160" cy="188" r="5"/></g>
+<!-- bow wave -->
+<g stroke="#aac4b5" stroke-width="1.5" stroke-linecap="round" fill="none" opacity=".7"><path d="M337 214q10-2 18 6M331 224q14 0 24 8"/></g>
+<!-- reedy bank ahead (right) -->
+<path d="M350 280Q352 230 372 204Q392 188 417 186V280Z" fill="#172d23"/>
+<path d="M356 252Q362 222 376 206Q394 192 417 190" fill="none" stroke="#375543" stroke-width="1.5"/>
+<g stroke="#2f4a35" stroke-width="2.4" stroke-linecap="round" fill="none"><path d="M372 212Q370 180 367 150M382 206Q382 172 379 140M392 200Q394 168 396 136M402 196Q402 166 408 140M412 194Q414 170 416 152M386 208Q376 182 362 166"/></g>
+<g stroke="#4d6a4d" stroke-width="1.4" stroke-linecap="round" fill="none"><path d="M376 210Q388 180 402 168M396 204Q398 180 412 168M368 214Q364 192 356 182"/></g>
+<g fill="#6b583a" stroke="#2a281d" stroke-width=".8"><ellipse cx="367" cy="152" rx="2.6" ry="7"/><ellipse cx="379" cy="143" rx="2.6" ry="7"/><ellipse cx="396" cy="139" rx="2.6" ry="7" transform="rotate(5 396 139)"/><ellipse cx="408" cy="143" rx="2.4" ry="6.5" transform="rotate(12 408 143)"/></g>
+<!-- foreground reeds (bottom-left corner) -->
+<path d="M14 280Q30 240 60 224Q36 246 26 280Z" fill="#0e231a"/>
+<g stroke="#0b1d16" stroke-width="3.2" stroke-linecap="round" fill="none"><path d="M10 280Q14 232 8 192M22 280Q24 238 30 198M36 280Q38 248 48 216M48 280Q52 256 64 238M4 280Q2 252-4 226"/></g>
+<g stroke="#2b4636" stroke-width="1" fill="none"><path d="M12 262Q14 236 10 206M25 262Q27 236 31 210"/></g>
+<g fill="#3b3323" stroke="#15160f" stroke-width=".8"><ellipse cx="8" cy="193" rx="3" ry="9"/><ellipse cx="30" cy="199" rx="3" ry="9" transform="rotate(10 30 199)"/></g>
+</g>
+<text x="20" y="26" fill="#d8dcc4" font-family="sans-serif" font-size="12" font-weight="bold" letter-spacing="1">스페츠나츠 침투조</text>
+<path d="M20 35H400" stroke="#819b83" stroke-width="1" opacity=".55"/>
+<text x="400" y="267" text-anchor="end" fill="#b3c29f" font-family="sans-serif" font-size="8" letter-spacing="1.5">SPETSNAZ · NIGHT RIVER INFILTRATION</text>
+</svg>

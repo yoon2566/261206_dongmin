@@ -36,15 +36,15 @@
     "reason": "경제개혁에 잘못 사용된 참호 보병 그림을 공장·회계 장부·자금으로 교체"
   },
   "야전 의무 지원": {
-    "image": "assets/skill-audit-vietnam-field-medicine-model.svg",
+    "image": "assets/skill-vn-field-hospital-model.svg",
     "reason": "단순 구급상자 아이콘을 야전 의료소와 치료 장면으로 교체"
   },
   "중공군 포위 예비대": {
-    "image": "assets/skill-audit-china-winter-reserves-model.svg",
+    "image": "assets/skill-remodel-chosin-encirclement.svg",
     "reason": "일반 철모 보병을 방한복과 겨울 모자를 갖춘 두 편성으로 교체"
   },
-  "대한민국 특전사 파견": {
-    "image": "assets/skill-audit-rok-special-detachment-model.svg",
+  "한국 특전사 파견(가상)": {
+    "image": "assets/skill-remodel-rok-special-forces.svg",
     "reason": "대규모 증원과 같은 그림을 쓰던 한 개 부대 파견을 단일 특전사 중심으로 구분"
   },
   "영국 야전병원": {
@@ -52,7 +52,7 @@
     "reason": "노획 의약품 상자 그림을 영국 야전병원으로 교체"
   },
   "프랑스 기동정찰 지원": {
-    "image": "assets/skill-audit-french-recon-model.svg",
+    "image": "assets/skill-remodel-french-recon.svg",
     "reason": "전투기·전차 그림을 실제 증원 유닛인 정찰보병 두 편성으로 교체"
   },
   "서독 기갑 정비대": {
@@ -76,7 +76,7 @@
     "reason": "3축 군용 트럭의 운전실·적재함·탄약 상자와 고정 끈을 상세하게 재구성"
   },
   "폴란드 동원 예비대": {
-    "image": "assets/skill-audit-polish-reserves-model.svg",
+    "image": "assets/skill-remodel-polish-reserves.svg",
     "reason": "북한 예비대 그림을 폴란드 표식의 세 개 보병 편성으로 구분"
   },
   "기갑 회수·재투입": {

@@ -4,7 +4,7 @@ eval(source.replace("const fs=require('fs'),vm=require('vm'),assert=require('ass
 let depth=0,ops=0;env.pen=new Proxy({},{get(t,k){if(k.includes('Gradient'))return()=>({addColorStop(){}});return(...args)=>{if(k==='save')depth++;if(k==='restore')depth--;assert(depth>=0);for(const v of args)if(typeof v==='number')assert(Number.isFinite(v));ops++;};},set(){return true;}});
 vm.runInContext(`const equipmentStats=JSON.stringify(UNITS);let equipmentContexts=0;gameMode='campaign';campaignId='chinese_civil_war';
 for(let mission=1;mission<=5;mission++)for(const side of ['nationalist','people']){campaignMission=mission;campaignSide=side;playerFaction=side==='nationalist'?'nato':'soviet';
-for(const type of [...new Set([...getCampaignRoster(side,mission),'light','medium','ccw_soviet_t34','hq','armory','landlord','airfield'])].filter(t=>UNITS[t]&&UNITS[t].category!=='infantry'))for(const owner of ['player','enemy'])for(const facing of ['up','right','down','left']){
+for(const type of [...new Set([...getCampaignRoster(side,mission),'light','medium','ccw_captured_m4','hq','armory','landlord','airfield'])].filter(t=>UNITS[t]&&UNITS[t].category!=='infantry'))for(const owner of ['player','enemy'])for(const facing of ['up','right','down','left']){
 const u={...UNITS[type],type,owner,id:1,facing},before=JSON.stringify(u);assert(drawChineseCampaignEquipment(pen,80,80,UNITS[type].visSize||20,u,side),'unhandled '+type);assert.equal(JSON.stringify(u),before);equipmentContexts++;
 }}
 assert.equal(JSON.stringify(UNITS),equipmentStats);assert.equal(drawChineseCampaignEquipment(pen,0,0,20,{type:'police',category:'infantry'},'nationalist'),false);globalThis.equipmentContexts=equipmentContexts;`,env);assert.equal(depth,0);

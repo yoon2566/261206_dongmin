@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="234" viewBox="0 0 360 234" role="img" aria-label="미제 전차 노획 · M4 셔먼 1대">
+ <title>미제 전차 노획 · M4 셔먼 1대</title>
+ <defs>
+  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#203941"/><stop offset=".53" stop-color="#738579"/><stop offset="1" stop-color="#e2c68a"/></linearGradient>
+  <linearGradient id="body" x2=".18" y2="1"><stop stop-color="#c6bd87"/><stop offset=".17" stop-color="#8e9966"/><stop offset="1" stop-color="#536247"/></linearGradient>
+  <linearGradient id="earth" x2="0" y2="1"><stop stop-color="#556250"/><stop offset="1" stop-color="#1b3234"/></linearGradient>
+  <pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0H0V34" fill="none" stroke="#f6e8b9" stroke-opacity=".12"/></pattern>
+  <g id="wheel"><circle r="14" fill="#22302b" stroke="#485849" stroke-width="2"/><circle r="10" fill="#68745a" stroke="#a09f73" stroke-width="1.5"/><circle r="5" fill="#303f32"/><circle r="2" fill="#acac79"/></g>
+ </defs>
+ <path fill="url(#sky)" d="M0 0H360V166H0Z"/>
+ <circle cx="231" cy="92" r="53" fill="#f7e0a7"/>
+ <path d="M0 99L44 85 87 91 132 72 165 97 209 86 235 100 267 95 312 69 360 77V170H0" fill="#7b8770"/>
+ <path d="M0 120L54 102 92 117 168 99 241 120 291 93 323 104 360 86V172H0" fill="#4d6356"/>
+ <path d="M0 137L70 131 122 146 266 127 360 131V234H0" fill="url(#earth)"/>
+ <path d="M0 0H360V234H0Z" fill="url(#grid)"/>
+ <g fill="none" stroke="#e8d9a4" opacity=".6"><path d="M12 31V12H31M329 12H348V31M12 203V222H31M329 222H348V203"/><path d="M24 195H330M24 41H190" opacity=".45"/></g>
+ <text x="25" y="32" fill="#f4e2b9" font-family="monospace" font-size="11" letter-spacing="2">FIELD REPORT / 05</text>
+ <ellipse cx="170" cy="177" rx="140" ry="12" fill="#132523" opacity=".7"/>
+ <g stroke="#20302a" stroke-linejoin="round" stroke-width="4">
+  <path d="M60 123H272Q292 125 283 145L263 168Q257 177 240 177H87Q77 177 69 169L48 144Q40 129 60 123Z" fill="#222f2b" stroke="#172723" stroke-width="7"/>
+  <path d="M56 129H271Q284 129 277 144L259 165Q253 171 241 171H87Q78 171 72 164L53 143Q48 137 56 129Z" fill="none" stroke="#87906a" stroke-width="3" stroke-dasharray="7 3"/>
+  <g stroke="none"><use href="#wheel" x="69" y="140"/><use href="#wheel" x="93" y="155"/><use href="#wheel" x="123" y="155"/><use href="#wheel" x="153" y="155"/><use href="#wheel" x="183" y="155"/><use href="#wheel" x="213" y="155"/><use href="#wheel" x="243" y="155"/><use href="#wheel" x="264" y="139"/></g>
+  <path d="M123 69V58H154V71M94 101L76 53" fill="#a7a777" stroke-width="3"/>
+  <path d="M184 76L305 63 307 74 186 91Z" fill="#657653"/>
+  <path d="M211 76L304 65" fill="none" stroke="#c1bd87" stroke-width="2"/>
+  <path d="M101 102L107 79Q112 65 135 65H171Q192 65 199 79L206 98 178 106Z" fill="url(#body)"/>
+  <path d="M112 76Q124 65 172 69L185 74" fill="none" stroke="#d4c998" stroke-width="3"/>
+  <path d="M50 124L66 99 97 96 219 95 264 119 280 122 284 135H45Z" fill="url(#body)"/>
+  <path d="M219 96L231 122 268 123Z" fill="#354838" stroke-width="2"/>
+  <path d="M68 102L215 100M51 124H278" fill="none" stroke="#c4bd8a" stroke-width="2.5"/>
+  <path d="M67 106H102V123H67ZM107 106H134V123H107Z" fill="#697851" stroke-width="2"/>
+  <path d="M73 108L96 121M112 108L130 121" stroke="#a8ab79" stroke-width="2"/>
+ </g>
+ <text x="154" y="91" fill="#f4e7bd" text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold" font-size="23">M4</text>
+ <g transform="translate(265 154) rotate(-10)">
+  <rect x="-4" y="-11" width="79" height="42" rx="3" fill="#eddfb4" stroke="#362d20" stroke-width="2"/>
+  <rect x="0" y="-7" width="71" height="34" rx="1" fill="none" stroke="#a33629" stroke-width="2.5"/>
+  <text x="35" y="19" text-anchor="middle" font-family="Malgun Gothic,sans-serif" font-size="24" font-weight="900" letter-spacing="3" fill="#a33629">노획</text>
+ </g>
+ <g font-family="monospace" font-weight="bold" font-size="15" fill="#f6e4bb" letter-spacing="2"><text x="30" y="215">M4 SHERMAN</text><text x="330" y="215" text-anchor="end">+1</text></g>
+</svg>

@@ -55,7 +55,7 @@ window.skillCatalogData={
     },
     {
       "id": "people_mobilize",
-      "name": "소련의 노획 무기 인계",
+      "name": "노획 경화기 보급",
       "kind": "infantryattack",
       "category": "infantry",
       "count": 3,
@@ -63,7 +63,7 @@ window.skillCatalogData={
       "amount": 10,
       "image": "assets/skill-china-dp28-model.svg",
       "imageSize": "detailed",
-      "key": "[\"chinese_civil_war\",\"people\",\"people_mobilize\",\"소련의 노획 무기 인계\",\"DP-28 경기관총 지원 · 이번 턴 보병 공격 +10\",4,\"assets/skill-china-dp28-model.svg\"]",
+      "key": "[\"chinese_civil_war\",\"people\",\"people_mobilize\",\"노획 경화기 보급\",\"노획 경기관총 보급 · 이번 턴 보병 공격 +10\",4,\"assets/skill-china-dp28-model.svg\"]",
       "campaign": "chinese_civil_war",
       "side": "people",
       "sideName": "인민군",
@@ -72,7 +72,7 @@ window.skillCatalogData={
         2,
         3
       ],
-      "description": "DP-28 경기관총 지원 · 이번 턴 보병 공격 +10",
+      "description": "노획 경기관총 보급 · 이번 턴 보병 공격 +10",
       "group": "strategy"
     },
     {
@@ -173,22 +173,22 @@ window.skillCatalogData={
     },
     {
       "id": "people_mobilize",
-      "name": "소련 전차대대 지원",
+      "name": "미제 전차 노획",
       "kind": "summon",
       "category": "tank",
       "count": 1,
       "cooldown": 5,
-      "unitType": "ccw_soviet_t34",
-      "image": "assets/skill-soviet-tank-battalion-v3-model.svg",
+      "unitType": "ccw_captured_m4",
+      "image": "assets/skill-china-captured-m4.svg",
       "imageSize": "detailed",
-      "key": "[\"chinese_civil_war\",\"people\",\"people_mobilize\",\"소련 전차대대 지원\",\"소련 지원 T-34-85 전차대대 1개 무료 증원 · 후방 빈칸 필요 · 도착 턴 행동 불가 · 같은 스킬 생존 증원 최대 6개 · 가상 설정\",5,\"assets/skill-soviet-tank-battalion-v3-model.svg\"]",
+      "key": "[\"chinese_civil_war\",\"people\",\"people_mobilize\",\"미제 전차 노획\",\"노획 M4 셔먼 1대 무료 증원 · 후방 빈칸 1곳 필요 · 다음 턴부터 행동 · 가상 설정\",5,\"assets/skill-china-captured-m4.svg\"]",
       "campaign": "chinese_civil_war",
       "side": "people",
       "sideName": "인민군",
       "missions": [
         5
       ],
-      "description": "소련 지원 T-34-85 전차대대 1개 무료 증원 · 후방 빈칸 필요 · 도착 턴 행동 불가 · 같은 스킬 생존 증원 최대 6개 · 가상 설정",
+      "description": "노획 M4 셔먼 1대 무료 증원 · 후방 빈칸 1곳 필요 · 다음 턴부터 행동 · 가상 설정",
       "group": "strategy"
     },
     {
@@ -426,9 +426,9 @@ window.skillCatalogData={
       "kind": "heal",
       "amount": 40,
       "cooldown": 4,
-      "image": "assets/skill-audit-vietnam-field-medicine-model.svg",
+      "image": "assets/skill-vn-field-hospital-model.svg",
       "imageSize": "detailed",
-      "key": "[\"vietnam_war\",\"nationalist\",\"field_evacuation\",\"야전 의무 지원\",\"부상 아군 최대 4개 +40HP · 체력 비율이 낮은 부대 우선 · 본부 제외\",4,\"assets/skill-audit-vietnam-field-medicine-model.svg\"]",
+      "key": "[\"vietnam_war\",\"nationalist\",\"field_evacuation\",\"야전 의무 지원\",\"부상 아군 최대 4개 +40HP · 체력 비율이 낮은 부대 우선 · 본부 제외\",4,\"assets/skill-vn-field-hospital-model.svg\"]",
       "campaign": "vietnam_war",
       "side": "nationalist",
       "sideName": "미군·대한민국 파병군",
@@ -639,9 +639,9 @@ window.skillCatalogData={
       "category": "infantry",
       "count": 2,
       "cooldown": 4,
-      "image": "assets/skill-audit-china-winter-reserves-model.svg",
+      "image": "assets/skill-remodel-chosin-encirclement.svg",
       "imageSize": "detailed",
-      "key": "[\"korean_war\",\"people\",\"northern_wave\",\"중공군 포위 예비대\",\"중공군 동계 보병중대 2개 무료 증원 · 후방 빈칸 필요 · 도착 턴 행동 불가 · 같은 스킬 생존 증원 최대 6개\",4,\"assets/skill-audit-china-winter-reserves-model.svg\"]",
+      "key": "[\"korean_war\",\"people\",\"northern_wave\",\"중공군 포위 예비대\",\"중공군 동계 보병중대 2개 무료 증원 · 후방 빈칸 필요 · 도착 턴 행동 불가 · 같은 스킬 생존 증원 최대 6개\",4,\"assets/skill-remodel-chosin-encirclement.svg\"]",
       "campaign": "korean_war",
       "side": "people",
       "sideName": "중국 인민지원군",
@@ -990,9 +990,9 @@ window.skillCatalogData={
       "group": "strategy"
     },
     {
-      "key": "skirmish:nato:대한민국의 개입",
+      "key": "skirmish:nato:한국 특전사 방어 증원(가상)",
       "id": "rok_intervention",
-      "name": "대한민국의 개입",
+      "name": "한국 특전사 방어 증원(가상)",
       "campaign": "skirmish",
       "side": "nationalist",
       "sideName": "NATO",
@@ -1003,15 +1003,15 @@ window.skillCatalogData={
       "cooldown": 5
     },
     {
-      "key": "skirmish:nato:대한민국 특전사 파견",
+      "key": "skirmish:nato:한국 특전사 파견(가상)",
       "id": "rok_special_deployment",
-      "name": "대한민국 특전사 파견",
+      "name": "한국 특전사 파견(가상)",
       "campaign": "skirmish",
       "side": "nationalist",
       "sideName": "NATO",
       "missions": [],
       "description": "대한민국 특전사 1개 증원 · 5턴마다 사용 · 도착 턴 행동 불가 · 생존 증원 최대 6개 · 후방 빈칸 필요 · 가상 설정",
-      "image": "assets/skill-audit-rok-special-detachment-model.svg",
+      "image": "assets/skill-remodel-rok-special-forces.svg",
       "group": "strategy",
       "cooldown": 5
     },
@@ -1037,7 +1037,7 @@ window.skillCatalogData={
       "sideName": "NATO",
       "missions": [],
       "description": "정찰대 2개 증원 · 5턴마다 사용 · 도착 턴 행동 불가 · 생존 증원 최대 6개 · 후방 빈칸 필요",
-      "image": "assets/skill-audit-french-recon-model.svg",
+      "image": "assets/skill-remodel-french-recon.svg",
       "group": "strategy",
       "cooldown": 5
     },
@@ -1068,9 +1068,9 @@ window.skillCatalogData={
       "cooldown": 5
     },
     {
-      "key": "skirmish:soviet:플로이에슈티의 석유",
+      "key": "skirmish:soviet:바쿠의 석유",
       "id": "ploiesti_oil",
-      "name": "플로이에슈티의 석유",
+      "name": "바쿠의 석유",
       "campaign": "skirmish",
       "side": "people",
       "sideName": "바르샤바 조약군",
@@ -1166,7 +1166,7 @@ window.skillCatalogData={
       "sideName": "바르샤바 조약군",
       "missions": [],
       "description": "후방에 폴란드 동원소총중대 3개 증원 · 빈칸 3개 필요 · 4턴마다 사용 · 도착 턴 행동 불가 · 생존 증원 최대 6개 · 후방 빈칸 필요",
-      "image": "assets/skill-audit-polish-reserves-model.svg",
+      "image": "assets/skill-remodel-polish-reserves.svg",
       "group": "strategy",
       "cooldown": 4
     },
@@ -3226,13 +3226,13 @@ window.skillCatalogData={
       "range": 2
     },
     {
-      "id": "ccw_soviet_t34",
-      "name": "소련 지원 T-34-85 전차대대",
+      "id": "ccw_captured_m4",
+      "name": "노획 M4 셔먼",
       "category": "tank",
       "country": "",
       "group": "unit",
-      "description": "국공 내전 제5임무의 소련 전차대대 지원으로 등장하는 게임용 가상 지원 편성. 스킬로만 증원합니다.",
-      "summary": "85mm포 · 전차대대 지원 스킬 전용 · 5턴마다 1개 증원",
+      "description": "국공 내전 제5임무에서 인민군이 노획한 것으로 설정한 가상 편성. 미제 전차 노획 스킬로만 등장합니다.",
+      "summary": "미제 전차 노획 전용 · 5턴마다 1대 무료 증원",
       "passive": [
         "도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1"
       ],

@@ -1,6 +1,13 @@
 (function () {
+    // 창을 닫지 않고 다른 임무·화면으로 넘어가면 남은 창이 턴 종료를 막으므로 먼저 치운다.
+    const closeStale = () => document.getElementById('pragueWestResponse')?.remove();
+    if (typeof resetToFactionSelect === 'function') {
+        const reset = resetToFactionSelect;
+        resetToFactionSelect = function (...args) { closeStale(); return reset(...args); };
+    }
     const init = initCampaignGame;
     initCampaignGame = function (...args) {
+        closeStale();
         const sessionBefore = gameSessionToken;
         const result = init(...args);
         if (gameSessionToken === sessionBefore || gameMode !== 'campaign' ||

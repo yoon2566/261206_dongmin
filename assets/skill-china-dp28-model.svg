@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="360" height="234" viewBox="0 0 360 234" role="img" aria-label="소련의 경화기 지원 · DP-28 원반 탄창, 양각대와 탄약"><title>소련의 경화기 지원 · DP-28 원반 탄창, 양각대와 탄약</title><defs>
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="234" viewBox="0 0 360 234" role="img" aria-label="노획 경화기 보급 · 원반 탄창 경기관총, 양각대와 탄약"><title>노획 경화기 보급 · 원반 탄창 경기관총, 양각대와 탄약</title><defs>
 <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#29424b"/><stop offset="1" stop-color="#112932"/></linearGradient>
 <linearGradient id="metal" x2="0" y2="1"><stop stop-color="#c4d0bb"/><stop offset=".3" stop-color="#8fa696"/><stop offset=".6" stop-color="#577668"/><stop offset="1" stop-color="#29473e"/></linearGradient>
 <linearGradient id="olive" x2=".7" y2="1"><stop stop-color="#afbb88"/><stop offset=".4" stop-color="#809763"/><stop offset="1" stop-color="#3c5940"/></linearGradient>
@@ -33,7 +33,7 @@
  <ellipse cx="-5" cy="-31" rx="9" ry="3" fill="#9bae85"/><path d="m-49-3 13-7 9 6-15 9Z" fill="#adba8d"/><path d="M37-3 52 1m-91 7 69-2" stroke="#d5d8af" stroke-width=".8"/>
 </g></defs>
 <rect x="4" y="5" width="352" height="224" rx="16" fill="url(#bg)" stroke="#779793" stroke-width="1.6"/><rect x="9" y="10" width="342" height="214" rx="12" fill="none" stroke="#b9c9b3" stroke-width=".45" opacity=".22"/>
-<text x="180" y="28" text-anchor="middle" fill="#dee4ca" font-family="Consolas,monospace" font-size="10" letter-spacing="1.8">SOVIET SMALL ARMS · DP-28</text>
+<text x="180" y="28" text-anchor="middle" fill="#dee4ca" font-family="Consolas,monospace" font-size="10" letter-spacing="1.8">CAPTURED SMALL ARMS</text>
 
 <ellipse cx="182" cy="170" rx="151" ry="9" fill="#0a2225"/>
 <use href="#crate" transform="translate(188 156) scale(.7)"/><use href="#ammo" transform="translate(54 157) scale(.84)"/>
