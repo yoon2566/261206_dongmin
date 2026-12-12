@@ -332,7 +332,11 @@
    }
    if(french){ellipse(0,-6.4,4.7,4,'#382d29');ellipse(-.7,-6.8,4.3,3.5,'#80594b');line(-4,-5.2,3.3,-5.2,'#b18a68',.55);ellipse(2,-8.1,.6,.6,'#c2b484');}
    if(sas){ellipse(0,-6.3,4.5,4.8,'#243136');ellipse(-1.7,-9,1.25,1,'#111f23');ellipse(1.7,-9,1.25,1,'#111f23');line(-2.5,-9.4,-1.3,-9.4,'#7c9290',.45);line(1,-9.4,2.2,-9.4,'#7c9290',.45);ellipse(0,-10.4,1.3,1.2,'#19272a');ellipse(2.9,-7.2,1.1,1.5,'#59655d');}
-   if(role==='recon'){
+   if(type==='kr_recon'){
+    // 1950년 국군 정찰대: 위장복·무전기 없이 쌍안경과 탄띠만
+    line(-3.4,-2.6,3.4,-2.6,'#5d5a3f',.8);rect(-1.6,-1.6,3.2,2,ink);ellipse(-.8,-.6,.75,.75,'#8fa19a');ellipse(.8,-.6,.75,.75,'#8fa19a');
+    for(const gx of [-3,-1.5,1.5,3])rect(gx-.55,4.6,1.1,1.5,'#6f6a49');
+   }else if(role==='recon'){
     // Layered grass and mesh retain a readable head, arms and weapon silhouette.
     for(const side of [-1,1]){
      for(let k=0;k<4;k++)line(side*(4.2+k*.38),-3+k*1.3,side*(5.6+k*.3),-.8+k*1.3,k%2?dark:light,.7);
@@ -354,7 +358,13 @@
     rect(-3.5,-9.2,7,1.7,'#1c2e30');line(-2.9,-8.9,2.9,-8.9,'#849c97',.5);
     line(-2,-5,2,-4,'#394e4c',.8);line(-4,-2,4,2,'#3f514a',1.2);
    }
-   if(cover&&role!=='engineer'){if(french||british)nationalWeapon();else if(role==='recon'||role==='sniper')sniperWeapon();else aimedWeapon(cover==='m60');}
+   if(cover&&role!=='engineer'){if(french||british)nationalWeapon();else if(type==='kr_recon'){
+    // M1 카빈: 짧은 총열, 나무 총몸, 조준경 없음
+    ctx.save();ctx.translate(2.5,-10);ctx.rotate(-.07);
+    rect(-1.5,-6.4,3,8.6,ink);rect(-1.1,-6,2.2,8,'#7d5b37');line(-.5,-5.5,-.5,1.5,'#a37a4c',.5);rect(-.9,-3.6,1.8,2.6,'#2b3a35');rect(.9,-2.8,1.5,1.3,'#2b3a35');
+    line(0,-6,0,-12.5,'#2b3a35',1);rect(-.7,-13.2,1.4,1,ink);line(-1.1,-8.2,1.1,-8.2,'#2b3a35',.7);
+    ctx.restore();
+   }else if(role==='recon'||role==='sniper')sniperWeapon();else aimedWeapon(cover==='m60');}
    if(observer){
     // Compact binoculars held ahead of the face, with two separate optical barrels.
     line(-2,-10,-1.5,-11.6,skin,1.8);line(2,-10,1.5,-11.6,skin,1.8);
@@ -398,7 +408,12 @@
     rect(-6.8,-2.3,2,2.9,'#d6d6b7');rect(-6.2,-1.8,.7,1.9,'#a35c4d');
     if(a>0){rect(5,3,3.5,3.2,'#d4d1aa');line(5.3,4.5,8.1,4.5,'#9c7154',.55);}
    }
-   if(role==='at'){
+   // 대전차 특공대: 발사관 대신 수류탄 묶음 자루와 손에 든 수류탄
+   if(type==='kr_at'){
+    rect(3.6,-.6,5.2,6.4,ink);rect(4.1,-.1,4.2,5.4,'#8c8660');line(4.1,1.6,8.3,1.6,'#5f5b40',.6);line(-3.6,-3.2,6,1,'#5f5b40',1);
+    for(const gx of [-3,-.9,1.2]){ellipse(gx,5.9,1,1.35,ink);ellipse(gx,5.8,.7,1.05,'#4c5a3c');rect(gx-.3,4.2,.6,.7,'#b9b08a');}
+    line(-5.2,-3.5,-6.8,-9,skin,1.5);ellipse(-6.9,-10.6,1.7,2.1,ink);ellipse(-6.9,-10.6,1.25,1.65,'#4c5a3c');line(-8,-10.6,-5.8,-10.6,'#2f3a28',.45);line(-6.9,-12.1,-6.9,-9.1,'#2f3a28',.45);rect(-7.3,-13.4,.8,1.1,'#c2b88e');
+   }else if(role==='at'){
     rect(-7.8,-17,3.8,19,ink);rect(-7.3,-16.5,2.8,18,'#74805b');ellipse(-5.9,-17,1.9,1,ink);rect(-8.4,-11,5,.9,'#acb18c');rect(-8,-5,2,2,metal);
     if(a>0){rect(-1,1,2,5,'#a3a478');line(0,1,0,6,light,.45);}
    }

@@ -2414,18 +2414,6 @@ window.skillCatalogData={
       "range": 4
     },
     {
-      "id": "kr_howitzer",
-      "name": "국군 105mm 곡사포",
-      "category": "artillery",
-      "country": "",
-      "group": "unit",
-      "description": "180G · 보급과 배치 공간이 있으면 추가 소환 가능",
-      "summary": "180G · 보급과 배치 공간이 있으면 추가 소환 가능",
-      "passive": [],
-      "cost": 180,
-      "range": 5
-    },
-    {
       "id": "kr_un_jeep",
       "name": "미군 지프 정찰대",
       "category": "infantry",

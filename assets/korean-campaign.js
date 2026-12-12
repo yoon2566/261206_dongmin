@@ -1,6 +1,6 @@
 // 한국전쟁은 별도 편성으로 운영한다. IS-1은 요청에 따른 가상 편성.
 const KOREAN_ROSTERS = {
-    nationalist:['kr_rifle','kr_student','kr_police','kr_at','kr_legacy_armor','kr_recon','kr_medic','kr_mortar','kr_howitzer'],
+    nationalist:['kr_rifle','kr_student','kr_police','kr_at','kr_legacy_armor','kr_recon','kr_medic','kr_mortar'],
     people:['kp_engineer','kp_rifle','kp_t34','kp_su76','kp_is1','kp_motorcycle']
 };
 const KOREAN_TITLES = {1:'남침 · 초기 방어전',2:'한강 방어선',3:'대구 방어선',4:'평양 점령전',5:'장진호 전투'};
@@ -17,7 +17,6 @@ const koreanUnitData = [
  ['kr_recon','국군 정찰대','infantry',75,90,30,5,2,'전장 정찰: 숨은 적 2턴 공개 · 재사용 4턴'],
  ['kr_medic','국군 야전 의무대','infantry',90,95,0,3,1,'비무장 · 자기 턴 시작에 인접 부상 아군 1개 +40HP · 자신·본부 치료 불가 · 최대 2개'],
  ['kr_mortar','국군 81mm 박격포','artillery',120,80,60,2,4,'120G · 보급과 배치 공간이 있으면 추가 소환 가능'],
- ['kr_howitzer','국군 105mm 곡사포','artillery',180,90,85,1,5,'180G · 보급과 배치 공간이 있으면 추가 소환 가능'],
  ['kr_un_jeep','미군 지프 정찰대','infantry',95,95,25,6,2,'대구·평양 전용 · 비장갑 지프 · 고속 이동·전장 정찰 · 국군 지휘 혼선 미적용'],
  ['kr_un_rifle','UN 미군 소총분대','infantry',110,150,62,3,2,'1950년 미군 보병 · 국군 지휘 혼선 미적용 · 대구·평양·장진호 전용'],
  ['kr_un_bazooka','UN M20 바주카 대전차반','infantry',140,115,65,3,2,'3.5인치 M20 · 전차 상대 공격 +50 · 대구·평양·장진호 전용'],
@@ -79,7 +78,7 @@ function setupKoreanForces(){
  gold={player:campaignSide==='nationalist'?southernGold:northernGold,enemy:campaignSide==='nationalist'?northernGold:southernGold};
  const hqHp=campaignMission===3?600:campaignMission===1?360:460;
  spawnUnit('hq',south,7,13,{hp:hqHp,maxHp:hqHp,koreanObjective:true});
- for(const [type,x,y] of [['kr_rifle',5,10],['kr_rifle',9,10],['kr_rifle',7,11],['kr_at',7,10],['kr_mortar',6,12],['kr_howitzer',8,12]])spawnUnit(type,south,x,y,{purchaseCost:0});
+ for(const [type,x,y] of [['kr_rifle',5,10],['kr_rifle',9,10],['kr_rifle',7,11],['kr_at',7,10],['kr_mortar',6,12],['kr_mortar',8,12]])spawnUnit(type,south,x,y,{purchaseCost:0});
  spawnUnit('kr_medic',south,6,11,{purchaseCost:0});
  if(campaignMission===2){spawnUnit('kr_police',south,9,11,{purchaseCost:0});spawnUnit('kp_engineer',north,10,2,{purchaseCost:0});}
  if(campaignMission===3){
@@ -179,7 +178,7 @@ buyUnit=function(type){
 chooseAIProduction=function(){
  if(gameMode!=='campaign'||campaignId!=='korean_war')return koreanOriginalAI();
  const side=campaignSide==='nationalist'?'people':'nationalist';
- const priorities=side==='nationalist'?['kr_medic','kr_recon','kr_legacy_armor','kr_at','kr_rifle','kr_police','kr_student','kr_mortar','kr_howitzer']:KOREAN_ROSTERS[side];
+ const priorities=side==='nationalist'?['kr_medic','kr_recon','kr_legacy_armor','kr_at','kr_rifle','kr_police','kr_student','kr_mortar']:KOREAN_ROSTERS[side];
  if(side==='nationalist'&&campaignMission===3)priorities.unshift('kr_un_jeep','kr_un_pershing','kr_un_sherman','kr_un_bazooka','kr_un_howitzer','kr_un_rifle');
  return priorities.find(type=>gold.enemy>=UNITS[type].cost&&units.filter(u=>u.hp>0&&u.owner==='enemy'&&u.type===type).length<(KOREAN_UNIT_CAPS[type]||3))||null;
 };
