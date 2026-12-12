@@ -10,9 +10,9 @@ function getKoreanRoster(side=campaignSide,mission=campaignMission){if(mission==
 let koreanScenario = null;
 const koreanUnitData = [
  ['kr_rifle','국군 소총분대','infantry',60,125,48,3,2,'동지를 위해서: 2칸 내 동료가 있으면 공격 +55%'],
- ['kr_student','비상 학도대','infantry',40,85,34,3,2,'교복 차림의 학도의용군 · 저가 편성 · 동지를 위해서: 2칸 내 동료가 있으면 공격 +55%'],
- ['kr_police','서울시 경찰국 대원','infantry',55,105,42,3,2,'정복 차림의 경찰 전투대 · 카빈 소총 · 동지를 위해서: 2칸 내 동료가 있으면 공격 +55%'],
- ['kr_at','국군 대전차 특공대','infantry',100,110,65,2,2,'전차 상대 공격 +35 · 특공: 바로 옆 적 전차 1대에 수류탄 육탄 공격(피해 130) · 자신도 체력 절반 손실 · 재사용 4턴'],
+ ['kr_student','비상 학도대','infantry',45,85,34,3,2,'교복 차림의 학도의용군 · 저가 편성 · 동지를 위해서: 2칸 내 동료가 있으면 공격 +55%'],
+ ['kr_police','서울시 경찰국 대원','infantry',55,105,42,3,2,'정복 차림의 경찰 전투대 · 카빈 소총 · 치안 유지: 도시 칸에서 받는 피해 -20% · 동지를 위해서: 2칸 내 동료가 있으면 공격 +55%'],
+ ['kr_at','국군 대전차 특공대','infantry',100,110,65,2,2,'전차 상대 공격 +35 · 특공: 이동 후에도 사용 · 바로 옆 적 전차 1대에 수류탄 육탄 공격(피해 130) · 자신도 체력 절반 손실 · 체력 20 이상일 때만 · 재사용 4턴'],
  ['kr_legacy_armor','국군 M8 그레이하운드','tank',155,165,48,4,2,'M8 그레이하운드 · 6륜 경장갑차 · 37mm포 · 엄호 태세: 다음 자기 턴까지 일반 공격 피해 -35%'],
  ['kr_recon','국군 정찰대','infantry',75,90,30,5,2,'전장 정찰: 숨은 적 2턴 공개 · 재사용 4턴'],
  ['kr_medic','국군 야전 의무대','infantry',90,95,0,3,1,'비무장 · 자기 턴 시작에 인접 부상 아군 1개 +40HP · 자신·본부 치료 불가 · 최대 2개'],
@@ -23,8 +23,8 @@ const koreanUnitData = [
  ['kr_un_sherman','UN M4A3E2 점보 셔먼','tank',290,350,85,2,3,'가상 증원 · 두꺼운 장갑·75mm포 · 높은 생존력 / 낮은 기동·화력 · 대구·평양·장진호 전용'],
  ['kr_un_pershing','UN M26 퍼싱','tank',320,310,115,2,3,'90mm포 · 강한 기갑 대응 · 대구·평양·장진호 전용'],
  ['kr_un_howitzer','UN 105mm 곡사포대','artillery',190,95,90,1,5,'1950년 미군 견인포 · 최소 사거리 2 · 대구·평양·장진호 전용'],
- ['cp_rifle','중공군 동계 보병중대','infantry',55,180,40,3,2,'장진호 전용 · 저가·높은 체력 · 동계복 보병'],
- ['cp_assault','중공군 돌격중대','infantry',70,220,52,3,1,'장진호 전용 · 근거리 돌격 · 체력이 높은 대규모 편성'],
+ ['cp_rifle','중공군 동계 보병중대','infantry',55,160,40,3,2,'장진호 전용 · 저가·높은 체력 · 동계복 보병'],
+ ['cp_assault','중공군 돌격중대','infantry',70,195,52,3,1,'장진호 전용 · 근거리 돌격 · 체력이 높은 대규모 편성'],
  ['cp_captured_at','인민군 대전차 화기반','infantry',95,150,35,3,2,'장진호 전용 · 노획 미군 바주카 · 전차 상대 공격 +85 · 보병 상대 낮은 화력'],
  ['cp_mortar','중공군 60mm 박격포반','artillery',100,110,65,2,4,'장진호 전용 · 최소 사거리 2 · 저가 화력 지원'],
  ['kp_engineer','인민군 도하 공병대','infantry',120,110,25,3,1,'파괴된 중앙 교량 복구: 인접 1칸 · 35G · 턴당 1구간 · 최대 2개'],
@@ -145,14 +145,28 @@ getEffectiveAtk=function(a,d){
 const koreanOriginalMove=getEffectiveMoveRange;
 const koreanOriginalRecon=isReconUnit;
 isReconUnit=function(u){return u?.type==='kr_recon'||u?.type==='kr_un_jeep'||koreanOriginalRecon(u);};
-function canUseKoreanSkill(u){return !!u&&gameMode==='campaign'&&campaignId==='korean_war'&&!gameOver&&u.hp>0&&!u.transportId&&u.owner===turn&&!u.hasMoved&&(u.attacksUsed||0)===0&&turnNum>=(u.koreanSkillReady||1)&&u.koreanSkillTurn!==turnNum&&(u.type==='kr_legacy_armor'||(u.type==='kr_at'&&!!getKoreanGrenadeTarget(u)));}
+function canUseKoreanSkill(u){return !!u&&gameMode==='campaign'&&campaignId==='korean_war'&&!gameOver&&u.hp>0&&!u.transportId&&u.owner===turn&&(u.type==='kr_at'||!u.hasMoved)&&(u.attacksUsed||0)===0&&turnNum>=(u.koreanSkillReady||1)&&u.koreanSkillTurn!==turnNum&&(u.type==='kr_legacy_armor'||(u.type==='kr_at'&&u.hp>=20&&!!getKoreanGrenadeTarget(u)));}
 // 특공 모션: 수류탄이 포물선으로 날아가 전차 위에서 터진다(약 0.9초). 판정은 이미 끝난 뒤의 연출이다.
+// 같은 턴에 특공이 여러 번 나오면 겹치지 않게 차례로 보여 준다(그리기 루프는 하나만 돈다).
+let koreanGrenadeMotions=[],koreanGrenadeLoop=false;
 function playKoreanGrenadeMotion(m){
  if(typeof requestAnimationFrame!=='function'||typeof CELL==='undefined')return;
- const start=performance.now(),total=900,fly=.45,sx=m.fx*CELL+CELL/2,sy=m.fy*CELL+CELL/2,ex=m.tx*CELL+CELL/2,ey=m.ty*CELL+CELL/2;
+ const now=performance.now(),total=900,last=koreanGrenadeMotions[koreanGrenadeMotions.length-1];
+ koreanGrenadeMotions.push({fx:m.fx,fy:m.fy,tx:m.tx,ty:m.ty,start:last?Math.max(now,last.start+total):now,total});
+ if(koreanGrenadeLoop)return;koreanGrenadeLoop=true;
+ function tick(t){
+  koreanGrenadeMotions=koreanGrenadeMotions.filter(q=>t<q.start+q.total);
+  render();
+  for(const q of koreanGrenadeMotions)if(t>=q.start)drawKoreanGrenadeFrame(q,(t-q.start)/q.total);
+  if(koreanGrenadeMotions.length)requestAnimationFrame(tick);else koreanGrenadeLoop=false;
+ }
+ requestAnimationFrame(tick);
+}
+function drawKoreanGrenadeFrame(m,p){
+ const fly=.45,sx=m.fx*CELL+CELL/2,sy=m.fy*CELL+CELL/2,ex=m.tx*CELL+CELL/2,ey=m.ty*CELL+CELL/2;
  const sparks=Array.from({length:14},(_,i)=>({a:i*Math.PI*2/14+(i%3)*.21,r:.55+(i%4)*.16}));
- function frame(now){
-  const p=Math.min(1,(now-start)/total);render();ctx.save();
+ {
+  ctx.save();
   if(p<fly){
    const k=p/fly,x=sx+(ex-sx)*k,y=sy+(ey-sy)*k-Math.sin(k*Math.PI)*CELL*.55;
    ctx.strokeStyle='rgba(255,244,200,.55)';ctx.lineWidth=2;ctx.setLineDash([4,5]);ctx.beginPath();ctx.moveTo(sx,sy);ctx.quadraticCurveTo((sx+x)/2,(sy+y)/2-Math.sin(k*Math.PI)*CELL*.3,x,y);ctx.stroke();ctx.setLineDash([]);
@@ -165,9 +179,8 @@ function playKoreanGrenadeMotion(m){
    ctx.strokeStyle=`rgba(255,215,120,${fade})`;ctx.lineWidth=2;for(const s of sparks){const d=CELL*s.r*(.4+k);ctx.beginPath();ctx.moveTo(ex+Math.cos(s.a)*d*.6,ey+Math.sin(s.a)*d*.6);ctx.lineTo(ex+Math.cos(s.a)*d,ey+Math.sin(s.a)*d);ctx.stroke();}
    ctx.fillStyle=`rgba(255,246,214,${Math.min(1,fade*1.6)})`;ctx.strokeStyle=`rgba(40,20,10,${Math.min(1,fade*1.6)})`;ctx.lineWidth=4;ctx.font='bold 20px sans-serif';ctx.textAlign='center';ctx.strokeText('특공! -130',ex,ey-CELL*.55-k*14);ctx.fillText('특공! -130',ex,ey-CELL*.55-k*14);
   }
-  ctx.restore();if(p<1)requestAnimationFrame(frame);else render();
+  ctx.restore();
  }
- requestAnimationFrame(frame);
 }
 // 대전차 특공대: 바로 옆(상하좌우) 적 전차 가운데 체력이 가장 많은 1대를 노린다.
 function getKoreanGrenadeTarget(u){return units.filter(t=>t.hp>0&&!t.transportId&&t.owner!==u.owner&&t.category==='tank'&&Math.abs(t.x-u.x)+Math.abs(t.y-u.y)===1).sort((a,b)=>b.hp-a.hp)[0]||null;}
@@ -185,8 +198,18 @@ function useKoreanUnitSkill(id){
  if(u.type==='kr_legacy_armor'){u.koreanCoverActive=true;u.hasMoved=true;consumeAttack(u,true);}
  addLog(getUnitDisplayName(u.type,u.owner)+' · 엄호 태세 발동',u.owner);render();updateUI();return true;
 }
+// AI 국군 대전차 특공대: 공격 차례에 바로 옆 적 전차가 있고 스킬이 준비됐으며 체력이 50 이상이면 일반 공격 대신 특공을 쓴다.
+const koreanOriginalAIAttack=performAIAttack;
+performAIAttack=function(unit,target){
+ if(gameMode==='campaign'&&campaignId==='korean_war'&&unit&&unit.type==='kr_at'&&unit.owner==='enemy'&&unit.hp>=50&&(unit.attacksUsed||0)===0&&turnNum>=(unit.koreanSkillReady||1)&&unit.koreanSkillTurn!==turnNum&&getKoreanGrenadeTarget(unit)){
+  const moved=unit.hasMoved;unit.hasMoved=false;
+  if(useKoreanUnitSkill(unit.id))return gameOver;
+  unit.hasMoved=moved;
+ }
+ return koreanOriginalAIAttack(unit,target);
+};
 const koreanOriginalDamage=getNormalAttackDamage;
-getNormalAttackDamage=function(a,d){const damage=koreanOriginalDamage(a,d);return gameMode==='campaign'&&campaignId==='korean_war'&&d.type==='kr_legacy_armor'&&d.koreanCoverActive&&damage>0?Math.max(1,Math.round(damage*.65)):damage;};
+getNormalAttackDamage=function(a,d){const damage=koreanOriginalDamage(a,d);if(!(gameMode==='campaign'&&campaignId==='korean_war')||!(damage>0))return damage;if(d.type==='kr_legacy_armor'&&d.koreanCoverActive)return Math.max(1,Math.round(damage*.65));/* 치안 유지: 경찰대원은 도시 칸에서 받는 피해 -20% */if(d.type==='kr_police'&&map[d.y]?.[d.x]?.terrain===3)return Math.max(1,Math.round(damage*.8));return damage;};
 getEffectiveMoveRange=function(u){return Math.max(0,koreanOriginalMove(u)-(gameMode==='campaign'&&campaignId==='korean_war'&&u.type.startsWith('kr_')&&!u.type.startsWith('kr_un_')&&turnNum<=4?1:0));};
 const koreanOriginalAvailable=isUnitTypeAvailableToFaction;
 isUnitTypeAvailableToFaction=function(type,faction){
@@ -223,7 +246,7 @@ updateUI=function(){
   document.getElementById('modeDisplay').textContent=`한국전쟁 ${campaignMission}/5 · ${KOREAN_TITLES[campaignMission]} · ${campaignTurnsElapsed}/${getCampaignTurnLimit()}턴 · 국군 지휘 혼선 ${turnNum<=4?'-40% / 이동 -1':'-15%'} · 동료 2칸 이내 공격 +55%${campaignMission===3?' · UN군 소환 가능 / 지휘 혼선 면제':''}`;
   const u=getUnitById(selectedUnitId);
   if(u&&u.owner==='player'&&['kr_at','kr_legacy_armor'].includes(u.type)){
-   const button=document.createElement('button');button.className='unit-action-btn';button.textContent=(u.type==='kr_at'?'특공(수류탄)':'엄호 태세')+(turnNum<(u.koreanSkillReady||1)?` · ${u.koreanSkillReady-turnNum}턴 대기`:u.type==='kr_at'&&!getKoreanGrenadeTarget(u)?' · 옆 칸에 적 전차 필요':' 사용');button.disabled=!canUseKoreanSkill(u);button.setAttribute('onclick',`useKoreanUnitSkill(${u.id})`);
+   const button=document.createElement('button');button.className='unit-action-btn';button.textContent=(u.type==='kr_at'?'특공(수류탄)':'엄호 태세')+(turnNum<(u.koreanSkillReady||1)?` · ${u.koreanSkillReady-turnNum}턴 대기`:u.type==='kr_at'&&u.hp<20?' · 체력 20 이상 필요':u.type==='kr_at'&&!getKoreanGrenadeTarget(u)?' · 옆 칸에 적 전차 필요':' 사용');button.disabled=!canUseKoreanSkill(u);button.setAttribute('onclick',`useKoreanUnitSkill(${u.id})`);
    (document.getElementById('unitInfo').querySelector('.unit-quick-actions')||document.getElementById('unitInfo')).appendChild(button);
   }
  }
@@ -340,13 +363,13 @@ hangangEventOverlay.id='hangangEventOverlay';hangangEventOverlay.className='hang
 hangangEventOverlay.setAttribute('role','dialog');hangangEventOverlay.setAttribute('aria-modal','true');hangangEventOverlay.setAttribute('aria-labelledby','hangangEventTitle');
 hangangEventOverlay.innerHTML=`<article class="hangang-event-frame">
  <h2 id="hangangEventTitle" class="hangang-event-title">국군이 한강대교를 폭파할까요?</h2>
- <div class="hangang-event-photo"><img src="assets/korean-refugees-bridge.png" alt="대동강 철교를 건너는 피난민들 · Max Desfor, 1950년 · 사용자가 제공한 자료사진" width="750" height="977">
+ <div class="hangang-event-photo"><img src="assets/hangang-event-photo.jpg" alt="1950년 12월 대동강을 건너 남쪽으로 피난하는 사람들 · 미 육군 사진" width="1020" height="824">
   <blockquote id="hangangEventQuote" class="hangang-event-quote" hidden>“서울 시민 여러분, 안심하고 서울을 지키시오.”<cite>— 이승만의 서울 사수 방송으로 전해지는 문구</cite></blockquote>
   <p id="hangangDecisionText" class="hangang-decision-text">중앙 교량을 끊으면 적의 정면 진격을 늦출 수 있지만, 아군의 이동과 후퇴도 제한됩니다.<br>양옆 교량은 남습니다. 지금 폭파를 지시하시겠습니까?</p>
  </div>
  <div id="hangangDecisionButtons" class="hangang-event-actions"><button id="hangangAccept" type="button" onclick="chooseHangangBridge(true)">예, 중앙 교량을 폭파한다.</button><button type="button" onclick="chooseHangangBridge(false)">아니오, 교량을 유지한다.</button></div>
  <div id="hangangSuperButtons" class="hangang-event-actions" hidden><button id="hangangSuperClose" type="button" onclick="closeHangangEvent()">정말 또다른 선택지는 없을까?</button></div>
- <details class="hangang-event-sources"><summary>사진·인용문 출처</summary><p>사진: 사용자가 제공한 Max Desfor의 대동강 철교 피난민 사진(1950년). 한강대교 폭파 순간이 아닌 한국전쟁 자료사진으로 사용했습니다.<br>인용문: 서울 사수 방송으로 전해지는 표현(경향신문, 2014.06.26). 원문 녹취 인용이 아닌 후대에 전해진 문구입니다.</p><a href="https://www.korea.net/NewsFocus/Culture/view?articleId=120263" target="_blank" rel="noopener">사진 기록</a> · <a href="https://www.khan.co.kr/article/201406262036305" target="_blank" rel="noopener">인용문 자료</a></details>
+ <details class="hangang-event-sources"><summary>사진·인용문 출처</summary><p>사진: 1950년 12월 3일 대동강을 건너는 피난민 · 미 육군 D. Helms 중사 촬영(NARA), 퍼블릭 도메인. 한강대교 폭파 순간이 아닌 한국전쟁 자료사진으로 사용했습니다.<br>인용문: 서울 사수 방송으로 전해지는 표현(경향신문, 2014.06.26). 원문 녹취 인용이 아닌 후대에 전해진 문구입니다.</p><a href="https://commons.wikimedia.org/wiki/File:Refugees_fleeing_Pyongyang.jpg" target="_blank" rel="noopener">사진 기록</a> · <a href="https://www.khan.co.kr/article/201406262036305" target="_blank" rel="noopener">인용문 자료</a></details>
 </article>`;
 document.body.appendChild(hangangEventOverlay);
 let hangangEventStage=null;
@@ -358,6 +381,11 @@ function closeHangangEvent(reset=false){
  hangangReturnFocus=null;
 }
 function maybeShowHangangDecision(){
+ // 저장된 전투를 이어할 때: 사건 단계만 복원되고 창은 숨겨져 턴이 멈추던 문제. 창을 다시 띄운다.
+ if(hangangEventStage&&hangangEventOverlay.hidden&&gameMode==='campaign'&&campaignId==='korean_war'&&campaignMission===2&&!gameOver&&!document.getElementById('hangangNewsOverlay')&&!(hangangEventStage==='blast'&&hangangBlast&&Date.now()<hangangBlast.start+1600)){
+  if(hangangEventStage==='decision'&&campaignSide==='nationalist'){document.getElementById('hangangEventTitle').textContent='국군이 한강대교를 폭파할까요?';document.getElementById('hangangEventQuote').hidden=true;document.getElementById('hangangDecisionText').hidden=false;document.getElementById('hangangDecisionButtons').hidden=false;document.getElementById('hangangSuperButtons').hidden=true;hangangEventOverlay.hidden=false;return;}
+  else{hangangEventStage='blast';showHangangSuperEvent();return;}
+ }
  if(gameMode!=='campaign'||campaignId!=='korean_war'||campaignMission!==2||gameOver||turn!=='player'||turnNum<3||!koreanScenario||koreanScenario.bridgeDecision!==undefined||hangangEventStage)return;
  if(campaignSide==='people'){koreanScenario.bridgeDecision='destroyed';hangangReturnFocus=document.activeElement;detonateHangangBridge();return;}
  koreanScenario.bridgeDecision='pending';hangangEventStage='decision';hangangReturnFocus=document.activeElement;
@@ -378,7 +406,9 @@ function detonateHangangBridge(){
  for(const y of [6,7,8,9])if(map[y]?.[7]?.terrain===5){map[y][7].terrain=4;broken.push({x:7,y});}
  // 폭파 선택 시 교량 위 지상 병력을 가까운 빈 육지로 철수시킨다.
  for(const unit of units.filter(u=>u.hp>0&&!u.transportId&&!['air','naval'].includes(u.category)&&broken.some(p=>p.x===u.x&&p.y===u.y))){
-   const shore=[];for(let y=0;y<GRID_HEIGHT;y++)for(let x=0;x<GRID_WIDTH;x++)if(getTerrainDefinition(map[y][x].terrain).passable&&!getUnitAt(x,y))shore.push({x,y});
+   // 자기 진영 쪽 강변으로만 물러난다(국군은 남안, 인민군은 북안). 폭파가 적의 도하를 돕지 않게 한다.
+   const south=getCampaignSideForOwner(unit.owner)==='nationalist';
+   const shore=[];for(let y=0;y<GRID_HEIGHT;y++)for(let x=0;x<GRID_WIDTH;x++)if((south?y>9:y<6)&&getTerrainDefinition(map[y][x].terrain).passable&&!getUnitAt(x,y))shore.push({x,y});
    shore.sort((a,b)=>Math.abs(a.x-unit.x)+Math.abs(a.y-unit.y)-Math.abs(b.x-unit.x)-Math.abs(b.y-unit.y));
    if(shore[0]){unit.x=shore[0].x;unit.y=shore[0].y;unit.hasMoved=true;if(isGroundTransport(unit))getTransportCargo(unit).forEach(p=>{p.x=unit.x;p.y=unit.y;});}
  }
@@ -529,7 +559,7 @@ openCampaignFactionSelect=function(){
  document.getElementById('campaignNationalistDesc').textContent=chosin?'22턴 동안 철수기지를 지키십시오. UN 보병·바주카·셔먼·퍼싱·곡사포와 국군 의무대를 운용할 수 있습니다.':'20턴 안에 강을 건너 북쪽 평양 사령부를 파괴하십시오. UN 기갑·포병으로 도시 방어선을 돌파하세요.';
  document.getElementById('campaignPeopleName').textContent=chosin?'중국 인민지원군':'북한 인민군';
  document.getElementById('campaignPeopleRole').textContent=chosin?'포위 공격군':'평양 방어군';
- document.getElementById('campaignPeopleDesc').textContent=chosin?'보병 40G·210HP / 돌격중대 55G·260HP / 노획 바주카 화기반 75G·170HP / 박격포반 80G·150HP. 북한 전차 없이 보병 대전차 화기로 전투합니다. 3·6·9·12턴 동서 산악 증원으로 철수기지를 포위하세요.':'20턴 동안 평양 사령부를 지키십시오. 시가지 엄폐와 교량 병목을 활용하고 T-34·SU-76으로 진격군을 저지하세요.';
+ document.getElementById('campaignPeopleDesc').textContent=chosin?'보병 55G·160HP / 돌격중대 70G·195HP / 노획 바주카 화기반 95G·150HP / 박격포반 100G·110HP. 북한 전차 없이 보병 대전차 화기로 전투합니다. 3·6·9·12턴 동서 산악 증원으로 철수기지를 포위하세요.':'20턴 동안 평양 사령부를 지키십시오. 시가지 엄폐와 교량 병목을 활용하고 T-34·SU-76으로 진격군을 저지하세요.';
 };
 const koreanLaterAI=chooseAIProduction;
 chooseAIProduction=function(){
@@ -547,7 +577,7 @@ checkVictory=function(){
  const defendingSide=campaignMission===4?'people':'nationalist';
  const won=campaignSide===defendingSide?alive:!alive;gameOver=true;
  document.getElementById('victoryText').textContent=won?'한국전쟁 임무 성공!':'한국전쟁 임무 실패';
- document.getElementById('victoryDetail').textContent=campaignMission===4?(alive?'평양 사령부가 20턴 동안 진격군을 저지했습니다.':'평양 사령부가 함락되었습니다. 국군·UN군이 평양을 점령했습니다.'):(alive?'장진호 철수기지가 22턴을 버텼습니다. 연합군 철수로를 확보했습니다.':'장진호 철수기지가 함락되었습니다. 중공군이 포위망을 완성했습니다.');
+ document.getElementById('victoryDetail').textContent=campaignMission===4?(alive?'평양 사령부가 20턴 동안 진격군을 저지했습니다.':'평양 사령부가 함락되었습니다. 국군·UN군이 평양을 점령했습니다.'):(alive?'장진호 철수기지가 22턴을 버텼습니다. 하갈우리 기지를 끝까지 지켜 냈습니다.':'장진호 철수기지가 함락되었습니다. 중공군이 포위망을 완성했습니다.');
  document.getElementById('victoryOverlay').classList.add('show');playVictoryMusic(won?playerFaction:(playerFaction==='nato'?'soviet':'nato'));return true;
 };
 const koreanLaterUpdate=updateUI;

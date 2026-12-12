@@ -64,6 +64,8 @@ function drawRestoredCampaignModel(ctx,cx,cy,size,u){
  if(gameMode!=='campaign')return false;
  if(u.type==='hq'&&['middle_east_1973','europe_total_war'].includes(campaignId)){drawHeadquarters(ctx,cx,cy,size,getUnitModelPalette(u),getFactionKeyForOwner(u.owner));return true;}
  if(campaignId==='korean_war'&&u.category!=='structure'){drawKoreanUnitModelTopdown(ctx,cx,cy,size,facing,u.type);return true;}
+ // 구매형 보급차는 베트남 전용 모델이 없어 예외가 났다. 공용 보급차 그림으로 보낸다.
+ if(campaignId==='vietnam_war'&&['supply_light','supply_armored'].includes(u.type)&&typeof drawFieldSupplyVehicle==='function'){drawFieldSupplyVehicle(ctx,cx,cy,size,u);return true;}
  if(campaignId==='vietnam_war'&&typeof drawVietnamCampaignModelTopdown==='function')return drawVietnamCampaignModelTopdown(ctx,cx,cy,size,facing,u,getCampaignSideForOwner(u.owner));
  if(u.category==='infantry'&&['soviet_afghan','middle_east_1973','europe_total_war'].includes(campaignId)){
   const north=getFactionKeyForOwner(u.owner)==='soviet',at=/rpg|at_|_at$|bazooka/.test(u.type),recon=/recon|sniper/.test(u.type),engineer=/engineer/.test(u.type);

@@ -6,7 +6,43 @@ isEncyclopediaFactionUnit=function(type,faction){
  return encyclopediaFactionAvailability(type,faction);
 };
 const ENCYCLOPEDIA_CAMPAIGNS={chinese_civil_war:'국공 내전',slovak_spring:'체코슬로바키아의 봄',vietnam_war:'베트남 전쟁',korean_war:'한국전쟁',skirmish:'본부전·방어전'};
-function selectEncyclopediaSection(section){if(['units','skills'].includes(section)){encyclopediaSelectedSection=section;renderUnitEncyclopedia();}}
+function selectEncyclopediaSection(section){
+ if(!['units','skills','active'].includes(section))return;
+ if(encyclopediaSelectedSection!==section)document.getElementById('encyclopediaSearch').value='';
+ encyclopediaSelectedSection=section;
+ renderUnitEncyclopedia();
+}
+function renderActiveSkillEncyclopedia(search,category){
+ const catalog=window.unitSkillCatalog;
+ const grid=document.getElementById('encyclopediaEntries');
+ const count=document.getElementById('encyclopediaCount');
+ grid.replaceChildren();
+ if(!catalog){count.textContent='유닛 스킬 목록을 불러오지 못했습니다.';return;}
+ if(category.options.length===1){
+  for(const [key,label] of Object.entries(catalog.categories))category.add(new Option(label,key));
+ }
+ const entries=catalog.find(search.value,category.value);
+ count.textContent=entries.length
+  ? '유닛 스킬 '+entries.length+'개 표시 / 전체 '+window.unitActiveSkills.length+'종'
+  : '조건에 맞는 유닛 스킬이 없습니다.';
+ for(const skill of entries){
+  const card=document.createElement('article');
+  card.className='encyclopedia-card unit-skill-card';
+  const add=(tag,cls,text)=>{
+   const el=document.createElement(tag);
+   el.className=cls;
+   el.textContent=text;
+   card.appendChild(el);
+  };
+  add('div','encyclopedia-stats',catalog.categories[skill.category]);
+  add('h3','',skill.name);
+  add('p','','사용 유닛 · '+skill.units);
+  add('p','',skill.description);
+  const tags=catalog.tags(skill);
+  if(tags.length)add('p','skill-terms',tags.join(' · '));
+  grid.appendChild(card);
+ }
+}
 function encyclopediaSkillImage(skill){
  if(skill.image)return skill.image.startsWith('assets/')?skill.image:'assets/'+skill.image;
  const art=skill.id==='civil_supplies'?'civil-supply-network':skill.id==='free_broadcast'?'skill-broadcast':skill.kind==='summon'?(skill.category==='tank'?'skill-armor':'skill-infantry'):['heal','fieldcare'].includes(skill.kind)?'skill-heal':['funds','resupply'].includes(skill.kind)?'skill-funds':skill.kind==='move'?'skill-move':'skill-infantry';
@@ -46,8 +82,13 @@ function filterEncyclopediaSkills(entries,{campaign='all',mission='all',side='al
 const encyclopediaUnitRenderer=renderUnitEncyclopedia;
 renderUnitEncyclopedia=function(){
  const skills=encyclopediaSelectedSection==='skills',unitControls=document.getElementById('encyclopediaUnitControls'),skillControls=document.getElementById('encyclopediaSkillControls');
- unitControls.hidden=skills;skillControls.hidden=!skills;unitControls.style.display=skills?'none':'';skillControls.style.display=skills?'flex':'none';
+ const active=encyclopediaSelectedSection==='active';
+ const category=document.getElementById('encyclopediaActiveCategory'),search=document.getElementById('encyclopediaSearch');
+ if(category)category.hidden=!active;
+ search.placeholder=active?'스킬·사용 유닛·효과 검색':skills?'전략 스킬·효과 검색':'이름 또는 장비명 검색';
+ unitControls.hidden=skills||active;skillControls.hidden=!skills;unitControls.style.display=skills||active?'none':'';skillControls.style.display=skills?'flex':'none';
  document.querySelectorAll('#encyclopediaSectionTabs [data-section]').forEach(b=>{const on=b.dataset.section===encyclopediaSelectedSection;b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-selected',String(on));});
+ if(active)return renderActiveSkillEncyclopedia(search,category);
  if(!skills)return encyclopediaUnitRenderer();
  const campaign=document.getElementById('encyclopediaSkillCampaign'),mission=document.getElementById('encyclopediaSkillMission'),side=document.getElementById('encyclopediaSkillSide');
  if(campaign.value==='skirmish'){mission.value='all';mission.disabled=true;}else mission.disabled=false;
@@ -64,7 +105,14 @@ renderUnitEncyclopedia=function(){
  document.getElementById('encyclopediaCount').textContent=entries.length?entries.length+'개 스킬 · 선택한 전역·임무·진영 기준':'선택한 조건에 맞는 스킬이 없습니다.';
 };
 const encyclopediaOpen=openUnitEncyclopedia;
-openUnitEncyclopedia=function(){encyclopediaSelectedSection='units';return encyclopediaOpen();};
+openUnitEncyclopedia=function(){
+ if(encyclopediaSelectedSection==='active'){
+  document.getElementById('encyclopediaSearch').value='';
+  document.getElementById('encyclopediaActiveCategory').value='all';
+ }
+ encyclopediaSelectedSection='units';
+ return encyclopediaOpen();
+};
 function openEncyclopediaSkillDescription(skill){
  let overlay=document.getElementById('encyclopediaSkillDescription');
  if(!overlay){overlay=document.createElement('div');overlay.id='encyclopediaSkillDescription';overlay.className='overlay';overlay.style.zIndex='1100';overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');overlay.setAttribute('aria-label','스킬 상세 설명');document.body.appendChild(overlay);}

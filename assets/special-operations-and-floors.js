@@ -51,8 +51,9 @@
  }
  const oldMove=moveUnit;
  moveUnit=function(u,x,y){const before=[u.x,u.y];const result=oldMove.apply(this,arguments);if(u.x!==before[0]||u.y!==before[1]){delete u.buildingFloor;render();updateUI();}return result;};
+ const jammed=u=>u&&beforeNextOwnerTurn(u.owner==='player'?'enemy':'player',u.reconJammedUntil);
  const oldRecon=performReconSweep;
- performReconSweep=function(u){if(enabled()&&u?.reconJammedUntil>turnNum)return false;return oldRecon.apply(this,arguments);};
+ performReconSweep=function(u){if(enabled()&&jammed(u))return false;return oldRecon.apply(this,arguments);};
  const oldHidden=isUnitHiddenFromObserver;
  isUnitHiddenFromObserver=function(u,owner){
   const hidden=oldHidden.apply(this,arguments);
@@ -86,7 +87,7 @@
   }
   if(city(u)&&u.category==='infantry')button('현재 '+(u.buildingFloor===2?2:1)+'층 · '+(u.buildingFloor===2?'1층으로 내려가기':'2층으로 올라가기 (시야 +1)'),!active||u.hasMoved,()=>changeFloor(u.id));
   for(const g of ghosts().filter(g=>g.owner!==u.owner&&distance(u,g)<=getEffectiveAttackRange(u)&&distance(u,g)>=(u.minRange||1)&&!getUnitAt(g.x,g.y)))button('의심 표적 공격 ('+g.x+','+g.y+')',!active,()=>shootGhost(u,g));
-  if(u.reconJammedUntil>turnNum){const n=document.createElement('p');n.textContent='통신 교란 중: 정찰 행동 사용 불가';box.appendChild(n);}
+  if(jammed(u)){const n=document.createElement('p');n.textContent='통신 교란 중: 정찰 행동 사용 불가';box.appendChild(n);}
   panel.appendChild(box);return r;
  };
  const oldAI=executeAI;

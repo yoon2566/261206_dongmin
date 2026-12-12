@@ -1,8 +1,12 @@
 (function () {
     let news, timer;
+    // The news page is a separate file. Where it is missing (single-file build), skip it instead of leaving a dead overlay.
+    let newsAvailable = false;
+    try { fetch('hangang-bridge-news.html', {method: 'HEAD'}).then(r => { newsAvailable = r.ok; }, () => {}); } catch (_) {}
     const originalShow = showHangangSuperEvent;
     showHangangSuperEvent = function () {
         if (hangangEventStage !== 'blast' || gameOver || gameMode !== 'campaign' || campaignId !== 'korean_war' || campaignMission !== 2 || timer) return;
+        if (!newsAvailable) return originalShow();
         news?.remove();
         news = document.createElement('div');
         news.id = 'hangangNewsOverlay';

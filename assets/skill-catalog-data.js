@@ -55,7 +55,7 @@ window.skillCatalogData={
     },
     {
       "id": "people_mobilize",
-      "name": "소련의 경화기 지원",
+      "name": "소련의 노획 무기 인계",
       "kind": "infantryattack",
       "category": "infantry",
       "count": 3,
@@ -63,7 +63,7 @@ window.skillCatalogData={
       "amount": 10,
       "image": "assets/skill-china-dp28-model.svg",
       "imageSize": "detailed",
-      "key": "[\"chinese_civil_war\",\"people\",\"people_mobilize\",\"소련의 경화기 지원\",\"DP-28 경기관총 지원 · 이번 턴 보병 공격 +10\",4,\"assets/skill-china-dp28-model.svg\"]",
+      "key": "[\"chinese_civil_war\",\"people\",\"people_mobilize\",\"소련의 노획 무기 인계\",\"DP-28 경기관총 지원 · 이번 턴 보병 공격 +10\",4,\"assets/skill-china-dp28-model.svg\"]",
       "campaign": "chinese_civil_war",
       "side": "people",
       "sideName": "인민군",
@@ -181,14 +181,14 @@ window.skillCatalogData={
       "unitType": "ccw_soviet_t34",
       "image": "assets/skill-soviet-tank-battalion-v3-model.svg",
       "imageSize": "detailed",
-      "key": "[\"chinese_civil_war\",\"people\",\"people_mobilize\",\"소련 전차대대 지원\",\"소련 지원 T-34-85 전차대대 1개 무료 증원 · 후방 빈칸 필요 · 도착 턴 행동 불가 · 같은 스킬 생존 증원 최대 6개\",5,\"assets/skill-soviet-tank-battalion-v3-model.svg\"]",
+      "key": "[\"chinese_civil_war\",\"people\",\"people_mobilize\",\"소련 전차대대 지원\",\"소련 지원 T-34-85 전차대대 1개 무료 증원 · 후방 빈칸 필요 · 도착 턴 행동 불가 · 같은 스킬 생존 증원 최대 6개 · 가상 설정\",5,\"assets/skill-soviet-tank-battalion-v3-model.svg\"]",
       "campaign": "chinese_civil_war",
       "side": "people",
       "sideName": "인민군",
       "missions": [
         5
       ],
-      "description": "소련 지원 T-34-85 전차대대 1개 무료 증원 · 후방 빈칸 필요 · 도착 턴 행동 불가 · 같은 스킬 생존 증원 최대 6개",
+      "description": "소련 지원 T-34-85 전차대대 1개 무료 증원 · 후방 빈칸 필요 · 도착 턴 행동 불가 · 같은 스킬 생존 증원 최대 6개 · 가상 설정",
       "group": "strategy"
     },
     {
@@ -215,13 +215,13 @@ window.skillCatalogData={
     },
     {
       "id": "civil_supplies",
-      "name": "공중 보급",
+      "name": "시민 보급망",
       "kind": "funds",
       "amount": 160,
       "cooldown": 4,
-      "image": "assets/skill-airdrop-v7-reference.svg",
+      "image": "assets/skill-civil-supply-network-v3-model.svg",
       "imageSize": "detailed",
-      "key": "[\"slovak_spring\",\"nationalist\",\"civil_supplies\",\"공중 보급\",\"즉시 160G 지원\",4,\"assets/skill-airdrop-v7-reference.svg\"]",
+      "key": "[\"slovak_spring\",\"nationalist\",\"civil_supplies\",\"시민 보급망\",\"즉시 160G 지원\",4,\"assets/skill-civil-supply-network-v3-model.svg\"]",
       "campaign": "slovak_spring",
       "side": "nationalist",
       "sideName": "체코슬로바키아 연방 개혁군",
@@ -499,13 +499,13 @@ window.skillCatalogData={
     },
     {
       "id": "korean_field_support",
-      "name": "미국의 주재무관",
+      "name": "미 군사고문단",
       "kind": "resupply",
       "amount": 100,
       "healing": 20,
       "cooldown": 4,
       "image": "assets/skill-korea-us-adviser-jeep-v2-model.svg",
-      "key": "[\"korean_war\",\"nationalist\",\"korean_field_support\",\"미국의 주재무관\",\"주재무관의 군수 조정 · +100G / 부상 보병 1개 +20HP\",4,\"assets/skill-korea-us-adviser-jeep-v2-model.svg\"]",
+      "key": "[\"korean_war\",\"nationalist\",\"korean_field_support\",\"미 군사고문단\",\"군사고문단의 군수 조정 · +100G / 부상 보병 1개 +20HP\",4,\"assets/skill-korea-us-adviser-jeep-v2-model.svg\"]",
       "campaign": "korean_war",
       "side": "nationalist",
       "sideName": "대한민국 국군",
@@ -513,7 +513,7 @@ window.skillCatalogData={
         1,
         2
       ],
-      "description": "주재무관의 군수 조정 · +100G / 부상 보병 1개 +20HP",
+      "description": "군사고문단의 군수 조정 · +100G / 부상 보병 1개 +20HP",
       "group": "strategy"
     },
     {
@@ -537,12 +537,12 @@ window.skillCatalogData={
     },
     {
       "id": "mountain_march",
-      "name": "중화의 지원",
+      "name": "소련의 무기 지원",
       "kind": "infantryattack",
       "amount": 20,
       "cooldown": 4,
       "image": "assets/skill-korea-china-aid-model.svg",
-      "key": "[\"korean_war\",\"people\",\"mountain_march\",\"중화의 지원\",\"경화기 상자 보급 · 이번 턴 보병 공격 +20 · 소총·기관단총·탄약 지원\",4,\"assets/skill-korea-china-aid-model.svg\"]",
+      "key": "[\"korean_war\",\"people\",\"mountain_march\",\"소련의 무기 지원\",\"소련제 경화기 상자 보급 · 이번 턴 보병 공격 +20 · 소총·기관단총·탄약 지원\",4,\"assets/skill-korea-china-aid-model.svg\"]",
       "campaign": "korean_war",
       "side": "people",
       "sideName": "북한 인민군",
@@ -550,7 +550,7 @@ window.skillCatalogData={
         1,
         2
       ],
-      "description": "경화기 상자 보급 · 이번 턴 보병 공격 +20 · 소총·기관단총·탄약 지원",
+      "description": "소련제 경화기 상자 보급 · 이번 턴 보병 공격 +20 · 소총·기관단총·탄약 지원",
       "group": "strategy"
     },
     {
@@ -653,12 +653,12 @@ window.skillCatalogData={
     },
     {
       "id": "af_partial_mobilization",
-      "name": "부분 동원령 시작",
+      "name": "예비역 소집령",
       "kind": "af_mobilize",
       "cooldown": 5,
       "image": "assets/skill-afghan-partial-mobilization.svg",
       "imageSize": "detailed",
-      "key": "[\"soviet_afghan\",\"nationalist\",\"af_partial_mobilization\",\"부분 동원령 시작\",\"후방에 징집병 3개 무료 증원 · 빈 배치칸 3개 필요 · 도착 턴 행동 불가 · 생존 동원 병력 최대 6개\",5,\"assets/skill-afghan-partial-mobilization.svg\"]",
+      "key": "[\"soviet_afghan\",\"nationalist\",\"af_partial_mobilization\",\"예비역 소집령\",\"후방에 징집병 3개 무료 증원 · 빈 배치칸 3개 필요 · 도착 턴 행동 불가 · 생존 동원 병력 최대 6개\",5,\"assets/skill-afghan-partial-mobilization.svg\"]",
       "campaign": "soviet_afghan",
       "side": "nationalist",
       "sideName": "소련군 진격부대",
@@ -674,13 +674,13 @@ window.skillCatalogData={
     },
     {
       "id": "af_second_great_game",
-      "name": "제2차 그레이트 게임 시작",
+      "name": "아프가니스탄 개입 결정",
       "kind": "af_great_game",
       "cooldown": 0,
       "once": true,
       "image": "assets/skill-afghan-second-great-game.svg",
       "imageSize": "detailed",
-      "key": "[\"soviet_afghan\",\"nationalist\",\"af_second_great_game\",\"제2차 그레이트 게임 시작\",\"전투당 1회 · 즉시 200G · 2라운드 지상군 공격 +20% / 받는 피해 -20% · 공군·본부 제외\",0,\"assets/skill-afghan-second-great-game.svg\"]",
+      "key": "[\"soviet_afghan\",\"nationalist\",\"af_second_great_game\",\"아프가니스탄 개입 결정\",\"전투당 1회 · 즉시 200G · 2라운드 지상군 공격 +20% / 받는 피해 -20% · 공군·본부 제외\",0,\"assets/skill-afghan-second-great-game.svg\"]",
       "campaign": "soviet_afghan",
       "side": "nationalist",
       "sideName": "소련군 진격부대",
@@ -902,10 +902,10 @@ window.skillCatalogData={
       "name": "저공 화력 집중",
       "kind": "extended_low",
       "cooldown": 4,
-      "description": "현재 턴 구형 기관포 헬기 대보병 공격 +30%·이동 +1 · 이동 완료 상태 유지",
+      "description": "현재 턴 무장 수송헬기 대보병 공격 +30%·이동 +1 · 이동 완료 상태 유지",
       "image": "assets/extended-skill-middle_east_1973-people-0.svg?v=20261028-reserve-9",
       "imageSize": "detailed",
-      "key": "[\"middle_east_1973\",\"people\",\"me_low_fire\",\"저공 화력 집중\",\"현재 턴 구형 기관포 헬기 대보병 공격 +30%·이동 +1 · 이동 완료 상태 유지\",4,\"assets/extended-skill-middle_east_1973-people-0.svg?v=20261028-reserve-9\"]",
+      "key": "[\"middle_east_1973\",\"people\",\"me_low_fire\",\"저공 화력 집중\",\"현재 턴 무장 수송헬기 대보병 공격 +30%·이동 +1 · 이동 완료 상태 유지\",4,\"assets/extended-skill-middle_east_1973-people-0.svg?v=20261028-reserve-9\"]",
       "campaign": "middle_east_1973",
       "side": "people",
       "sideName": "이집트·시리아군",
@@ -997,7 +997,7 @@ window.skillCatalogData={
       "side": "nationalist",
       "sideName": "NATO",
       "missions": [],
-      "description": "특전사 1개 · 방어전 전용 · 도착 턴 행동 불가 · 생존 증원 최대 6개 · 5턴마다 사용",
+      "description": "특전사 1개 · 방어전 전용 · 도착 턴 행동 불가 · 생존 증원 최대 6개 · 5턴마다 사용 · 가상 설정",
       "image": "assets/skill-rok-intervention-model.svg",
       "group": "strategy",
       "cooldown": 5
@@ -1010,7 +1010,7 @@ window.skillCatalogData={
       "side": "nationalist",
       "sideName": "NATO",
       "missions": [],
-      "description": "대한민국 특전사 1개 증원 · 5턴마다 사용 · 도착 턴 행동 불가 · 생존 증원 최대 6개 · 후방 빈칸 필요",
+      "description": "대한민국 특전사 1개 증원 · 5턴마다 사용 · 도착 턴 행동 불가 · 생존 증원 최대 6개 · 후방 빈칸 필요 · 가상 설정",
       "image": "assets/skill-audit-rok-special-detachment-model.svg",
       "group": "strategy",
       "cooldown": 5
@@ -1106,9 +1106,9 @@ window.skillCatalogData={
       "group": "strategy"
     },
     {
-      "key": "skirmish:soviet:중화 대륙의 개입",
+      "key": "skirmish:soviet:코메콘 긴급 원조",
       "id": "china_intervention",
-      "name": "중화 대륙의 개입",
+      "name": "코메콘 긴급 원조",
       "campaign": "skirmish",
       "side": "people",
       "sideName": "바르샤바 조약군",
@@ -1239,10 +1239,10 @@ window.skillCatalogData={
       "category": "tank",
       "country": "",
       "group": "unit",
-      "description": "비전투 / 이동4 / 포병 1개 수송 · 탑승·하차 후 포병 행동 종료 · 도로 기동: 도로에서 이동을 시작하면 이동력 +1",
-      "summary": "비전투 / 이동4 / 포병 1개 수송 · 탑승·하차 후 포병 행동 종료 · 도로 기동: 도로에서 이동을 시작하면 이동력 +1",
+      "description": "비전투 / 이동4 / 포병 1개 수송 · 탑승·하차 후 포병 행동 종료 · 도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1",
+      "summary": "비전투 / 이동4 / 포병 1개 수송 · 탑승·하차 후 포병 행동 종료 · 도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1",
       "passive": [
-        "도로 기동: 도로에서 이동을 시작하면 이동력 +1"
+        "도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1"
       ],
       "cost": 70,
       "range": 1
@@ -1459,10 +1459,10 @@ window.skillCatalogData={
       "category": "tank",
       "country": "",
       "group": "unit",
-      "description": "공격45 / 이동5 / 전장 정찰·모든 지형 이동비용1 · 도로 기동: 도로에서 이동을 시작하면 이동력 +1",
-      "summary": "공격45 / 이동5 / 전장 정찰·모든 지형 이동비용1 · 도로 기동: 도로에서 이동을 시작하면 이동력 +1",
+      "description": "공격45 / 이동5 / 전장 정찰·모든 지형 이동비용1 · 도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1",
+      "summary": "공격45 / 이동5 / 전장 정찰·모든 지형 이동비용1 · 도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1",
       "passive": [
-        "도로 기동: 도로에서 이동을 시작하면 이동력 +1"
+        "도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1"
       ],
       "cost": 140,
       "range": 1
@@ -1529,10 +1529,10 @@ window.skillCatalogData={
       "category": "tank",
       "country": "",
       "group": "unit",
-      "description": "공격65 / HP120 / 경기관총 개조형 · 보병지원 · 도로 기동: 도로에서 이동을 시작하면 이동력 +1",
-      "summary": "공격65 / HP120 / 경기관총 개조형 · 보병지원 · 도로 기동: 도로에서 이동을 시작하면 이동력 +1",
+      "description": "공격65 / HP120 / 경기관총 개조형 · 보병지원 · 도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1",
+      "summary": "공격65 / HP120 / 경기관총 개조형 · 보병지원 · 도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1",
       "passive": [
-        "도로 기동: 도로에서 이동을 시작하면 이동력 +1"
+        "도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1"
       ],
       "cost": 90,
       "range": 1
@@ -1543,10 +1543,10 @@ window.skillCatalogData={
       "category": "tank",
       "country": "",
       "group": "unit",
-      "description": "공격60 / HP110 / 강 이동비용1 · 도로 기동: 도로에서 이동을 시작하면 이동력 +1",
-      "summary": "공격60 / HP110 / 강 이동비용1 · 도로 기동: 도로에서 이동을 시작하면 이동력 +1",
+      "description": "공격60 / HP110 / 강 이동비용1 · 도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1",
+      "summary": "공격60 / HP110 / 강 이동비용1 · 도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1",
       "passive": [
-        "도로 기동: 도로에서 이동을 시작하면 이동력 +1"
+        "도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1"
       ],
       "cost": 100,
       "range": 1
@@ -1557,10 +1557,10 @@ window.skillCatalogData={
       "category": "tank",
       "country": "",
       "group": "unit",
-      "description": "76mm포115 / 헌터 킬러 기동: 이동+2·vs전차+45 · 도로 기동: 도로에서 이동을 시작하면 이동력 +1",
-      "summary": "76mm포115 / 헌터 킬러 기동: 이동+2·vs전차+45 · 도로 기동: 도로에서 이동을 시작하면 이동력 +1",
+      "description": "76mm포115 / 헌터 킬러 기동: 이동+2·vs전차+45 · 도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1",
+      "summary": "76mm포115 / 헌터 킬러 기동: 이동+2·vs전차+45 · 도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1",
       "passive": [
-        "도로 기동: 도로에서 이동을 시작하면 이동력 +1"
+        "도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1"
       ],
       "cost": 240,
       "range": 2
@@ -1571,10 +1571,10 @@ window.skillCatalogData={
       "category": "tank",
       "country": "",
       "group": "unit",
-      "description": "100mm포120 / 경사장갑 방진: 이동0·받는 피해50% · 도로 기동: 도로에서 이동을 시작하면 이동력 +1",
-      "summary": "100mm포120 / 경사장갑 방진: 이동0·받는 피해50% · 도로 기동: 도로에서 이동을 시작하면 이동력 +1",
+      "description": "100mm포120 / 경사장갑 방진: 이동0·받는 피해50% · 도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1",
+      "summary": "100mm포120 / 경사장갑 방진: 이동0·받는 피해50% · 도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1",
       "passive": [
-        "도로 기동: 도로에서 이동을 시작하면 이동력 +1"
+        "도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1"
       ],
       "cost": 300,
       "range": 2
@@ -1657,10 +1657,10 @@ window.skillCatalogData={
       "category": "tank",
       "country": "",
       "group": "unit",
-      "description": "기본65 / 보병·경장갑100 / 항공205 · 도로 기동: 도로에서 이동을 시작하면 이동력 +1",
-      "summary": "기본65 / 보병·경장갑100 / 항공205 · 도로 기동: 도로에서 이동을 시작하면 이동력 +1",
+      "description": "기본65 / 보병·경장갑100 / 항공205 · 도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1",
+      "summary": "기본65 / 보병·경장갑100 / 항공205 · 도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1",
       "passive": [
-        "도로 기동: 도로에서 이동을 시작하면 이동력 +1"
+        "도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1"
       ],
       "cost": 230,
       "range": 3
@@ -1671,10 +1671,10 @@ window.skillCatalogData={
       "category": "tank",
       "country": "",
       "group": "unit",
-      "description": "기본75 / 보병·경장갑110 / 항공210 · 도로 기동: 도로에서 이동을 시작하면 이동력 +1",
-      "summary": "기본75 / 보병·경장갑110 / 항공210 · 도로 기동: 도로에서 이동을 시작하면 이동력 +1",
+      "description": "기본75 / 보병·경장갑110 / 항공210 · 도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1",
+      "summary": "기본75 / 보병·경장갑110 / 항공210 · 도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1",
       "passive": [
-        "도로 기동: 도로에서 이동을 시작하면 이동력 +1"
+        "도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1"
       ],
       "cost": 245,
       "range": 3
@@ -1685,10 +1685,10 @@ window.skillCatalogData={
       "category": "tank",
       "country": "",
       "group": "unit",
-      "description": "공격25 / 인접 교량·야전 참호 제거 · 도로 기동: 도로에서 이동을 시작하면 이동력 +1",
-      "summary": "공격25 / 인접 교량·야전 참호 제거 · 도로 기동: 도로에서 이동을 시작하면 이동력 +1",
+      "description": "공격25 / 인접 교량·야전 참호 제거 · 도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1",
+      "summary": "공격25 / 인접 교량·야전 참호 제거 · 도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1",
       "passive": [
-        "도로 기동: 도로에서 이동을 시작하면 이동력 +1"
+        "도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1"
       ],
       "cost": 180,
       "range": 1
@@ -1699,10 +1699,10 @@ window.skillCatalogData={
       "category": "tank",
       "country": "",
       "group": "unit",
-      "description": "공격20 / 인접 빈 강에 교량 설치 · 도로 기동: 도로에서 이동을 시작하면 이동력 +1",
-      "summary": "공격20 / 인접 빈 강에 교량 설치 · 도로 기동: 도로에서 이동을 시작하면 이동력 +1",
+      "description": "공격20 / 인접 빈 강에 교량 설치 · 도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1",
+      "summary": "공격20 / 인접 빈 강에 교량 설치 · 도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1",
       "passive": [
-        "도로 기동: 도로에서 이동을 시작하면 이동력 +1"
+        "도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1"
       ],
       "cost": 200,
       "range": 1
@@ -1783,10 +1783,10 @@ window.skillCatalogData={
       "category": "tank",
       "country": "",
       "group": "unit",
-      "description": "화염75 / 지형지물 위 적160 / 사거리1~2 · 도로 기동: 도로에서 이동을 시작하면 이동력 +1",
-      "summary": "화염75 / 지형지물 위 적160 / 사거리1~2 · 도로 기동: 도로에서 이동을 시작하면 이동력 +1",
+      "description": "화염75 / 지형지물 위 적160 / 사거리1~2 · 도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1",
+      "summary": "화염75 / 지형지물 위 적160 / 사거리1~2 · 도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1",
       "passive": [
-        "도로 기동: 도로에서 이동을 시작하면 이동력 +1"
+        "도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1"
       ],
       "cost": 250,
       "range": 2
@@ -1797,10 +1797,10 @@ window.skillCatalogData={
       "category": "tank",
       "country": "",
       "group": "unit",
-      "description": "화염75 / 지형지물 위 적170 / 사거리1~2 · 도로 기동: 도로에서 이동을 시작하면 이동력 +1",
-      "summary": "화염75 / 지형지물 위 적170 / 사거리1~2 · 도로 기동: 도로에서 이동을 시작하면 이동력 +1",
+      "description": "화염75 / 지형지물 위 적170 / 사거리1~2 · 도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1",
+      "summary": "화염75 / 지형지물 위 적170 / 사거리1~2 · 도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1",
       "passive": [
-        "도로 기동: 도로에서 이동을 시작하면 이동력 +1"
+        "도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1"
       ],
       "cost": 260,
       "range": 2
@@ -1881,10 +1881,10 @@ window.skillCatalogData={
       "category": "tank",
       "country": "",
       "group": "unit",
-      "description": "보급 수송 · 도로 북쪽 검문소 도착 +90G · 남쪽 기지에서 재적재 · 도로 기동: 도로에서 이동을 시작하면 이동력 +1",
-      "summary": "보급 수송 · 도로 북쪽 검문소 도착 +90G · 남쪽 기지에서 재적재 · 도로 기동: 도로에서 이동을 시작하면 이동력 +1",
+      "description": "보급 수송 · 도로 북쪽 검문소 도착 +90G · 남쪽 기지에서 재적재 · 도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1",
+      "summary": "보급 수송 · 도로 북쪽 검문소 도착 +90G · 남쪽 기지에서 재적재 · 도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1",
       "passive": [
-        "도로 기동: 도로에서 이동을 시작하면 이동력 +1"
+        "도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1"
       ],
       "cost": 100,
       "range": 1
@@ -1933,10 +1933,10 @@ window.skillCatalogData={
       "category": "tank",
       "country": "",
       "group": "unit",
-      "description": "공수강습 / 경장갑 고화력 · 도로 기동: 도로에서 이동을 시작하면 이동력 +1",
-      "summary": "공수강습 / 경장갑 고화력 · 도로 기동: 도로에서 이동을 시작하면 이동력 +1",
+      "description": "공수강습 / 경장갑 고화력 · 도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1",
+      "summary": "공수강습 / 경장갑 고화력 · 도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1",
       "passive": [
-        "도로 기동: 도로에서 이동을 시작하면 이동력 +1"
+        "도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1"
       ],
       "cost": 250,
       "range": 1
@@ -2020,9 +2020,9 @@ window.skillCatalogData={
       "country": "",
       "group": "unit",
       "description": "진영별 M113·BTR-80 병력수송장갑차 · 보병·포병 3개 수송",
-      "summary": "기관포35 / 보병·포병 3개 수송 · 도로 기동: 도로에서 이동을 시작하면 이동력 +1",
+      "summary": "기관포35 / 보병·포병 3개 수송 · 도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1",
       "passive": [
-        "도로 기동: 도로에서 이동을 시작하면 이동력 +1"
+        "도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1"
       ],
       "cost": 120,
       "range": 1
@@ -2033,10 +2033,10 @@ window.skillCatalogData={
       "category": "tank",
       "country": "",
       "group": "unit",
-      "description": "기본80 / TOW170 / 대전차 반격100 · 도로 기동: 도로에서 이동을 시작하면 이동력 +1",
-      "summary": "기본80 / TOW170 / 대전차 반격100 · 도로 기동: 도로에서 이동을 시작하면 이동력 +1",
+      "description": "기본80 / TOW170 / 대전차 반격100 · 도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1",
+      "summary": "기본80 / TOW170 / 대전차 반격100 · 도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1",
       "passive": [
-        "도로 기동: 도로에서 이동을 시작하면 이동력 +1"
+        "도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1"
       ],
       "cost": 260,
       "range": 2
@@ -2047,10 +2047,10 @@ window.skillCatalogData={
       "category": "tank",
       "country": "",
       "group": "unit",
-      "description": "기본80 / 보병·경장갑130 · 도로 기동: 도로에서 이동을 시작하면 이동력 +1",
-      "summary": "기본80 / 보병·경장갑130 · 도로 기동: 도로에서 이동을 시작하면 이동력 +1",
+      "description": "기본80 / 보병·경장갑130 · 도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1",
+      "summary": "기본80 / 보병·경장갑130 · 도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1",
       "passive": [
-        "도로 기동: 도로에서 이동을 시작하면 이동력 +1"
+        "도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1"
       ],
       "cost": 260,
       "range": 2
@@ -2061,10 +2061,10 @@ window.skillCatalogData={
       "category": "tank",
       "country": "",
       "group": "unit",
-      "description": "기본80 / 보병·경장갑125 / 전장 정찰 · 도로 기동: 도로에서 이동을 시작하면 이동력 +1",
-      "summary": "기본80 / 보병·경장갑125 / 전장 정찰 · 도로 기동: 도로에서 이동을 시작하면 이동력 +1",
+      "description": "기본80 / 보병·경장갑125 / 전장 정찰 · 도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1",
+      "summary": "기본80 / 보병·경장갑125 / 전장 정찰 · 도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1",
       "passive": [
-        "도로 기동: 도로에서 이동을 시작하면 이동력 +1"
+        "도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1"
       ],
       "cost": 280,
       "range": 2
@@ -2075,10 +2075,10 @@ window.skillCatalogData={
       "category": "tank",
       "country": "",
       "group": "unit",
-      "description": "기본75 / 보병·경장갑120 / 전장 정찰 · 도로 기동: 도로에서 이동을 시작하면 이동력 +1",
-      "summary": "기본75 / 보병·경장갑120 / 전장 정찰 · 도로 기동: 도로에서 이동을 시작하면 이동력 +1",
+      "description": "기본75 / 보병·경장갑120 / 전장 정찰 · 도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1",
+      "summary": "기본75 / 보병·경장갑120 / 전장 정찰 · 도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1",
       "passive": [
-        "도로 기동: 도로에서 이동을 시작하면 이동력 +1"
+        "도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1"
       ],
       "cost": 260,
       "range": 2
@@ -2089,10 +2089,10 @@ window.skillCatalogData={
       "category": "tank",
       "country": "",
       "group": "unit",
-      "description": "기본65 / vs보병·경장갑125 / 기계화 돌격 · 도로 기동: 도로에서 이동을 시작하면 이동력 +1",
-      "summary": "기본65 / vs보병·경장갑125 / 기계화 돌격 · 도로 기동: 도로에서 이동을 시작하면 이동력 +1",
+      "description": "기본65 / vs보병·경장갑125 / 기계화 돌격 · 도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1",
+      "summary": "기본65 / vs보병·경장갑125 / 기계화 돌격 · 도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1",
       "passive": [
-        "도로 기동: 도로에서 이동을 시작하면 이동력 +1"
+        "도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1"
       ],
       "cost": 220,
       "range": 2
@@ -2103,10 +2103,10 @@ window.skillCatalogData={
       "category": "tank",
       "country": "",
       "group": "unit",
-      "description": "기본80 / vs보병·경장갑120 / 두돈반 적재함 거치기관총 탑승사격 · 도로 기동: 도로에서 이동을 시작하면 이동력 +1",
-      "summary": "기본80 / vs보병·경장갑120 / 두돈반 적재함 거치기관총 탑승사격 · 도로 기동: 도로에서 이동을 시작하면 이동력 +1",
+      "description": "기본80 / vs보병·경장갑120 / 두돈반 적재함 거치기관총 탑승사격 · 도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1",
+      "summary": "기본80 / vs보병·경장갑120 / 두돈반 적재함 거치기관총 탑승사격 · 도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1",
       "passive": [
-        "도로 기동: 도로에서 이동을 시작하면 이동력 +1"
+        "도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1"
       ],
       "cost": 220,
       "range": 2
@@ -2117,10 +2117,10 @@ window.skillCatalogData={
       "category": "tank",
       "country": "",
       "group": "unit",
-      "description": "기본75 / vs보병·경장갑130 / 선두 BMP-1 뒤를 보병이 후속 · 도로 기동: 도로에서 이동을 시작하면 이동력 +1",
-      "summary": "기본75 / vs보병·경장갑130 / 선두 BMP-1 뒤를 보병이 후속 · 도로 기동: 도로에서 이동을 시작하면 이동력 +1",
+      "description": "기본75 / vs보병·경장갑130 / 선두 BMP-1 뒤를 보병이 후속 · 도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1",
+      "summary": "기본75 / vs보병·경장갑130 / 선두 BMP-1 뒤를 보병이 후속 · 도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1",
       "passive": [
-        "도로 기동: 도로에서 이동을 시작하면 이동력 +1"
+        "도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1"
       ],
       "cost": 230,
       "range": 2
@@ -2131,10 +2131,10 @@ window.skillCatalogData={
       "category": "tank",
       "country": "",
       "group": "unit",
-      "description": "공격165 / HP370 / 이동4 / 사거리1~2 / 제2임무 최대 1개 · 도로 기동: 도로에서 이동을 시작하면 이동력 +1",
-      "summary": "공격165 / HP370 / 이동4 / 사거리1~2 / 제2임무 최대 1개 · 도로 기동: 도로에서 이동을 시작하면 이동력 +1",
+      "description": "공격165 / HP370 / 이동4 / 사거리1~2 / 제2임무 최대 1개 · 도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1",
+      "summary": "공격165 / HP370 / 이동4 / 사거리1~2 / 제2임무 최대 1개 · 도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1",
       "passive": [
-        "도로 기동: 도로에서 이동을 시작하면 이동력 +1"
+        "도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1"
       ],
       "cost": 480,
       "range": 2
@@ -2145,10 +2145,10 @@ window.skillCatalogData={
       "category": "tank",
       "country": "",
       "group": "unit",
-      "description": "공격180 / HP395 / 이동4 / 사거리1~2 / 제2임무 최대 1개 · 도로 기동: 도로에서 이동을 시작하면 이동력 +1",
-      "summary": "공격180 / HP395 / 이동4 / 사거리1~2 / 제2임무 최대 1개 · 도로 기동: 도로에서 이동을 시작하면 이동력 +1",
+      "description": "공격180 / HP395 / 이동4 / 사거리1~2 / 제2임무 최대 1개 · 도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1",
+      "summary": "공격180 / HP395 / 이동4 / 사거리1~2 / 제2임무 최대 1개 · 도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1",
       "passive": [
-        "도로 기동: 도로에서 이동을 시작하면 이동력 +1"
+        "도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1"
       ],
       "cost": 500,
       "range": 2
@@ -2173,10 +2173,10 @@ window.skillCatalogData={
       "category": "tank",
       "country": "",
       "group": "unit",
-      "description": "기본65 / 보병·경장갑110 / 항공165 · 도로 기동: 도로에서 이동을 시작하면 이동력 +1",
-      "summary": "기본65 / 보병·경장갑110 / 항공165 · 도로 기동: 도로에서 이동을 시작하면 이동력 +1",
+      "description": "기본65 / 보병·경장갑110 / 항공165 · 도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1",
+      "summary": "기본65 / 보병·경장갑110 / 항공165 · 도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1",
       "passive": [
-        "도로 기동: 도로에서 이동을 시작하면 이동력 +1"
+        "도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1"
       ],
       "cost": 220,
       "range": 2
@@ -2187,10 +2187,10 @@ window.skillCatalogData={
       "category": "tank",
       "country": "",
       "group": "unit",
-      "description": "기본65 / 보병·경장갑110 / 항공165 · 도로 기동: 도로에서 이동을 시작하면 이동력 +1",
-      "summary": "기본65 / 보병·경장갑110 / 항공165 · 도로 기동: 도로에서 이동을 시작하면 이동력 +1",
+      "description": "기본65 / 보병·경장갑110 / 항공165 · 도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1",
+      "summary": "기본65 / 보병·경장갑110 / 항공165 · 도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1",
       "passive": [
-        "도로 기동: 도로에서 이동을 시작하면 이동력 +1"
+        "도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1"
       ],
       "cost": 220,
       "range": 2
@@ -2225,10 +2225,10 @@ window.skillCatalogData={
       "category": "tank",
       "country": "",
       "group": "unit",
-      "description": "공격100 / 사거리1~2 / 정면만 사격 · 도로 기동: 도로에서 이동을 시작하면 이동력 +1",
-      "summary": "공격100 / 사거리1~2 / 정면만 사격 · 도로 기동: 도로에서 이동을 시작하면 이동력 +1",
+      "description": "공격100 / 사거리1~2 / 정면만 사격 · 도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1",
+      "summary": "공격100 / 사거리1~2 / 정면만 사격 · 도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1",
       "passive": [
-        "도로 기동: 도로에서 이동을 시작하면 이동력 +1"
+        "도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1"
       ],
       "cost": 140,
       "range": 2
@@ -2239,10 +2239,10 @@ window.skillCatalogData={
       "category": "tank",
       "country": "",
       "group": "unit",
-      "description": "고기동 정찰전차 · 도로 기동: 도로에서 이동을 시작하면 이동력 +1",
-      "summary": "고기동 정찰전차 · 도로 기동: 도로에서 이동을 시작하면 이동력 +1",
+      "description": "고기동 정찰전차 · 도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1",
+      "summary": "고기동 정찰전차 · 도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1",
       "passive": [
-        "도로 기동: 도로에서 이동을 시작하면 이동력 +1"
+        "도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1"
       ],
       "cost": 110,
       "range": 1
@@ -2253,10 +2253,10 @@ window.skillCatalogData={
       "category": "tank",
       "country": "",
       "group": "unit",
-      "description": "균형형 전차 · 도로 기동: 도로에서 이동을 시작하면 이동력 +1",
-      "summary": "균형형 전차 · 도로 기동: 도로에서 이동을 시작하면 이동력 +1",
+      "description": "균형형 전차 · 도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1",
+      "summary": "균형형 전차 · 도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1",
       "passive": [
-        "도로 기동: 도로에서 이동을 시작하면 이동력 +1"
+        "도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1"
       ],
       "cost": 210,
       "range": 1
@@ -2267,10 +2267,10 @@ window.skillCatalogData={
       "category": "tank",
       "country": "",
       "group": "unit",
-      "description": "중장갑 돌파전차 · 도로 기동: 도로에서 이동을 시작하면 이동력 +1",
-      "summary": "중장갑 돌파전차 · 도로 기동: 도로에서 이동을 시작하면 이동력 +1",
+      "description": "중장갑 돌파전차 · 도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1",
+      "summary": "중장갑 돌파전차 · 도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1",
       "passive": [
-        "도로 기동: 도로에서 이동을 시작하면 이동력 +1"
+        "도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1"
       ],
       "cost": 340,
       "range": 1
@@ -2323,8 +2323,8 @@ window.skillCatalogData={
       "category": "infantry",
       "country": "",
       "group": "unit",
-      "description": "전차 상대 공격 +35 · 특공: 바로 옆 적 전차 1대에 수류탄 육탄 공격(피해 130) · 자신도 체력 절반 손실 · 재사용 4턴 · 참호 숙련: 참호에서 추가 방어 +5",
-      "summary": "전차 상대 공격 +35 · 특공: 바로 옆 적 전차 1대에 수류탄 육탄 공격(피해 130) · 자신도 체력 절반 손실 · 재사용 4턴 · 참호 숙련: 참호에서 추가 방어 +5",
+      "description": "전차 상대 공격 +35 · 특공: 이동 후에도 사용 · 바로 옆 적 전차 1대에 수류탄 육탄 공격(피해 130) · 자신도 체력 절반 손실 · 체력 20 이상일 때만 · 재사용 4턴 · 참호 숙련: 참호에서 추가 방어 +5",
+      "summary": "전차 상대 공격 +35 · 특공: 이동 후에도 사용 · 바로 옆 적 전차 1대에 수류탄 육탄 공격(피해 130) · 자신도 체력 절반 손실 · 체력 20 이상일 때만 · 재사용 4턴 · 참호 숙련: 참호에서 추가 방어 +5",
       "passive": [
         "참호 숙련: 참호에서 추가 방어 +5"
       ],
@@ -2342,7 +2342,7 @@ window.skillCatalogData={
       "passive": [
         "참호 숙련: 참호에서 추가 방어 +5"
       ],
-      "cost": 40,
+      "cost": 45,
       "range": 2
     },
     {
@@ -2351,8 +2351,8 @@ window.skillCatalogData={
       "category": "infantry",
       "country": "",
       "group": "unit",
-      "description": "정복 차림의 경찰 전투대 · 카빈 소총 · 동지를 위해서: 2칸 내 동료가 있으면 공격 +55% · 참호 숙련: 참호에서 추가 방어 +5",
-      "summary": "정복 차림의 경찰 전투대 · 카빈 소총 · 동지를 위해서: 2칸 내 동료가 있으면 공격 +55% · 참호 숙련: 참호에서 추가 방어 +5",
+      "description": "정복 차림의 경찰 전투대 · 카빈 소총 · 치안 유지: 도시 칸에서 받는 피해 -20% · 동지를 위해서: 2칸 내 동료가 있으면 공격 +55% · 참호 숙련: 참호에서 추가 방어 +5",
+      "summary": "정복 차림의 경찰 전투대 · 카빈 소총 · 치안 유지: 도시 칸에서 받는 피해 -20% · 동지를 위해서: 2칸 내 동료가 있으면 공격 +55% · 참호 숙련: 참호에서 추가 방어 +5",
       "passive": [
         "참호 숙련: 참호에서 추가 방어 +5"
       ],
@@ -2365,10 +2365,10 @@ window.skillCatalogData={
       "category": "tank",
       "country": "",
       "group": "unit",
-      "description": "M8 그레이하운드 · 6륜 경장갑차 · 37mm포 · 엄호 태세: 다음 자기 턴까지 일반 공격 피해 -35% · 도로 기동: 도로에서 이동을 시작하면 이동력 +1",
-      "summary": "M8 그레이하운드 · 6륜 경장갑차 · 37mm포 · 엄호 태세: 다음 자기 턴까지 일반 공격 피해 -35% · 도로 기동: 도로에서 이동을 시작하면 이동력 +1",
+      "description": "M8 그레이하운드 · 6륜 경장갑차 · 37mm포 · 엄호 태세: 다음 자기 턴까지 일반 공격 피해 -35% · 도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1",
+      "summary": "M8 그레이하운드 · 6륜 경장갑차 · 37mm포 · 엄호 태세: 다음 자기 턴까지 일반 공격 피해 -35% · 도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1",
       "passive": [
-        "도로 기동: 도로에서 이동을 시작하면 이동력 +1"
+        "도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1"
       ],
       "cost": 155,
       "range": 2
@@ -2459,10 +2459,10 @@ window.skillCatalogData={
       "category": "tank",
       "country": "",
       "group": "unit",
-      "description": "가상 증원 · 두꺼운 장갑·75mm포 · 높은 생존력 / 낮은 기동·화력 · 대구·평양·장진호 전용 · 도로 기동: 도로에서 이동을 시작하면 이동력 +1",
-      "summary": "가상 증원 · 두꺼운 장갑·75mm포 · 높은 생존력 / 낮은 기동·화력 · 대구·평양·장진호 전용 · 도로 기동: 도로에서 이동을 시작하면 이동력 +1",
+      "description": "가상 증원 · 두꺼운 장갑·75mm포 · 높은 생존력 / 낮은 기동·화력 · 대구·평양·장진호 전용 · 도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1",
+      "summary": "가상 증원 · 두꺼운 장갑·75mm포 · 높은 생존력 / 낮은 기동·화력 · 대구·평양·장진호 전용 · 도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1",
       "passive": [
-        "도로 기동: 도로에서 이동을 시작하면 이동력 +1"
+        "도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1"
       ],
       "cost": 290,
       "range": 3
@@ -2473,10 +2473,10 @@ window.skillCatalogData={
       "category": "tank",
       "country": "",
       "group": "unit",
-      "description": "90mm포 · 강한 기갑 대응 · 대구·평양·장진호 전용 · 도로 기동: 도로에서 이동을 시작하면 이동력 +1",
-      "summary": "90mm포 · 강한 기갑 대응 · 대구·평양·장진호 전용 · 도로 기동: 도로에서 이동을 시작하면 이동력 +1",
+      "description": "90mm포 · 강한 기갑 대응 · 대구·평양·장진호 전용 · 도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1",
+      "summary": "90mm포 · 강한 기갑 대응 · 대구·평양·장진호 전용 · 도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1",
       "passive": [
-        "도로 기동: 도로에서 이동을 시작하면 이동력 +1"
+        "도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1"
       ],
       "cost": 320,
       "range": 3
@@ -2581,10 +2581,10 @@ window.skillCatalogData={
       "category": "tank",
       "country": "",
       "group": "unit",
-      "description": "기갑 돌파 · 보병에게 강함 · 도로 기동: 도로에서 이동을 시작하면 이동력 +1",
-      "summary": "기갑 돌파 · 보병에게 강함 · 도로 기동: 도로에서 이동을 시작하면 이동력 +1",
+      "description": "기갑 돌파 · 보병에게 강함 · 도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1",
+      "summary": "기갑 돌파 · 보병에게 강함 · 도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1",
       "passive": [
-        "도로 기동: 도로에서 이동을 시작하면 이동력 +1"
+        "도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1"
       ],
       "cost": 220,
       "range": 3
@@ -2607,10 +2607,10 @@ window.skillCatalogData={
       "category": "tank",
       "country": "",
       "group": "unit",
-      "description": "요청에 따른 가상 편성 · 전장 최대 1개 · 도로 기동: 도로에서 이동을 시작하면 이동력 +1",
-      "summary": "요청에 따른 가상 편성 · 전장 최대 1개 · 도로 기동: 도로에서 이동을 시작하면 이동력 +1",
+      "description": "요청에 따른 가상 편성 · 전장 최대 1개 · 도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1",
+      "summary": "요청에 따른 가상 편성 · 전장 최대 1개 · 도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1",
       "passive": [
-        "도로 기동: 도로에서 이동을 시작하면 이동력 +1"
+        "도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1"
       ],
       "cost": 330,
       "range": 3
@@ -2662,9 +2662,9 @@ window.skillCatalogData={
       "country": "west_germany",
       "group": "unit",
       "description": "둥근 주조 포탑을 갖춘 서독 운용 M48 계열 전차. 비교적 저렴한 가격으로 접근로를 막는 역할을 맡습니다.",
-      "summary": "저렴한 방어 전차 · 높은 체력 · 도로 기동: 도로에서 이동을 시작하면 이동력 +1",
+      "summary": "저렴한 방어 전차 · 높은 체력 · 도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1",
       "passive": [
-        "도로 기동: 도로에서 이동을 시작하면 이동력 +1"
+        "도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1"
       ],
       "cost": 235,
       "range": 2
@@ -2676,9 +2676,9 @@ window.skillCatalogData={
       "country": "west_germany",
       "group": "unit",
       "description": "냉전 서독의 레오파르트 1. 게임에서는 기동력을 살려 측면으로 돌아가고 포병·보급선을 압박하는 전차입니다.",
-      "summary": "기동 주력전차 · 이동5 · 장갑보다 속도 · 도로 기동: 도로에서 이동을 시작하면 이동력 +1",
+      "summary": "기동 주력전차 · 이동5 · 장갑보다 속도 · 도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1",
       "passive": [
-        "도로 기동: 도로에서 이동을 시작하면 이동력 +1"
+        "도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1"
       ],
       "cost": 280,
       "range": 2
@@ -2690,9 +2690,9 @@ window.skillCatalogData={
       "country": "west_germany",
       "group": "unit",
       "description": "각진 포탑과 긴 주포를 갖춘 레오파르트 2A4. 높은 가격 대신 화력·체력·기동력이 균형 잡힌 주력 전차입니다.",
-      "summary": "후기 냉전 주력전차 · 사거리3 · 고가 · 도로 기동: 도로에서 이동을 시작하면 이동력 +1",
+      "summary": "후기 냉전 주력전차 · 사거리3 · 고가 · 도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1",
       "passive": [
-        "도로 기동: 도로에서 이동을 시작하면 이동력 +1"
+        "도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1"
       ],
       "cost": 410,
       "range": 3
@@ -2718,9 +2718,9 @@ window.skillCatalogData={
       "country": "france",
       "group": "unit",
       "description": "작은 차체와 요동 포탑 형태를 살린 프랑스 경전차. 싸고 빠르지만 체력이 낮아 주력 전차와 정면으로 싸우기 어렵습니다.",
-      "summary": "경전차 · 이동5 · 낮은 체력 · 도로 기동: 도로에서 이동을 시작하면 이동력 +1",
+      "summary": "경전차 · 이동5 · 낮은 체력 · 도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1",
       "passive": [
-        "도로 기동: 도로에서 이동을 시작하면 이동력 +1"
+        "도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1"
       ],
       "cost": 145,
       "range": 2
@@ -2732,9 +2732,9 @@ window.skillCatalogData={
       "country": "france",
       "group": "unit",
       "description": "프랑스 냉전 기갑 전력을 모티브로 한 기동 전차. 같은 가격대에서 화력과 이동을 확보하는 대신 체력을 낮게 설정했습니다.",
-      "summary": "기동 화력 전차 · 얇은 장갑 · 도로 기동: 도로에서 이동을 시작하면 이동력 +1",
+      "summary": "기동 화력 전차 · 얇은 장갑 · 도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1",
       "passive": [
-        "도로 기동: 도로에서 이동을 시작하면 이동력 +1"
+        "도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1"
       ],
       "cost": 260,
       "range": 2
@@ -2746,9 +2746,9 @@ window.skillCatalogData={
       "country": "france",
       "group": "unit",
       "description": "AMX-30의 개량형. 확대 모델에 조준 장치·추가 수납함을 표현했습니다. 게임에서는 사거리와 화력이 늘지만 중장갑 전차보다 체력이 낮습니다.",
-      "summary": "개량 화력 전차 · 사거리3 · 도로 기동: 도로에서 이동을 시작하면 이동력 +1",
+      "summary": "개량 화력 전차 · 사거리3 · 도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1",
       "passive": [
-        "도로 기동: 도로에서 이동을 시작하면 이동력 +1"
+        "도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1"
       ],
       "cost": 340,
       "range": 3
@@ -2774,9 +2774,9 @@ window.skillCatalogData={
       "country": "uk",
       "group": "unit",
       "description": "영국 초기 냉전 전차를 모티브로 한 편성. 중간 가격대의 체력과 화력으로 보병과 함께 전선을 유지합니다.",
-      "summary": "초기 냉전 전차 · 균형형 · 도로 기동: 도로에서 이동을 시작하면 이동력 +1",
+      "summary": "초기 냉전 전차 · 균형형 · 도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1",
       "passive": [
-        "도로 기동: 도로에서 이동을 시작하면 이동력 +1"
+        "도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1"
       ],
       "cost": 225,
       "range": 2
@@ -2788,9 +2788,9 @@ window.skillCatalogData={
       "country": "uk",
       "group": "unit",
       "description": "낮고 길쭉한 포탑, 긴 주포를 갖춘 영국 전차. 게임에서는 높은 체력과 사거리로 길목을 지키며, 낮은 이동력 때문에 배치 위치가 중요합니다.",
-      "summary": "방어 주력전차 · 높은 체력 · 이동2 · 도로 기동: 도로에서 이동을 시작하면 이동력 +1",
+      "summary": "방어 주력전차 · 높은 체력 · 이동2 · 도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1",
       "passive": [
-        "도로 기동: 도로에서 이동을 시작하면 이동력 +1"
+        "도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1"
       ],
       "cost": 330,
       "range": 3
@@ -2802,9 +2802,9 @@ window.skillCatalogData={
       "country": "uk",
       "group": "unit",
       "description": "큰 차체와 각진 포탑을 표현한 영국 후기 냉전 전차. 가장 비싸지만 체력이 높아 최전선에서 공격을 받아내는 역할을 맡습니다.",
-      "summary": "후기 냉전 중장갑 전차 · 고체력·고가 · 도로 기동: 도로에서 이동을 시작하면 이동력 +1",
+      "summary": "후기 냉전 중장갑 전차 · 고체력·고가 · 도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1",
       "passive": [
-        "도로 기동: 도로에서 이동을 시작하면 이동력 +1"
+        "도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1"
       ],
       "cost": 430,
       "range": 3
@@ -2830,7 +2830,7 @@ window.skillCatalogData={
       "description": "폴란드 기계화보병 · 기동 보병 · 거점 확보 · 냉전 본부전·방어전용 게임 편성",
       "summary": "차량에 탑승한 보병을 포함한 단일 부대 · 별도 승하차 없음",
       "passive": [
-        "도로 기동: 도로에서 이동을 시작하면 이동력 +1"
+        "도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1"
       ],
       "cost": 120,
       "range": 2
@@ -2872,7 +2872,7 @@ window.skillCatalogData={
       "description": "소련 T-55A · 저가 주력전차 · 냉전 본부전·방어전용 게임 편성",
       "summary": "저가 주력전차",
       "passive": [
-        "도로 기동: 도로에서 이동을 시작하면 이동력 +1"
+        "도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1"
       ],
       "cost": 200,
       "range": 2
@@ -2886,7 +2886,7 @@ window.skillCatalogData={
       "description": "소련 T-62 · 중거리 화력 전차 · 냉전 본부전·방어전용 게임 편성",
       "summary": "중거리 화력 전차",
       "passive": [
-        "도로 기동: 도로에서 이동을 시작하면 이동력 +1"
+        "도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1"
       ],
       "cost": 255,
       "range": 2
@@ -2900,7 +2900,7 @@ window.skillCatalogData={
       "description": "소련 T-64B · 소형 차체 · 장거리 화력 · 냉전 본부전·방어전용 게임 편성",
       "summary": "소형 차체 · 장거리 화력",
       "passive": [
-        "도로 기동: 도로에서 이동을 시작하면 이동력 +1"
+        "도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1"
       ],
       "cost": 355,
       "range": 3
@@ -2914,7 +2914,7 @@ window.skillCatalogData={
       "description": "소련 T-72A · 균형형 주력전차 · 냉전 본부전·방어전용 게임 편성",
       "summary": "균형형 주력전차",
       "passive": [
-        "도로 기동: 도로에서 이동을 시작하면 이동력 +1"
+        "도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1"
       ],
       "cost": 340,
       "range": 2
@@ -2928,7 +2928,7 @@ window.skillCatalogData={
       "description": "소련 T-80B · 고가 고속 돌파전차 · 냉전 본부전·방어전용 게임 편성",
       "summary": "고가 고속 돌파전차",
       "passive": [
-        "도로 기동: 도로에서 이동을 시작하면 이동력 +1"
+        "도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1"
       ],
       "cost": 420,
       "range": 3
@@ -2942,7 +2942,7 @@ window.skillCatalogData={
       "description": "동독 T-55AM · 추가 포탑 장갑 · 냉전 본부전·방어전용 게임 편성",
       "summary": "추가 포탑 장갑",
       "passive": [
-        "도로 기동: 도로에서 이동을 시작하면 이동력 +1"
+        "도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1"
       ],
       "cost": 285,
       "range": 2
@@ -2956,7 +2956,7 @@ window.skillCatalogData={
       "description": "폴란드 T-72M1 · 기동·체력 균형형 · 냉전 본부전·방어전용 게임 편성",
       "summary": "기동·체력 균형형",
       "passive": [
-        "도로 기동: 도로에서 이동을 시작하면 이동력 +1"
+        "도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1"
       ],
       "cost": 265,
       "range": 2
@@ -2970,7 +2970,7 @@ window.skillCatalogData={
       "description": "체코슬로바키아 T-55AM2 · 장갑 개량 · 장거리 지원 · 냉전 본부전·방어전용 게임 편성",
       "summary": "장갑 개량 · 장거리 지원",
       "passive": [
-        "도로 기동: 도로에서 이동을 시작하면 이동력 +1"
+        "도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1"
       ],
       "cost": 310,
       "range": 3
@@ -2984,7 +2984,7 @@ window.skillCatalogData={
       "description": "루마니아 TR-85 · 긴 차체 · 높은 생존력 · 냉전 본부전·방어전용 게임 편성",
       "summary": "긴 차체 · 높은 생존력",
       "passive": [
-        "도로 기동: 도로에서 이동을 시작하면 이동력 +1"
+        "도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1"
       ],
       "cost": 300,
       "range": 2
@@ -2998,7 +2998,7 @@ window.skillCatalogData={
       "description": "첨부 사진을 참고한 4륜 차체와 각진 기관포 포탑의 FV721 폭스. 기존 정찰차의 게임 능력치를 유지합니다.",
       "summary": "4륜 정찰장갑차 · 기관포 · 빠른 기동",
       "passive": [
-        "도로 기동: 도로에서 이동을 시작하면 이동력 +1"
+        "도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1"
       ],
       "cost": 95,
       "range": 2
@@ -3038,7 +3038,7 @@ window.skillCatalogData={
       "description": "체코슬로바키아 OT-62 TOPAS · 궤도형 지원장갑차 · 저가 방어 · 외국군 보조 편성. 능력치·편제는 게임용 각색.",
       "summary": "궤도형 지원장갑차 · 저가 방어",
       "passive": [
-        "도로 기동: 도로에서 이동을 시작하면 이동력 +1"
+        "도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1"
       ],
       "cost": 140,
       "range": 2
@@ -3052,7 +3052,7 @@ window.skillCatalogData={
       "description": "헝가리 D-442 FUG 정찰차 · 4륜 정찰 · 낮은 화력 · 외국군 보조 편성. 능력치·편제는 게임용 각색.",
       "summary": "4륜 정찰 · 낮은 화력",
       "passive": [
-        "도로 기동: 도로에서 이동을 시작하면 이동력 +1"
+        "도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1"
       ],
       "cost": 100,
       "range": 2
@@ -3164,7 +3164,7 @@ window.skillCatalogData={
       "description": "서독 게파르트 대공전차. 레이더 대공 엄호 · 중전차 상대 취약. 항공기 공격에 특화되며 장갑 전차와의 정면 교전에는 불리합니다. 수치는 게임 밸런스용입니다.",
       "summary": "레이더 대공 엄호 · 중전차 상대 취약 · 지상 35 / 항공 195",
       "passive": [
-        "도로 기동: 도로에서 이동을 시작하면 이동력 +1"
+        "도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1"
       ],
       "cost": 285,
       "range": 3
@@ -3178,7 +3178,7 @@ window.skillCatalogData={
       "description": "체코슬로바키아 M53/59 프라가. 트럭형 쌍열 대공포 · 저가 기동 엄호. 항공기 공격에 특화되며 장갑 전차와의 정면 교전에는 불리합니다. 수치는 게임 밸런스용입니다.",
       "summary": "트럭형 쌍열 대공포 · 저가 기동 엄호 · 지상 30 / 항공 150",
       "passive": [
-        "도로 기동: 도로에서 이동을 시작하면 이동력 +1"
+        "도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1"
       ],
       "cost": 170,
       "range": 2
@@ -3220,7 +3220,7 @@ window.skillCatalogData={
       "description": "첨부 사진을 참고한 궤도 장갑차 편성. 게임 내 전차 병과로 분류하며 보병 탑승 대상이 아닙니다. 기존 공격·체력·가격·이동과 차량 협동 보너스를 유지합니다.",
       "summary": "궤도 장갑차 · 아군 차량 인접 시 공격+10 · 방어+10",
       "passive": [
-        "도로 기동: 도로에서 이동을 시작하면 이동력 +1"
+        "도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1"
       ],
       "cost": 125,
       "range": 2
@@ -3234,7 +3234,7 @@ window.skillCatalogData={
       "description": "국공 내전 제5임무의 소련 전차대대 지원으로 등장하는 게임용 가상 지원 편성. 스킬로만 증원합니다.",
       "summary": "85mm포 · 전차대대 지원 스킬 전용 · 5턴마다 1개 증원",
       "passive": [
-        "도로 기동: 도로에서 이동을 시작하면 이동력 +1"
+        "도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1"
       ],
       "cost": 220,
       "range": 3
@@ -3248,7 +3248,7 @@ window.skillCatalogData={
       "description": "자국 · 중장갑 정면 돌파 · 본부전·방어전용 게임 편성",
       "summary": "자국 · 중장갑 정면 돌파",
       "passive": [
-        "도로 기동: 도로에서 이동을 시작하면 이동력 +1"
+        "도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1"
       ],
       "cost": 340,
       "range": 2
@@ -3262,7 +3262,7 @@ window.skillCatalogData={
       "description": "다목적 · 고속 측면 기동 · 본부전·방어전용 게임 편성",
       "summary": "다목적 · 고속 측면 기동",
       "passive": [
-        "도로 기동: 도로에서 이동을 시작하면 이동력 +1"
+        "도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1"
       ],
       "cost": 255,
       "range": 2
@@ -3276,7 +3276,7 @@ window.skillCatalogData={
       "description": "자국 · 중장갑 정면 돌파 · 본부전·방어전용 게임 편성",
       "summary": "자국 · 중장갑 정면 돌파",
       "passive": [
-        "도로 기동: 도로에서 이동을 시작하면 이동력 +1"
+        "도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1"
       ],
       "cost": 330,
       "range": 2
@@ -3290,7 +3290,7 @@ window.skillCatalogData={
       "description": "다목적 · 균형형 기갑 지원 · 본부전·방어전용 게임 편성",
       "summary": "다목적 · 균형형 기갑 지원",
       "passive": [
-        "도로 기동: 도로에서 이동을 시작하면 이동력 +1"
+        "도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1"
       ],
       "cost": 250,
       "range": 2
@@ -3412,7 +3412,7 @@ window.skillCatalogData={
       "description": "경량 견인 차량. 인접한 아군 보병 또는 포병 1개를 수송합니다. 병력 선택 → 탑승 → 지프 이동 → 하차 순서로 운용하며, 탑승·하차한 병력은 그 턴 이동·공격할 수 없습니다. 탑승 중에도 공격할 수 없습니다.",
       "summary": "아프가니스탄 전역 전용 · 수치는 게임용",
       "passive": [
-        "도로 기동: 도로에서 이동을 시작하면 이동력 +1"
+        "도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1"
       ],
       "cost": 80,
       "range": 1
@@ -3426,7 +3426,7 @@ window.skillCatalogData={
       "description": "둥근 포탑과 긴 주포를 가진 소련 전차. 게임에서는 한 대의 위에서 본 차량 모델로 표시합니다.",
       "summary": "아프가니스탄 전역 전용 · 수치는 게임용",
       "passive": [
-        "도로 기동: 도로에서 이동을 시작하면 이동력 +1"
+        "도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1"
       ],
       "cost": 255,
       "range": 2
@@ -3574,7 +3574,7 @@ window.skillCatalogData={
       "description": "보병 상대 공격 +25 · 탑승 보병을 포함한 단일 부대 · 별도 승하차 없음",
       "summary": "보병 상대 공격 +25 · 탑승 보병을 포함한 단일 부대 · 별도 승하차 없음",
       "passive": [
-        "도로 기동: 도로에서 이동을 시작하면 이동력 +1"
+        "도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1"
       ],
       "cost": 210,
       "range": 2
@@ -3600,7 +3600,7 @@ window.skillCatalogData={
       "description": "살랑 임무 목표 · 공격·구매 불가 · 5대 중 3대 통과 필요",
       "summary": "살랑 임무 목표 · 공격·구매 불가 · 5대 중 3대 통과 필요",
       "passive": [
-        "도로 기동: 도로에서 이동을 시작하면 이동력 +1"
+        "도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1"
       ],
       "cost": 0,
       "range": 1
@@ -3731,7 +3731,7 @@ window.skillCatalogData={
     },
     {
       "id": "me_syria_gunship",
-      "name": "시리아 구형 기관포 헬기",
+      "name": "시리아 무장 수송헬기",
       "category": "air",
       "country": "",
       "group": "unit",
@@ -3750,7 +3750,7 @@ window.skillCatalogData={
       "description": "비무장 보급 트럭. 주변 2칸의 지상부대에 직접 보급. 보급 3회. 아군 본부 중심 3×3칸에 진입해 자동 적재한 뒤 보급 버튼으로 전달.",
       "summary": "운용: 빈 차 구매 → 아군 본부 중심 3×3칸에서 3회분 자동 적재 → 전선에서 주변 부대 보급 → 소진 후 본부 복귀. 한 번 보급하면 범위 안 대상 전체에 탄약을 채우고 보급 단절을 해제합니다. 자동 적재와 보급은 남은 행동을 소모합니다.",
       "passive": [
-        "도로 기동: 도로에서 이동을 시작하면 이동력 +1"
+        "도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1"
       ],
       "cost": 90,
       "range": 1
@@ -3764,7 +3764,7 @@ window.skillCatalogData={
       "description": "기관총과 장갑판을 갖춘 보급차량. 주변 2칸 보급·보급 3회. 본부 중심 3×3칸에서 자동 재적재. 적 전투기는 공격 불가.",
       "summary": "운용: 빈 차 구매 → 아군 본부 중심 3×3칸에서 3회분 자동 적재 → 전선에서 주변 부대 보급 → 소진 후 본부 복귀. 한 번 보급하면 범위 안 대상 전체에 탄약을 채우고 보급 단절을 해제합니다. 자동 적재와 보급은 남은 행동을 소모합니다.",
       "passive": [
-        "도로 기동: 도로에서 이동을 시작하면 이동력 +1"
+        "도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1"
       ],
       "cost": 155,
       "range": 1
@@ -3832,7 +3832,7 @@ window.skillCatalogData={
       "description": "저렴한 고기동 예비 전차. 유럽 가상전쟁의 예비 편성. 최신 주력전차를 상대할 때는 보병·포병과 함께 운용하세요.",
       "summary": "공격80 · 이동4 · 사거리1~3",
       "passive": [
-        "도로 기동: 도로에서 이동을 시작하면 이동력 +1"
+        "도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1"
       ],
       "cost": 140,
       "range": 3
@@ -3846,7 +3846,7 @@ window.skillCatalogData={
       "description": "가격·장갑·화력이 균형 잡힌 구형 전차. 유럽 가상전쟁의 예비 편성. 최신 주력전차를 상대할 때는 보병·포병과 함께 운용하세요.",
       "summary": "공격90 · 이동3 · 사거리1~3",
       "passive": [
-        "도로 기동: 도로에서 이동을 시작하면 이동력 +1"
+        "도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1"
       ],
       "cost": 175,
       "range": 3
@@ -3860,7 +3860,7 @@ window.skillCatalogData={
       "description": "느리지만 교차로와 방어선 유지에 적합한 전차. 유럽 가상전쟁의 예비 편성. 최신 주력전차를 상대할 때는 보병·포병과 함께 운용하세요.",
       "summary": "공격100 · 이동2 · 사거리1~3",
       "passive": [
-        "도로 기동: 도로에서 이동을 시작하면 이동력 +1"
+        "도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1"
       ],
       "cost": 200,
       "range": 3
@@ -3874,7 +3874,7 @@ window.skillCatalogData={
       "description": "대량 편성이 쉬운 저비용 기동 전차. 유럽 가상전쟁의 예비 편성. 최신 주력전차를 상대할 때는 보병·포병과 함께 운용하세요.",
       "summary": "공격70 · 이동4 · 사거리1~3",
       "passive": [
-        "도로 기동: 도로에서 이동을 시작하면 이동력 +1"
+        "도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1"
       ],
       "cost": 110,
       "range": 3
@@ -3888,7 +3888,7 @@ window.skillCatalogData={
       "description": "둥근 포탑과 낮은 차체의 균형형 예비 전차. 유럽 가상전쟁의 예비 편성. 최신 주력전차를 상대할 때는 보병·포병과 함께 운용하세요.",
       "summary": "공격90 · 이동3 · 사거리1~3",
       "passive": [
-        "도로 기동: 도로에서 이동을 시작하면 이동력 +1"
+        "도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1"
       ],
       "cost": 160,
       "range": 3
@@ -3902,7 +3902,7 @@ window.skillCatalogData={
       "description": "두꺼운 장갑과 강한 주포를 갖춘 저속 중전차. 유럽 가상전쟁의 예비 편성. 최신 주력전차를 상대할 때는 보병·포병과 함께 운용하세요.",
       "summary": "공격110 · 이동2 · 사거리1~3",
       "passive": [
-        "도로 기동: 도로에서 이동을 시작하면 이동력 +1"
+        "도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1"
       ],
       "cost": 195,
       "range": 3
@@ -3970,7 +3970,7 @@ window.skillCatalogData={
       "description": "가상 실전 배치된 시제 중전차. 턴당 2회 공격하며 각 사격은 공격 횟수를 1회 소모합니다.",
       "summary": "공격105 · 이동3 · 유럽전쟁 사거리1~3 · 턴당 2회 공격",
       "passive": [
-        "도로 기동: 도로에서 이동을 시작하면 이동력 +1"
+        "도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1"
       ],
       "cost": 370,
       "range": 2
@@ -3984,7 +3984,7 @@ window.skillCatalogData={
       "description": "가상 실전 배치된 시제 중전차. 넓은 유선형 차체와 4열 궤도, 높은 내구력을 갖춘 저속 돌파 전차입니다.",
       "summary": "공격155 · 이동2 · 유럽전쟁 사거리1~3 · 턴당 1회 공격",
       "passive": [
-        "도로 기동: 도로에서 이동을 시작하면 이동력 +1"
+        "도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1"
       ],
       "cost": 410,
       "range": 2
@@ -4040,7 +4040,7 @@ window.skillCatalogData={
       "description": "BMP 계열 장갑차를 대표 모델로 쓰는 헝가리 기계화보병 여단. 베저강 임무의 바르샤바 측 초기 배치 전용. 사진의 낮은 경사 차체·소형 포탑을 참고했습니다.",
       "summary": "공격65 · 이동4 · 사거리1~2 · 초기 배치 전용",
       "passive": [
-        "도로 기동: 도로에서 이동을 시작하면 이동력 +1"
+        "도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1"
       ],
       "cost": 220,
       "range": 2
@@ -4052,9 +4052,9 @@ window.skillCatalogData={
       "country": "",
       "group": "unit",
       "description": "강변 마을 초기 배치 전용. 강을 이동 비용 1로 통과합니다.",
-      "summary": "공수강습 / 경장갑 고화력 · 도로 기동: 도로에서 이동을 시작하면 이동력 +1",
+      "summary": "공수강습 / 경장갑 고화력 · 도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1",
       "passive": [
-        "도로 기동: 도로에서 이동을 시작하면 이동력 +1"
+        "도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1"
       ],
       "cost": 250,
       "range": 2
@@ -4066,9 +4066,9 @@ window.skillCatalogData={
       "country": "",
       "group": "unit",
       "description": "강변 마을 초기 배치 전용. 강을 이동 비용 1로 통과합니다.",
-      "summary": "고기동 정찰전차 · 도로 기동: 도로에서 이동을 시작하면 이동력 +1",
+      "summary": "고기동 정찰전차 · 도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1",
       "passive": [
-        "도로 기동: 도로에서 이동을 시작하면 이동력 +1"
+        "도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1"
       ],
       "cost": 110,
       "range": 2
@@ -4106,7 +4106,7 @@ window.skillCatalogData={
       "description": "스웨덴 Strv 104 · 중장갑 주력전차 · 사거리3 · 이동3 · NATO 다목적군의 가상 북유럽 증원 편성. 능력치와 편제는 게임용입니다.",
       "summary": "중장갑 주력전차 · 사거리3 · 이동3",
       "passive": [
-        "도로 기동: 도로에서 이동을 시작하면 이동력 +1"
+        "도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1"
       ],
       "cost": 350,
       "range": 3
@@ -4120,7 +4120,7 @@ window.skillCatalogData={
       "description": "스웨덴 Ikv 91 · 경장갑 화력지원 · 이동5 · 사거리3 · NATO 다목적군의 가상 북유럽 증원 편성. 능력치와 편제는 게임용입니다.",
       "summary": "경장갑 화력지원 · 이동5 · 사거리3",
       "passive": [
-        "도로 기동: 도로에서 이동을 시작하면 이동력 +1"
+        "도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1"
       ],
       "cost": 230,
       "range": 3
@@ -4190,7 +4190,7 @@ window.skillCatalogData={
       "description": "불가리아군 BMP-23 · 기관포 보병지원 · 보병 상대 공격 +35 · 바르샤바 다목적군 전용 · 편제와 능력치는 게임용 각색.",
       "summary": "기관포 보병지원 · 보병 상대 공격 +35",
       "passive": [
-        "도로 기동: 도로에서 이동을 시작하면 이동력 +1"
+        "도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1"
       ],
       "cost": 245,
       "range": 2
@@ -4204,7 +4204,7 @@ window.skillCatalogData={
       "description": "불가리아군 T-72 · 다목적군 주력전차 · 사거리3 · 바르샤바 다목적군 전용 · 편제와 능력치는 게임용 각색.",
       "summary": "다목적군 주력전차 · 사거리3",
       "passive": [
-        "도로 기동: 도로에서 이동을 시작하면 이동력 +1"
+        "도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1"
       ],
       "cost": 335,
       "range": 3

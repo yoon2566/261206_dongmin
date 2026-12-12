@@ -430,11 +430,22 @@
     rect(3.6,-.6,5.2,6.4,ink);rect(4.1,-.1,4.2,5.4,'#8c8660');line(4.1,1.6,8.3,1.6,'#5f5b40',.6);line(-3.6,-3.2,6,1,'#5f5b40',1);
     for(const gx of [-3,-.9,1.2]){ellipse(gx,5.9,1,1.35,ink);ellipse(gx,5.8,.7,1.05,'#4c5a3c');rect(gx-.3,4.2,.6,.7,'#b9b08a');}
     // 파인애플형 수류탄: 격자 홈, 신관, 안전 손잡이, 안전핀 고리
-    line(-5.2,-3.5,-7.2,-8.4,skin,1.7);
+    // 치켜든 팔: 어깨 견장, 접힌 팔꿈치의 군복 소매, 소매 끝단(손은 수류탄 위에 따로 그린다)
+    ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
+    ellipse(-4.9,-2.9,2.5,2.1,ink);ellipse(-4.9,-2.9,1.9,1.5,cloth);
+    ctx.strokeStyle=ink;ctx.lineWidth=4.2;ctx.beginPath();ctx.moveTo(-5,-3);ctx.lineTo(-7.6,-5.6);ctx.lineTo(-7.2,-8.9);ctx.stroke();
+    ctx.strokeStyle=cloth;ctx.lineWidth=2.9;ctx.beginPath();ctx.moveTo(-5,-3);ctx.lineTo(-7.6,-5.6);ctx.lineTo(-7.2,-8.9);ctx.stroke();
+    line(-5.6,-2.9,-7.9,-5.2,light,.7);line(-8.3,-6,-7.9,-8.6,light,.6);line(-6.7,-5.4,-6.4,-8.4,dark,.7);
+    line(-8.7,-8.7,-5.7,-8.9,dark,1.1);
+    ctx.restore();
     ellipse(-7.4,-12,2.9,3.6,ink);ellipse(-7.4,-12,2.3,3,'#55663f');ellipse(-8,-12.8,1.1,1.6,'#74875a');
     for(const gy of [-13.6,-12,-10.4])line(-9.6,gy,-5.2,gy,'#2c3823',.5);for(const gx of [-8.5,-7.4,-6.3])line(gx,-14.8,gx,-9.2,'#2c3823',.5);
     rect(-8.2,-16.4,1.6,1.6,ink);rect(-7.9,-16.1,1,1.1,'#c8bd8f');line(-6.6,-15.8,-4.9,-11.2,'#c8bd8f',.8);
     ctx.strokeStyle='#d9cf9f';ctx.lineWidth=.5;ctx.beginPath();ctx.arc(-9.5,-16.2,1.1,0,Math.PI*2);ctx.stroke();
+    // 수류탄 밑동을 움켜쥔 손: 손등과 감아쥔 손가락 네 개, 엄지
+    ellipse(-7.3,-9.6,2.7,1.9,ink);ellipse(-7.3,-9.6,2.1,1.35,skin);
+    for(const fx of [-8.7,-7.8,-6.9,-6])line(fx,-10.9,fx,-9.5,'#8e7a58',.45);
+    line(-9.4,-10.6,-5.3,-10.6,ink,.5);ellipse(-5.2,-9.9,.9,1.2,ink);ellipse(-5.2,-9.9,.55,.85,skin);
    }else if(role==='at'){
     const atKind=({kr_un_bazooka:'bazooka',cp_captured_at:'bazooka',af_mj_rpg:'rpg',aux_pl_at:'rpg',czech_at_infantry:'recoilless',me_il_at_team:'law',people_at:'satchel',af_su_at_team:'tripod'})[type]||'tube';
     if(atKind==='bazooka'){

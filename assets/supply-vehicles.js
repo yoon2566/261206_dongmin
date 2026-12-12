@@ -29,7 +29,7 @@
  }
  function maxCapacity(u){return !ww2&&gameMode==='headquarters'&&getFactionKeyForOwner(u.owner)==='nato'?4:3;}
  function normalize(u){if(!isProvider(u))return;if(window.simpleSupply?.enabled()){u.supplyStock=3;u.supplyLoadVersion=3;return;}if(u.supplyLoadVersion!==2){u.supplyStock=0;u.supplyLoadVersion=2;}u.supplyStock=Math.max(0,Math.min(maxCapacity(u),Math.floor(Number(u.supplyStock)||0)));}
- function nearHeadquarters(u){return units.some(v=>v.hp>0&&v.owner===u.owner&&v.type==='hq'&&Math.max(Math.abs(u.x-v.x),Math.abs(u.y-v.y))<=1);}
+ function nearHeadquarters(u){return units.some(v=>v.hp>0&&v.owner===u.owner&&v.type==='hq'&&!(typeof isFrontHqInTransit==='function'&&isFrontHqInTransit(v))&&Math.max(Math.abs(u.x-v.x),Math.abs(u.y-v.y))<=1);}
  function canAct(u){return isProvider(u)&&u.hp>0&&!u.transportId&&!gameOver&&gameMode!=='multiplayer'&&turn===u.owner&&(u.attacksUsed||0)===0;}
  function recipients(u){return units.filter(v=>v.hp>0&&!v.transportId&&v.owner===u.owner&&['infantry','tank','artillery'].includes(v.category)&&!isProvider(v)&&reaches(u,v)&&((v.supplyAmmo??3)<3||(v.unsuppliedTurns||0)>0||!window.battleProgression?.connected(v)));}
  function finish(u,message,ai){u.hasMoved=true;consumeAttack(u,true);addLog(message,u.owner);if(!ai){clearSelection();selectUnit(u);}return true;}
@@ -72,7 +72,10 @@
  const organize=organizePurchaseButtons;
  organizePurchaseButtons=function(){installButtons();return organize();};
  const produce=chooseAIProduction;
- chooseAIProduction=function(){if(gameMode!=='multiplayer'&&turnNum>=2&&!units.some(u=>u.hp>0&&u.owner==='enemy'&&isProvider(u))&&units.filter(u=>u.hp>0&&u.owner==='enemy'&&u.category==='infantry').length>=3&&allowed('supply_light')&&gold.enemy>=getUnitPurchaseCost('supply_light','enemy'))return 'supply_light';return produce();};
+ chooseAIProduction=function(){if(gameMode!=='multiplayer'&&turnNum>=2&&canLoadSomewhere('enemy')&&!units.some(u=>u.hp>0&&u.owner==='enemy'&&isProvider(u))&&units.filter(u=>u.hp>0&&u.owner==='enemy'&&u.category==='infantry').length>=3&&allowed('supply_light')&&gold.enemy>=getUnitPurchaseCost('supply_light','enemy'))return 'supply_light';return produce();};
+ // 본부가 없는 진영은 보급품을 실을 곳이 없다. 빈 차를 사서 자금을 버리지 않게 구매를 막는다(AI 포함).
+ function canLoadSomewhere(owner){return !!window.simpleSupply?.enabled()||units.some(u=>u.hp>0&&u.owner===owner&&u.type==='hq');}
+ if(typeof buyUnit==='function'){const buy=buyUnit;buyUnit=function(type,...rest){if(isProvider({type})&&gameMode!=='multiplayer'&&!canLoadSomewhere('player')){addLog('이 전장에는 아군 본부가 없어 보급 차량에 보급품을 실을 수 없습니다. 구매하지 않았습니다.','player');return false;}return buy.call(this,type,...rest);};}
  window.fieldSupply={maxCapacity,isProvider,prepareTurn,reaches,normalize,nearHeadquarters,recipients,decoratePanel,drawOverlay,reload:id=>reloadUnit(getUnitById(id)),deliver:id=>deliverUnit(getUnitById(id))};
  installButtons();
 })();

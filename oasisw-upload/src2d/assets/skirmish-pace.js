@@ -69,7 +69,7 @@ updateUI=function(){
  }
  else{
   const next=turnNum%3===0?turnNum:turnNum+(3-turnNum%3),west=Math.floor(next/3)%2===1;
-  paceBrief.innerHTML='<h3>공세 예보</h3><p style="font-size:12px;line-height:1.6">'+next+'턴 '+(west?'서쪽':'동쪽')+' 측면 공세 · 2개 부대<br>보급상자 '+skirmishPace.caches.filter(c=>!c.claimed).length+'개 남음 · 회수 +160G / 본부 +35HP<br>목표 '+getDefenseTurnLimit()+'턴 생존</p>';
+  paceBrief.innerHTML='<h3>공세 예보</h3><p style="font-size:12px;line-height:1.6">'+(next>getDefenseTurnLimit()?'남은 측면 공세 없음':next+'턴 '+(west?'서쪽':'동쪽')+(next===getDefenseTurnLimit()?' 마지막':'')+' 측면 공세 · 최대 2개 부대')+'<br>보급상자 '+skirmishPace.caches.filter(c=>!c.claimed).length+'개 남음 · 회수 +160G / 본부 +35HP<br>목표 '+getDefenseTurnLimit()+'턴 생존</p>';
  }
 };
 const paceTerrain=drawTerrain;

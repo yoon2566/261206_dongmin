@@ -1,7 +1,7 @@
 // Limited to the two extended campaigns; saved effects live on units / campaignStrategyState.
 const EXTENDED_AIR_UNITS={
  me_israel_attack_heli:{name:'이스라엘 신형 공격헬기',category:'air',cost:360,hp:150,atk:95,move:7,range:3,minRange:1,visSize:23,sym:'IAH',description:'가상 개량 장비. 센서·미사일을 갖춘 정예 공격헬기. 차량 상대 공격 +55. 높은 가격과 대공 위협에 주의.',atkNote:'기본95 / 차량150 · 지상 공격 전용 · 가상 신형 장비'},
- me_syria_gunship:{name:'시리아 구형 기관포 헬기',category:'air',cost:150,hp:80,atk:30,move:5,range:2,minRange:1,visSize:22,sym:'SGH',description:'미국제 구형 수송헬기를 노획·개조했다는 가상 설정. 노출형 기관포와 탄약통. 보병 상대 공격 +35, 경장갑·대공 공격에 취약.',atkNote:'기본30 / 보병65 · 지상 공격 전용 · 가상 개조 장비'}
+ me_syria_gunship:{name:'시리아 무장 수송헬기',category:'air',cost:150,hp:80,atk:30,move:5,range:2,minRange:1,visSize:22,sym:'SGH',description:'미국제 구형 수송헬기를 노획·개조했다는 가상 설정. 노출형 기관포와 탄약통. 보병 상대 공격 +35, 경장갑·대공 공격에 취약.',atkNote:'기본30 / 보병65 · 지상 공격 전용 · 가상 개조 장비'}
 };
 for(const [type,d]of Object.entries(EXTENDED_AIR_UNITS)){UNITS[type]={...d};const b=document.createElement('button');b.type='button';b.className='buy-btn campaign-only';b.dataset.unitType=type;b.style.display='none';b.innerHTML='<span class="unit-name">'+d.name+'</span><span class="cost">'+d.cost+'G</span>';b.onclick=()=>buyUnit(type);document.querySelector('.buy-section')?.appendChild(b);}
 EXTENDED_ROSTERS.middle_east_1973.nationalist.push('me_israel_attack_heli');EXTENDED_ROSTERS.middle_east_1973.people.push('me_syria_gunship');
@@ -12,7 +12,7 @@ CAMPAIGN_STRATEGIES.middle_east_1973={nationalist:[
  {id:'me_sky_spear',name:'하늘의 창끝',kind:'extended_air',cooldown:5,description:'현재 턴 공격 항공기 공격력 +20% · 보급 헬기 제외'},
  {id:'me_reserve_call',name:'예비군 긴급 집결',kind:'summon',category:'infantry',count:2,cooldown:5}
 ],people:[
- {id:'me_low_fire',name:'저공 화력 집중',kind:'extended_low',cooldown:4,description:'현재 턴 구형 기관포 헬기 대보병 공격 +30%·이동 +1 · 이동 완료 상태 유지'},
+ {id:'me_low_fire',name:'저공 화력 집중',kind:'extended_low',cooldown:4,description:'현재 턴 무장 수송헬기 대보병 공격 +30%·이동 +1 · 이동 완료 상태 유지'},
  {id:'me_golan_airdefense',name:'골란의 방공망',kind:'extended_aa',cooldown:5,description:'현재 턴 대공부대 대항공 공격 +25% · 해당 부대 체력 20 회복'}
 ]};
 CAMPAIGN_STRATEGIES.europe_total_war={nationalist:[

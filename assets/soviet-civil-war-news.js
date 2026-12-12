@@ -18,7 +18,11 @@
         ['warsaw-pact-victory-news.html', '바르샤바 조약국의 승리']
     ];
     let editions = westernEditions;
+    // The news pages are separate files. Where they are missing (single-file build), skip them instead of opening an empty dialog.
+    let newsAvailable = false;
+    try { fetch('soviet-civil-war-news.html', {method: 'HEAD'}).then(r => { newsAvailable = r.ok; }, () => {}); } catch (_) {}
     function show(communist = false) {
+        if (!newsAvailable) return;
         editions = communist ? communistEditions : westernEditions;
         newsIndex = 0;
         panel?.remove();

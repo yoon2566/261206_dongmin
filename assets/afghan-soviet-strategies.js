@@ -1,7 +1,7 @@
 // Soviet campaign skills. Mujahideen prototypes stay separate until their full effects are implemented.
 const AFGHAN_SOVIET_STRATEGIES=[
- {id:'af_partial_mobilization',name:'부분 동원령 시작',kind:'af_mobilize',cooldown:5,image:'assets/skill-afghan-partial-mobilization.svg',imageSize:'detailed'},
- {id:'af_second_great_game',name:'제2차 그레이트 게임 시작',kind:'af_great_game',cooldown:0,once:true,image:'assets/skill-afghan-second-great-game.svg',imageSize:'detailed'}
+ {id:'af_partial_mobilization',name:'예비역 소집령',kind:'af_mobilize',cooldown:5,image:'assets/skill-afghan-partial-mobilization.svg',imageSize:'detailed'},
+ {id:'af_second_great_game',name:'아프가니스탄 개입 결정',kind:'af_great_game',cooldown:0,once:true,image:'assets/skill-afghan-second-great-game.svg',imageSize:'detailed'}
 ];
 const AFGHAN_MUJAHIDEEN_STRATEGIES=[
  {id:'af_covert_us_aid',name:'미국의 비밀스러운 지원',kind:'af_covert',cooldown:5,image:'assets/skill-afghan-covert-aid-model.svg',imageSize:'detailed'},
@@ -58,6 +58,6 @@ getEffectiveMoveRange=function(u){const v=afghanGraveyardMove(u);return hasAfgha
 const afghanSupportSellReason=getUnitSellBlockReason;
 getUnitSellBlockReason=function(u){return u?.afCovertSupport?'비밀 지원 병력은 판매 불가':afghanSupportSellReason(u);};
 const afghanStrategyPanel=updateCampaignStrategyPanel;
-updateCampaignStrategyPanel=function(){afghanStrategyPanel();if(!isAfghanBattle())return;for(const p of campaignStrategyPanel.querySelectorAll('p'))p.textContent=p.textContent.replace(' · 0턴마다 사용','');if(campaignStrategyState.player?.af_second_great_game?.used)for(const b of campaignStrategyPanel.querySelectorAll('button'))if(b.textContent.startsWith('제2차 그레이트 게임 시작'))b.textContent='제2차 그레이트 게임 시작 · 사용 완료';campaignStrategyPanel.hidden=false;};
+updateCampaignStrategyPanel=function(){afghanStrategyPanel();if(!isAfghanBattle())return;for(const p of campaignStrategyPanel.querySelectorAll('p'))p.textContent=p.textContent.replace(' · 0턴마다 사용','');if(campaignStrategyState.player?.af_second_great_game?.used)for(const b of campaignStrategyPanel.querySelectorAll('button'))if(b.textContent.startsWith('아프가니스탄 개입 결정'))b.textContent='아프가니스탄 개입 결정 · 사용 완료';campaignStrategyPanel.hidden=false;};
 const afghanStrategySelect=startCampaignMission;
 startCampaignMission=function(side){const result=afghanStrategySelect(side);if(campaignId===AFGHAN_ID)for(const b of campaignStrategySelectDialog.querySelectorAll('.campaign-strategy-option')){const text=b.lastElementChild;if(text)text.textContent=text.textContent.replace(' · 0턴마다 사용','');}return result;};

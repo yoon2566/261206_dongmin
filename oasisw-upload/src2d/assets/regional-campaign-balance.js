@@ -3,6 +3,7 @@ const REGIONAL_CAMPAIGN_BALANCE={
  chinese_civil_war:{1:[400,400,65,65],2:[400,450,75,75],3:[350,400,75,75],4:[650,650,90,90],5:[750,750,100,100]},
  slovak_spring:{1:[550,600,85,85],2:[650,600,90,90],3:[700,650,95,95],4:[850,800,105,105],5:[1050,1000,120,120]}
 };
+
 let regionalBalanceRound=null;
 function getRegionalCampaignEconomy(mission=campaignMission){
  const entry=REGIONAL_CAMPAIGN_BALANCE[campaignId]?.[mission];if(!entry)return null;
@@ -37,11 +38,11 @@ initCampaignGame=function(){
  if(campaignId==='chinese_civil_war'){
   const originalPlayer=campaignMission===1?400:campaignMission===5?500:300,originalEnemy=campaignMission===5?500:300;
   gold.player+=economy[0]-originalPlayer;gold.enemy+=economy[1]-originalEnemy;
-  if(campaignMission===1){const armory=units.find(u=>u.type==='armory');if(armory){armory.hp=90;armory.maxHp=90;}}
+  if(campaignMission===1){const armory=units.find(u=>u.type==='armory');if(armory){armory.hp=CHINESE_ARMORY_HP;armory.maxHp=CHINESE_ARMORY_HP;}}
  }
  regionalBalanceRound={session:gameSessionToken,lastTurn:turnNum};
  addLog('밸런스 보급: '+getCampaignSideName(campaignSide)+' '+economy[0]+'G / 상대 '+economy[1]+'G · 매턴 +'+economy[2]+'G / +'+economy[3]+'G','system');
- if(campaignId==='chinese_civil_war'&&campaignMission===1)addLog('무기고 HP 90 · 12턴 공방 · 경찰의 폭약 해체와 파괴공작대의 설치를 활용하세요.','system');
+ if(campaignId==='chinese_civil_war'&&campaignMission===1)addLog('무기고 HP '+CHINESE_ARMORY_HP+' · '+getCampaignTurnLimit()+'턴 공방 · 경찰의 폭약 해체와 파괴공작대의 설치를 활용하세요.','system');
  if(campaignId==='slovak_spring')addLog('조약군 지휘 혼선: 양측 모두 2턴 / 공격 -10% · 프라하 도로 혼란은 3턴 후 해소 · T-62 450G / HP360 / 공격160 / 이동3','system');
  render();updateUI();
 };
@@ -65,23 +66,40 @@ updateUI=function(){
  if(target)Object.assign(UNITS.soviet_t62_guards,{cost:450,hp:360,atk:160,move:3,atkNote:'체코 캠페인 조정 · 450G / HP360 / 공격160 / 이동3'});
  try{regionalUpdate();}finally{if(saved)Object.assign(UNITS.soviet_t62_guards,saved);}
  const economy=getRegionalCampaignEconomy();regionalBrief.hidden=gameMode!=='campaign'||!economy;if(regionalBrief.hidden)return;
- regionalBrief.innerHTML='<h3>전선 보급·목표</h3><p style="font-size:12px;line-height:1.6">제'+campaignMission+'임무 · '+getCampaignTurnLimit()+'턴<br>아군 매턴 +'+economy[2]+'G · 상대 +'+economy[3]+'G'+(campaignId==='chinese_civil_war'&&campaignMission===1?'<br>무기고 HP 90 · 폭약 해체 가능':'')+(campaignId==='slovak_spring'?'<br>조약군 지휘 혼선 2턴 · 공격 -10%':'')+'</p>';
+ regionalBrief.innerHTML='<h3>전선 보급·목표</h3><p style="font-size:12px;line-height:1.6">제'+campaignMission+'임무 · '+getCampaignTurnLimit()+'턴<br>아군 매턴 +'+economy[2]+'G · 상대 +'+economy[3]+'G'+(campaignId==='chinese_civil_war'&&campaignMission===1?'<br>무기고 HP '+CHINESE_ARMORY_HP+' · 폭약 해체 가능':'')+(campaignId==='slovak_spring'?'<br>조약군 지휘 혼선 2턴 · 공격 -10%':'')+'</p>';
 };
 const regionalSelectMission=selectCampaignMission;
 selectCampaignMission=function(mission,id=campaignId||'chinese_civil_war'){
  regionalSelectMission(mission,id);const entry=REGIONAL_CAMPAIGN_BALANCE[id]?.[mission];if(!entry)return;
- document.getElementById('campaignStatus').textContent+=(id==='slovak_spring'?' · 개혁군 / 조약군':' · 국민정부군 / 인민군')+' 시작 '+entry[0]+'/'+entry[1]+'G · 매턴 '+entry[2]+'/'+entry[3]+'G · 조정 목표 '+getCampaignTurnLimit(mission)+'턴';
+ const status=document.getElementById('campaignStatus');
+
+ status.textContent+=(id==='slovak_spring'?' · 개혁군 / 조약군':' · 국민정부군 / 인민군')+' 시작 '+entry[0]+'/'+entry[1]+'G · 매턴 '+entry[2]+'/'+entry[3]+'G';
 };
+// 실제 선택창과 같은 임무별 스킬 목록을 읽고 메뉴 상태를 즉시 복원한다.
+function regionalSkillNames(side,mission){
+ const previous={gameMode,campaignSide,campaignMission};
+ try{
+  gameMode='campaign';campaignSide=side;campaignMission=mission;
+  return getCampaignStrategies().map(skill=>skill.name);
+ }finally{
+  ({gameMode,campaignSide,campaignMission}=previous);
+ }
+}
 const regionalFactionMenu=openCampaignFactionSelect;
 openCampaignFactionSelect=function(){
  regionalFactionMenu();if(!REGIONAL_CAMPAIGN_BALANCE[campaignId])return;
  const limit=getCampaignTurnLimit(selectedCampaignMission);
  for(const id of ['campaignNationalistDesc','campaignPeopleDesc']){
   const el=document.getElementById(id);el.innerHTML=el.innerHTML.replace(/\d+턴 (방어|안에|동안|보호)/g,limit+'턴 $1');
-  if(campaignId==='chinese_civil_war'&&selectedCampaignMission===1)el.innerHTML=el.innerHTML.replace(/무기고 HP \d+/g,'무기고 HP 90');
+
+  if(campaignId==='chinese_civil_war'&&selectedCampaignMission>=4){
+   const side=id==='campaignNationalistDesc'?'nationalist':'people';
+   const names=regionalSkillNames(side,selectedCampaignMission);
+   el.innerHTML=el.innerHTML.replace(/선택 스킬: [^<]+/,'선택 스킬: '+names.join(' / '));
+  }
  }
  const entry=REGIONAL_CAMPAIGN_BALANCE[campaignId][selectedCampaignMission];
- document.getElementById('campaignFactionDetail').textContent='밸런스 조정 · '+limit+'턴 공방 · '+(campaignId==='slovak_spring'?'개혁군 / 조약군':'국민정부군 / 인민군')+' 시작 '+entry[0]+'/'+entry[1]+'G · 매턴 '+entry[2]+'/'+entry[3]+'G'+(campaignId==='chinese_civil_war'&&selectedCampaignMission===1?' · 무기고 HP 90':'');
+ document.getElementById('campaignFactionDetail').textContent='밸런스 조정 · '+limit+'턴 공방 · '+(campaignId==='slovak_spring'?'개혁군 / 조약군':'국민정부군 / 인민군')+' 시작 '+entry[0]+'/'+entry[1]+'G · 매턴 '+entry[2]+'/'+entry[3]+'G'+(campaignId==='chinese_civil_war'&&selectedCampaignMission===1?' · 무기고 HP '+CHINESE_ARMORY_HP:'');
 };
 
 function isChineseCivilWarInfantryModel(unit){return gameMode==='campaign'&&campaignId==='chinese_civil_war'&&unit?.category==='infantry';}

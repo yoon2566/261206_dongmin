@@ -4,7 +4,7 @@ const BALANCED_LEGACY_SKILLS={
  china_intervention:{faction:'soviet',kind:'fund',amount:300,cooldown:5,description:'즉시 300G 지원 · 5턴마다 사용'},
  ploiesti_oil:{faction:'soviet',kind:'fund',amount:260,cooldown:4,description:'즉시 260G 지원 · 4턴마다 사용'},
  marines:{faction:'nato',kind:'summon',type:'marine',count:2,cooldown:5,description:'해병대 2개 · 도착 턴 행동 불가 · 생존 증원 최대 6개 · 5턴마다 사용'},
- rok_intervention:{faction:'nato',kind:'summon',type:'rok_sf',count:1,cooldown:5,description:'특전사 1개 · 방어전 전용 · 도착 턴 행동 불가 · 생존 증원 최대 6개 · 5턴마다 사용'},
+ rok_intervention:{faction:'nato',kind:'summon',type:'rok_sf',count:1,cooldown:5,description:'특전사 1개 · 방어전 전용 · 도착 턴 행동 불가 · 생존 증원 최대 6개 · 5턴마다 사용 · 가상 설정'},
  iron_mass:{faction:'soviet',kind:'summon',type:'medium',count:1,cooldown:5,description:'중형전차 1대 · 도착 턴 행동 불가 · 생존 증원 최대 6개 · 5턴마다 사용'}
 };
 function getSkillReinforcementCount(id,owner){return units.filter(u=>u.hp>0&&u.owner===owner&&u.skirmishSkillSource===id).length;}
@@ -16,7 +16,7 @@ function spawnSkillReinforcements(id,s,owner){
 function executeBalancedLegacySkill(id,owner){if(!isSkillSetBattle())return false;const s=BALANCED_LEGACY_SKILLS[id];if(!s||s.faction!==getFactionKeyForOwner(owner)||(id==='rok_intervention'&&gameMode!=='defense'))return false;if(s.kind==='fund')gold[owner]+=s.amount;else if(!spawnSkillReinforcements(id,s,owner))return false;addLog((owner==='player'?'아군':'적군')+' 스킬: '+s.description,owner);return true;}
 // 본부전·방어전: 선택지는 확대하되 전투에는 스킬 하나만 가져간다.
 const SKIRMISH_EXTRA_SKILLS = {
- rok_special_deployment:{faction:'nato',name:'대한민국 특전사 파견',kind:'summon',type:'rok_sf',count:1,cooldown:4,image:'skill-rok-intervention-model.svg',description:'후방에 대한민국 특전사 1개 증원 · HP 240 · 공격 100 · 빈칸 1개 필요 · 4턴마다 사용'},
+ rok_special_deployment:{faction:'nato',name:'대한민국 특전사 파견',kind:'summon',type:'rok_sf',count:1,cooldown:4,image:'skill-rok-intervention-model.svg',description:'후방에 대한민국 특전사 1개 증원 · HP 240 · 공격 100 · 빈칸 1개 필요 · 4턴마다 사용 · 가상 설정'},
  spetsnaz_deployment:{faction:'soviet',name:'스페츠나츠 침투조',kind:'summon',type:'spetsnaz',count:2,cooldown:4,image:'skill-korea-frontline-reserves-v2-model.svg',description:'후방에 스페츠나츠 2개 증원 · 각각 HP 150 · 공격 85 · 빈칸 2개 필요 · 4턴마다 사용'},
  british_medical:{faction:'nato',name:'영국 야전병원',kind:'heal',category:'infantry',amount:45,cooldown:4,image:'skill-china-captured-medicine-model.svg',description:'모든 아군 보병 HP 45 회복 · 4턴마다 사용'},
  french_recon:{faction:'nato',name:'프랑스 기동정찰 지원',kind:'summon',type:'recon',count:2,cooldown:4,image:'skill-nato-airland-model.svg',description:'후방에 정찰차 2대 증원 · 빈칸 2개 필요 · 4턴마다 사용'},
@@ -28,7 +28,7 @@ const SKIRMISH_EXTRA_SKILLS = {
  warsaw_recovery:{faction:'soviet',name:'기갑 회수·재투입',kind:'summon',type:'light',count:1,cooldown:3,image:'skill-soviet-iron-mass.svg',description:'후방에 경전차 1대 증원 · 빈칸 1개 필요 · 3턴마다 사용'}
 };
 Object.assign(SKIRMISH_EXTRA_SKILLS.spetsnaz_deployment,{count:1,description:'스페츠나츠 1개 증원 · 4턴마다 사용'});
-Object.assign(SKIRMISH_EXTRA_SKILLS.rok_special_deployment,{cooldown:5,description:'대한민국 특전사 1개 증원 · 5턴마다 사용'});
+Object.assign(SKIRMISH_EXTRA_SKILLS.rok_special_deployment,{cooldown:5,description:'대한민국 특전사 1개 증원 · 5턴마다 사용 · 가상 설정'});
 Object.assign(SKIRMISH_EXTRA_SKILLS.french_recon,{cooldown:5,description:'정찰대 2개 증원 · 5턴마다 사용'});
 Object.assign(SKIRMISH_EXTRA_SKILLS.warsaw_supply,{amount:250,cooldown:5,description:'즉시 보급 자금 250G 확보 · 5턴마다 사용'});
 Object.assign(SKIRMISH_EXTRA_SKILLS.warsaw_medical,{amount:45});

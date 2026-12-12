@@ -1,5 +1,5 @@
 // 첫 특성 업데이트: 작은 병과 보너스로 지형 활용을 강조한다.
-function hasRoadMobility(unit){return unit?.category==='tank'&&!unit.transportId&&map[unit.y]?.[unit.x]&&getTerrainDefinition(map[unit.y][unit.x].terrain).name.includes('도로');}
+function hasRoadMobility(unit){return unit?.category==='tank'&&!unit.transportId&&map[unit.y]?.[unit.x]&&/도로|고갯길/.test(getTerrainDefinition(map[unit.y][unit.x].terrain).name);}
 function hasInfantryTrenchTraining(unit){return unit?.category==='infantry'&&!['kr_un_jeep','kp_motorcycle','dux'].includes(unit.type);}
 function isInfantryTrenchTile(unit,x,y){return hasInfantryTrenchTraining(unit)&&!!map[y]?.[x]&&map[y][x].terrain!==6&&(getTerrainDefinition(map[y][x].terrain).name.includes('참호')||!!getFieldTrenchAt(x,y));}
 const unitTraitOriginalMove=getEffectiveMoveRange;
@@ -8,7 +8,7 @@ const unitTraitOriginalDefense=getTileDefenseBonus;
 getTileDefenseBonus=function(unit,x,y){return unitTraitOriginalDefense(unit,x,y)+(isInfantryTrenchTile(unit,x,y)?5:0);};
 function getUnitPassiveTraits(type){
  const data=UNITS[type];if(!data||type==='dux')return [];
- if(data.category==='tank')return ['도로 기동: 도로에서 이동을 시작하면 이동력 +1'];
+ if(data.category==='tank')return ['도로 기동: 포장 도로·고갯길에서 이동을 시작하면 이동력 +1'];
  if(hasInfantryTrenchTraining({type,category:data.category}))return ['참호 숙련: 참호에서 추가 방어 +5'];
  return [];
 }

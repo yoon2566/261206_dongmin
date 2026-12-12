@@ -3,7 +3,7 @@ let campaignStrategyState={player:{},enemy:{}};
 let campaignStrategyChoice={player:null,enemy:null},campaignStrategyChoiceKey='';
 const CAMPAIGN_STRATEGIES={
  chinese_civil_war:{nationalist:[{id:'us_aid',name:'미국의 군수 지원',kind:'funds',amount:180,cooldown:4},{id:'national_rally',name:'국민정부 총동원령',kind:'attack',amount:25,cooldown:3}],people:[{id:'people_mobilize',name:'해방구 병력 동원',kind:'summon',category:'infantry',count:2,cooldown:4},{id:'soviet_at',name:'소련의 대전차 지원',kind:'antitank',amount:35,cooldown:3}]},
- slovak_spring:{nationalist:[{id:'free_broadcast',name:'자유 방송의 격려',kind:'heal',amount:40,cooldown:3,image:'assets/skill-free-broadcast-model-v2.svg',imageSize:'detailed'},{id:'civil_supplies',name:'공중 보급',kind:'funds',amount:160,cooldown:4,image:'assets/skill-airdrop-v4-model.svg',imageSize:'detailed'}],people:[{id:'warsaw_armor',name:'바르샤바 기갑 증원',kind:'summon',category:'tank',count:1,cooldown:4,image:'assets/skill-warsaw-reinforcements-model.svg',imageSize:'detailed'},{id:'coordinated_advance',name:'합동 진격 명령',kind:'move',amount:1,cooldown:3,image:'assets/skill-warsaw-coordinated-advance-model.svg',imageSize:'detailed'}]},
+ slovak_spring:{nationalist:[{id:'free_broadcast',name:'자유 방송의 격려',kind:'heal',amount:40,cooldown:3,image:'assets/skill-free-broadcast-model-v2.svg',imageSize:'detailed'},{id:'civil_supplies',name:'시민 보급망',kind:'funds',amount:160,cooldown:4,image:'assets/skill-civil-supply-network-v3-model.svg',imageSize:'detailed'}],people:[{id:'warsaw_armor',name:'바르샤바 기갑 증원',kind:'summon',category:'tank',count:1,cooldown:4,image:'assets/skill-warsaw-reinforcements-model.svg',imageSize:'detailed'},{id:'coordinated_advance',name:'합동 진격 명령',kind:'move',amount:1,cooldown:3,image:'assets/skill-warsaw-coordinated-advance-model.svg',imageSize:'detailed'}]},
  vietnam_war:{nationalist:[{id:'allied_fire',name:'연합군 화력 조정',kind:'attack',amount:25,cooldown:3},{id:'field_evacuation',name:'야전 의무 후송',kind:'heal',amount:45,cooldown:4}],people:[{id:'jungle_reinforce',name:'정글 침투 증원',kind:'summon',category:'infantry',count:2,cooldown:4},{id:'ambush_command',name:'매복 공격 명령',kind:'attack',amount:30,cooldown:3}]},
  korean_war:{nationalist:[{id:'korean_allied_reinforce',name:'국군·UN군 증원 요청',kind:'summon',category:'infantry',count:2,cooldown:4},{id:'korean_field_support',name:'야전 의료 지원',kind:'heal',amount:50,cooldown:4}],people:[{id:'northern_wave',name:'인민군 예비대 투입',kind:'summon',category:'infantry',count:2,cooldown:4},{id:'mountain_march',name:'산악 우회 기동',kind:'move',amount:1,cooldown:3}]}
 };
@@ -16,7 +16,7 @@ function getCampaignStrategies(owner='player'){
    const early={
     us_aid:{name:'후방 보급 분배',kind:'resupply',amount:60,healing:15,cooldown:4,image:'assets/skill-china-rear-supply-model.svg',imageSize:'detailed'},
     national_rally:{name:'임시 방어진지',kind:'defense',amount:8,cooldown:4,image:'assets/skill-china-field-defense-model.svg',imageSize:'detailed'},
-    people_mobilize:{name:'소련의 경화기 지원',kind:'infantryattack',amount:10,cooldown:4,image:'assets/skill-china-dp28-model.svg',imageSize:'detailed'},
+    people_mobilize:{name:'소련의 노획 무기 인계',kind:'infantryattack',amount:10,cooldown:4,image:'assets/skill-china-dp28-model.svg',imageSize:'detailed'},
     soviet_at:{name:'노획 의약품',kind:'fieldcare',amount:20,cooldown:4,image:'assets/skill-china-captured-medicine-model.svg',imageSize:'detailed'}
    };
    Object.assign(item,early[skill.id]);
@@ -89,7 +89,7 @@ function useCampaignStrategy(id,owner='player',ai=false){
 }
 function getActiveCampaignStrategyBonus(owner,kind){
  if(gameMode!=='campaign'||!CAMPAIGN_STRATEGIES[campaignId])return 0;
- return Object.values(campaignStrategyState[owner]||{}).filter(s=>s.kind===kind&&turnNum<s.activeUntil).reduce((sum,s)=>sum+s.amount,0);
+ return Object.values(campaignStrategyState[owner]||{}).filter(s=>s.kind===kind&&(kind==='defense'?beforeNextOwnerTurn(owner,s.activeUntil):turnNum<s.activeUntil)).reduce((sum,s)=>sum+s.amount,0);
 }
 const campaignStrategyAttack=getEffectiveAtk;
 getEffectiveAtk=function(a,d){const original=campaignStrategyAttack(a,d);if(original<=0)return original;return original+getActiveCampaignStrategyBonus(a.owner,'attack')+(a.category==='infantry'?getActiveCampaignStrategyBonus(a.owner,'infantryattack'):0)+(a.category==='infantry'?getActiveCampaignStrategyBonus(a.owner,'lightarms'):0)+(a.category==='infantry'&&d.category==='tank'?getActiveCampaignStrategyBonus(a.owner,'antitank'):0);};

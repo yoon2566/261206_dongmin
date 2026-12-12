@@ -3,7 +3,7 @@
  const cache=new Map();
  const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
  function motif(s){const n=s.name||'',k=s.kind||'';
-  if(/그레이트 게임/.test(n))return 'great_game';if(/제국의 무덤/.test(n))return 'mountain';if(/관료|장악/.test(n))return 'bureau';if(/미합중국|강력한 지원/.test(n))return 'eagle';
+  if(/그레이트 게임|아프가니스탄 개입/.test(n))return 'great_game';if(/제국의 무덤/.test(n))return 'mountain';if(/관료|장악/.test(n))return 'bureau';if(/미합중국|강력한 지원/.test(n))return 'eagle';
   if(/DShK|중화기/.test(n))return 'machinegun';if(/DP.?28|경화기|농기구|무기|장비/.test(n))return 'weapons';if(/기습|남침/.test(n))return 'ambush';
   if(/방송|broadcast/.test(k+' '+n))return 'radio';if(/기갑|전차|armor|reform/.test(n+' '+k)||s.category==='tank')return 'armor';
   if(/heal|fieldcare|의료|의무|구호/.test(k+' '+n))return 'medical';if(/summon|mobiliz|reserve|동원|예비|증원|결성/.test(k+' '+n))return 'reserves';
