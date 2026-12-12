@@ -691,7 +691,7 @@ canvas { display: block; cursor: crosshair; }
         <div class="campaign-missions" id="chineseCampaignMissions" aria-label="국공 내전 임무 목록">
             <div class="campaign-mission available" data-campaign-id="chinese_civil_war" data-campaign-mission="1" onclick="selectCampaignMission(1, 'chinese_civil_war')"><strong>01</strong>무기고 공방</div>
             <div class="campaign-mission available" data-campaign-id="chinese_civil_war" data-campaign-mission="2" onclick="selectCampaignMission(2, 'chinese_civil_war')"><strong>02</strong>새로운 전장</div>
-            <div class="campaign-mission available" data-campaign-id="chinese_civil_war" data-campaign-mission="3" onclick="selectCampaignMission(3, 'chinese_civil_war')"><strong>03</strong>지주 호위전</div>
+            <div class="campaign-mission available" data-campaign-id="chinese_civil_war" data-campaign-mission="3" onclick="selectCampaignMission(3, 'chinese_civil_war')"><strong>03</strong>지주 저택 방어전</div>
             <div class="campaign-mission available" data-campaign-id="chinese_civil_war" data-campaign-mission="4" onclick="selectCampaignMission(4, 'chinese_civil_war')"><strong>04</strong>비행장 확보</div>
             <div class="campaign-mission available" data-campaign-id="chinese_civil_war" data-campaign-mission="5" onclick="selectCampaignMission(5, 'chinese_civil_war')"><strong>05</strong>양쯔강 도하전</div>
         </div>
@@ -720,7 +720,7 @@ canvas { display: block; cursor: crosshair; }
         </div>
         <div class="campaign-missions" id="vietnamWarCampaignMissions" aria-label="베트남 전쟁 임무 목록">
             <div class="campaign-mission available" data-campaign-id="vietnam_war" data-campaign-mission="1" onclick="selectCampaignMission(1, 'vietnam_war')"><strong>01</strong>제네바선의 대치</div>
-            <div class="campaign-mission available" data-campaign-id="vietnam_war" data-campaign-mission="2" onclick="selectCampaignMission(2, 'vietnam_war')"><strong>02</strong>메콩 삼각주 소탕전</div>
+            <div class="campaign-mission available" data-campaign-id="vietnam_war" data-campaign-mission="2" onclick="selectCampaignMission(2, 'vietnam_war')"><strong>02</strong>메콩 삼각주 사령부 방어전</div>
             <div class="campaign-mission available" data-campaign-id="vietnam_war" data-campaign-mission="3" onclick="selectCampaignMission(3, 'vietnam_war')"><strong>03</strong>강변 마을 방어전</div>
 <div class="campaign-mission available" data-campaign-id="vietnam_war" data-campaign-mission="4" onclick="selectCampaignMission(4,'vietnam_war')"><strong>04</strong>공중기병의 전개</div><div class="campaign-mission available" data-campaign-id="vietnam_war" data-campaign-mission="5" onclick="selectCampaignMission(5,'vietnam_war')"><strong>05</strong>중부고원 포위망</div>
         </div>
@@ -1364,7 +1364,7 @@ const SLOVAK_MISSION_FIVE_HQ_HP = 700;
 const VIETNAM_WAR_TURN_LIMITS = Object.freeze({ 1:12, 2:14, 3:16, 4:18, 5:22 });
 const VIETNAM_WAR_OBJECTIVE_HP = Object.freeze({ 1:420, 2:500, 3:600, 4:700, 5:850 });
 const VIETNAM_WAR_MISSION_MAPS = Object.freeze({ 1:'vietnam1_khe_sanh', 2:'vietnam2_mekong_delta', 3:'vietnam3_river_village', 4:'vietnam4_aircav', 5:'vietnam5_highlands' });
-const VIETNAM_WAR_MISSION_TITLES = Object.freeze({ 1:'제네바선의 대치', 2:'메콩 삼각주 소탕전', 3:'강변 마을 방어전',4:'공중기병의 전개',5:'중부고원 포위망' });
+const VIETNAM_WAR_MISSION_TITLES = Object.freeze({ 1:'제네바선의 대치', 2:'메콩 삼각주 사령부 방어전', 3:'강변 마을 방어전',4:'공중기병의 전개',5:'중부고원 포위망' });
 const VIETNAM_WAR_OBJECTIVE_NAMES = Object.freeze({ 1:'남베트남 정부군 전방사령부', 2:'남베트남 정부군 삼각주사령부', 3:'강변 마을 지휘소',4:'미군 공중기병 전진기지',5:'한미 연합 고원사령부' });
 const CAMPAIGN_FOUR_NATIONALIST_MARINE_HP = 200;
 const ARMORY_CHARGE_DAMAGE = 20;
@@ -1434,7 +1434,7 @@ const SLOVAK_SPRING_MISSION_TITLES = { 1:'자유의 전파', 2:'다뉴브 봉쇄
 function getSlovakMissionTitle(mission = campaignMission) { return SLOVAK_SPRING_MISSION_TITLES[mission] || '자유의 전파'; }
 function getSlovakObjectiveType(mission = campaignMission) { return mission === 4 ? 'airfield' : 'hq'; }
 function getSlovakObjectiveName(mission = campaignMission) {
-    return ({ 1:'프라하-브라티슬라바 자유방송망', 2:'브라티슬라바 개혁방송국', 3:'프라하 개혁의회·지하방송국', 4:'프라하 루지네 국제공항', 5:'체코슬로바키아 연방 중앙방송국' })[mission] || '연방 자유방송망';
+    return ({ 1:'프라하-브라티슬라바 자유방송망', 2:'브라티슬라바 개혁방송국', 3:'프라하 개혁의회·지하방송국', 4:'프라하 루지네 국제공항', 5:'체코슬로바키아 라디오 중앙방송국' })[mission] || '연방 자유방송망';
 }
 function getSlovakObjectiveMaxHp(mission = campaignMission) {
     return ({ 1:SLOVAK_BROADCAST_HQ_HP, 2:SLOVAK_MISSION_TWO_HQ_HP, 3:SLOVAK_MISSION_THREE_HQ_HP, 4:SLOVAK_MISSION_FOUR_AIRFIELD_HP, 5:SLOVAK_MISSION_FIVE_HQ_HP })[mission] || SLOVAK_BROADCAST_HQ_HP;
@@ -1927,7 +1927,7 @@ const MAPS = {
     },
     campaign3_landlord_bridge: {
         name: '새로운 전장',
-        desc: '국공 내전 제3임무 · 도시 교량과 강, 참호선, 산림이 이어지는 지주 호위전',
+        desc: '국공 내전 제3임무 · 도시 교량과 강, 참호선, 산림이 이어지는 지주 저택 방어전',
         terrainRules: [
             { id:0, name:'평야', color:'#9B9B4B', defense:0,  shield:0,  moveCost:1,  passable:true },
             { id:1, name:'숲',   color:'#2D5A27', defense:15, shield:0,  moveCost:2,  passable:true },
@@ -1953,7 +1953,7 @@ const MAPS = {
     },
     campaign4_airfield: {
         name: '비행장 확보',
-        desc: '국공 내전 제4임무 · 10×15 도로망 중앙의 2×2 비행장과 남쪽 방어선',
+        desc: '국공 내전 제4임무 · 16×19 전장 북서쪽의 2×2 비행장과 동서 활주로, 남쪽 수로',
         terrainRules: [
             { id:0, name:'평야', color:'#9B9B4B', defense:0,  shield:0,  moveCost:1,  passable:true },
             { id:1, name:'숲',   color:'#2D5A27', defense:15, shield:0,  moveCost:2,  passable:true },
@@ -2152,7 +2152,7 @@ const MAPS = {
     },
     slovak5_final_dawn: {
         name: '마지막 새벽',
-        desc: '체코슬로바키아의 봄 제5임무 · 블타바강을 넘어 연방 중앙방송국을 둘러싸는 최종 프라하 공방전',
+        desc: '체코슬로바키아의 봄 제5임무 · 블타바강을 넘어 중앙방송국을 둘러싸는 최종 프라하 공방전',
         terrainRules: [
             { id:0, name:'광장', color:'#8f9956', defense:0, shield:0, moveCost:1, passable:true },
             { id:1, name:'공원', color:'#315a32', defense:15, shield:0, moveCost:2, passable:true },
@@ -2181,7 +2181,7 @@ const MAPS = {
 MAPS.vietnam2_mekong_delta = {
     ...MAPS.vietnam1_khe_sanh,
     name:'메콩 삼각주 수로망',
-    desc:'베트남 전쟁 제2임무 · 논과 정글, 마을, 수로를 따라 정부군과 인민군 보병부대가 맞붙는 삼각주 소탕전',
+    desc:'베트남 전쟁 제2임무 · 논과 정글, 마을, 수로를 따라 정부군이 수로 남쪽 사령부를 지키고 인민군이 이를 공격하는 삼각주 방어전',
     terrainRules: MAPS.vietnam1_khe_sanh.terrainRules.map(rule => ({ ...rule })),
     data: MAPS.vietnam1_khe_sanh.data.map((row, index) => index % 3 === 1 ? [...row].reverse() : [...row]),
 };
@@ -3763,7 +3763,7 @@ function selectCampaignMission(mission, selectedId = campaignId || 'chinese_civi
         startButton.style.cursor = 'pointer';
     } else if (selectedId === 'slovak_spring') {
         document.getElementById('campaignStatus').textContent = mission === 5
-            ? `제5임무 「마지막 새벽」 · 중앙방송국 HP ${SLOVAK_MISSION_FIVE_HQ_HP} · 15×15 전장 · 20턴 최종 공방`
+            ? `제5임무 「마지막 새벽」 · 중앙방송국 HP ${SLOVAK_MISSION_FIVE_HQ_HP} · 21×19 전장 · 20턴 최종 공방`
             : (mission === 4
             ? `제4임무 「루지네 봉쇄」 · 공항 HP ${SLOVAK_MISSION_FOUR_AIRFIELD_HP} · 10×15 종심 전장 · 16턴 공방`
             : mission === 3
@@ -3791,7 +3791,7 @@ function selectCampaignMission(mission, selectedId = campaignId || 'chinese_civi
         const outcomeText = campaignHeadquartersOutcome === 'defended'
             ? '국민당군 M41 워커 불독 해금'
             : (campaignHeadquartersOutcome === 'destroyed' ? '인민군 PT-76 해금' : '제2임무 결과 없음 · 경전차 미해금');
-        document.getElementById('campaignStatus').textContent = `제3임무 「지주 호위전」 · ${getCampaignTurnLimit(mission)}턴 공방 · ${outcomeText}`;
+        document.getElementById('campaignStatus').textContent = `제3임무 「지주 저택 방어전」 · ${getCampaignTurnLimit(mission)}턴 공방 · ${outcomeText}`;
         startButton.textContent = '진영 선택';
         startButton.disabled = false;
         startButton.style.opacity = '1';
@@ -3858,7 +3858,7 @@ function openCampaignFactionSelect() {
         const isSlovakMissionFive = selectedCampaignMission === 5;
         document.getElementById('campaignFactionTitle').textContent = `체코슬로바키아의 봄 · 대체역사 · 제${selectedCampaignMission}임무 진영 선택`;
         document.getElementById('campaignFactionDetail').textContent = isSlovakMissionFive
-            ? '제5임무: 마지막 새벽 · 연방 중앙방송국 HP 700 · 15×15 전장 · 플레이어 1100G / AI 850G · 제한 20턴'
+            ? '제5임무: 마지막 새벽 · 중앙방송국 HP 700 · 21×19 전장 · 플레이어 1100G / AI 850G · 제한 20턴'
             : (isSlovakMissionFour
             ? '제4임무: 루지네 봉쇄 · 국제공항 HP 450 · 10×15 종심 전장 · 플레이어 900G / AI 650G · 제한 16턴'
             : isSlovakMissionThree
@@ -3871,7 +3871,7 @@ function openCampaignFactionSelect() {
         document.getElementById('campaignNationalistRole').textContent = '연방 개혁파 역할 · 방송망 방어군';
         document.getElementById('campaignPeopleRole').textContent = '바르샤바 조약군 역할 · 진압군';
         document.getElementById('campaignNationalistDesc').innerHTML = isSlovakMissionFive
-            ? '프라하 전역의 잔존 개혁군과 T-55 지휘대대·OT-64·M53/59가 중앙방송국에 집결합니다.<br><b>목표: 연방 중앙방송국을 20턴 동안 사수</b>'
+            ? '프라하 전역의 잔존 개혁군과 T-55 지휘대대·OT-64·M53/59가 중앙방송국에 집결합니다.<br><b>목표: 중앙방송국을 20턴 동안 사수</b>'
             : (isSlovakMissionFour
             ? '활주로 바리케이드와 M53/59 대공중대, 개혁근위 T-55로 공항 방어선을 구축합니다.<br><b>목표: 루지네 국제공항을 16턴 동안 사수</b>'
             : isSlovakMissionThree
@@ -3935,7 +3935,7 @@ function openCampaignFactionSelect() {
         : (isMissionFour
         ? '제4임무: 비행장 확보 · 비행장 HP 100 · 양측 300G · 매턴 +50G · 제한 15턴 · 진영 선택 후 스킬 선택'
         : (isMissionThree
-            ? '제3임무: 지주 호위전 · 양측 시작 자금 300G · 매턴 양측 +50G · 제한 5턴'
+            ? '제3임무: 지주 저택 방어전 · 양측 시작 자금 300G · 매턴 양측 +50G · 제한 5턴'
             : (isMissionTwo
             ? '제2임무: 새로운 전장 · 양측 시작 자금 300G · 매턴 양측 +50G'
             : '제1임무: 무기고 공방 · 20턴 · 플레이어 400G / AI 300G · 매턴 플레이어 +50G')));
@@ -4463,7 +4463,7 @@ function initCampaignGame() {
         ? `제${campaignMission}임무 ${getVietnamWarMissionTitle()}`
         : validSlovakCampaign
         ? `제${campaignMission}임무 ${getSlovakMissionTitle()}`
-        : (campaignMission === 5 ? '제5임무 양쯔강 도하전' : (campaignMission === 4 ? '제4임무 비행장 확보' : (campaignMission === 3 ? '제3임무 지주 호위전' : (campaignMission === 2 ? '제2임무 새로운 전장' : '제1임무 무기고 공방'))));
+        : (campaignMission === 5 ? '제5임무 양쯔강 도하전' : (campaignMission === 4 ? '제4임무 비행장 확보' : (campaignMission === 3 ? '제3임무 지주 저택 방어전' : (campaignMission === 2 ? '제2임무 새로운 전장' : '제1임무 무기고 공방'))));
     addLog(`${validVietnamCampaign ? '베트남 전쟁' : (validSlovakCampaign ? '체코슬로바키아의 봄' : '국공 내전')} · ${missionTitle} · ${getPlayerName()} 선택`, 'system');
     addLog(validVietnamCampaign
         ? `전선 보급: 플레이어 ${vietnamEconomy[0]}G / AI ${vietnamEconomy[1]}G · 매턴 +${vietnamEconomy[2]}G / +${vietnamEconomy[3]}G`
@@ -6547,7 +6547,7 @@ function getCampaignProgressTitle() {
     if (typeof EXTENDED_CAMPAIGNS !== 'undefined' && EXTENDED_CAMPAIGNS[campaignId]) {
         return EXTENDED_CAMPAIGNS[campaignId].missions[campaignMission - 1];
     }
-    return ['무기고 공방', '새로운 전장', '지주 호위전', '비행장 확보', '양쯔강 도하전'][campaignMission - 1];
+    return ['무기고 공방', '새로운 전장', '지주 저택 방어전', '비행장 확보', '양쯔강 도하전'][campaignMission - 1];
 }
 
 function endTurn() {
@@ -13098,7 +13098,7 @@ function updateUI() {
             : (campaignMission === 4
             ? `국공 내전 4/5 · 비행장 확보 ${campaignTurnsElapsed}/${campaignTurnLimit}턴 · 비행장 ${campaignAirfield ? Math.max(0, campaignAirfield.hp) : 0}/${UNITS.airfield.hp}`
             : (campaignMission === 3
-                ? `국공 내전 3/5 · 지주 호위전 ${campaignTurnsElapsed}/${campaignTurnLimit}턴 · 지주 ${campaignLandlord ? Math.max(0, campaignLandlord.hp) : 0}/${UNITS.landlord.hp}`
+                ? `국공 내전 3/5 · 지주 저택 방어전 ${campaignTurnsElapsed}/${campaignTurnLimit}턴 · 지주 ${campaignLandlord ? Math.max(0, campaignLandlord.hp) : 0}/${UNITS.landlord.hp}`
                 : (campaignMission === 2
                     ? `국공 내전 2/5 · 새로운 전장 ${campaignTurnsElapsed}/${campaignTurnLimit}턴 · 본부 ${campaignHeadquarters ? Math.max(0, campaignHeadquarters.hp) : 0}/${UNITS.hq.hp}`
                     : `국공 내전 1/5 · 무기고 공방 ${campaignTurnsElapsed}/${campaignTurnLimit}턴 · 무기고 ${campaignArmory ? Math.max(0, campaignArmory.hp) : 0}/${campaignArmory?.maxHp ?? CHINESE_ARMORY_HP}`)))))
@@ -13789,7 +13789,7 @@ animateSelection();
 <script src="assets/afghan-soviet-strategies.js?v=20261212-illustrated30"></script>
 <script src="assets/battle-periodic-events.js?v=20261128-hq"></script>
 <script src="assets/campaign-chronology.js?v=20261212-rhine73"></script>
-<script src="assets/afghan-missions-23.js?v=20261019-mobile-assets"></script>
+<script src="assets/afghan-missions-23.js?v=20261212-title"></script>
 <script src="assets/afghan-topdown-armor.js?v=20261105-no-pouches"></script>
 <script src="assets/skirmish-infantry-data.js?v=20261128-13"></script>
 <script src="assets/skirmish-infantry-expansion.js?v=20261212-jam"></script>

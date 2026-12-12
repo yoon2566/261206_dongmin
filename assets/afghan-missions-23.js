@@ -16,7 +16,7 @@ const AFGHAN_PREPARED_MISSIONS={
   startingStingers:2,airRecon:1,convoys:5,convoysRequired:3,
   skills:['af_partial_mobilization','af_second_great_game','af_covert_us_aid','af_graveyard_of_empires']},
  5:{name:'마지막 철수',year:1989,size:27,limit:28,status:'prepared',
-  terrain:'남쪽 집결지에서 북쪽 국경으로 향하는 철수로 · 산악 매복 구역 · 국경 하천과 석조 교량',
+  terrain:'남쪽 집결지에서 북쪽 국경으로 향하는 철수로 · 산악 매복 구역 · 아무다리야강의 우정의 다리',
   sovietGoal:'소련 본부를 지키며 지정 철수 부대 8개 중 5개 이상을 북쪽 출구로 이동',
   mujahideenGoal:'지정 철수 부대 4개 이상 파괴, 28라운드 지연 또는 소련 본부 파괴',
   focus:'공중 수송에 의존하기 어려운 철수전 · 정찰과 후위 엄호 · 출구 도달 즉시 중복 없이 집계',
@@ -256,7 +256,7 @@ drawTerrain=function(ctx){afghan23DrawTerrain(ctx);if(!isAfghanExtendedMission()
 for(const [mission,d]of Object.entries(AFGHAN_MISSIONS_23)){const button=document.createElement('button');button.type='button';button.className='campaign-mission available';button.dataset.campaignId=AFGHAN_ID;button.dataset.campaignMission=mission;button.innerHTML='<strong>0'+mission+'</strong>'+d.name;button.onclick=()=>selectCampaignMission(Number(mission),AFGHAN_ID);document.getElementById('afghanCampaignMissions').appendChild(button);}
 document.querySelector('#afghanCampaign .campaign-desc').textContent='카불 진입부터 판지시르 계곡, 살랑 호위, 스팅어가 등장하는 산길 보급전과 마지막 국경 철수까지. 5개 임무에서 양 진영을 지휘한다.';
 const afghan23Log=addLog;
-addLog=function(message,...args){if(isAfghanExtendedMission()&&typeof message==='string')message=message.replace(/^(지주 호위전|본부 공방) 진행:/,AFGHAN_MISSIONS_23[campaignMission].name+' 진행:');return afghan23Log(message,...args);};
+addLog=function(message,...args){if(isAfghanExtendedMission()&&typeof message==='string')message=message.replace(/^(지주 저택 방어전|지주 호위전|본부 공방) 진행:/,AFGHAN_MISSIONS_23[campaignMission].name+' 진행:');return afghan23Log(message,...args);};
 const afghan23Init=initCampaignGame;
 initCampaignGame=function(){const result=afghan23Init();if(isAfghanExtendedMission()&&campaignMission>=4){logEntries=[];addLog(AFGHAN_MISSIONS_23[campaignMission].name+' · '+getAfghanLateBriefing(campaignSide),'system');addLog(campaignMission===5?'금색 철수 표식이 있는 초기 병력 8개만 집계됩니다. 새 구매 병력은 호위용입니다.':'수송차는 시작 2대, 완료 3·6·9라운드에 각 1대 도착합니다. 직접 이동·호위하세요.','system');render();updateUI();return result;}if(isAfghanExtendedMission()){logEntries=[];addLog(AFGHAN_MISSIONS_23[campaignMission].name+' · '+(campaignMission===2?'금색 거점 3곳 중 2곳을 3라운드 연속 확보하세요.':'수송 차량 5대 중 3대를 남쪽 금색 출구로 직접 이동·호위하세요.'),'system');addLog('BMP-1은 보병을 포함한 단일 전투 부대입니다. B-10 무반동포반은 이동한 턴에 사격할 수 없습니다.','system');render();updateUI();}return result;};
 const afghan23DrawUnit=drawAfghanUnit;
