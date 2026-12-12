@@ -1,6 +1,6 @@
 // Historical setting, composite maps and game balance; Europe is entirely fictional.
 const EXTENDED_CAMPAIGNS={
- europe_total_war:{name:'라인 강을 넘어라',sides:['NATO 연합군','바르샤바 조약군'],missions:['국경 경보','교량 쟁탈전','시가지 돌파','보급로 사수','최후의 전선'],note:'1980년대 가상 전쟁 · 실제 발생한 전쟁이 아닙니다.'},
+ europe_total_war:{name:'라인 강을 넘어라',sides:['NATO 연합군','바르샤바 조약군'],missions:['국경 경보','교량 쟁탈전','시가지 돌파','보급로 사수','최후의 전선'],note:'서베를린 봉쇄로 시작된 위기가 독일 전역으로 번진다.'},
  middle_east_1973:{name:'1973년 중동 전쟁',sides:['이스라엘군','이집트·시리아군'],missions:['수에즈 운하 전선','시나이 보급로','전방 사수','운하 교두보','사막의 마지막 전선'],note:'1973년 전쟁을 배경으로 한 각색 캠페인입니다. 가상 개량 공격헬기·노획 개조 헬기를 포함하며, 당시 실제 장비 편성의 재현은 아닙니다. 지도·승리 조건도 게임용입니다.'}
 };
 function isExtendedCampaign(){return gameMode==='campaign'&&!!EXTENDED_CAMPAIGNS[campaignId];}
@@ -47,7 +47,7 @@ for(const [id,c]of Object.entries(EXTENDED_CAMPAIGNS)){
  const card=document.createElement('button');card.type='button';card.className='campaign-card';card.dataset.campaignId=id;card.setAttribute('aria-label',c.name+' 캠페인 선택');
  const art=document.createElement('img');art.src='assets/'+(id==='middle_east_1973'?'campaign-israel-cover-drawn.svg':'campaign-rhine-cover.jpg');art.alt=id==='middle_east_1973'?'골란 고원의 전차 진지 그림 (직접 제작)':'REFORGER 훈련의 M60A1 전차, 1986년 (미군 공식 사진) · 가상 전쟁 표지';
  const shade=document.createElement('div');shade.className='campaign-card-shade';
- const number=document.createElement('div');number.className='campaign-number';number.textContent=id==='middle_east_1973'?'CAMPAIGN 08 · 1973':'CAMPAIGN 07 · FICTIONAL';
+ const number=document.createElement('div');number.className='campaign-number';number.textContent=id==='middle_east_1973'?'CAMPAIGN 08 · 1973':'대체역사 · 1973년 10월';
  const title=document.createElement('div');title.className='campaign-name';title.textContent=c.name;
  const note=document.createElement('div');note.className='campaign-desc';note.textContent=c.note;shade.append(number,title,note);card.append(art,shade);card.onclick=()=>selectCampaignMission(1,id);entry.appendChild(card);
  const missions=document.createElement('div');missions.className='campaign-missions';missions.setAttribute('aria-label',c.name+' 임무 목록');

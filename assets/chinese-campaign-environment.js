@@ -139,7 +139,9 @@ function drawChineseLandscapeTile(ctx,x,y,cell,terrain,grid){
 }
 function drawChineseConnectedBridge(ctx,x,y,grid){
  const {r,line}=chineseSceneTools(ctx),at=(dx,dy)=>grid?.[y+dy]?.[x+dx]?.terrain===5;
- let horizontal=at(-1,0)||at(1,0),vertical=at(0,-1)||at(0,1);if(!horizontal&&!vertical)vertical=true;
+ let horizontal=at(-1,0)||at(1,0),vertical=at(0,-1)||at(0,1);
+ // 이웃 다리가 없으면 물이 흐르는 방향을 가로지르게 놓는다(위·아래가 물이면 가로 다리).
+ if(!horizontal&&!vertical){const water=(dx,dy)=>grid?.[y+dy]?.[x+dx]?.terrain===4;if((water(0,-1)||water(0,1))&&!(water(-1,0)||water(1,0)))horizontal=true;else vertical=true;}
  for(let j=0;j<7;j++)line(2,5+j*9,19,3+j*9,'#a4c1b344',.7);
  if(horizontal){r(0,17,64,32,'#4b5e53');r(0,20,64,24,'#b5aa87');for(let j=0;j<64;j+=5)line(j,20,j,44,'#847b60',.6);}
  if(vertical){r(17,0,32,64,'#4b5e53');r(20,0,24,64,'#b5aa87');for(let j=0;j<64;j+=5)line(20,j,44,j,'#847b60',.6);}

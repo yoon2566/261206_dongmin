@@ -36,7 +36,7 @@
     "reason": "경제개혁에 잘못 사용된 참호 보병 그림을 공장·회계 장부·자금으로 교체"
   },
   "야전 의무 지원": {
-    "image": "assets/skill-vn-field-hospital-model.svg",
+    "image": "assets/skill-plate-vn-field-care.svg",
     "reason": "단순 구급상자 아이콘을 야전 의료소와 치료 장면으로 교체"
   },
   "중공군 포위 예비대": {
@@ -44,44 +44,72 @@
     "reason": "일반 철모 보병을 방한복과 겨울 모자를 갖춘 두 편성으로 교체"
   },
   "한국 특전사 파견(가상)": {
-    "image": "assets/skill-remodel-rok-special-forces.svg",
+    "image": "assets/skill-rok-special-airlift-v3.svg",
     "reason": "대규모 증원과 같은 그림을 쓰던 한 개 부대 파견을 단일 특전사 중심으로 구분"
   },
+  "미국의 개입": {
+    "image": "assets/skill-us-aid-credit-v4.svg",
+    "reason": "미국 국기와 워싱턴의 의사당, 240G 지원 증서"
+  },
+  "미 해병대 증원": {
+    "image": "assets/skill-marines-landing-v4.svg",
+    "reason": "상륙정과 해병대원 두 명"
+  },
+  "근접항공지원": {
+    "image": "assets/skill-close-air-flight-v4.svg",
+    "reason": "구름 아래로 선회하는 항공기와 게임의 피해 범위 표시"
+  },
+  "공지전 교리": {
+    "image": "assets/skill-airland-joint-v4.svg",
+    "reason": "항공 편대와 기갑 부대의 합동 기동"
+  },
+  "한국 특전사 방어 증원(가상)": {
+    "image": "assets/skill-rok-defence-post-v4.svg",
+    "reason": "방어전 전용 한국 특전사 한 부대와 태극기"
+  },
+  "견고한 무쇠덩어리": {
+    "image": "assets/skill-iron-reserve-v4.svg",
+    "reason": "철도 하역장에 도착한 중형전차 한 대"
+  },
+  "우라 돌격": {
+    "image": "assets/skill-ura-charge-v4.svg",
+    "reason": "붉은 깃발을 따라 달리는 보병대"
+  },
   "영국 야전병원": {
-    "image": "assets/skill-audit-british-field-hospital-model.svg",
-    "reason": "노획 의약품 상자 그림을 영국 야전병원으로 교체"
+    "image": "assets/skill-british-field-ward-v4.svg",
+    "reason": "영국 야전병원 병동에서 환자를 돌보는 의료진"
   },
   "프랑스 기동정찰 지원": {
-    "image": "assets/skill-remodel-french-recon.svg",
+    "image": "assets/skill-french-recon-patrol-v3.svg",
     "reason": "전투기·전차 그림을 실제 증원 유닛인 정찰보병 두 편성으로 교체"
   },
   "서독 기갑 정비대": {
-    "image": "assets/skill-audit-west-german-repair-model.svg",
-    "reason": "다른 전차 그림을 서독 기갑 정비와 회수 장면으로 분리"
+    "image": "assets/skill-west-german-depot-v4.svg",
+    "reason": "독일 국기와 차량 정비대원"
   },
   "연합군 포병 증원": {
-    "image": "assets/skill-allied-barrage-v2.svg",
-    "reason": "견인포의 복좌기·조준 장치·포다리·준비탄을 상세하게 재구성"
+    "image": "assets/skill-allied-arrival-v4.svg",
+    "reason": "차량과 함께 도착하는 포병 증원 한 문"
   },
   "스페츠나츠 침투조": {
     "image": "assets/skill-audit-spetsnaz-team-model.svg",
     "reason": "북한 예비대와 같은 그림을 소련 특수부대 두 편성으로 구분"
   },
   "전선 의무지원": {
-    "image": "assets/skill-audit-warsaw-field-medicine-model.svg",
-    "reason": "노획 의약품 그림을 조약군 전선 의료소로 구분"
+    "image": "assets/skill-warsaw-medic-transport-v2.svg",
+    "reason": "들것을 옮기는 의무병과 후송 차량으로 영국 야전병원과 구분"
   },
-  "전방 탄약 수송": {
+  "전선 군수자금 지원": {
     "image": "assets/skill-warsaw-ammo-convoy-v2-model.svg",
     "reason": "3축 군용 트럭의 운전실·적재함·탄약 상자와 고정 끈을 상세하게 재구성"
   },
   "폴란드 동원 예비대": {
-    "image": "assets/skill-remodel-polish-reserves.svg",
+    "image": "assets/skill-polish-muster-rail-v3.svg",
     "reason": "북한 예비대 그림을 폴란드 표식의 세 개 보병 편성으로 구분"
   },
-  "기갑 회수·재투입": {
-    "image": "assets/skill-audit-light-tank-recovery-model.svg",
-    "reason": "중형전차 두 대 그림을 경전차 한 대와 회수 장비로 교체"
+  "예비 경전차 투입": {
+    "image": "assets/skill-armor-return-tow-v2.svg",
+    "reason": "회수 차량의 귀환 장면으로 서독 기갑 정비대와 구분"
   },
   "공중 보급": {
     "image": "assets/skill-airdrop-v7-reference.svg",

@@ -1,0 +1,204 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="480" viewBox="0 0 720 480" role="img" aria-label="영국 야전병원" stroke-linecap="round" stroke-linejoin="round">
+<title>영국 야전병원</title>
+<desc>각 45HP</desc>
+<defs>
+<linearGradient id="cream" x2="0" y2="1">
+<stop stop-color="#fff4d6"/>
+<stop offset="1" stop-color="#bca77d"/>
+</linearGradient>
+<linearGradient id="cap" x2="0" y2="1">
+<stop stop-color="#90a6a0"/>
+<stop offset="1" stop-color="#2a4146"/>
+</linearGradient>
+<linearGradient id="deep" x2="0" y2="1">
+<stop stop-color="#48666a"/>
+<stop offset="1" stop-color="#132d33"/>
+</linearGradient>
+<linearGradient id="sea" x2="0" y2="1">
+<stop stop-color="#84abad"/>
+<stop offset="1" stop-color="#1a4c5b"/>
+</linearGradient>
+<linearGradient id="paper" x2="0" y2="1">
+<stop stop-color="#f6e8c2"/>
+<stop offset="1" stop-color="#d3bb8b"/>
+</linearGradient>
+<linearGradient id="brass" x2="0" y2="1">
+<stop stop-color="#f5d78c"/>
+<stop offset="1" stop-color="#bf9044"/>
+</linearGradient>
+<linearGradient id="armour" x2="0" y2="1">
+<stop stop-color="#a8b99a"/>
+<stop offset="1" stop-color="#536348"/>
+</linearGradient>
+<linearGradient id="wheel" x2="0" y2="1">
+<stop stop-color="#4e6255"/>
+<stop offset="1" stop-color="#162d31"/>
+</linearGradient>
+<linearGradient id="shade" x2="0" y2="1">
+<stop stop-color="#152a2a00"/>
+<stop offset="1" stop-color="#081c26af"/>
+</linearGradient>
+<pattern id="etch" width="5" height="5" patternUnits="userSpaceOnUse">
+<path d="M0 5L5 0" stroke="#11242a" stroke-opacity=".08" stroke-width="1"/>
+</pattern>
+<linearGradient id="sky" x2="0" y2="1">
+<stop stop-color="#122937"/>
+<stop offset="1" stop-color="#88afa3"/>
+</linearGradient>
+<linearGradient id="metal" x2="0" y2="1">
+<stop stop-color="#e2e1bf"/>
+<stop offset="1" stop-color="#738e85"/>
+</linearGradient>
+<linearGradient id="cloth" x2="0" y2="1">
+<stop stop-color="#a8b183"/>
+<stop offset="1" stop-color="#44573e"/>
+</linearGradient>
+<linearGradient id="ground" x2="0" y2="1">
+<stop stop-color="#61705b"/>
+<stop offset="1" stop-color="#233b36"/>
+</linearGradient>
+<linearGradient id="glass" x2="0" y2="1">
+<stop stop-color="#d4e2d0"/>
+<stop offset="1" stop-color="#2a5457"/>
+</linearGradient>
+<radialGradient id="light">
+<stop stop-color="#ffdf97" stop-opacity=".75"/>
+<stop offset="1" stop-color="#ffdb7e" stop-opacity="0"/>
+</radialGradient>
+<clipPath id="frame">
+<rect x="9" y="9" width="702" height="462" rx="22" fill="white" stroke="none" stroke-width="2"/>
+</clipPath>
+<linearGradient id="pane" x2=".15" y2="1"><stop stop-color="#fffce2"/><stop offset=".5" stop-color="#fbe5ac"/><stop offset="1" stop-color="#b6c5a1"/></linearGradient>
+<linearGradient id="wall" x2="1" y2=".25"><stop stop-color="#a8ae88"/><stop offset="1" stop-color="#3e6159"/></linearGradient>
+<linearGradient id="beam" x2=".6" y2="1"><stop stop-color="#fff5cb" stop-opacity=".62"/><stop offset="1" stop-color="#fff5cb" stop-opacity="0"/></linearGradient>
+<linearGradient id="linen" x2=".25" y2="1"><stop stop-color="#fff5cf"/><stop offset=".62" stop-color="#f2e3ba"/><stop offset="1" stop-color="#b6ae8b"/></linearGradient>
+<linearGradient id="sleeve" x2=".85" y2=".35"><stop stop-color="#789c95"/><stop offset="1" stop-color="#315459"/></linearGradient>
+<linearGradient id="blanket" x2=".2" y2="1"><stop stop-color="#9cae79"/><stop offset=".65" stop-color="#63794e"/><stop offset="1" stop-color="#405444"/></linearGradient>
+<linearGradient id="skin" x2=".8" y2=".35"><stop stop-color="#ffe0aa"/><stop offset="1" stop-color="#d89d72"/></linearGradient>
+</defs>
+<rect x="0" y="0" width="720" height="480" rx="28" fill="#11272b" stroke="none" stroke-width="2"/>
+<g clip-path="url(#frame)">
+<rect x="0" y="0" width="720" height="480" rx="0" fill="#233936" stroke="none" stroke-width="2"/>
+
+<rect x="0" y="80" width="720" height="400" fill="url(#wall)"/>
+<rect y="250" width="720" height="230" fill="#2d4947"/>
+<path d="M0 258H720M640 272V388M566 268V375M349 267V365M37 265V386" fill="none" stroke="#41605a" stroke-width="4"/>
+<path d="M0 247H720" stroke="#a7a784" stroke-width="5"/>
+<!-- Ward window and sunlit wall -->
+<g stroke="#344e48" stroke-width="5">
+<rect x="125" y="79" width="223" height="164" fill="#b7b28b"/>
+<rect x="137" y="83" width="199" height="146" fill="url(#pane)"/>
+<path d="M137 164H336M205 80V230M271 80V230" stroke="#607367" stroke-width="8"/>
+<path d="M137 167h199M209 83v146M275 83v146" stroke="#efe7bc" stroke-width="2"/>
+<path d="M113 232H360V244H113Z" fill="#e5c998"/>
+</g>
+<path fill="url(#beam)" d="M141 90L202 90 438 361H360ZM211 90H268L505 361H449ZM277 90H331L569 362H518Z"/>
+<g fill="url(#light)"><circle cx="189" cy="147" r="135"/></g>
+<path d="M9 80H119Q99 157 101 239L116 293H9Z" fill="#345750"/>
+<path d="M29 85L21 268M61 83L49 240M88 85L78 215" stroke="#57786c" stroke-width="14"/>
+<!-- British ward plaque -->
+<g transform="translate(589 116)">
+<rect x="-9" y="-9" width="111" height="72" rx="5" fill="#2d4845" stroke="#d7c393" stroke-width="2"/>
+<rect width="93" height="54" fill="#284963"/>
+<path d="M0 0L93 54M0 54L93 0" stroke="#eee6ca" stroke-width="10" stroke-linecap="butt"/>
+<path d="M0 0L93 54M0 54L93 0" stroke="#bb4539" stroke-width="4" stroke-linecap="butt"/>
+<path d="M46 0V54M0 27H93" stroke="#eee6ca" stroke-width="18" stroke-linecap="butt"/>
+<path d="M46 0V54M0 27H93" stroke="#bb4539" stroke-width="10" stroke-linecap="butt"/>
+</g>
+<path d="M591 198H683M615 209H659" stroke="#e5d6a6" stroke-width="3"/>
+<g stroke="#223836" stroke-width="4">
+<rect x="596" y="312" width="122" height="123" fill="#677667"/>
+<rect x="604" y="324" width="103" height="41" rx="3" fill="#8e9274"/>
+<rect x="585" y="302" width="135" height="13" fill="url(#metal)"/>
+<path d="M638 337h31" stroke-width="6"/>
+<path d="M625 300v-25q0 -5 6 -8v-10h15v10q6 3 6 8v25Z" fill="#916243"/>
+<rect x="624" y="278" width="28" height="15" fill="#e3d4ad" stroke="none"/>
+<rect x="666" y="270" width="25" height="30" rx="4" fill="#bbd0bf"/>
+</g>
+<!-- Ward sister, tending the patient's wrist -->
+<g stroke="#233837" stroke-width="4">
+<path d="M454 194L484 183Q505 216 536 225L472 263L434 249Z" fill="#c68b62"/>
+<path d="M436 224Q405 232 393 255L373 312L418 340L429 373L587 386Q571 324 572 265L519 208L466 252Z" fill="url(#sleeve)"/>
+<path d="M429 225L440 216L465 240L499 207L518 211L493 259L465 244L455 261Z" fill="url(#linen)" stroke-width="3"/>
+<path d="M427 227Q437 274 428 284L412 319L433 362L531 373L513 287Q490 257 537 215L516 210Q480 240 482 267L444 267L442 239Z" fill="url(#linen)"/>
+<path d="M443 316L453 334L465 286L472 334L503 304" fill="#bab897" stroke="none"/>
+<path d="M396 259L428 269L419 297L382 283Z" fill="#f4e8c7" stroke-width="3"/>
+<path d="M388 287Q371 301 361 324L381 340Q395 328 409 295Z" fill="url(#skin)"/>
+<!-- Hair, face and cap -->
+<circle cx="496" cy="148" r="27" fill="#5b4235"/>
+<path d="M402 156Q409 111 453 118Q493 119 496 152Q504 182 472 205L454 187L415 184Z" fill="#493930"/>
+<path d="M410 156Q428 154 444 145Q449 158 463 161L465 173Q478 160 481 174Q482 187 466 190L457 201L452 210L429 224Q420 227 417 218L414 210L409 207L411 201L401 197Q397 195 402 190L409 176Z" fill="url(#skin)"/>
+<path d="M465 179q8 -9 8 -2l-5 6M415 204q5 4 10 2M420 170q6 -4 15 -1" fill="none" stroke="#875037" stroke-width="2.5"/>
+<path d="M418 178q7 5 15 1" fill="none" stroke="#4a3328" stroke-width="3.5"/>
+<circle cx="466" cy="188" r="3.7" fill="#fff2c3" stroke="none"/>
+<path d="M442 145Q449 166 465 170L473 160Q478 148 471 135Z" fill="#4d382c" stroke="none"/>
+<path d="M398 160L393 125L436 97L489 112L485 143Q449 132 398 160Z" fill="url(#linen)"/>
+<path d="M401 150Q442 127 481 135" fill="none" stroke="#9a906b" stroke-width="3"/>
+<path transform="translate(435 120) rotate(-12)" d="M-4 -11H4V-4H11V4H4V11H-4V4H-11V-4H-4Z" fill="#b54037" stroke="none"/>
+<path d="M527 215Q546 206 569 225Q593 248 584 298L537 315L518 260Q511 240 527 215Z" fill="url(#sleeve)"/>
+<path d="M519 276L579 255L590 284L530 308Z" fill="url(#linen)"/>
+<path d="M529 278L564 266M435 269L481 269" stroke="#ffecc3" stroke-width="3"/>
+</g>
+<g stroke="#253c38" stroke-width="4">
+<path d="M29 466V278Q29 258 49 258H132L224 395L251 469Z" fill="#667d6e"/>
+<path d="M41 459V281Q41 272 53 272H117L195 385" fill="none" stroke="#c6d0af" stroke-width="6"/>
+<path d="M51 360Q38 271 98 234Q127 210 175 243L286 388L83 405Z" fill="url(#linen)"/>
+<path d="M60 327L68 289Q124 311 169 307L214 374L118 350Z" fill="#b9ae8a" stroke="none"/>
+<path d="M62 377L74 331Q85 322 113 331L249 385L690 413L695 466H53Z" fill="#efe4bf"/>
+<!-- Patient in a raised bed -->
+<path d="M150 300L199 262L282 317L220 359Z" fill="url(#skin)"/>
+<g transform="rotate(-27 168 265)">
+<path d="M132 271Q110 223 154 216Q202 207 211 236L215 253L229 263Q233 270 217 272L216 282L212 287L210 299Q203 308 177 299L153 290Z" fill="url(#skin)"/>
+<path d="M144 285Q113 272 120 236Q126 210 164 208Q193 205 208 226L175 239L163 268L146 270Z" fill="#513932"/>
+<path d="M166 266Q149 250 148 268Q149 283 166 282" fill="#e8ab76" stroke-width="3"/>
+<path d="M181 243L199 244M183 252Q189 256 198 253M204 279L216 279" fill="none" stroke="#6d452f" stroke-width="3.2"/>
+<path d="M128 242Q125 228 128 222Q164 206 204 221L213 239Q178 226 128 242Z" fill="#fff0ce" stroke-width="3.5"/>
+<path d="M134 230Q172 216 206 230" stroke="#d4c095" stroke-width="2" fill="none"/>
+</g>
+<path d="M143 327L170 298L204 314L234 303Q269 285 308 326L340 391L166 379Z" fill="#77949a"/>
+<path d="M156 309L172 294L203 314L232 299L244 305L212 330Z" fill="#c6d2c6" stroke-width="3"/>
+<path d="M213 336Q287 307 394 343L527 352Q619 340 679 391L704 478H221Z" fill="url(#blanket)"/>
+<path d="M241 352L297 327L356 352L316 434L305 373L265 434Z" fill="#4f654a" stroke="none"/>
+<path d="M353 426L426 363L485 412L453 367L530 392L497 371L605 359L661 387L608 380L674 429Z" fill="#b1b886" stroke="none"/>
+<path d="M216 335Q264 311 301 327L258 447L227 443L229 392Z" fill="url(#linen)"/>
+<path d="M162 308Q131 335 162 359L237 392L271 346L209 317Z" fill="#8daeb2"/>
+<path d="M248 336L274 344L253 393L229 386Z" fill="url(#linen)"/>
+<path d="M269 352L298 356L389 327L409 353L304 389Q293 392 253 383Z" fill="url(#skin)"/>
+</g>
+<g stroke="#253c38" stroke-width="4">
+<path d="M383 330L410 319L426 305Q432 303 432 309L427 320L456 312Q465 309 466 317L467 326Q465 334 449 339L424 346L399 357Z" fill="#e3a977"/>
+<path d="M447 317L463 314M449 323L466 321M450 329L465 327" stroke="#9e6b4a" stroke-width="2" fill="none"/>
+<path d="M348 337L382 324L403 354L362 368Z" fill="url(#linen)"/>
+<path d="M357 338L371 358M369 333L381 355" fill="none" stroke="#afa77f" stroke-width="2.5"/>
+<path d="M367 312Q353 310 335 328L325 344Q323 353 330 350L339 340L339 354Q341 359 346 354L350 340L351 352Q354 359 359 352L362 338L372 342L382 327" fill="url(#skin)" stroke-width="3"/>
+<path d="M579 288L582 303Q582 320 560 329L488 345Q468 349 447 344L428 352L409 354L396 358Q388 359 391 353L401 345L390 341Q381 337 390 333L406 331L430 333L453 329L537 303Z" fill="url(#skin)"/>
+<path d="M404 348L421 346M411 352L427 349" stroke="#a36e4a" fill="none" stroke-width="2"/>
+<!-- Painted steel bed rail -->
+<path d="M42 480V405Q42 383 66 386L670 430Q692 432 692 452V480" fill="none" stroke="#233634" stroke-width="23"/>
+<path d="M42 480V405Q42 383 66 386L670 430Q692 432 692 452V480" fill="none" stroke="#aebba0" stroke-width="15"/>
+<path d="M158 394V478M305 404V478M506 418V477" stroke="#81917f" stroke-width="13"/>
+<path d="M47 401Q47 389 68 383L663 427" fill="none" stroke="#f3edc6" stroke-width="3"/>
+<!-- Infusion stand -->
+<path d="M55 272V114Q55 99 70 99H111V116" stroke="#1f3635" stroke-width="8" fill="none"/>
+<path d="M53 272V114Q53 97 69 97H108" stroke="#d6d9bd" stroke-width="3" fill="none"/>
+<path d="M90 129Q110 97 130 129V187Q127 198 114 198H106Q90 197 90 184Z" fill="#edf0d3"/>
+<path d="M95 145H125V183Q125 192 112 192H104Q95 190 95 183Z" fill="#9dc5bc" stroke="none"/>
+<path d="M95 152H102M95 163H102M95 174H102" stroke-width="2" fill="none"/>
+<path d="M106 198H114V211H106Z" fill="#b4c6b0"/>
+<path d="M110 211C50 330 122 387 282 369" stroke="#334942" stroke-width="4" fill="none"/>
+<path d="M110 211C50 330 122 387 282 369" stroke="#e9dcb0" stroke-width="2" fill="none"/>
+<path d="M272 365L288 361L291 371L275 375Z" fill="#fff0cb" stroke="#8e7956" stroke-width="1.2"/>
+</g>
+<rect x="0" y="80" width="720" height="390" rx="0" fill="url(#etch)" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="720" height="81" rx="0" fill="#122b34" stroke="none" stroke-width="2"/>
+<path d="M18 80H702" fill="none" stroke="#cebd83" stroke-width="3"/>
+<rect x="25" y="22" width="7" height="42" rx="2" fill="#dbb96d" stroke="none" stroke-width="2"/>
+<text x="46" y="59" fill="#f6edcf" font-family="Malgun Gothic, Noto Sans KR, sans-serif" font-weight="700" letter-spacing="-1.4" font-size="45">영국 야전병원</text>
+<path d="M485 10H712V79H463Z" fill="#253e43" stroke="none" stroke-width="2"/>
+<path d="M489 18L471 71" fill="none" stroke="#dbb96d" stroke-width="3"/>
+<g text-anchor="middle">
+<text x="592" y="58" fill="#ffda88" font-family="Malgun Gothic, Noto Sans KR, sans-serif" font-weight="700" letter-spacing="-0.5" font-size="42">각 45HP</text>
+</g>
+</g>
+<rect x="7" y="7" width="706" height="466" rx="23" fill="none" stroke="#9da888" stroke-width="3"/>
+</svg>

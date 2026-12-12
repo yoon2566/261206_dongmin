@@ -2,8 +2,8 @@
 let campaignStrategyState={player:{},enemy:{}};
 let campaignStrategyChoice={player:null,enemy:null},campaignStrategyChoiceKey='';
 const CAMPAIGN_STRATEGIES={
- chinese_civil_war:{nationalist:[{id:'us_aid',name:'미국의 군수 지원',kind:'funds',amount:180,cooldown:4},{id:'national_rally',name:'국민정부 총동원령',kind:'attack',amount:25,cooldown:3}],people:[{id:'people_mobilize',name:'해방구 병력 동원',kind:'summon',category:'infantry',count:2,cooldown:4},{id:'soviet_at',name:'소련의 대전차 지원',kind:'antitank',amount:35,cooldown:3}]},
- slovak_spring:{nationalist:[{id:'free_broadcast',name:'자유 방송의 격려',kind:'heal',amount:40,cooldown:3,image:'assets/skill-free-broadcast-model-v2.svg',imageSize:'detailed'},{id:'civil_supplies',name:'시민 보급망',kind:'funds',amount:160,cooldown:4,image:'assets/skill-civil-supply-network-v3-model.svg',imageSize:'detailed'}],people:[{id:'warsaw_armor',name:'바르샤바 기갑 증원',kind:'summon',category:'tank',count:1,cooldown:4,image:'assets/skill-warsaw-reinforcements-model.svg',imageSize:'detailed'},{id:'coordinated_advance',name:'합동 진격 명령',kind:'move',amount:1,cooldown:3,image:'assets/skill-warsaw-coordinated-advance-model.svg',imageSize:'detailed'}]},
+ chinese_civil_war:{nationalist:[{id:'us_aid',name:'미국의 군수 지원',kind:'funds',amount:180,cooldown:4},{id:'national_rally',name:'전군 공세 명령',kind:'attack',amount:25,cooldown:3}],people:[{id:'people_mobilize',name:'해방구 병력 동원',kind:'summon',category:'infantry',count:2,cooldown:4},{id:'soviet_at',name:'소련의 대전차 지원',kind:'antitank',amount:35,cooldown:3}]},
+ slovak_spring:{nationalist:[{id:'free_broadcast',name:'자유 방송의 격려',kind:'heal',infantryOnly:true,amount:40,cooldown:3,image:'assets/skill-free-broadcast-model-v2.svg',imageSize:'detailed'},{id:'civil_supplies',name:'시민 보급망',kind:'funds',amount:160,cooldown:4,image:'assets/skill-plate-cz-civilian.svg',imageSize:'detailed'}],people:[{id:'warsaw_armor',name:'바르샤바 기갑 증원',kind:'summon',category:'tank',count:1,cooldown:4,image:'assets/skill-plate-cz-armor.svg',imageSize:'detailed'},{id:'coordinated_advance',name:'합동 진격 명령',kind:'move',amount:1,cooldown:3,image:'assets/skill-plate-cz-advance.svg',imageSize:'detailed'}]},
  vietnam_war:{nationalist:[{id:'allied_fire',name:'연합군 화력 조정',kind:'attack',amount:25,cooldown:3},{id:'field_evacuation',name:'야전 의무 후송',kind:'heal',amount:45,cooldown:4}],people:[{id:'jungle_reinforce',name:'정글 침투 증원',kind:'summon',category:'infantry',count:2,cooldown:4},{id:'ambush_command',name:'매복 공격 명령',kind:'attack',amount:30,cooldown:3}]},
  korean_war:{nationalist:[{id:'korean_allied_reinforce',name:'국군·UN군 증원 요청',kind:'summon',category:'infantry',count:2,cooldown:4},{id:'korean_field_support',name:'야전 의료 지원',kind:'heal',amount:50,cooldown:4}],people:[{id:'northern_wave',name:'인민군 예비대 투입',kind:'summon',category:'infantry',count:2,cooldown:4},{id:'mountain_march',name:'산악 우회 기동',kind:'move',amount:1,cooldown:3}]}
 };
@@ -14,10 +14,10 @@ function getCampaignStrategies(owner='player'){
   const item={...skill};
   if(campaignId==='chinese_civil_war'&&[1,2,3].includes(campaignMission)){
    const early={
-    us_aid:{name:'후방 보급 분배',kind:'resupply',amount:60,healing:15,cooldown:4,image:'assets/skill-china-rear-supply-model.svg',imageSize:'detailed'},
-    national_rally:{name:'임시 방어진지',kind:'defense',amount:8,cooldown:4,image:'assets/skill-china-field-defense-model.svg',imageSize:'detailed'},
-    people_mobilize:{name:'노획 경화기 보급',kind:'infantryattack',amount:10,cooldown:4,image:'assets/skill-china-dp28-model.svg',imageSize:'detailed'},
-    soviet_at:{name:'노획 의약품',kind:'fieldcare',amount:20,cooldown:4,image:'assets/skill-china-captured-medicine-model.svg',imageSize:'detailed'}
+    us_aid:{name:'후방 보급 분배',kind:'resupply',amount:60,healing:15,cooldown:4,image:'assets/skill-plate-cn-supply.svg',imageSize:'detailed'},
+    national_rally:{name:'임시 방어진지',kind:'defense',amount:8,cooldown:4,image:'assets/skill-plate-cn-position.svg',imageSize:'detailed'},
+    people_mobilize:{name:'노획 경화기 보급',kind:'infantryattack',amount:10,cooldown:4,image:'assets/skill-plate-cn-captured-supply.svg',imageSize:'detailed'},
+    soviet_at:{name:'노획 의약품',kind:'fieldcare',amount:20,cooldown:4,image:'assets/skill-plate-cn-medicine.svg',imageSize:'detailed'}
    };
    Object.assign(item,early[skill.id]);
   }
@@ -41,6 +41,7 @@ function getStrategyReinforcementType(skill,owner){
  });
  if(campaignId==='korean_war'&&side==='nationalist'&&campaignMission>=3&&candidates.includes('kr_un_rifle'))return 'kr_un_rifle';
  if(campaignId==='korean_war'&&side==='people'&&campaignMission===5)return candidates.includes('cp_rifle')?'cp_rifle':null;
+ if(campaignId==='chinese_civil_war'&&skill.id==='people_mobilize'&&candidates.includes('militia'))return 'militia';// 병력 동원은 시위대가 아니라 민병대를 보낸다.
  return candidates.sort((a,b)=>UNITS[a].cost-UNITS[b].cost)[0]||null;
 }
 function strategyDescription(skill,owner='player'){
@@ -50,7 +51,7 @@ function strategyDescription(skill,owner='player'){
  if(skill.kind==='infantrymove')return '이번 턴 보병 이동 +1 · 이동 완료 부대의 행동은 회복하지 않음';
  if(skill.kind==='fieldcare')return '부상 보병 1개 +'+skill.amount+'HP · 본부·차량 제외';
  if(skill.kind==='funds')return '즉시 '+skill.amount+'G 지원';
- if(skill.kind==='heal')return '부상 아군 최대 4개 +'+skill.amount+'HP · 체력 비율이 낮은 부대 우선 · 본부 제외';
+ if(skill.kind==='heal')return (skill.infantryOnly?'부상 보병':'부상 아군')+' 최대 4개 +'+skill.amount+'HP · 체력 비율이 낮은 부대 우선 · 본부 제외';
  if(skill.kind==='summon'){
   const type=getStrategyReinforcementType(skill,owner);
   if(type==='ccw_captured_m4')return getUnitDisplayName(type,owner)+' '+skill.count+'대 무료 증원 · 후방 빈칸 1곳 필요 · 다음 턴부터 행동 · 가상 설정';
@@ -66,7 +67,7 @@ function canUseCampaignStrategy(id,owner='player'){
  if(!skill||campaignStrategyChoice[owner]!==id||gameOver||turn!==owner||(typeof hangangEventStage!=='undefined'&&hangangEventStage)||turnNum<(campaignStrategyState[owner][id]?.ready||1))return false;
  if(skill.kind==='fieldcare')return getStrategyLivingUnits(owner).some(u=>u.category==='infantry'&&u.hp<u.maxHp);
  if(['defense','infantrymove','infantryattack'].includes(skill.kind))return getStrategyLivingUnits(owner).some(u=>u.category==='infantry');
- if(skill.kind==='heal')return getStrategyLivingUnits(owner).some(u=>u.hp<u.maxHp);
+ if(skill.kind==='heal')return getStrategyLivingUnits(owner).some(u=>(!skill.infantryOnly||u.category==='infantry')&&u.hp<u.maxHp);
  if(skill.kind==='summon')return !!getStrategyReinforcementType(skill,owner)&&getDeployTiles(owner).length>=skill.count&&units.filter(u=>u.owner===owner&&u.hp>0&&u.campaignSkillSource===id).length+skill.count<=6;
  if(['attack','antitank','move','lightarms'].includes(skill.kind))return getStrategyLivingUnits(owner).length>0;
  return true;
@@ -82,7 +83,7 @@ function useCampaignStrategy(id,owner='player',ai=false){
   if(patient)patient.hp=Math.min(patient.maxHp,patient.hp+(skill.kind==='resupply'?skill.healing:skill.amount));
  }
  else if(skill.kind==='funds')gold[owner]+=skill.amount;
- else if(skill.kind==='heal')for(const unit of getStrategyLivingUnits(owner).filter(u=>u.hp<u.maxHp).sort((a,b)=>a.hp/a.maxHp-b.hp/b.maxHp||a.id-b.id).slice(0,4))unit.hp=Math.min(unit.maxHp,unit.hp+skill.amount);
+ else if(skill.kind==='heal')for(const unit of getStrategyLivingUnits(owner).filter(u=>(!skill.infantryOnly||u.category==='infantry')&&u.hp<u.maxHp).sort((a,b)=>a.hp/a.maxHp-b.hp/b.maxHp||a.id-b.id).slice(0,4))unit.hp=Math.min(unit.maxHp,unit.hp+skill.amount);
  else if(skill.kind==='summon'){
   const type=getStrategyReinforcementType(skill,owner),tiles=getDeployTiles(owner).slice(0,skill.count);
   for(const tile of tiles)spawnUnit(type,owner,tile.x,tile.y,{purchaseCost:0,campaignSkillSource:id,hasMoved:true,hasAttacked:true,attacksUsed:getAttackLimit({type,category:UNITS[type].category})});
@@ -152,7 +153,7 @@ startCampaignMission=function(side){
   const icon=document.createElement('span');icon.className='campaign-strategy-option-icon';
   const drawing=document.createElement('img');
   const artwork=skill.kind==='infantryattack'?'skill-dp28':skill.id==='national_rally'?'skill-national-rally':skill.id==='civil_supplies'?'civil-supply-network':skill.id==='free_broadcast'?'skill-broadcast':'skill-'+(skill.kind==='summon'?(skill.category==='tank'?'armor':'infantry'):({resupply:'funds',defense:'infantry',infantrymove:'move',fieldcare:'heal'}[skill.kind]||skill.kind));
-  drawing.src=skill.image||'assets/'+artwork+'.svg';drawing.alt=skill.name+' 스킬 그림';drawing.width=skill.id==='civil_supplies'?160:120;drawing.height=100;if(['assets/skill-vietnam-offensive.svg','assets/skill-soviet-equipment.svg','assets/skill-us-eagle.svg'].includes(skill.image)){drawing.width=210;drawing.height=135;}if(skill.image==='assets/skill-us-eagle.svg'){drawing.width=180;drawing.height=180;}if(skill.image==='assets/skill-chiang-national-spirit-v2.png'){drawing.width=120;drawing.height=120;drawing.style.height='120px';drawing.style.objectFit='contain';}
+  drawing.src=skill.image||'assets/'+artwork+'.svg';drawing.alt=skill.name+' 스킬 그림';drawing.width=skill.id==='civil_supplies'?160:120;drawing.height=100;if(['assets/skill-plate-vn-offensive.svg','assets/skill-soviet-equipment.svg','assets/skill-us-eagle.svg'].includes(skill.image)){drawing.width=210;drawing.height=135;}if(skill.image==='assets/skill-us-eagle.svg'){drawing.width=180;drawing.height=180;}if(skill.image==='assets/skill-chiang-national-spirit-v2.png'){drawing.width=120;drawing.height=120;drawing.style.height='120px';drawing.style.objectFit='contain';}
   if(skill.image==='assets/skill-us-eagle-model.svg'){drawing.width=230;drawing.height=150;drawing.style.width='230px';drawing.style.height='150px';drawing.style.objectFit='contain';}
   if(skill.image==='assets/skill-chiang-national-spirit-badge.svg'){drawing.width=180;drawing.height=113;drawing.style.width='180px';drawing.style.height='113px';drawing.style.objectFit='contain';}
   if(skill.image?.startsWith('assets/skill-korea-')){drawing.width=180;drawing.height=120;drawing.style.width='180px';drawing.style.height='120px';drawing.style.objectFit='contain';}

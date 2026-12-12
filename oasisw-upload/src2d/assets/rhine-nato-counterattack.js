@@ -97,10 +97,10 @@
         if (!active() || owner !== rhineOwner('nationalist')) return choices;
         return choices.map(skill => {
             if (skill.id === 'rhine_joint_fire') {
-                return { ...skill, name: '집중 공습', image: 'assets/skill-nato-close-air-model.svg', imageSize: 'detailed', kind: 'extended_air', description: '현재 턴 공격 항공기 공격력 +20%' };
+                return { ...skill, name: '집중 공습', image: 'assets/skill-rhine-air-surge-v2.svg', imageSize: 'detailed', kind: 'extended_air', description: '현재 턴 공격 항공기 공격력 +20%' };
             }
             if (skill.id === 'rhine_field_repair') {
-                return { ...skill, name: '공군 예비 예산', image: 'assets/skill-nato-airland-model.svg', imageSize: 'detailed', kind: 'funds', amount: 180, description: '항공기 증원 자금 180G 확보' };
+                return { ...skill, name: '공군 예비 예산', image: 'assets/skill-rhine-air-budget-v2.svg', imageSize: 'detailed', kind: 'funds', amount: 180, description: '항공기 증원 자금 180G 확보' };
             }
             return skill;
         });

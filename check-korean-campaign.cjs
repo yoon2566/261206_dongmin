@@ -237,8 +237,8 @@ for(const mission of [1,2,3,4,5])for(const side of ['nationalist','people'])vm.r
  if(campaignSide==='people'){
   const first=skills[0],second=skills[1];
   if(campaignMission<=2&&(first.name!=='소련의 중화기 지원'||first.amount!==20||first.image!=='assets/skill-vn-dshk-support-v2-model.svg'))throw Error('Heavy weapon support missing');
-  if(campaignMission===3&&(first.name!=='기습 공격'||getStrategyReinforcementType(first,'player')!=='vn_boarding_raider'))throw Error('Boarding raid skill missing');
-  if(campaignMission<=3&&(second.name!=='지주 타도'||second.amount!==100))throw Error('Landlord skill missing');
+  if(campaignMission===3&&(first.name!=='강변 기습대 증원'||getStrategyReinforcementType(first,'player')!=='vn_boarding_raider'))throw Error('Boarding raid skill missing');
+  if(campaignMission<=3&&(second.name!=='해방구 군자금 조달'||second.amount!==100))throw Error('Landlord skill missing');
   if(campaignMission>=4&&(first.name!=='미 제국주의 타도'||second.kind!=='equipment'))throw Error('Late communist skills missing');
  }else if(campaignMission>=3&&skills[0].name!=='미합중국의 강력한 지원')throw Error('US support missing');
  for(const skill of skills){campaignStrategyChoice.player=skill.id;if(skill.kind==='heal')for(const u of getStrategyLivingUnits('player'))u.hp=Math.max(1,u.maxHp-40);if(canUseCampaignStrategy(skill.id)&&!useCampaignStrategy(skill.id))throw Error('Phase skill failed');}

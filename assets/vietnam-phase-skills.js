@@ -7,14 +7,14 @@ getCampaignStrategies=function(owner='player'){
   const item={...skill};
   if(side==='nationalist'){
    if(skill.id==='allied_fire')Object.assign(item,campaignMission<=2?{name:'정부군 화력 강화',kind:'attack',amount:15,cooldown:4,image:'assets/skill-vn-government-fire-v2.svg'}:{name:'미합중국의 강력한 지원',kind:'resupply',amount:200,healing:25,cooldown:4,image:'assets/skill-us-eagle-model.svg'});
-   else Object.assign(item,campaignMission===3?{name:'전함 무기고 오픈',kind:'infantryattack',amount:25,weaponName:'함내 무기고 개방',cooldown:4,image:'assets/skill-vn-ship-armory-v2.svg'}:campaignMission<=2?{name:'프랑스제 무기 재활용',kind:'infantryattack',amount:20,weaponName:'프랑스제 소총·기관단총 재보급',cooldown:4,image:'assets/skill-vn-french-arms-v2.svg'}:{name:'야전 의무 지원',kind:'heal',amount:40,cooldown:4,image:'assets/skill-vn-field-hospital-model.svg',imageSize:'detailed'});
+   else Object.assign(item,campaignMission===3?{name:'전함 무기고 오픈',kind:'infantryattack',amount:25,weaponName:'함내 무기고 개방',cooldown:4,image:'assets/skill-plate-vn-river-store.svg'}:campaignMission<=2?{name:'프랑스제 무기 재활용',kind:'infantryattack',amount:20,weaponName:'프랑스제 소총·기관단총 재보급',cooldown:4,image:'assets/skill-plate-vn-reuse.svg'}:{name:'야전 의무 지원',kind:'heal',infantryOnly:true,amount:40,cooldown:4,image:'assets/skill-plate-vn-field-care.svg',imageSize:'detailed'});
   }else{
    if(skill.id==='jungle_reinforce'){
     if(campaignMission<=2)Object.assign(item,{name:'소련의 중화기 지원',kind:'infantryattack',amount:20,weaponName:'DShK 중기관총',cooldown:4,image:'assets/skill-vn-dshk-support-v2-model.svg'});
-    else if(campaignMission===3)Object.assign(item,{name:'기습 공격',kind:'summon',category:'infantry',unitType:'vn_boarding_raider',count:2,cooldown:4,image:'assets/skill-vn-ambush-v2-model.svg'});
-    else Object.assign(item,{name:'미 제국주의 타도',kind:'infantryattack',amount:25,weaponName:'보병 공세',cooldown:4,image:'assets/skill-vietnam-offensive.svg'});
+    else if(campaignMission===3)Object.assign(item,{name:'강변 기습대 증원',kind:'summon',category:'infantry',unitType:'vn_boarding_raider',count:2,cooldown:4,image:'assets/skill-plate-vn-river-team.svg'});
+    else Object.assign(item,{name:'미 제국주의 타도',kind:'infantryattack',amount:25,weaponName:'보병 공세',cooldown:4,image:'assets/skill-plate-vn-offensive.svg'});
    }else{
-    if(campaignMission<=3)Object.assign(item,{name:'지주 타도',kind:'funds',amount:100,cooldown:4,image:'assets/skill-vn-land-reform-v2.svg'});
+    if(campaignMission<=3)Object.assign(item,{name:'해방구 군자금 조달',kind:'funds',amount:100,cooldown:4,image:'assets/skill-plate-vn-funds.svg'});
     else Object.assign(item,{name:"소비에트 연방의 '농기구' 지원",kind:'equipment',amount:15,healing:20,cooldown:4,image:'assets/skill-soviet-equipment.svg'});
    }
   }
@@ -22,7 +22,7 @@ getCampaignStrategies=function(owner='player'){
   return item;
  });
 };
-UNITS.vn_boarding_raider={name:'북베트남 함상 기습조',category:'infantry',cost:95,hp:105,atk:65,move:4,range:2,minRange:1,visSize:16,sym:'RAID',atkNote:'통킹만 전용 · 기습 공격 스킬로 2개 증원 · 기관단총·폭약 · 참호 숙련: 방어 +10'};
+UNITS.vn_boarding_raider={name:'북베트남 함상 기습조',category:'infantry',cost:95,hp:105,atk:65,move:4,range:2,minRange:1,visSize:16,sym:'RAID',atkNote:'통킹만 전용 · 강변 기습대 증원 스킬로 2개 증원 · 기관단총·폭약 · 참호 숙련: 방어 +10'};
 VIETNAM_WAR_ROSTERS[3].people.push('vn_boarding_raider');VIETNAM_WAR_UNIT_NAMES.people.vn_boarding_raider=UNITS.vn_boarding_raider.name;
 const vietnamPhaseAvailable=isUnitTypeAvailableToFaction;
 isUnitTypeAvailableToFaction=function(type,faction){if(type==='vn_boarding_raider')return gameMode==='campaign'&&campaignId==='vietnam_war'&&campaignMission===3&&getCampaignRoster().includes(type);return vietnamPhaseAvailable(type,faction);};
@@ -68,7 +68,7 @@ const vietnamPhaseUI=updateUI;
 updateUI=function(){
  vietnamPhaseUI();vietnamPhaseBrief.hidden=gameMode!=='campaign'||campaignId!=='vietnam_war';if(vietnamPhaseBrief.hidden)return;
  const government=isVietnamGovernmentOwner('player');
- vietnamPhaseBrief.innerHTML='<h3>진영 특성</h3><p>'+(government?(campaignMission<=2?'지엠 정부의 무능함 · 공격 -15%':'뇌물 · 2턴부터 매턴 보급 15G 손실'):(campaignMission<=3?'지주 타도 · 스킬 선택 시 100G 지원':'소비에트 장비 지원 · AKM·RPK·RPG-7'))+'</p><small>역사적 소재를 바탕으로 조정한 게임용 특성입니다. 스킬은 선택한 하나만 사용할 수 있습니다.</small>';
+ vietnamPhaseBrief.innerHTML='<h3>진영 특성</h3><p>'+(government?(campaignMission<=2?'지엠 정부의 무능함 · 공격 -15%':'뇌물 · 2턴부터 매턴 보급 15G 손실'):(campaignMission<=3?'해방구 군자금 조달 · 스킬 선택 시 100G 지원':'소비에트 장비 지원 · AKM·RPK·RPG-7'))+'</p><small>역사적 소재를 바탕으로 조정한 게임용 특성입니다. 스킬은 선택한 하나만 사용할 수 있습니다.</small>';
 };
 const vietnamRaiderBuy=document.querySelector('.buy-section');if(vietnamRaiderBuy){const b=document.createElement('button');b.className='buy-btn campaign-only';b.dataset.unitType='vn_boarding_raider';b.style.display='none';b.setAttribute('onclick',"buyUnit('vn_boarding_raider')");b.innerHTML='<span class="unit-name">북베트남 함상 기습조</span><span class="cost">95G</span>';(vietnamRaiderBuy.querySelector('.buy-category[data-category="infantry"]')||vietnamRaiderBuy).appendChild(b);organizePurchaseButtons();}
 function drawVietnamBoardingRaider(context,cx,cy,size,facing){

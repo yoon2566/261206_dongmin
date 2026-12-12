@@ -86,18 +86,18 @@ function drawCampaignIllustratedUnit(ctx,cx,cy,size,facing,type,category,side,er
    if(bike){wheel(-15,19,5);wheel(10,16,5);line(-15,18,10,15,metal,2);poly([[-17,8],[-7,4],[6,7],[10,14],[-6,15]],olive);wheel(23,20,4);poly([[8,10],[23,8],[27,15],[23,19],[10,19]],hi);person(0,6,.55,'rifle');line(9,6,14,2,metal,1.5);}
    else{for(const x of jeep?[-17,16]:[-19,2,19])wheel(x,19,jeep?5:5.5);poly([[-25,1],[12,1],[27,8],[23,18],[-25,18]],olive);poly([[-25,1],[-14,-5],[24,-5],[27,8],[12,8]],hi);box(11,-8,12,12,olive);poly([[11,-8],[18,-13],[29,-8],[23,-2],[11,-2]],hi);poly([[24,-2],[29,-8],[29,6],[24,9]],'#526c57');box(13,-6,8,5,'#56818a');line(17,-6,17,-1,'#c1c9b1',.7);line(26,8,26,15,metal,1.4);oval(25,9,1.2,1.3,'#e0d6aa');if(jeep){box(-19,2,17,6,'#435f49');person(-8,-1,.42,'rifle');oval(-22,12,4,4,metal);}else{poly([[-25,-6],[5,-6],[11,0],[11,11],[-25,11]],'#9ca17c');poly([[-25,-6],[-18,-12],[10,-12],[5,-6]],'#b9bc94');for(let x=-19;x<10;x+=7)line(x,-6,x,10,'#727d5b',.9);}}
   }else{
-   const apc=type==='apc',su=type==='kp_su76',m8=type==='kr_legacy_armor',aa=['zsu57','m42a1','shilka','m163'].includes(type),is=type==='kp_is1',sherman=type==='kr_un_sherman',t34=type==='kp_t34';
+   const apc=type==='apc',su=type==='kp_su76',m8=type==='kr_legacy_armor',aa=['zsu57','m42a1','shilka','m163'].includes(type),sherman=type==='kr_un_sherman',t34=type==='kp_t34'||type==='kp_ot34';
    if(m8){for(const x of [-19,-3,15])wheel(x,18,5);hull();}else{track();hull();}
    if(apc){poly([[-22,-10],[12,-10],[19,-4],[13,7],[-23,7]],'#a1ac84');poly([[-22,-10],[-12,-15],[22,-15],[12,-10]],hi);poly([[12,-10],[22,-15],[25,-3],[13,7]],olive);oval(-1,-10,5,2,metal);person(0,-18,.3,'rifle');cannon(0,-11,16,-24,1.5);line(-19,0,7,0,'#c4c9a2',.8);}
    else if(su){poly([[-17,-5],[6,-5],[13,0],[7,9],[-17,9]],shade);poly([[-17,-5],[-9,-12],[14,-12],[6,-5]],hi);poly([[-15,-3],[5,-3],[8,1],[-14,5]],'#243b2e');person(-7,-8,.28,'shell');cannon(3,-4,32,-21,3);for(let x=-13;x<-5;x+=2)line(x,2,x+2,0,'#ccb77b',1);}
    else if(aa){poly([[-13,-7],[5,-7],[12,-2],[7,8],[-13,8]],shade);poly([[-13,-7],[-7,-12],[12,-12],[5,-7]],hi);oval(-1,-3,9,3,olive);person(-7,-9,.3,'shell');const twin=type==='zsu57'||type==='m42a1';cannon(0,-4,21,type==='zsu57'?-33:-27,2.7);if(twin)cannon(5,-3,26,type==='zsu57'?-32:-26,2.7);box(2,0,8,5,olive);}
    else{
-    const tall=sherman?-15:is?-11:t34?-11:-10;
+    const tall=sherman?-15:t34?-11:-10;
     if(t34){oval(-1,-3,15,9,olive);oval(-1,-10,11.5,3.5,hi);line(-13,-3,-8,2,hi,.8);}
-    else if(is){oval(-1,-3,17,9,olive);oval(-1,-9,13,4,hi);poly([[9,-8],[18,-5],[14,1],[9,1]],'#6b7f57');}
+    else if(sherman){oval(-1,-5,13,9,olive);line(-8,-10,5,-10,hi,1.2);}
     else{poly([[-13,tall],[5,tall],[13,-4],[7,6],[-12,6],[-16,-2]],olive);poly([[-13,tall],[-5,tall-5],[13,tall-4],[5,tall]],hi);poly([[5,tall],[13,tall-4],[17,-5],[7,6]],'#6b7f57');}
     oval(-5,tall-2,3.2,1.6,shade);oval(-5,tall-2,2.3,1.1,hi);if(m8){oval(-4,-7,7,3.5,metal);person(-6,-12,.26,'rifle');}
-    box(-12,2,12,2,'#879273');cannon(8,-6,is?34:31,is?-25:sherman?-17:-21,is?4:3.3);if(t34){for(const x of [-22,-14]){box(x,5,6,6,'#6d8055');line(x,5,x+6,5,hi,.8);}}if(sherman){box(-9,-3,13,5,'#afb58c');line(-8,-3,3,-3,'#d7d7af',.8);}if(is){poly([[13,-4],[19,-7],[21,-1],[16,3]],hi);}
+    box(-12,2,12,2,'#879273');cannon(8,-6,31,sherman?-17:-21,3.3);if(t34){for(const x of [-22,-14]){box(x,5,6,6,'#6d8055');line(x,5,x+6,5,hi,.8);}}if(sherman){box(-9,-3,13,5,'#afb58c');line(-8,-3,3,-3,'#d7d7af',.8);}if(type==='kp_ot34'){box(-17,0,7,2,'#e2a34f');box(-17,3,7,1,'#853d2a');}
     insignia(-6,-2);
    }
    // 용접선·해치·측면 공구와 후방 엔진 덮개.
@@ -118,7 +118,7 @@ function drawCampaignIllustratedUnit(ctx,cx,cy,size,facing,type,category,side,er
 }
 function drawKoreanUnitModel(ctx,cx,cy,s,facing,type){
  if(typeof campaignId!=='undefined'&&campaignId!=='korean_war')return drawKoreanUnitModelTopdown(ctx,cx,cy,s,facing,type);
- const artillery=['kr_mortar','cp_mortar','kr_howitzer','kr_un_howitzer','kp_su76'].includes(type),vehicle=['kr_un_jeep','kp_motorcycle','kr_legacy_armor','kp_t34','kp_is1','kr_un_sherman','kr_un_pershing'].includes(type);
+ const artillery=['kr_mortar','cp_mortar','kr_howitzer','kr_un_howitzer','kp_su76'].includes(type),vehicle=['kr_un_jeep','kp_motorcycle','kr_legacy_armor','kp_t34','kp_ot34','kr_un_sherman','kr_un_pershing'].includes(type);
  return drawCampaignIllustratedUnit(ctx,cx,cy,s,facing,type,artillery&&type!=='kp_su76'?'artillery':vehicle||type==='kp_su76'?'tank':'infantry',type.startsWith('kr_')?'nationalist':'people','korea');
 }
 // 이전 위쪽 시점은 호환용으로 보존한다.
@@ -168,14 +168,14 @@ function drawKoreanUnitModelTopdown(ctx,cx,cy,s,facing,type){
   else {line(7,6,7,-9,wood,2.8);line(7,-8,7,-19,steel,1.8);line(6.4,-7,6.4,-16,'#aab4a8',.55);box(5,-8,4,2,steel);if(weapon==='smg'){oval(7,-3,2.8,2.7,steel);oval(7,-3,1.5,1.5,'#6e7b6f');}else if(north)line(7,-19,7,-23,'#bcc2b3',.7);}
   ctx.restore();
  }
- const gun=['kr_mortar','cp_mortar','kr_howitzer','kr_un_howitzer'].includes(type),tank=['kp_t34','kp_su76','kp_is1','kr_un_sherman','kr_un_pershing','kr_legacy_armor'].includes(type);
+ const gun=['kr_mortar','cp_mortar','kr_howitzer','kr_un_howitzer'].includes(type),tank=['kp_t34','kp_su76','kp_ot34','kr_un_sherman','kr_un_pershing','kr_legacy_armor'].includes(type);
  if(gun){
   const mortar=type.endsWith('mortar');man(-17,7,'shell',-.12);man(17,7,'shell',.12);
   if(mortar){oval(0,13,7,4,shade);oval(0,12,5.5,2.5,'#7d8c70');line(-7,11,-2,-4,hi,1.8);line(7,11,2,-4,hi,1.8);line(-4,1,4,1,steel,1.2);line(0,12,0,-17,shade,5);line(-.8,10,-.8,-16,hi,1);oval(0,-17,2.8,1.7,'#bbc4ae');oval(0,-17,1.7,1,'#18271f');box(4,-6,3,3,'#939c84');}
   else{for(const x of [-11,11]){box(x-3,-5,6,13,'#26302a');line(x-1,-4,x-1,6,'#8c9680',1);line(x+1,-4,x+1,6,'#4e5b48',1);}line(-5,2,-14,21,cloth,3);line(5,2,14,21,cloth,3);poly([[-11,-9],[11,-9],[10,2],[3,3],[3,6],[-3,6],[-3,3],[-10,2]],cloth);line(-10,-8,10,-8,hi,1);box(-4,-5,8,12,shade);line(0,1,0,-29,cloth,5);line(-1,0,-1,-27,hi,1);oval(0,-29,2.5,1.2,steel);oval(6,4,3,3,'#a6af91');line(6,2,6,6,shade,.7);line(4,4,8,4,shade,.7);}
   box(-12,17,7,5,'#8b7950');for(let x=-11;x<-5;x+=2)line(x,18,x,21,'#d2b77d',1);box(5,17,7,5,'#6a7450');
  }else if(tank){
-  const m8=type==='kr_legacy_armor',su=type==='kp_su76',t34=type==='kp_t34',is=type==='kp_is1',sherman=type==='kr_un_sherman',w=su?10:m8?11:is?16:sherman?14:t34?13:15,L=m8?24:su?25:is?26:sherman?22:t34?25:26;
+  const m8=type==='kr_legacy_armor',su=type==='kp_su76',t34=type==='kp_t34'||type==='kp_ot34',sherman=type==='kr_un_sherman',w=su?10:m8?11:sherman?14:t34?13:15,L=m8?24:su?25:sherman?22:t34?25:26;
   oval(2,4,w+6,L+3,'#0005');
   if(m8){for(const x of [-15,15])for(const y of [-15,1,16]){box(x-3,y-5,6,10,'#202923');line(x-1,y-4,x-1,y+4,'#78806b',1);}}
   else for(const side of [-1,1]){box(side*(w+2)-3,-L,6,L*2,'#242e27');for(let y=-L;y<L;y+=2.7){line(side*(w+2)-2.6,y,side*(w+2)+2.6,y,'#929483',.8);}for(let y=-L+4;y<L-2;y+=6)oval(side*(w+2),y,2.3,2.3,'#56634b');}
@@ -186,15 +186,27 @@ function drawKoreanUnitModelTopdown(ctx,cx,cy,s,facing,type){
   // 상부 엔진 데크와 차종별 외부 장비.
   for(const x of [-w+3,w-3])for(const y of [-L+10,3,L-4])oval(x,y,.6,.6,'#d0c8a3');
   if(t34){for(const x of [-w+2,w-2]){box(x-1.7,9,3.4,12,'#43523a');line(x-.8,10,x-.8,20,'#9f9f71',.8);line(x-2,12,x+2,12,shade,1);line(x-2,18,x+2,18,shade,1);}line(-9,20,9,20,'#827655',2);}
-  if(is){poly([[-w+1,-L+9],[0,-L+2],[w-1,-L+9],[w-1,-L+15],[-w+1,-L+15]],'#7e8055');box(-8,L-14,16,4,'#293a2e');for(let x=-7;x<8;x+=2)line(x,L-13,x,L-11,'#9a9b72',.6);}
-  if(sherman){for(const x of [-w+1,w-1]){box(x-2,-10,4,20,'#737c51');line(x,-9,x,9,'#bac294',1);}box(-8,15,16,5,'#847955');line(-7,17,7,17,'#c4b88c',1);}
+  if(type==='kp_ot34'){
+   // 같은 계열의 게임 말과 구별되는 주황색 이중 표식.
+   for(const x of [-11,4]){
+    box(x,-21,7,8,'#513c2c');box(x,-20,7,2,'#f4a448');box(x,-16,7,2,'#f4a448');
+    box(x,13,7,8,'#513c2c');box(x,14,7,2,'#f4a448');box(x,18,7,2,'#f4a448');
+   }
+  }
+  if(sherman){
+   if(typeof campaignId!=='undefined'&&campaignId==='korean_war'){
+    box(-8,14,16,6,shade);line(-7,16,7,16,hi,1);line(-7,18,7,18,cloth,1);
+   }else{
+    for(const x of [-w+1,w-1]){box(x-2,-10,4,20,'#737c51');line(x,-9,x,9,'#bac294',1);}box(-8,15,16,5,'#847955');line(-7,17,7,17,'#c4b88c',1);
+   }
+  }
   if(!north&&!m8&&!sherman){box(-9,13,18,9,'#2f4234');for(let x=-8;x<9;x+=2)line(x,14,x,20,'#8c9e73',.6);box(-12,7,5,6,'#a2976d');line(-11,8,-8,11,shade,.7);}
   oval(-5,-L+12,2.4,2,'#43523c');oval(5,-L+12,2.4,2,'#43523c');
   if(su){box(-9,-4,18,22,shade);box(-7,-2,14,18,'#202f26');line(-10,-5,-10,17,hi,2);line(10,-5,10,17,hi,2);line(-10,17,10,17,hi,2);box(2,4,5,7,'#6e7750');oval(4,5,2.7,2.5,'#99946b');for(let y=4;y<14;y+=3)box(-7,y,4,1.5,'#c7ae70');box(-7,-7,14,7,cloth);line(-7,-6,7,-6,hi,1);}
-  else{oval(0,-1,m8?9:12,m8?10:13,shade);if(t34||is)oval(-.7,-2,is?11:10.5,is?12:11,cloth);else poly([[-10,-9],[-5,-14],[6,-13],[11,-7],[10,8],[5,12],[-7,10],[-11,3]],cloth);line(-8,-8,-8,3,hi,1.2);oval(4,2,3.5,3.6,shade);oval(4,1,2.7,2.8,hi);line(2,1,6,1,shade,.7);box(-8,7,6,3,'#596448');if(m8){oval(0,1,6,7,'#233629');oval(2,4,2.5,2.5,cloth);}if(sherman){box(-11,-13,22,6,'#9ca978');line(-10,-13,10,-13,'#d2d4a5',1.4);}line(7,5,7,-10,steel,1.4);box(5,-2,3,3,steel);star(-3,1,us||m8?'#e3e4c8':'#b8684c');}
+  else{oval(0,-1,m8?9:12,m8?10:13,shade);if(t34)oval(-.7,-2,10.5,11,cloth);else poly([[-10,-9],[-5,-14],[6,-13],[11,-7],[10,8],[5,12],[-7,10],[-11,3]],cloth);line(-8,-8,-8,3,hi,1.2);oval(4,2,3.5,3.6,shade);oval(4,1,2.7,2.8,hi);line(2,1,6,1,shade,.7);box(-8,7,6,3,'#596448');if(m8){oval(0,1,6,7,'#233629');oval(2,4,2.5,2.5,cloth);}if(sherman){box(-11,-13,22,6,'#9ca978');line(-10,-13,10,-13,'#d2d4a5',1.4);}line(7,5,7,-10,steel,1.4);box(5,-2,3,3,steel);star(-3,1,us||m8?'#e3e4c8':'#b8684c');}
   // 主砲を最後に描いて砲塔や車体に隠れないようにする。
-  const end=m8?-30:sherman?-31:is?-40:su?-36:-38;box(-3,-10,6,6,shade);line(0,-8,0,end,cloth,m8?2.8:4.5);line(-.8,-11,-.8,end+1,hi,.8);box(m8?-1.7:-2.5,end-1,m8?3.4:5,3,steel);line(-w+2,17,-w-1,-9,'#b8bba0',.6);
-  if(is||(!north&&!m8&&!sherman)){box(-3,end-1,6,4,steel);line(-2,end,2,end,'#adbaa5',.8);}
+  const end=m8?-30:sherman?-31:su?-36:-38;box(-3,-10,6,6,shade);line(0,-8,0,end,cloth,m8?2.8:4.5);line(-.8,-11,-.8,end+1,hi,.8);box(m8?-1.7:-2.5,end-1,m8?3.4:5,3,steel);line(-w+2,17,-w-1,-9,'#b8bba0',.6);
+  if(!north&&!m8&&!sherman){box(-3,end-1,6,4,steel);line(-2,end,2,end,'#adbaa5',.8);}
   // 얇은 용접선과 도장 벗겨짐을 가장자리에만 배치한다.
   for(const side of [-1,1])for(const y of [-12,7,18])line(side*(w-1),y,side*(w-2),y+1,'#d0c4a0',.6);
  }else if(type==='kr_medic'||type==='kp_engineer'){
@@ -390,8 +402,8 @@ function drawKoreanUnitModelLegacy(ctx,cx,cy,s,facing,type){
   else{for(const x of [-10,10]){ctx.fillStyle='#222920';ctx.fillRect(x-3,-3,6,12);line(x,-2,x,8,light,1);}line(-6,1,-14,19,base,3);line(6,1,14,19,base,3);poly([[-12,-8],[12,-8],[10,2],[-10,2]],base);line(0,0,0,-23,light,5);line(0,-19,0,-27,dark,3);ctx.fillStyle='#a1ac86';ctx.fillRect(-3,-10,6,8);}
   ctx.restore();return;
  }
- const jumbo=type==='kr_un_sherman';
- const heavy=type==='kp_is1'||type==='kr_un_pershing',sp=type==='kp_su76',w=sp?10:jumbo?15:heavy?15:13,len=jumbo?18:heavy?21:19;
+ const sherman=type==='kr_un_sherman';
+ const heavy=type==='kr_un_pershing',sp=type==='kp_su76',w=sp?10:sherman?15:heavy?15:13,len=sherman?18:heavy?21:19;
  for(const sign of [-1,1]){
   ctx.fillStyle='#19201a';ctx.fillRect(sign*(w+2)-3,-len,6,len*2);
   for(let y=-len;y<len;y+=3){line(sign*(w+2)-2.5,y,sign*(w+2)+2.5,y,'#6e7266',1);}
@@ -399,7 +411,7 @@ function drawKoreanUnitModelLegacy(ctx,cx,cy,s,facing,type){
  }
  const hull=ctx.createLinearGradient(-w,0,w,0);hull.addColorStop(0,'#414e38');hull.addColorStop(.4,light);hull.addColorStop(1,base);
  poly([[-w,-len+5],[-w+4,-len],[w-4,-len],[w,-len+5],[w,len],[-w,len]],hull);
- if(jumbo){
+ if(sherman){
   poly([[-14,-12],[14,-12],[12,-4],[-12,-4]],'#a3ad7d');line(-13,-11,13,-11,'#d5d8a8',2);
   for(const sign of [-1,1]){ctx.fillStyle='#7c8a5b';ctx.fillRect(sign*14-2,-7,4,23);line(sign*14,-6,sign*14,15,'#b7c190',1);}
  }
@@ -410,14 +422,14 @@ function drawKoreanUnitModelLegacy(ctx,cx,cy,s,facing,type){
   ctx.fillStyle='#9d8b59';for(let y=5;y<14;y+=3)ctx.fillRect(-7,y,4,1.5);ellipse(5,9,3,3,'#a2a080');line(1,2,1,-24,base,5);line(1,-20,1,-29,dark,3);
  }else{
   ellipse(0,-2,heavy?11:10,heavy?13:11,'#384530');
-  if(jumbo){
+  if(sherman){
    ellipse(0,-2,12,12,'#4e6041');ellipse(-1,-3,11,11,'#7c8c5b');line(-8,-9,-9,3,'#b3c18a',1.5);
    poly([[-10,-13],[10,-13],[10,-7],[-10,-7]],'#b1bc86');line(-9,-13,9,-13,'#d8dcad',1.5);
   }
   else if(un){poly([[-10,-8],[-5,-13],[6,-12],[11,-5],[10,8],[-7,10],[-11,3]],base);poly([[-9,-7],[-4,-12],[0,-10],[-6,1]],light);ctx.fillStyle='#48583d';ctx.fillRect(-7,8,15,4);}
   else ellipse(-1,-3,heavy?10:9,heavy?12:10,base);
   line(-7,-9,-5,3,light,1);ellipse(3,0,3.5,3.5,dark);ellipse(3,-.5,2.8,2.8,light);
-  line(0,-8,0,jumbo?-24:heavy?-33:-30,jumbo?'#82935c':base,5);line(-1,-13,-1,jumbo?-22:heavy?-30:-27,light,1);line(0,jumbo?-22:heavy?-30:-27,0,jumbo?-27:heavy?-37:-34,dark,3);
+  line(0,-8,0,sherman?-24:heavy?-33:-30,sherman?'#82935c':base,5);line(-1,-13,-1,sherman?-22:heavy?-30:-27,light,1);line(0,sherman?-22:heavy?-30:-27,0,sherman?-27:heavy?-37:-34,dark,3);
   for(const sign of [-1,1]){ctx.fillStyle='#505d42';ctx.fillRect(sign*(w-2)-2,10,4,7);line(sign*(w-2),10,sign*(w-2),16,light,.7);}
   ctx.fillStyle=un?'#e8e6cd':'#b56c51';ctx.font='bold 7px sans-serif';ctx.textAlign='center';ctx.fillText('★',-3,4);
  }

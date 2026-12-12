@@ -1,6 +1,6 @@
 // Soviet campaign skills. Mujahideen prototypes stay separate until their full effects are implemented.
 const AFGHAN_SOVIET_STRATEGIES=[
- {id:'af_partial_mobilization',name:'예비역 소집령',kind:'af_mobilize',cooldown:5,image:'assets/skill-afghan-partial-mobilization.svg',imageSize:'detailed'},
+ {id:'af_partial_mobilization',name:'예비역 소집령',kind:'af_mobilize',cooldown:5,image:'assets/skill-plate-af-muster.svg',imageSize:'detailed'},
  {id:'af_second_great_game',name:'아프가니스탄 개입 결정',kind:'af_great_game',cooldown:0,once:true,image:'assets/skill-afghan-second-great-game.svg',imageSize:'detailed'}
 ];
 const AFGHAN_MUJAHIDEEN_STRATEGIES=[

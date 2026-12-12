@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="480" viewBox="0 0 720 480" role="img" aria-label="한국 특전사 파견(가상) · 1개 증원" stroke-linecap="round" stroke-linejoin="round">
+<title>한국 특전사 파견(가상)</title>
+<desc>수송기의 열린 출입구에서 아침 하늘을 바라보는 특전사 대원 한 명. 검은 베레모를 썼고 배낭의 등판에 태극기가 달려 있다.</desc>
+<defs>
+<clipPath id="frame"><rect x="7" y="7" width="706" height="466" rx="23"/></clipPath>
+<linearGradient id="dawn" x2="0" y2="1"><stop stop-color="#31556c"/><stop offset=".25" stop-color="#839b99"/><stop offset=".54" stop-color="#f0be82"/><stop offset=".7" stop-color="#ffdfa1"/><stop offset="1" stop-color="#bf835e"/></linearGradient>
+<radialGradient id="glow"><stop stop-color="#fff6ba"/><stop offset=".45" stop-color="#ffcf72" stop-opacity=".71"/><stop offset="1" stop-color="#ffa358" stop-opacity="0"/></radialGradient>
+<linearGradient id="wall" x2="1" y2=".1"><stop stop-color="#112734"/><stop offset=".5" stop-color="#30484c"/><stop offset="1" stop-color="#152e38"/></linearGradient>
+<linearGradient id="hat" x1="0" y1="0" x2=".85" y2=".8"><stop stop-color="#41505a"/><stop offset=".55" stop-color="#202d37"/><stop offset="1" stop-color="#0f1822"/></linearGradient>
+<linearGradient id="cloth" x2=".93" y2=".33"><stop stop-color="#2a3d38"/><stop offset=".6" stop-color="#586643"/><stop offset="1" stop-color="#93975c"/></linearGradient>
+<linearGradient id="web" x2=".9" y2=".6"><stop stop-color="#485342"/><stop offset=".5" stop-color="#798253"/><stop offset="1" stop-color="#475d43"/></linearGradient>
+<linearGradient id="pocket" x2="0" y2="1"><stop stop-color="#919866"/><stop offset=".87" stop-color="#576a45"/><stop offset="1" stop-color="#304237"/></linearGradient>
+<linearGradient id="floor" x2="0" y2="1"><stop stop-color="#a29669"/><stop offset=".4" stop-color="#4c5951"/><stop offset="1" stop-color="#243e40"/></linearGradient>
+<linearGradient id="shade" x2="0" y2="1"><stop stop-color="#10222c" stop-opacity="0"/><stop offset="1" stop-color="#0d2028" stop-opacity=".68"/></linearGradient>
+<pattern id="etch" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 5L5 0" stroke="#11242a" stroke-opacity=".07" stroke-width="1"/></pattern>
+<path id="bar" d="M-9 0H9"/>
+<path id="split" d="M-9 0H-1.15M1.15 0H9"/>
+<g id="flag" stroke="none">
+ <rect x="-54" y="-36" width="108" height="72" rx="2.8" fill="#fffae7"/>
+ <g transform="rotate(33.69)">
+ <circle r="18" fill="#164788"/>
+ <path d="M-18 0A18 18 0 0 1 18 0A9 9 0 0 0 0 0A9 9 0 0 1-18 0Z" fill="#c9363f"/>
+ </g>
+ <g fill="none" stroke="#142126" stroke-width="3" stroke-linecap="butt">
+ <g transform="rotate(33.69) translate(-30 0) rotate(90)"><use href="#bar" y="-4.5"/><use href="#bar"/><use href="#bar" y="4.5"/></g>
+ <g transform="rotate(33.69) translate(30 0) rotate(90)"><use href="#split" y="-4.5"/><use href="#split"/><use href="#split" y="4.5"/></g>
+ <g transform="rotate(-33.69) translate(30 0) rotate(90)"><use href="#split" y="-4.5"/><use href="#bar"/><use href="#split" y="4.5"/></g>
+ <g transform="rotate(-33.69) translate(-30 0) rotate(90)"><use href="#bar" y="-4.5"/><use href="#split"/><use href="#bar" y="4.5"/></g>
+ </g>
+</g>
+</defs>
+<g clip-path="url(#frame)">
+<rect width="720" height="480" fill="url(#wall)"/>
+<rect x="74" y="79" width="580" height="344" fill="url(#dawn)"/>
+<circle cx="499" cy="246" r="166" fill="url(#glow)"/>
+<circle cx="499" cy="246" r="48" fill="#fff1b7"/>
+<g fill="#ffebbc" opacity=".7">
+ <path d="M135 186L193 178H253L211 181 203 185ZM353 149L427 143 490 147 464 150H427L389 155H340ZM474 176L524 173 542 165H638V176Z"/>
+ <path d="M397 226L449 223 469 227 391 230ZM503 246L563 240 603 226H660V247Z"/>
+</g>
+<path d="M81 252Q162 222 241 264L368 291 413 261 449 271 483 281 525 273 568 258 618 242 652 258V433H81Z" fill="#b18d72"/>
+<path d="M79 285L148 252 253 300 302 282 345 290 403 277 484 301 558 283 629 260 660 270V423H79Z" fill="#826f66"/>
+<path d="M84 309L149 285 242 301 303 283 397 291 448 306 554 293 638 307 648 413H84Z" fill="#576667"/>
+<path d="M488 307L530 298 623 299 565 304 554 310 432 313 461 310ZM361 331L468 324 505 318 554 316 499 324 442 329Z" fill="#d8b285"/>
+<path d="M68 318L132 291 200 314 305 330 410 347 511 331 574 309 642 304V422H68Z" fill="#394e51"/>
+<path d="M449 360Q525 345 554 328Q589 308 653 321V420H421Z" fill="#263f46"/>
+<g fill="#fee6ab">
+ <path d="M327 365Q326 341 361 341Q376 310 415 331Q439 314 460 344Q474 336 486 349Q502 345 520 354L556 360Z"/>
+ <path d="M560 333Q570 320 584 322Q619 290 650 321L652 331Z"/>
+ <path d="M90 341L118 293Q145 290 159 305Q179 302 183 322L224 344Z"/>
+</g>
+<path d="M335 361Q374 328 404 340Q435 331 451 355Q485 346 510 357L547 363 429 382ZM541 349Q566 327 600 328Q624 309 648 327V358Z" fill="#aa9e84"/>
+<path d="M361 390L439 363 501 367 572 345 615 339 659 354V413H101V355L179 343Z" fill="#41585a"/>
+<path d="M103 383H625L705 480H33Z" fill="url(#floor)"/>
+<path d="M375 384H624L631 391H390ZM474 411H632L639 414H470Z" fill="#e9bc78"/>
+<path d="M477 390L519 480M548 388L614 480M415 389L421 474M401 433H652" fill="none" stroke="#2a4041" stroke-width="4"/>
+<path d="M497 392L555 471M580 391L658 473" stroke="#eac481" stroke-width="5" stroke-dasharray="13 13" opacity=".72"/>
+<!-- Ribbed curve of the open hatch -->
+<path d="M-5 76H730V490H699L619 382V197L553 129H187L124 197V377L39 484H-5Z" fill="url(#wall)" stroke="#10232c" stroke-width="6" fill-rule="evenodd"/>
+<path d="M17 476L100 370V185L173 109H564L643 186V375L718 468" fill="none" stroke="#61736a" stroke-width="9"/>
+<path d="M44 471L122 377V194L186 127H554L621 195V380L697 474" fill="none" stroke="#c8ac71" stroke-width="5"/>
+<path d="M55 444L106 376M114 354V232M127 179L177 126M575 126L627 184M634 219V378L692 452" stroke="#121e25" fill="none" stroke-width="8" stroke-dasharray="14 15"/>
+<path d="M14 169L85 102H116L45 179V332L5 378M714 174L647 102H616L682 178V333L717 379" fill="#3b5556" stroke="#0f2530" stroke-width="5"/>
+<path d="M117 194V377M618 198V382M170 126H565" stroke="#f6cf7d" stroke-width="3"/>
+<path d="M210 93H500L488 111H227Z" fill="#182e37" stroke="#0f232c" stroke-width="3"/>
+<path d="M258 102H312M409 102H464" stroke="#829591" stroke-width="4"/>
+<rect x="40" y="186" width="34" height="89" rx="9" fill="#112630" stroke="#5c756d" stroke-width="3"/>
+<rect x="47" y="195" width="20" height="38" rx="6" fill="#89d7a2"/>
+<rect x="50" y="201" width="13" height="20" rx="5" fill="#e2efbf"/>
+<rect x="47" y="240" width="20" height="25" rx="5" fill="#573e3e"/>
+<path d="M665 214V314M55 307V344" stroke="#92a689" stroke-width="7"/>
+<path d="M680 201V328" stroke="#0e242a" stroke-width="5"/>
+<path d="M687 400L720 422V477L699 464 653 390ZM4 431L66 372 42 440 12 475Z" fill="#14272e"/>
+<!-- Figure seen from inside the aircraft, turned a little toward the light -->
+<g stroke="#101e24" stroke-width="4">
+ <path d="M230 219Q235 248 217 275L269 307 340 263 327 222Z" fill="#8b5e49"/>
+ <path d="M236 248Q281 275 320 247L336 270 272 286Z" fill="#654d41" stroke="none"/>
+ <path d="M232 178Q207 196 224 229L240 239 249 252Q279 262 307 257L342 235 352 219 346 199 339 180Z" fill="#ae7c55"/>
+ <path d="M316 188L343 190 346 201 352 218 339 235 329 253 313 251Z" fill="#d7a76b" stroke="none"/>
+ <path d="M339 235L331 249" fill="none" stroke="#362e29" stroke-width="3"/>
+ <path d="M221 196Q216 177 265 169L330 174 342 194 323 204 317 226 312 217 305 241 288 243 283 250 253 241 241 246 231 224Z" fill="#292a27" stroke-width="3"/>
+ <path d="M321 217Q326 197 334 206Q341 216 327 233Q319 239 317 226" fill="#d29864" stroke-width="3"/>
+ <path d="M325 224Q333 207 331 216L329 221" stroke="#835235" stroke-width="2" fill="none"/>
+ <path d="M216 211Q175 199 193 174Q216 145 258 142Q319 133 347 168L352 193Q327 190 291 203Q241 219 216 211Z" fill="url(#hat)" stroke-width="5"/>
+ <path d="M198 179Q227 147 277 147L303 148 255 160 235 176 210 187Z" fill="#687077" opacity=".47" stroke="none"/>
+ <path d="M195 193Q234 201 275 186L321 171 297 185 286 198 229 211Z" fill="#13202a" stroke="none"/>
+ <path d="M230 211Q272 214 311 198L343 193" stroke="#0e1b21" fill="none" stroke-width="8"/>
+ <path d="M291 144Q339 146 347 173L350 190" stroke="#e5c585" stroke-width="3.5" fill="none"/>
+ <path d="M211 288L214 249Q261 271 301 263L336 247 347 279 298 313Z" fill="#3d4e39"/>
+ <path d="M227 262L291 275 334 258" fill="none" stroke="#87905a" stroke-width="4"/>
+ <path d="M210 265L186 281 153 291Q137 300 130 325L100 385 90 440 102 480H464L470 440 454 370 419 303 393 286 346 263 303 312Z" fill="url(#cloth)" stroke-width="5"/>
+ <path d="M344 265L390 285 414 302 448 368 466 441 454 422 436 376 409 345 378 319Z" fill="#c9b873" stroke="none"/>
+ <path d="M154 293L135 333 166 308 184 308 175 328 205 315 227 277 190 284Z" fill="#7e8b62" stroke="none"/>
+ <path d="M155 349L121 354 108 377 134 378 145 397 177 404 162 419 125 405 98 420 91 445 140 437 159 467 177 465 181 399Z" fill="#233631" stroke="none"/>
+ <path d="M360 311L380 324 403 319 440 350 427 355 395 346 380 361 404 394 379 421 396 438 432 421 466 447 463 474 372 481Z" fill="#36473c" stroke="none"/>
+ <path d="M413 378L440 368 452 409 427 417 407 404Z" fill="#687746" stroke-width="2.5"/>
+ <path d="M414 380L440 372 444 381 435 392 416 390Z" fill="#899157" stroke-width="2.5"/>
+ <path d="M210 269Q168 272 156 308L146 399 164 404 183 308Q195 286 233 284Z" fill="#25362e"/>
+ <path d="M321 276L339 261Q373 259 389 296L406 352 397 383 384 334 363 295Z" fill="#273a31"/>
+ <path d="M197 277Q172 280 167 307L162 348M353 269L378 293 398 348" fill="none" stroke="#8e9864" stroke-width="5"/>
+ <!-- Canvas pack and embroidered national emblem -->
+ <g transform="rotate(-3 273 378)">
+ <rect x="158" y="311" width="225" height="198" rx="28" fill="#223930"/>
+ <rect x="139" y="344" width="50" height="117" rx="12" fill="url(#web)"/>
+ <path d="M140 356H183L179 380 154 388 140 376Z" fill="#677951" stroke-width="3"/>
+ <path d="M147 397V446" stroke="#a2a674" stroke-width="3"/>
+ <path d="M363 335L391 339Q401 342 401 360V435L391 461H359Z" fill="url(#web)"/>
+ <path d="M369 346L399 353 397 376 373 381Z" fill="#707d4d" stroke-width="3"/>
+ <path d="M170 315Q172 281 208 277H333Q363 277 370 309L377 448 365 497H164Z" fill="url(#web)" stroke-width="5"/>
+ <path d="M224 277Q237 266 256 267L293 269 304 278" fill="none" stroke="#152823" stroke-width="9"/>
+ <path d="M167 307Q168 278 204 278H337Q368 278 371 307L370 365Q369 389 346 390H186Q167 385 167 362Z" fill="url(#pocket)"/>
+ <path d="M181 301Q186 287 204 287H332Q358 287 361 307" fill="none" stroke="#b8b37b" stroke-width="4"/>
+ <path d="M175 355Q173 380 192 383H344Q363 383 363 361" fill="none" stroke="#adad75" stroke-width="2.5" stroke-dasharray="4 5"/>
+ <rect x="203" y="296" width="131" height="91" rx="6" fill="#344237" stroke-width="3"/>
+ <use href="#flag" transform="translate(268 341) scale(1.11)"/>
+ <path d="M187 282L182 438 198 441 201 278ZM335 278L343 441H361L353 283Z" fill="#46553b" stroke-width="2.5"/>
+ <path d="M193 294L190 411M344 290L351 410" stroke="#8c9867" stroke-width="3"/>
+ <rect x="177" y="363" width="27" height="26" rx="4" fill="#172b29" stroke-width="2"/>
+ <rect x="337" y="363" width="27" height="26" rx="4" fill="#172b29" stroke-width="2"/>
+ <path d="M183 371H198V380H183ZM343 371H358V380H343Z" fill="#abb079" stroke="none"/>
+ <rect x="206" y="402" width="131" height="78" rx="11" fill="url(#pocket)" stroke-width="3"/>
+ <path d="M207 414L267 430 337 414 336 403H207Z" fill="#9e9e68" stroke-width="3"/>
+ <path d="M266 416V456" stroke="#44573e" stroke-width="16"/>
+ <path d="M269 414V459" stroke="#748551" stroke-width="6"/>
+ </g>
+ <path d="M349 198L350 217 341 231M332 246L345 260 367 270 390 286 414 300 444 354" fill="none" stroke="#f2cc80" stroke-width="4"/>
+</g>
+<rect y="416" width="720" height="62" fill="url(#shade)"/>
+<rect y="80" width="720" height="390" fill="url(#etch)"/>
+<rect width="720" height="81" fill="#122b34"/>
+<path d="M18 80H702" fill="none" stroke="#cebd83" stroke-width="3"/>
+<rect x="25" y="22" width="7" height="42" rx="2" fill="#dbb96d"/>
+<text x="46" y="58" fill="#f6edcf" font-family="Malgun Gothic, Noto Sans KR, sans-serif" font-weight="700" letter-spacing="-1.4" font-size="40" lengthAdjust="spacingAndGlyphs" textLength="394">한국 특전사 파견(가상)</text>
+<path d="M485 10H712V79H463Z" fill="#253e43"/>
+<path d="M489 18L471 71" fill="none" stroke="#dbb96d" stroke-width="3"/>
+<text text-anchor="middle" x="592" y="58" fill="#ffda88" font-family="Malgun Gothic, Noto Sans KR, sans-serif" font-weight="700" letter-spacing="-0.5" font-size="42">1개 증원</text>
+</g>
+<rect x="7" y="7" width="706" height="466" rx="23" fill="none" stroke="#9da888" stroke-width="3"/>
+</svg>

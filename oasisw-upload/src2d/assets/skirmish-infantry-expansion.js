@@ -24,6 +24,7 @@ function useExpandedInfantryHeal(id,targetId){
 }
 function useExpandedBorderRecon(id){
  const u=getUnitById(id);if(!canUseExpandedInfantryAction(u)||u.type!=='inf_ddr_border_recon'||turnNum<(u.borderReconReady||1))return false;
+ if(u.reconJammedUntil&&typeof beforeNextOwnerTurn==='function'&&beforeNextOwnerTurn(u.owner==='player'?'enemy':'player',u.reconJammedUntil)){addLog('통신 교란 중: 국경 정찰을 쓸 수 없습니다',u.owner);return false;}
  for(const target of units.filter(t=>t.hp>0&&t.owner!==u.owner&&!t.transportId&&Math.max(Math.abs(t.x-u.x),Math.abs(t.y-u.y))<=2)){target.borderRevealUntil=target.borderRevealUntil||{};target.borderRevealUntil[u.owner]=turnNum;}
  u.borderReconReady=turnNum+4;consumeAttack(u,true);addLog('국경 정찰: 주변 2칸 적 위치 공개 · 4턴 재사용',u.owner);render();updateUI();return true;
 }

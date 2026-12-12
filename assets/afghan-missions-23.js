@@ -54,9 +54,9 @@ function setupAfghanLateForces(){
   for(const [type,x,y]of [['af_su_t62',11,25],['af_su_t62',15,25],['af_su_bmp1',12,24],['af_su_bmp1',14,24],['af_su_heavy',10,25],['af_su_heavy',16,25],['af_su_mountain',11,24],['af_su_conscript',15,24]]){
    const u=force(type,sov,x,y,{afEvacuationObjective:true});afghanExtendedProgress.evacuationIds.push(u.id);
   }
-  for(const [type,x,y]of [['af_su_d30',13,25],['af_su_grenadiers',10,24],['af_su_at_team',16,24],['af_su_mortar',13,24],['af_su_hind',17,26]])force(type,sov,x,y);
+  for(const [type,x,y]of [['af_su_d30',13,25],['af_su_grenadiers',10,24],['af_su_at_team',16,24],['af_su_mortar',14,25],['af_su_hind',17,26]])force(type,sov,x,y);
  }
- const positions=mission===4?[[5,6],[16,8],[6,13],[16,15],[5,19],[17,21],[6,16],[18,20],[7,9],[15,17]]:[[7,6],[20,8],[6,12],[21,14],[7,18],[20,20],[5,15],[22,18],[8,8],[18,12],[9,19]];
+ const positions=mission===4?[[5,6],[16,8],[6,13],[16,15],[5,19],[17,21],[6,16],[18,20],[7,9],[15,17]]:[[7,6],[20,8],[6,12],[21,14],[7,18],[20,20],[6,16],[15,18],[8,8],[18,12],[9,19]];
  const types=['af_mj_light','af_mj_light','af_mj_rpg','af_mj_rpg','af_mj_sniper','af_mj_sniper','af_mj_b10','af_mj_dshk','af_mj_stinger','af_mj_stinger','af_mj_stinger'];
  positions.forEach(([x,y],i)=>{map[y][x].terrain=i%2?12:2;force(types[i],muj,x,y);});
  const jeepPos=mission===4?{x:19,y:23}:{x:4,y:1};force('af_mj_tow_jeep',muj,jeepPos.x,jeepPos.y);
@@ -195,7 +195,7 @@ setupAfghanForces=function(){
  force('hq',sov,10,0,{hp:600,maxHp:600});force('hq',muj,campaignMission===2?11:20,n-1,{hp:420,maxHp:420});
  force('af_su_recon_air',sov,13,0);
  for(const [type,x,y]of [['af_su_t62',8,1],['af_su_bmp1',10,2],['af_su_heavy',12,1],['af_su_mountain',9,3],['af_su_mountain',13,3],['af_su_conscript',8,2],['af_su_d30',12,2]])force(type,sov,x,y);
- const positions=campaignMission===2?[[6,6],[16,8],[7,12],[15,15],[7,18],[13,19],[17,17],[5,16]]:[[5,6],[16,9],[6,13],[15,16],[7,20],[17,21],[18,18],[4,15]];
+ const positions=campaignMission===2?[[6,6],[16,8],[7,12],[15,15],[7,18],[13,19],[17,19],[7,14]]:[[5,6],[16,9],[6,13],[15,16],[7,20],[17,21],[18,18],[4,15]];
  const types=['af_mj_light','af_mj_light','af_mj_rpg','af_mj_rpg','af_mj_sniper','af_mj_sniper','af_mj_b10','af_mj_dshk'];
  positions.forEach(([x,y],i)=>{map[y][x].terrain=i>=4?12:2;force(types[i],muj,x,y);});
  if(campaignMission===3)spawnAfghanConvoy();

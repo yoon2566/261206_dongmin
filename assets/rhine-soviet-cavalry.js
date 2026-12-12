@@ -1,7 +1,7 @@
-// Fictional mounted formation for the Rhine campaign, not a historical 1980s roster.
+// Fictional mounted formation for the Rhine campaign, not a historical 1973 roster.
 (function(){
  const type='eu_wp_cavalry';
- UNITS[type]={name:'소련 기병 사단',category:'infantry',purchaseCategory:'infantry',cost:160,hp:120,atk:50,move:5,range:1,minRange:1,visSize:24,sym:'CAV',description:'말을 탄 소총 기병의 가상 편성. 빠른 지상 기동과 측면 접근에 적합하지만 전차 상대 공격은20으로 제한됩니다. 1980년대 소련군 실전 편성을 재현한 유닛은 아닙니다.',atkNote:'일반 지상50 / 차량20 · 이동5 · 사거리1 · 항공·함선 공격 불가'};
+ UNITS[type]={name:'소련 기병 사단',category:'infantry',purchaseCategory:'infantry',cost:160,hp:120,atk:50,move:5,range:1,minRange:1,visSize:24,sym:'CAV',description:'말을 탄 소총 기병의 가상 편성. 빠른 지상 기동과 측면 접근에 적합하지만 전차 상대 공격은 20으로 제한됩니다. 1973년 소련군의 실제 편성과는 다릅니다.',atkNote:'일반 지상50 / 차량20 · 이동5 · 사거리1 · 항공·함선 공격 불가'};
  EXTENDED_ROSTERS.europe_total_war.people.push(type);
  const available=isUnitTypeAvailableToFaction;isUnitTypeAvailableToFaction=function(t,f){return t===type?gameMode==='campaign'&&campaignId==='europe_total_war'&&f==='soviet':available(t,f);};
  const attack=getEffectiveAtk;getEffectiveAtk=function(a,d){if(a?.type!==type)return attack(a,d);return attack({...a,atk:d?.category==='tank'?20:50},d);};

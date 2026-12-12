@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="480" viewBox="0 0 720 480" role="img" aria-label="근접항공지원" stroke-linejoin="round" stroke-linecap="round">
+<title>근접항공지원</title>
+<desc>구름 아래로 선회하는 항공기와 게임의 피해 범위 표시</desc>
+<defs><clipPath id="card"><rect x="7" y="7" width="706" height="466" rx="23"/></clipPath></defs>
+<g clip-path="url(#card)">
+<defs>
+<linearGradient id="sky" x2=".15" y2="1"><stop stop-color="#173443"/><stop offset=".44" stop-color="#5b878f"/><stop offset=".8" stop-color="#e1b179"/><stop offset="1" stop-color="#a06446"/></linearGradient>
+<linearGradient id="silver" x2=".5" y2="1"><stop stop-color="#fff1bf"/><stop offset=".42" stop-color="#b1c6be"/><stop offset=".61" stop-color="#789699"/><stop offset="1" stop-color="#36515e"/></linearGradient>
+<linearGradient id="coast" x2=".4" y2="1"><stop stop-color="#547070"/><stop offset="1" stop-color="#1b3742"/></linearGradient>
+<radialGradient id="glow"><stop stop-color="#ffde95" stop-opacity=".85"/><stop offset="1" stop-color="#e89a4a" stop-opacity="0"/></radialGradient>
+<radialGradient id="fire"><stop stop-color="#fff8ae"/><stop offset=".55" stop-color="#ffb356" stop-opacity=".7"/><stop offset="1" stop-color="#dd6222" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="720" height="480" fill="url(#sky)"/>
+<path d="M-24 189L200 206L110 213L317 233L-4 208M421 110L658 128L554 129L723 145L480 128M464 208L687 221L648 226L712 235L496 216" fill="#c5d3c1" opacity=".25"/>
+<circle cx="556" cy="242" r="176" fill="url(#glow)"/>
+<path fill="#62726c" d="M-10 249L48 232L182 241L214 254L304 244L385 266L497 244L560 264L646 240L720 250V465H0Z"/>
+<path fill="#3c5657" d="M0 252L117 288L230 295L364 263L470 291L582 276L720 293V465H0Z"/>
+<path d="M0 263L720 312V490H0Z" fill="url(#coast)"/>
+<path d="M-10 300L304 317L389 368L248 374L0 338Z" fill="#70817a"/>
+<path d="M-20 353L226 388L128 470L-20 404ZM261 468L355 387L393 386L551 468ZM621 323L744 333V393L666 386Z" fill="#486557"/>
+<path d="M-10 331L220 391L351 372L459 337L636 326L739 332M471 338L653 481" fill="none" stroke="#cfaf7f" stroke-width="6" opacity=".67"/>
+<path d="M-21 282Q208 298 308 339T592 389Q701 382 737 404L728 446Q597 426 444 427Q347 428 300 383Q247 329 -13 293Z" fill="#6e9b9e"/>
+<path d="M-9 288Q223 313 293 353T488 411L415 413L339 393L292 365Q239 325 39 299Z" fill="#f4d899" opacity=".65"/>
+<path d="M11 122L269 211M-50 143L169 221" fill="none" stroke="#e1ece0" stroke-width="9" opacity=".65"/>
+<path d="M-50 94L228 198M-14 142L230 237" fill="none" stroke="#d6e4da" stroke-width="3"/>
+<g transform="translate(275 244) rotate(18) scale(.885)" stroke="#102931" stroke-width="5">
+<path d="M-78 -18L-184 -119L-144 -124L34 -52L106 -12Z" fill="#8ca8a4"/>
+<path d="M-149 -114L-18 -62L-94 -85L-112 -94Z" fill="#e7dfbb" stroke="none"/>
+<path d="M-119 -9L-202 -43L-230 -44L-196 -11L-223 19L-198 22L-136 8Z" fill="#708f93"/>
+<path d="M-163 -12L-195 -83L-156 -79L-81 -9Z" fill="#638189"/>
+<path d="M-181 -71L-154 -68L-147 -59L-178 -62Z" fill="#d7a753" stroke="none"/>
+<path d="M-174 16L-174 -8L-70 -25Q58 -43 134 -28L198 -11L228 1Q185 23 112 26L-38 26Z" fill="url(#silver)"/>
+<path d="M-124 10L-86 17L87 9L172 9L210 3Q183 18 120 20L-34 22Z" fill="#3f6069" stroke="none"/>
+<path d="M79 -27Q106 -57 143 -41L183 -16L116 -16Z" fill="#224d5d"/>
+<path d="M103 -31Q125 -46 147 -35L164 -24L141 -28Z" fill="#bee4d6" stroke="none"/>
+<path d="M132 -42L145 -19" stroke-width="4"/>
+<path d="M-71 -3L100 -3L-24 115L-121 140L-45 24Z" fill="#537984"/>
+<path d="M-62 -6L100 -6L-29 100L-119 132L-44 16Z" fill="url(#silver)"/>
+<path d="M-114 122L-34 86L83 -1" stroke="#efe9c9" stroke-width="4" fill="none"/>
+<circle cx="-7" cy="37" r="19" fill="#254557" stroke-width="2"/>
+<path d="M-7 21L-3 32L10 32L0 40L4 52L-7 45L-18 52L-14 40L-24 32L-11 32Z" fill="#f7e6ba" stroke="none"/>
+<path d="M-145 -13L-119 -16L-118 12L-144 8Z" fill="#264654" stroke-width="3"/>
+</g>
+<g transform="translate(563 372)">
+<ellipse cy="4" rx="122" ry="74" fill="url(#fire)"/>
+<ellipse cy="13" rx="100" ry="35" fill="none" stroke="#fcd487" stroke-width="4" stroke-dasharray="38 10"/>
+<ellipse cy="10" rx="64" ry="21" fill="#d78036" fill-opacity=".35" stroke="#fff0ae" stroke-width="3"/>
+<path d="M-51 6L-65 -16L-30 -8L-45 -49L-9 -18L0 -71L17 -18L51 -42L37 -12L73 -16L43 7L12 18L-31 15Z" fill="#f09b4a" stroke="#a45e38" stroke-width="3"/>
+<path d="M-20 9L-39 -9L-15 -7L-19 -25L-4 -11L2 -34L10 -14L34 -26L22 -6L38 -9L19 7Z" fill="#fff4ab"/>
+</g>
+<path d="M-3 448L74 414L133 443L192 426L266 448L401 441L448 453L586 445L717 419V482H0Z" fill="#142c31"/>
+
+<rect x="0" y="0" width="720" height="81" rx="0" fill="#122b34" stroke="none" stroke-width="2"/>
+<path d="M18 80H702" fill="none" stroke="#cebd83" stroke-width="3"/>
+<rect x="25" y="22" width="7" height="42" rx="2" fill="#dbb96d" stroke="none" stroke-width="2"/>
+<text x="46" y="59" fill="#f6edcf" font-family="Malgun Gothic, Noto Sans KR, sans-serif" font-weight="700" letter-spacing="-1.4" font-size="45">근접항공지원</text>
+<path d="M485 10H712V79H463Z" fill="#253e43" stroke="none" stroke-width="2"/>
+<path d="M489 18L471 71" fill="none" stroke="#dbb96d" stroke-width="3"/>
+<g text-anchor="middle">
+<text x="592" y="58" fill="#ffda88" font-family="Malgun Gothic, Noto Sans KR, sans-serif" font-weight="700" letter-spacing="-0.5" font-size="42">80 / 40</text>
+</g>
+</g>
+<rect x="7" y="7" width="706" height="466" rx="23" fill="none" stroke="#9da888" stroke-width="3"/>
+</svg>

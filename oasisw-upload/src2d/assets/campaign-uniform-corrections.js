@@ -51,12 +51,16 @@
    if(['people_elite','people_engineer','people_at','mountain','logistics','mortargun'].includes(t))return S(pla,H('cap',pla));
    return null;
   },
-  korean_war(side,t){
+  korean_war(side,t,m){
+   if(side==='nationalist'&&m===5&&t==='kr_un_rifle'){
+    const winterOlive=['#646c52','#a7ac8b','#3e493b'];
+    return S(winterOlive,H('helmet',winterOlive),{pattern:'quilt'});
+   }
    if(side==='nationalist')return null; // ROK and US: olive drab with M1 helmets already.
    if(t==='kp_rifle')return S(K.nk,H('pilotka',K.nk));
-   if(t==='kp_engineer'||t==='cp_captured_at')return S(K.nk,H('helmet',K.sovHelmet));
+   if(t==='kp_engineer')return S(K.nk,H('helmet',K.sovHelmet));
    if(t==='kp_motorcycle')return S(K.nk,null,{mounted:true});
-   if(['cp_rifle','cp_assault','cp_mortar'].includes(t))return S(K.pva,H('furhat',K.pva),{pattern:'quilt'});
+   if(['cp_rifle','cp_assault','cp_captured_at','cp_mortar'].includes(t))return S(K.pva,H('furhat',K.pva),{pattern:'quilt'});
    return null;
   },
   vietnam_war(side,t){

@@ -23,9 +23,9 @@ const SKIRMISH_EXTRA_SKILLS = {
  german_repair:{faction:'nato',name:'서독 기갑 정비대',kind:'heal',category:'tank',amount:60,cooldown:4,image:'skill-audit-west-german-repair-model.svg',description:'모든 아군 전차·차량 HP 60 회복 · 4턴마다 사용'},
  allied_artillery:{faction:'nato',name:'연합군 포병 증원',kind:'summon',type:'howitzer',count:1,cooldown:5,image:'skill-allied-howitzer-v5-model.svg',description:'후방에 견인포 1문 증원 · 빈칸 1개 필요 · 5턴마다 사용'},
  warsaw_medical:{faction:'soviet',name:'전선 의무지원',kind:'heal',category:'infantry',amount:50,cooldown:4,image:'skill-china-captured-medicine-model.svg',description:'모든 아군 보병 HP 50 회복 · 4턴마다 사용'},
- warsaw_supply:{faction:'soviet',name:'전방 탄약 수송',kind:'fund',amount:450,cooldown:4,image:'skill-warsaw-ammo-convoy-v2-model.svg',description:'즉시 보급 자금 450G 확보 · 4턴마다 사용'},
+ warsaw_supply:{faction:'soviet',name:'전선 군수자금 지원',kind:'fund',amount:450,cooldown:4,image:'skill-warsaw-ammo-convoy-v2-model.svg',description:'즉시 보급 자금 450G 확보 · 4턴마다 사용'},
  polish_reserves:{faction:'soviet',name:'폴란드 동원 예비대',kind:'summon',type:'wp_pl_rifle',count:3,cooldown:4,image:'skill-korea-frontline-reserves-v2-model.svg',description:'후방에 폴란드 동원소총중대 3개 증원 · 빈칸 3개 필요 · 4턴마다 사용'},
- warsaw_recovery:{faction:'soviet',name:'기갑 회수·재투입',kind:'summon',type:'light',count:1,cooldown:3,image:'skill-soviet-iron-mass.svg',description:'후방에 경전차 1대 증원 · 빈칸 1개 필요 · 3턴마다 사용'}
+ warsaw_recovery:{faction:'soviet',name:'예비 경전차 투입',kind:'summon',type:'light',count:1,cooldown:3,image:'skill-soviet-iron-mass.svg',description:'후방에 경전차 1대 증원 · 빈칸 1개 필요 · 3턴마다 사용'}
 };
 Object.assign(SKIRMISH_EXTRA_SKILLS.spetsnaz_deployment,{count:1,description:'스페츠나츠 1개 증원 · 4턴마다 사용'});
 Object.assign(SKIRMISH_EXTRA_SKILLS.rok_special_deployment,{cooldown:5,description:'대한민국 특전사 1개 증원 · 5턴마다 사용 · 가상 설정'});
@@ -140,7 +140,7 @@ initGame=function(){
  enemySecretSkill=null;enemySecretReady=1;enemySecretRevealed=false;
  if(isSkillSetBattle()){
   const faction=playerFaction==='nato'?'soviet':'nato';
-  const pool=getSkillSetIds(faction).filter(id=>Object.hasOwn(SKIRMISH_EXTRA_SKILLS,id));
+  const pool=getSkillSetIds(faction).filter(id=>Object.hasOwn(SKIRMISH_EXTRA_SKILLS,id)||(id==='rok_intervention'&&gameMode==='defense'));// 방어전의 적 NATO도 한국 특전사 방어 증원을 쓸 수 있다.
   enemySecretSkill=pool[Math.floor(Math.random()*pool.length)];
  }
  return skillSetInit();
@@ -149,8 +149,9 @@ const skillSetDefenseAI=useAIDefenseFactionSkill,skillSetMarineAI=useAIMarineRei
 useAIDefenseFactionSkill=function(){
  if(!isSkillSetBattle())return skillSetDefenseAI();
  if(!enemySecretSkill||turnNum<enemySecretReady||gameOver)return false;
- if(!executeExtraSkirmishSkill(enemySecretSkill,'enemy'))return false;
- enemySecretRevealed=true;enemySecretReady=turnNum+SKIRMISH_EXTRA_SKILLS[enemySecretSkill].cooldown;return true;
+ const legacy=BALANCED_LEGACY_SKILLS[enemySecretSkill];
+ if(!(legacy?executeBalancedLegacySkill(enemySecretSkill,'enemy'):executeExtraSkirmishSkill(enemySecretSkill,'enemy')))return false;
+ enemySecretRevealed=true;enemySecretReady=turnNum+(legacy||SKIRMISH_EXTRA_SKILLS[enemySecretSkill]).cooldown;return true;
 };
 useAIMarineReinforcement=function(){return isSkillSetBattle()?false:skillSetMarineAI();};
 const skillSetUpdate=updateUI;

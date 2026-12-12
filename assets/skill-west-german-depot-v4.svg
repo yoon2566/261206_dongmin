@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="480" viewBox="0 0 720 480" role="img" aria-label="서독 기갑 정비대 · 각 60HP" stroke-linecap="round" stroke-linejoin="round">
+<title>서독 기갑 정비대</title>
+<desc>검정·빨강·금색 깃발이 걸린 따뜻한 차량고. 고글을 쓴 정비공이 공구 가방 옆에 서 있다.</desc>
+<defs>
+<clipPath id="wg-frame"><rect x="7" y="7" width="706" height="466" rx="23"/></clipPath>
+<linearGradient id="wall" x2="0" y2="1"><stop stop-color="#283a40"/><stop offset=".52" stop-color="#8a805f"/><stop offset="1" stop-color="#394b46"/></linearGradient>
+<linearGradient id="door" x2="0" y2="1"><stop stop-color="#bca06a"/><stop offset="1" stop-color="#ecd599"/></linearGradient>
+<linearGradient id="chin" x1=".13" y1=".3" x2="1" y2=".5"><stop stop-color="#ffe0a3"/><stop offset=".54" stop-color="#d49666"/><stop offset="1" stop-color="#93573d"/></linearGradient>
+<linearGradient id="coat" x1=".06" y1=".15" x2=".87" y2=".48"><stop stop-color="#95a897"/><stop offset=".46" stop-color="#55787a"/><stop offset="1" stop-color="#2d4952"/></linearGradient>
+<linearGradient id="bib" x2=".62" y2=".96"><stop stop-color="#517575"/><stop offset=".5" stop-color="#294b54"/><stop offset="1" stop-color="#142f3d"/></linearGradient>
+<linearGradient id="glass" x2=".3" y2="1"><stop stop-color="#182c34"/><stop offset=".62" stop-color="#406266"/><stop offset="1" stop-color="#e6b751"/></linearGradient>
+<linearGradient id="iron" x2=".8" y2=".3"><stop stop-color="#f7e7bb"/><stop offset=".38" stop-color="#bdc9b6"/><stop offset="1" stop-color="#678280"/></linearGradient>
+<linearGradient id="bag" x2=".2" y2="1"><stop stop-color="#a14d33"/><stop offset=".56" stop-color="#be5835"/><stop offset="1" stop-color="#683428"/></linearGradient>
+<linearGradient id="light" x2="0" y2="1"><stop stop-color="#fff1ba" stop-opacity=".52"/><stop offset="1" stop-color="#ffde8e" stop-opacity="0"/></linearGradient>
+<linearGradient id="fade" x2="0" y2="1"><stop stop-color="#112732" stop-opacity="0"/><stop offset="1" stop-color="#0c2026" stop-opacity=".72"/></linearGradient>
+<radialGradient id="glow"><stop stop-color="#fffad4"/><stop offset=".43" stop-color="#ffd375" stop-opacity=".54"/><stop offset="1" stop-color="#ffd290" stop-opacity="0"/></radialGradient>
+<pattern id="etch" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 5L5 0" stroke="#11242a" stroke-opacity=".075" stroke-width="1"/></pattern>
+<g id="tricolor">
+ <path d="M0 0H180V36H0Z" fill="#171e22"/>
+ <path d="M0 36H180V72H0Z" fill="#c63326"/>
+ <path d="M0 72H180V108H0Z" fill="#f4bd3c"/>
+ <path d="M15 0H42L17 108H0V74ZM136 0H168L152 108H115Z" fill="#ffefc1" opacity=".082"/>
+</g>
+</defs>
+<g clip-path="url(#wg-frame)">
+<rect width="720" height="480" fill="url(#wall)"/>
+<!-- Wooden beams and the open, sunlit garage -->
+<path d="M0 87H720V109H0ZM0 124H720V132H0ZM0 228H411V245H0Z" fill="#182e34"/>
+<path d="M0 130H712M7 231H377" stroke="#92805d" stroke-width="4"/>
+<path d="M11 213L96 125M157 127L239 215M244 203L313 129M555 199L655 105" fill="none" stroke="#34464a" stroke-width="9"/>
+<rect x="41" y="144" width="382" height="227" fill="url(#door)"/>
+<path d="M48 182H403M46 214H407M72 145V234M130 145V234M187 145V234M240 145V234M298 145V234M354 145V234M45 236H421" stroke="#6e684e" stroke-width="8"/>
+<path d="M32 144V374M412 137V370M685 108V416" stroke="#202e32" stroke-width="22"/>
+<path d="M42 144V370M402 138V367M674 117V376" stroke="#ae9763" stroke-width="4"/>
+<path d="M594 171H674V291H588Z" fill="#293b3c"/>
+<path d="M588 207H674M588 252H674" stroke="#93805a" stroke-width="6"/>
+<path d="M617 185H645V202H617ZM651 185H667V202H651ZM613 228H652V246H613Z" fill="#70684f"/>
+<path d="M0 361L415 342 720 371V480H0Z" fill="#827555"/>
+<path d="M0 385L404 351 720 398V480H0Z" fill="#475652"/>
+<path d="M4 431L275 363M77 480L299 378M608 355L706 396" stroke="#cab774" stroke-width="3"/>
+<path d="M322 88V131" stroke="#12282b" stroke-width="7"/>
+<path d="M289 155L155 367 469 358 358 155Z" fill="url(#light)"/>
+<circle cx="322" cy="160" r="84" fill="url(#glow)"/>
+<ellipse cx="322" cy="155" rx="29" ry="11" fill="#fff9cb"/>
+<path d="M279 154L303 132 311 122H335L342 132 366 154Z" fill="#34453b" stroke="#17262b" stroke-width="4"/>
+<path d="M281 155H364" stroke="#edc265" stroke-width="6"/>
+<path d="M286 161H357" stroke="#fff5b8" stroke-width="4"/>
+<g transform="translate(60 113)">
+ <rect x="-5" y="-5" width="190" height="118" rx="4" fill="#ad9d72" stroke="#202d2c" stroke-width="4"/>
+ <use href="#tricolor"/>
+</g>
+<!-- Distant unmarked cargo lorry -->
+<g stroke="#2b4038" stroke-width="4">
+ <ellipse cx="173" cy="357" rx="157" ry="16" fill="#283734" opacity=".7" stroke="none"/>
+ <path d="M58 314V270L86 243H153L168 286V333H58Z" fill="#66724d"/>
+ <path d="M32 298L59 285H170V333H32Z" fill="#73805a"/>
+ <path d="M76 281L93 252H145L153 281Z" fill="#394e4c"/>
+ <path d="M164 236H308L320 255V321H166Z" fill="#526248"/>
+ <path d="M171 246H305" stroke="#9b9d6f"/>
+ <path d="M42 328H308" stroke-width="13"/>
+ <circle cx="88" cy="334" r="27" fill="#243837"/><circle cx="88" cy="334" r="13" fill="#6c7353"/>
+ <circle cx="272" cy="334" r="27" fill="#243837"/><circle cx="272" cy="334" r="13" fill="#6c7353"/>
+</g>
+<path d="M1 391L251 364 389 376 365 482H0Z" fill="#1a302e"/>
+<path d="M0 377L255 351 408 367V382L0 407Z" fill="#916f4b"/>
+<path d="M8 402L400 380" stroke="#d6ae6c" stroke-width="5"/>
+<!-- Mechanic in work cap and protective goggles -->
+<g stroke="#12242a" stroke-width="4.5">
+ <path d="M443 243L434 283 397 310 463 363 571 279 528 245 525 201Z" fill="url(#chin)"/>
+ <path d="M439 242L519 218 518 251 462 298 435 288Z" fill="#8a5037" stroke="none"/>
+ <path d="M412 153L403 202 405 222 396 243 404 250 407 264Q424 287 459 278Q490 264 513 240L533 208 513 150Z" fill="url(#chin)"/>
+ <path d="M409 193L415 211 403 242 416 248 409 259 428 275 418 273 403 264 400 250 395 242 402 222 400 202Z" fill="#ffd697" stroke="none"/>
+ <path d="M407 257Q444 263 467 240L482 228 493 195 510 199 494 244Q476 268 446 280L423 278 408 267Z" fill="#85503b" opacity=".6" stroke="none"/>
+ <path d="M414 256Q431 260 442 251" fill="none" stroke="#4c3123" stroke-width="3.6"/>
+ <path d="M403 240L408 245 421 243" fill="none" stroke="#87472e" stroke-width="3"/>
+ <path d="M480 178L467 202 473 222 482 212 493 224 501 246 511 242 521 228 533 228 542 191 530 155Z" fill="#41332a"/>
+ <path d="M492 215Q503 192 517 208Q525 222 503 237Q492 242 491 230" fill="#c88759" stroke-width="3"/>
+ <path d="M498 228Q501 213 508 216L503 223" fill="none" stroke="#88442f" stroke-width="3"/>
+ <path d="M394 176Q407 113 475 113Q534 116 542 164L538 187 510 176 435 187Z" fill="url(#coat)"/>
+ <path d="M408 172Q420 130 478 117M460 167Q471 129 479 118" fill="none" stroke="#bed0a7" stroke-width="3"/>
+ <path d="M401 159Q429 151 470 154L523 168 539 180 530 188 458 176 397 183Z" fill="#29484d" stroke-width="3"/>
+ <path d="M395 161Q360 163 353 174Q374 188 416 184L478 174Q451 157 395 161Z" fill="#536951"/>
+ <path d="M358 172Q387 159 431 165" fill="none" stroke="#dec17d" stroke-width="4"/>
+ <path d="M384 192L413 183 426 187 471 179 509 185 510 201 476 206 459 228 429 228 420 218 412 231 393 229Z" fill="#202c30"/>
+ <path d="M389 197L410 191 411 211 406 222 396 223Z" fill="url(#glass)" stroke="#b6a571" stroke-width="3"/>
+ <path d="M426 193L467 186 463 207 453 220 433 220 427 211Z" fill="url(#glass)" stroke="#c5b27b" stroke-width="3"/>
+ <path d="M392 198L405 194 395 212ZM431 197L453 192 435 212Z" fill="#a9e1da" stroke="none" opacity=".75"/>
+ <path d="M478 190L511 188" stroke="#93976d" stroke-width="3"/>
+ <path d="M467 311L522 250 567 276 635 301Q663 317 673 372L699 478H252L297 369 334 319 398 295 421 277Z" fill="url(#coat)"/>
+ <path d="M421 276L452 311 523 256 488 361 435 364Z" fill="#20343b"/>
+ <path d="M446 311L463 319 491 295 458 355Z" fill="#d6c8a0" stroke="none"/>
+ <path d="M519 246L548 266 496 347 479 320 448 345Z" fill="#739389"/>
+ <path d="M420 274L432 317 417 339 392 293Z" fill="#96a590"/>
+ <path d="M579 314Q604 335 606 366L625 414 671 388 667 365 678 401 636 437 633 480 577 480Z" fill="#1e3a45" stroke="none"/>
+ <path d="M323 354L359 329 345 364 382 355 334 411 322 475 271 475Z" fill="#314b4e" stroke="none"/>
+ <path d="M368 301L389 292 411 364 505 355 553 271 578 281 544 360 570 476H340L367 371 382 367Z" fill="url(#bib)"/>
+ <path d="M379 304L397 361M566 285L532 355M382 382L536 371" stroke="#a8af84" stroke-width="3" fill="none"/>
+ <path d="M387 354L406 350 411 368 391 372ZM519 346L539 349 535 367 515 363Z" fill="#d9b16b" stroke-width="3"/>
+ <path d="M430 388L514 381 520 437 480 458 437 443Z" fill="#35565d" stroke-width="3"/>
+ <path d="M439 395L506 390 512 432 480 449 444 436Z" fill="none" stroke="#829583" stroke-dasharray="5 4" stroke-width="2"/>
+ <path d="M462 402L467 428M451 417L478 414" stroke="#eddaa3" stroke-width="8"/>
+ <path d="M645 346L664 354 654 323 631 309 594 299 621 316Z" fill="#92a58e" stroke="none"/>
+ <g transform="translate(592 344) rotate(-10) scale(.32)"><rect x="-6" y="-6" width="192" height="120" rx="5" fill="#c1b387" stroke-width="8"/><use href="#tricolor" stroke="none"/></g>
+ <path d="M595 425L673 395 693 437 608 468Z" fill="#587678"/>
+ <path d="M604 434L670 409" stroke="#a2b09a" stroke-width="3"/>
+ <path d="M410 141L429 125Q455 111 487 116M356 170L382 164M393 228L396 242M401 251L405 263M335 318L368 302" fill="none" stroke="#ffda8a" stroke-width="4"/>
+</g>
+<!-- Tool emblem and the large red canvas bag -->
+<g stroke="#16292c" stroke-width="5">
+ <ellipse cx="197" cy="459" rx="176" ry="18" fill="#132b2c" opacity=".69" stroke="none"/>
+ <path d="M94 390L190 355 300 345 332 358 353 451 320 469 96 474 70 448Z" fill="#693a2c"/>
+ <path d="M121 385L118 336Q114 302 157 298L229 296Q261 296 268 319L276 382" stroke="#1e2d2a" stroke-width="25" fill="none"/>
+ <path d="M121 385L118 336Q114 302 157 298L229 296Q261 296 268 319L276 382" stroke="#ba9358" stroke-width="13" fill="none"/>
+ <path d="M152 298L228 295" stroke="#543c2c" stroke-width="18"/>
+ <g transform="translate(279 258) rotate(25)">
+  <path d="M-18 144L-14 41Q-70 9 -29 -43L-25 -4 -3 7 24 -6 27 -45Q66 -38 59 4Q57 30 20 43L26 142Z" fill="url(#iron)"/>
+  <path d="M-12 130L-8 48M-31 -33L-30 -2 -7 12 28 -4 32 -37" stroke="#fff3c6" stroke-width="4" fill="none"/>
+  <path d="M4 57L7 139" stroke="#516961" stroke-width="9"/>
+ </g>
+ <path d="M82 374L280 361 309 383 324 459 81 471 61 446Z" fill="url(#bag)"/>
+ <path d="M83 379L305 367 315 391 269 407 97 417 69 405Z" fill="#c87142"/>
+ <path d="M76 384L299 371" stroke="#f4ad68" stroke-width="4"/>
+ <path d="M114 370L120 466M261 364L278 457" stroke="#503d2f" stroke-width="26"/>
+ <path d="M114 370L120 466M261 364L278 457" stroke="#a57c4d" stroke-width="13"/>
+ <path d="M100 399L130 397 132 419 102 421ZM253 389L281 387 285 409 256 411Z" fill="#e2c083" stroke-width="4"/>
+ <path d="M165 397L216 394 219 414 168 417Z" fill="#dfbb76" stroke-width="3"/>
+</g>
+<rect y="426" width="720" height="54" fill="url(#fade)"/>
+<rect y="80" width="720" height="390" fill="url(#etch)"/>
+<rect width="720" height="81" fill="#122b34"/>
+<path d="M18 80H702" fill="none" stroke="#cebd83" stroke-width="3"/>
+<rect x="25" y="22" width="7" height="42" rx="2" fill="#dbb96d"/>
+<text x="46" y="59" fill="#f6edcf" font-family="Malgun Gothic, Noto Sans KR, sans-serif" font-weight="700" letter-spacing="-1.4" font-size="45">서독 기갑 정비대</text>
+<path d="M485 10H712V79H463Z" fill="#253e43"/>
+<path d="M489 18L471 71" fill="none" stroke="#dbb96d" stroke-width="3"/>
+<text text-anchor="middle" x="592" y="58" fill="#ffda88" font-family="Malgun Gothic, Noto Sans KR, sans-serif" font-weight="700" letter-spacing="-0.5" font-size="42">각 60HP</text>
+</g>
+<rect x="7" y="7" width="706" height="466" rx="23" fill="none" stroke="#9da888" stroke-width="3"/>
+</svg>

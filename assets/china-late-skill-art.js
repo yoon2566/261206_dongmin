@@ -1,16 +1,16 @@
 // Shared campaign/encyclopedia artwork and mission-five tank support.
 const CHINA_LATE_SKILL_ART={
- us_aid:'assets/skill-china-us-logistics-model-v2.svg',
- national_rally:'assets/skill-china-national-mobilization-model-v6.svg',
- soviet_at:'assets/skill-china-antitank-support-model-v2.svg'
+ us_aid:'assets/skill-plate-cn-logistics.svg',
+ national_rally:'assets/skill-plate-cn-offensive.svg',
+ soviet_at:'assets/skill-plate-cn-support.svg'
 };
 const chinaLateArtStrategies=getCampaignStrategies;
 getCampaignStrategies=function(owner='player'){
  const skills=chinaLateArtStrategies(owner);
  if(gameMode!=='campaign'||campaignId!=='chinese_civil_war'||![4,5].includes(campaignMission))return skills;
  return skills.map(skill=>{
-  if(skill.id==='people_mobilize'&&campaignMission===5)return {...skill,name:'미제 전차 노획',kind:'summon',category:'tank',unitType:'ccw_captured_m4',count:1,cooldown:5,image:'assets/skill-china-captured-m4.svg',imageSize:'detailed'};
-  return {...skill,image:skill.id==='people_mobilize'?'assets/skill-china-liberated-reinforcements-m4-v5-model.svg':CHINA_LATE_SKILL_ART[skill.id]||skill.image,imageSize:'detailed'};
+  if(skill.id==='people_mobilize'&&campaignMission===5)return {...skill,name:'미제 전차 노획',kind:'summon',category:'tank',unitType:'ccw_captured_m4',count:1,cooldown:5,image:'assets/skill-plate-cn-capture.svg',imageSize:'detailed'};
+  return {...skill,image:skill.id==='people_mobilize'?'assets/skill-plate-cn-mobilization.svg':CHINA_LATE_SKILL_ART[skill.id]||skill.image,imageSize:'detailed'};
  });
 };
 // 국공 내전의 전용 보상은 기존 증원 수치를 유지한다.

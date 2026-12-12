@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="480" viewBox="0 0 720 480" role="img" aria-labelledby="title note" stroke-linecap="round" stroke-linejoin="round">
+<title id="title">전선 의무지원</title>
+<desc id="note">해 질 무렵 의무병 두 명이 환자를 들것에 실어 의무 트럭으로 옮긴다. 부상 보병 최대 4개가 각각 45HP를 회복한다.</desc>
+<defs>
+<clipPath id="frame"><rect x="9" y="9" width="702" height="462" rx="22"/></clipPath>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#1a354a"/><stop offset=".56" stop-color="#7797a3"/><stop offset="1" stop-color="#f7cb83"/></linearGradient>
+<linearGradient id="steel" x2="0" y2="1"><stop stop-color="#a8b39a"/><stop offset="1" stop-color="#4f695c"/></linearGradient>
+<linearGradient id="jacket" x2=".8" y2="1"><stop stop-color="#a7ae88"/><stop offset="1" stop-color="#566b52"/></linearGradient>
+<linearGradient id="blanket" x2="0" y2="1"><stop stop-color="#a6b9b4"/><stop offset="1" stop-color="#546e71"/></linearGradient>
+<linearGradient id="floor" x2="0" y2="1"><stop stop-color="#708381"/><stop offset="1" stop-color="#1f3841"/></linearGradient>
+<linearGradient id="glass" x2=".7" y2="1"><stop stop-color="#91afb4"/><stop offset="1" stop-color="#213f4d"/></linearGradient>
+<radialGradient id="glow"><stop stop-color="#fff4b2"/><stop offset=".23" stop-color="#ffd675" stop-opacity=".75"/><stop offset="1" stop-color="#ffe48a" stop-opacity="0"/></radialGradient>
+<g id="pine"><path d="M0 0l-12 43 6-3-14 35 11-3-18 32 21-3v18H6v-18l21 3L9 72l11 3L6 40l6 3Z"/></g>
+<g id="wheel" stroke="#142b31"><circle r="42" fill="#1b3036" stroke-width="5"/><circle r="37" stroke="#405051" stroke-dasharray="4 8" stroke-width="6" fill="none"/><circle r="25" fill="#758577" stroke-width="4"/><circle r="18" fill="#354b42"/><circle r="10" fill="#89927a" stroke-width="3"/><path d="M-15 0h.2M15 0h.2M0 15h.2M0-15h.2" stroke="#d0c9a0" stroke-width="4"/></g>
+<path id="cross" d="M-11-32h22v21h21v22H11v21h-22V11h-21v-22h21Z" fill="#ae3f37"/>
+<g id="medic" stroke="#172f33" stroke-width="4">
+<path d="M-25 17h46L39 55l7 41-18 4-10-37L-5 46l-24 54-21-8 13-47Z" fill="#46584a"/>
+<path d="M-53 86l27 8-4 17 11 9-3 7-37-6Zm76 6 25-7 5 20 16 5v9l-38 1Z" fill="#283637"/>
+<path d="M-58 113l33 7m56-8h32" fill="none" stroke="#65716a" stroke-width="2"/>
+<path d="M-14-65l-20 11-10 44 11 4-1 35 37 5 27-4-4-42 1-33-20-17Z" fill="url(#jacket)"/>
+<path d="M-13-84L9-80l-1 24-13 8-12-7Z" fill="#bb9467"/>
+<path d="M-17-104l35-2 4 14 6 11-6 2-3 13-19 2-15-14Z" fill="#e0be8c"/>
+<path d="M-16-93l12 4-2 12 9 11h-9l-12-13Z" fill="#967b5d" stroke="none"/>
+<path d="M8-90l9 1m-2 3h1m5 11h-6" stroke-width="2.6"/>
+<path d="M-22-92q-2-28 23-28 22 0 23 22l7 5-31 3-3 10-18 2Z" fill="#667963"/>
+<path d="M-17-102q6-17 24-13" fill="none" stroke="#c4c9a7" stroke-width="3"/>
+<path d="M-17-60L7-46l9-12M-7-45v55M-34 5l61 4" fill="none"/>
+<path d="M-28-43l10-7 40 52-10 7Z" fill="#675b43" stroke-width="2"/>
+<path d="M-38-23l28-2 6 31-35 2Z" fill="#716e4d" stroke-width="3"/>
+<path d="M-37-14h28m-17-3v8" stroke="#c7b889" stroke-width="3"/>
+<path d="M4-50q16-11 24 4l5 28 6 19-18 4-12-20Z" fill="url(#jacket)"/>
+<path d="M7-43l21-6 4 22-21 5Z" fill="#ebdfb9" stroke-width="2"/>
+<use href="#cross" transform="translate(19 -35) rotate(-11) scale(.25)" stroke="none"/>
+<path d="M22 1l15-3 6 12-6 8-12-2-6-7Z" fill="#d9af7c" stroke-width="3"/>
+</g>
+</defs>
+<rect width="720" height="480" rx="28" fill="#11272b"/>
+<g clip-path="url(#frame)">
+<path fill="url(#sky)" d="M0 70h720v225H0Z"/>
+<circle cx="256" cy="212" r="116" fill="url(#glow)" opacity=".75"/>
+<circle cx="256" cy="212" r="36" fill="#f4d9a3"/>
+<path d="M25 137h112l52 7H35Zm154 16 44-7h72l27 7Zm257-30 29-6h164l54 6Z" fill="#bbc4bd" opacity=".33"/>
+<path d="M0 210l58-20 78 28 37-17 56 17 83-43 59 23 88-48 74 32 64-30 123 33v178H0Z" fill="#526e7b"/>
+<path d="M0 254l55-26 78 19 72-17 72 9 48-20 153 25 133-43 109 22v121H0Z" fill="#375561"/>
+<g fill="#263f4a"><use href="#pine" x="15" y="177"/><use href="#pine" x="52" y="199"/><use href="#pine" x="101" y="182"/><use href="#pine" x="180" y="214"/><use href="#pine" x="604" y="129"/><use href="#pine" x="655" y="148"/><use href="#pine" x="689" y="112"/></g>
+<path d="M0 304l167-21 146 16 155-13 252 21v180H0Z" fill="url(#floor)"/>
+<path d="M110 376l212-88 34 4-101 107ZM336 296l50 104 104 56-76-160Z" fill="#e6b365" opacity=".26"/>
+<path d="M11 366h76m-49 8h86m369 30h204m-170 9h70M91 458h332" stroke="#8da19c" stroke-width="3" opacity=".48"/>
+<!-- 단일 소련기 -->
+<path d="M42 340V106" stroke="#162c32" stroke-width="6"/>
+<circle cx="42" cy="106" r="5" fill="#ccad60" stroke="#1e343b" stroke-width="2"/>
+<path d="M44 115H196V191H44Z" fill="#b52629" stroke="#541e22" stroke-width="2"/>
+<g transform="translate(54 119)">
+<path d="M17 0l1.9 5.6H25L20 9l2 6-5-3.7-5 3.7 2-6-5-3.4h6.1Z" fill="none" stroke="#ffd14d" stroke-width="1.45"/>
+<path d="M9 16h11l-5 5 18 18-4 4-18-18-4 4-4-4Z" fill="#ffcf3d"/>
+<path d="M21 14C44 23 27 49 9 32l-1 2-5 6-3-3 7-7 2-2C20 41 39 30 21 14Z" fill="#ffcf3d"/>
+</g>
+<ellipse cx="484" cy="358" rx="215" ry="25" fill="#1a3136" opacity=".8"/>
+<g stroke="#172c32" stroke-width="4">
+<path d="M287 157l46-12h186l9 13v159H287Z" fill="url(#steel)"/>
+<path d="M280 159l45-6v145l-45 12Z" fill="#f8cb77"/>
+<path d="M279 160l-29-17v146l29 20Z" fill="#596e62"/>
+<path d="M259 161l12 6v47l-12-4Z" fill="#acc1b6"/>
+<path d="M293 167v119m21-125v119" stroke="#d99b51" stroke-width="4"/>
+<ellipse cx="301" cy="215" rx="91" ry="104" fill="url(#glow)" stroke="none"/>
+<path d="M332 157h180v130H332Z" fill="none" stroke="#bfccb3" stroke-width="2"/>
+<path d="M341 220h183" stroke="#b54e40" stroke-width="11"/>
+<circle cx="461" cy="210" r="48" fill="#f1ebcb" stroke="#475c55" stroke-width="3"/>
+<use href="#cross" x="461" y="210" stroke="none"/>
+<path d="M308 303h349v19H308Z" fill="#243838"/>
+<path d="M522 306V176h61l25 52 61 13 8 64Z" fill="url(#steel)"/>
+<path d="M535 187h39l20 42h-59Z" fill="url(#glass)"/>
+<path d="M539 222l23-32h9l-21 32Z" fill="#a5bec2" opacity=".7" stroke="none"/>
+<path d="M530 236v58h62v-58m-51 9h13" fill="none" stroke-width="3"/>
+<path d="M545 172v-11q7-13 14 0v11Z" fill="#c44c39"/>
+<path d="M515 175h76M622 256h26m-26 8h26" stroke-width="5"/>
+<use href="#wheel" x="426" y="318"/><use href="#wheel" x="610" y="318"/>
+<path d="M370 317q4-55 58-55 52 0 55 55h-12q-7-43-44-43-38 0-44 43ZM554 317q4-55 58-55 52 0 55 55h-12q-7-43-44-43-38 0-44 43Z" fill="#76836a"/>
+<path d="M651 311h39v15h-39Z" fill="#4e655f"/>
+<circle cx="669" cy="278" r="13" fill="#ffdf8e"/>
+</g>
+<path d="M674 272l57-10v67l-57-46Z" fill="#ffcf69" opacity=".4"/>
+<circle cx="671" cy="277" r="55" fill="url(#glow)"/>
+<ellipse cx="253" cy="445" rx="224" ry="15" fill="#112d34" opacity=".8"/>
+<!-- 두 운반자와 환자 -->
+<use href="#medic" x="107" y="321"/>
+<use href="#medic" transform="translate(400 322) scale(-1 1)"/>
+<g stroke="#162f34" stroke-width="4">
+<path d="M152 318l15 22h171l16-22Z" fill="#c3ae7e"/>
+<path d="M164 343v13h16v-13m138 0v13h16v-13" fill="#947c52"/>
+<path d="M164 292l37-5 37 26-11 9h-64Z" fill="#e3dbb9"/>
+<path d="M183 291q-4-13 13-21l17 4 6 9 8 1 1 8 14 5-12 17-16-9q-20 5-31-14Z" fill="#cca477"/>
+<path d="M181 283q6-23 27-15l7 5-20 28-12-6Z" fill="#eee0b6"/>
+<path d="M205 284l6 3" stroke-width="2.6"/>
+<path d="M213 320l15-32q19-4 31 4l22 2 25-14 24 14 10 18 7 8Z" fill="url(#blanket)"/>
+<path d="M236 296l-9 16m52-12 11 13m14-24 10 9" stroke="#d1d2b5" stroke-width="3"/>
+<path d="M124 320h259v11H124Z" fill="#d9c295"/>
+<path d="M129 321q9-9 19-1l-2 12q-5 8-16 0ZM360 321q9-9 19-1l-2 12q-5 8-16 0Z" fill="#d7ae7d" stroke-width="3"/>
+</g>
+<rect x="0" y="0" width="720" height="81" rx="0" fill="#122b34" stroke="none" stroke-width="2"/>
+<path d="M18 80H702" fill="none" stroke="#cebd83" stroke-width="3"/>
+<rect x="25" y="22" width="7" height="42" rx="2" fill="#dbb96d" stroke="none" stroke-width="2"/>
+<text x="46" y="59" fill="#f6edcf" font-family="Malgun Gothic, Noto Sans KR, sans-serif" font-weight="700" letter-spacing="-1.4" font-size="45">전선 의무지원</text>
+<path d="M485 10H712V79H463Z" fill="#253e43" stroke="none" stroke-width="2"/>
+<path d="M489 18L471 71" fill="none" stroke="#dbb96d" stroke-width="3"/>
+<g text-anchor="middle">
+<text x="592" y="58" fill="#ffda88" font-family="Malgun Gothic, Noto Sans KR, sans-serif" font-weight="700" letter-spacing="-0.5" font-size="42">각 45HP</text>
+</g>
+</g>
+<rect x="7" y="7" width="706" height="466" rx="23" fill="none" stroke="#9da888" stroke-width="3"/>
+</svg>

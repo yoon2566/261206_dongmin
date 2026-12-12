@@ -1305,7 +1305,7 @@ canvas { display: block; cursor: crosshair; }
 
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js"></script>
 <script src="assets/unit-models.js?v=20261212-bridge2"></script>
-<script src="assets/korean-unit-models.js?v=20261020-front-reference"></script>
+<script src="assets/korean-unit-models.js?v=20261212-korea-roster"></script>
 <script src="assets/tonkin-scene.js?v=20261019-mobile-assets"></script>
 <script>
 const canvas = document.getElementById('gameCanvas');
@@ -1700,7 +1700,7 @@ ah1g:{name:"AH-1G 코브라",category:'air',cost:310,hp:160,atk:100,move:7,range
     people_elite:{ name:'인민 정예중대', category:'infantry', cost:90, hp:115, atk:55, move:3, visSize:15, sym:'ELT', atkNote:'공격55 / 유일한 강 도하 부대' },
     people_engineer:{ name:'인민 공병분대', category:'infantry', cost:60, hp:70, atk:10, move:2, visSize:14, sym:'PENG', atkNote:'공격10 / 강 도하·인접 강에 교량 설치' },
     people_at:{ name:'인민 대전차유격대', category:'infantry', cost:120, hp:100, atk:35, move:3, range:2, minRange:1, visSize:15, sym:'PAT', atkNote:'기본35 / 전차150 / 사거리1~2' },
-    suicide_militia:{ name:'자폭 민병대', category:'infantry', cost:300, hp:50, atk:0, move:4, visSize:15, sym:'TNT', atkNote:'공격0 / 이동 후 자폭 · 주변 3×3 전투 유닛 즉시 파괴' },
+    suicide_militia:{ name:'자폭 민병대', category:'infantry', cost:300, hp:50, atk:0, move:4, visSize:15, sym:'TNT', atkNote:'공격0 / 이동 후 자폭 · 주변 3×3 지상 전투 유닛 즉시 파괴' },
     chi_ha:   { name:'97식 치하', category:'tank', cost:90, hp:120, atk:65, move:3, visSize:18, sym:'CHI', atkNote:"공격65 / HP120 / 경기관총 개조형 · 보병지원" },
     t38:      { name:'T-38 수륙전차', category:'tank', cost:100, hp:110, atk:60, move:3, visSize:18, sym:'T38', atkNote:"공격60 / HP110 / 강 이동비용1" },
     m41a3:    { name:'M41A3 워커 불독', category:'tank', cost:240, hp:210, atk:105, move:4, range:2, minRange:1, visSize:20, sym:'M41', atkNote:'76mm포115 / 헌터 킬러 기동: 이동+2·vs전차+45' },
@@ -3684,7 +3684,7 @@ function renderUnitEncyclopedia() {
         to55:'화염방사 장비를 갖춘 전차입니다. 지형지물 위 적에게 강하지만 접근 중 피해를 주의하세요.',
         apc:'보병을 수송하는 장갑차입니다. 탑승 병력과 함께 전선을 이동하며 하차 위치를 신중히 고르세요.',
         hq:'본부전·방어전의 핵심 목표 시설입니다. 기동 병력과 지원부대로 접근로를 방어하세요.',
-        suicide_militia:'주변 3×3의 적과 아군 전투 유닛을 자신과 함께 파괴합니다. 아군과 거리를 두고 운용하세요.',
+        suicide_militia:'주변 3×3의 적과 아군 지상 전투 유닛을 자신과 함께 파괴합니다. 항공기는 휘말리지 않습니다. 아군과 거리를 두고 운용하세요.',
         deck_sailors:'베트남 함상전에서 갑판을 방어하는 수병 전투조입니다. 함교 접근로를 지키세요.'
     };
     const defaults = {infantry:'지상 전선에서 전투·정찰·지원 역할을 맡는 병력입니다. 아래 특성과 사거리를 확인해 편성하세요.',tank:'기동과 장갑을 활용하는 지상 차량입니다. 보병·포병과 함께 운용하고 대전차 화기를 주의하세요.',artillery:'사거리와 화력을 활용하는 지원 병과입니다. 최소 사거리와 이동 능력을 확인해 위치를 잡으세요.',air:'높은 기동력으로 전장에 개입하는 항공 전력입니다. 적 대공 병력의 사거리 밖에서 접근하세요.',naval:'수상 전장에서 운용하는 함선입니다. 배치 가능한 수역과 전용 임무 규칙을 확인하세요.',structure:'전장 목표나 방어 시설입니다. 캠페인마다 유지·파괴 조건이 달라집니다.'};
@@ -4359,7 +4359,7 @@ function initCampaignGame() {
             spawnUnit('people_engineer', northernOwner, 8, 1, { purchaseCost:0 });
             spawnUnit('mortargun', northernOwner, 9, 1, { purchaseCost:0 });
         } else if (campaignMission >= 4) {
-            spawnUnit('vietnam_medic',alliedOwner,5,13,{purchaseCost:0});spawnUnit('vietnam_medic',northernOwner,10,1,{purchaseCost:0});spawnUnit('us_supply_truck',alliedOwner,7,12,{purchaseCost:0});spawnUnit('us_aircav',alliedOwner,6,12,{purchaseCost:0});spawnUnit('rok_tiger',alliedOwner,8,12,{purchaseCost:0});spawnUnit('campaign_engineer',alliedOwner,7,11,{purchaseCost:0});spawnUnit('uh1c',alliedOwner,5,12,{purchaseCost:0});spawnUnit('recon',alliedOwner,9,12,{purchaseCost:0});
+            spawnUnit('vietnam_medic',alliedOwner,5,13,{purchaseCost:0});spawnUnit('vietnam_medic',northernOwner,10,1,{purchaseCost:0});spawnUnit('us_supply_truck',alliedOwner,7,12,{purchaseCost:0});spawnUnit('us_aircav',alliedOwner,6,12,{purchaseCost:0});spawnUnit('rok_tiger',alliedOwner,8,12,{purchaseCost:0});spawnUnit('campaign_engineer',alliedOwner,9,11,{purchaseCost:0});spawnUnit('uh1c',alliedOwner,5,12,{purchaseCost:0});spawnUnit('recon',alliedOwner,9,12,{purchaseCost:0});
             spawnUnit('vc_guerrilla',northernOwner,6,1,{purchaseCost:0,camouflaged:true});spawnUnit('vc_guerrilla',northernOwner,8,1,{purchaseCost:0,camouflaged:true});spawnUnit('vc_sapper',northernOwner,7,2,{purchaseCost:0,camouflaged:true});spawnUnit('people_at',northernOwner,9,1,{purchaseCost:0});
             if(campaignMission===5){spawnUnit('rok_bluedragon',alliedOwner,6,11,{purchaseCost:0});spawnUnit('ah1g',alliedOwner,8,11,{purchaseCost:0});spawnUnit('vc_sapper',northernOwner,5,2,{purchaseCost:0,camouflaged:true});}
         } else {
@@ -4485,7 +4485,7 @@ function initCampaignGame() {
     if (validKoreanCampaign) {
         logEntries = [];
         addLog('한국전쟁 · '+KOREAN_TITLES[campaignMission]+' · '+getCampaignTurnLimit()+'턴 · '+(campaignMission===4?'국군·UN군은 평양 사령부 점령 / 인민군은 방어':campaignMission===5?'국군·UN군은 철수기지 방어 / 중공군은 포위 돌파':'국군은 본부 방어 / 북한은 본부 파괴'),'system');
-        addLog('지휘 혼선: 1~4턴 공격 -40%, 이동 -1 / 이후 공격 -15%. 동료 2칸 이내 공격 +55%. IS-1 가상 편성.','system');
+        addLog('지휘 혼선: 1~4턴 공격 -40%, 이동 -1 / 이후 공격 -15%. 동료 2칸 이내 공격 +55%.'+(campaignMission<=4?' OT-34 가상 편성.':''),'system');
     } else if (validVietnamCampaign) {
         const vietnamTurnLimit = getCampaignTurnLimit();
         addLog(campaignSide === 'nationalist'
@@ -4961,7 +4961,7 @@ function destroyUnitAndCargo(target, combatLoss = true) {
 
 function getSuicideMilitiaBlastTargets(unit) {
     if (!unit || unit.type !== 'suicide_militia' || unit.hp <= 0) return [];
-    return units.filter(target => !target.transportId && target.hp > 0 && target.category !== 'structure' &&
+    return units.filter(target => !target.transportId && target.hp > 0 && target.category !== 'structure' && target.category !== 'air' &&
         Math.max(Math.abs(target.x - unit.x), Math.abs(target.y - unit.y)) <= 1);
 }
 
@@ -10791,12 +10791,12 @@ function scanVietnamTraps(id,ai=false){
 }
 function getVietnamMedicTargets(medic){
  if(!isVietnamTrapBattle()||!medic||medic.type!=='vietnam_medic'||medic.hp<=0||medic.transportId)return [];
- return units.filter(u=>u.id!==medic.id&&u.owner===medic.owner&&u.hp>0&&!u.transportId&&u.category!=='structure'&&Math.max(Math.abs(u.x-medic.x),Math.abs(u.y-medic.y))<=1&&(u.hp<u.maxHp||u.trapImmobilized));
+ return units.filter(u=>u.id!==medic.id&&u.owner===medic.owner&&u.hp>0&&!u.transportId&&u.category!=='structure'&&Math.max(Math.abs(u.x-medic.x),Math.abs(u.y-medic.y))<=1&&((u.category==='infantry'&&u.hp<u.maxHp)||u.trapImmobilized));
 }
 function treatVietnamUnit(medicId,targetId,ai=false){
  const medic=getUnitById(medicId),target=getUnitById(targetId);
  if(!medic||gameOver||medic.fieldTreatmentTurn===turnNum||(medic.attacksUsed||0)>0||(!ai&&(medic.owner!=='player'||turn!=='player'))||!getVietnamMedicTargets(medic).includes(target))return false;
- const healed=Math.min(50,Math.max(0,target.maxHp-target.hp));target.hp+=healed;const freed=!!target.trapImmobilized;target.trapImmobilized=false;
+ const healed=target.category==='infantry'?Math.min(50,Math.max(0,target.maxHp-target.hp)):0;target.hp+=healed;const freed=!!target.trapImmobilized;target.trapImmobilized=false;
  if(freed)target.hasMoved=true;medic.fieldTreatmentTurn=turnNum;medic.hasMoved=true;consumeAttack(medic,true);
  addLog('의무대 → '+getUnitDisplayName(target.type,target.owner)+' 치료 +'+healed+'HP'+(freed?' · 이동 불가 해제(다음 턴 이동)':''),medic.owner);render();updateUI();return true;
 }
@@ -13754,45 +13754,45 @@ organizePurchaseButtons();
 render();
 animateSelection();
 </script>
-<script src="assets/korean-campaign.js?v=20261212-han3"></script>
+<script src="assets/korean-campaign.js?v=20261212-korea-roster"></script>
 <script src="assets/type59-tank-model.js?v=1"></script>
-<script src="assets/campaign-strategies.js?v=20261212-ccw5-capture"></script>
+<script src="assets/campaign-strategies.js?v=20261212-illustrated30b"></script>
 <script src="assets/skirmish-pace.js?v=20261212-text"></script>
 <script src="assets/unit-passive-traits.js?v=20261212-pass2"></script>
 <script src="assets/expanded-campaign-maps.js?v=20261019-mobile-assets"></script>
-<script src="assets/vietnam-phase-skills.js?v=20261020-front-reference"></script>
+<script src="assets/vietnam-phase-skills.js?v=20261212-illustrated30b"></script>
 <script src="assets/coalition-expansion.js?v=20261019-mobile-assets"></script>
 <script src="assets/nato-coalition-units.js?v=20261019-mobile-assets"></script>
 <script src="assets/regional-campaign-balance.js?v=20261212-td"></script>
-<script src="assets/korean-early-skills.js?v=20261024-adviser-jeep-v2"></script>
-<script src="assets/korean-late-skills.js?v=20261019-mobile-assets"></script>
+<script src="assets/korean-early-skills.js?v=20261212-illustrated30"></script>
+<script src="assets/korean-late-skills.js?v=20261212-illustrated30"></script>
 <script src="assets/warsaw-army-groups.js?v=bulgaria1-20261019-mobile-assets"></script>
 <script src="assets/auxiliary-support-units.js?v=20261019-mobile-assets"></script>
 <script src="assets/coalition-aircraft.js?v=20261019-mobile-assets"></script>
 <script src="assets/coalition-national-models.js?v=20261106-aa-fix"></script>
 <script src="assets/romanian-royal-guard-model.js?v=20261019-mobile-assets"></script>
-<script src="assets/unit-active-skills.js?v=20261212-active"></script>
+<script src="assets/unit-active-skills.js?v=20261212-active2"></script>
 <script src="assets/encyclopedia.js?v=20261212-ccw5-capture"></script>
 <script src="assets/river-village-and-air-defense.js?v=20261018-aa-models"></script>
-<script src="assets/skirmish-skill-sets.js?v=20261212-names2"></script>
+<script src="assets/skirmish-skill-sets.js?v=20261212-rokai2"></script>
 <script src="assets/artillery-model-upgrade.js?v=20261019-mobile-assets"></script>
 <script src="assets/soviet-d30-artillery.js?v=20261019-mobile-assets"></script>
 <script src="assets/nato-infantry-and-polish-truck.js?v=20261019-mobile-assets"></script>
-<script src="assets/china-late-skill-art.js?v=20261212-m4"></script>
+<script src="assets/china-late-skill-art.js?v=20261212-illustrated30"></script>
 <script src="assets/formations-and-wreckage.js?v=20261019-mobile-assets"></script>
 <script src="assets/army-selection.js?v=20261019-mobile-assets"></script>
 <script src="assets/urban-rework.js?v=20261019-mobile-assets"></script>
 <script src="assets/tactical-ai.js?v=20261019-mobile-assets"></script>
-<script src="assets/skill-art-corrections.js?v=20261212-names"></script>
+<script src="assets/skill-art-corrections.js?v=20261212-illustrated30"></script>
 <script src="assets/mountain-rework.js?v=20261019-mobile-assets"></script>
 <script src="assets/afghan-kabul-campaign.js?v=20261024-user-cover"></script>
-<script src="assets/afghan-soviet-strategies.js?v=20261019-mobile-assets"></script>
+<script src="assets/afghan-soviet-strategies.js?v=20261212-illustrated30"></script>
 <script src="assets/battle-periodic-events.js?v=20261128-hq"></script>
-<script src="assets/campaign-chronology.js?v=20261024-time-order"></script>
+<script src="assets/campaign-chronology.js?v=20261212-rhine73"></script>
 <script src="assets/afghan-missions-23.js?v=20261019-mobile-assets"></script>
 <script src="assets/afghan-topdown-armor.js?v=20261105-no-pouches"></script>
 <script src="assets/skirmish-infantry-data.js?v=20261128-13"></script>
-<script src="assets/skirmish-infantry-expansion.js?v=20261019-mobile-assets"></script>
+<script src="assets/skirmish-infantry-expansion.js?v=20261212-jam"></script>
 <script src="assets/afghan-resistance-and-fortifications.js?v=20261019-mobile-assets"></script>
 <script src="assets/vietnam-afghan-terrain.js?v=20261212-road"></script>
 <script>
@@ -13812,12 +13812,12 @@ drawTerrain=function(ctx){
 };
 </script>
 <script src="assets/extended-campaign-models.js?v=20261024-air-6"></script>
-<script src="assets/extended-campaigns.js?v=20261212-valley-ui"></script>
-<script src="assets/extended-combat-rework.js?v=20261112-rhine-finale"></script>
+<script src="assets/extended-campaigns.js?v=20261212-rhine73"></script>
+<script src="assets/extended-combat-rework.js?v=20261212-rhine73"></script>
 <script src="assets/supply-vehicles.js?v=20261212-hq"></script>
-<script src="assets/battle-progression.js?v=20261128-doctrine"></script>
+<script src="assets/battle-progression.js?v=20261212-korea-roster"></script>
 <script src="assets/israel-mission-supply.js?v=20261024-1"></script>
-<script src="assets/korean-armor-remodel.js?v=20261024-restore-topdown"></script>
+<script src="assets/korean-armor-remodel.js?v=20261212-korea-roster"></script>
 <script src="assets/campaign-supply-restrictions.js?v=20261024-1"></script>
 <script src="assets/precise-field-models.js?v=20261212-supply"></script>
 <script src="assets/vietnam-complete-models.js?v=20261024-1"></script>
@@ -13830,7 +13830,7 @@ drawTerrain=function(ctx){
 <script src="assets/beta-regional-polish.js?v=20261024-centered-super-event-2"></script>
 <script src="assets/campaign-infantry-unified.js?v=20261025-1"></script>
 <script src="assets/campaign-artillery-legacy-style.js?v=20261025-original-upright-2"></script>
-<script src="assets/middle-east-reference-models.js?v=20261028-reserve-9"></script>
+<script src="assets/middle-east-reference-models.js?v=20261212-illustrated30"></script>
 <script src="assets/dshk-air-defense-remodel.js?v=20261025-1"></script>
 <script src="assets/beta-objective-panel.js?v=20261025-1"></script>
 <script src="assets/suez-israel-expansion.js?v=20261031-roads-3"></script>
@@ -13839,7 +13839,7 @@ drawTerrain=function(ctx){
 <script src="assets/valley-event-polish.js?v=20261031-photo-fit-4"></script>
 <script src="assets/field-command-camp.js?v=20261031-1"></script>
 <script src="assets/europe-faction-artwork.js?v=20261031-1"></script>
-<script src="assets/nato-reference-skill-images.js?v=20261031-depth-2"></script>
+<script src="assets/nato-reference-skill-images.js?v=20261212-illustrated30"></script>
 <script src="assets/fulda-urban-map.js?v=20261031-1"></script>
 <script src="assets/fulda-cathedral.js?v=20261031-1"></script>
 <script src="assets/fulda-tragedy-event.js?v=20261118-preload"></script>
@@ -13850,8 +13850,8 @@ drawTerrain=function(ctx){
 <script src="assets/battle-render-tuning.js?v=20261101-1"></script>
 <script src="assets/fulda-grand-fountain.js?v=20261101-1"></script>
 <script src="assets/middle-east-additive-maps.js?v=20261118-valley-edges"></script>
-<script src="assets/armored-echelon-skill-art.js?v=20261101-1"></script>
-<script src="assets/breakthrough-barrage-skill-art.js?v=20261101-1"></script>
+<script src="assets/armored-echelon-skill-art.js?v=20261212-illustrated30"></script>
+<script src="assets/breakthrough-barrage-skill-art.js?v=20261212-illustrated30"></script>
 <script src="assets/weser-initial-forces.js?v=20261105-no-pouches"></script>
 <script src="assets/weser-defeat-continuation.js?v=20261101-2"></script>
 <script src="assets/europe-prototype-tanks.js?v=20261102-1"></script>
@@ -13861,7 +13861,7 @@ drawTerrain=function(ctx){
 <script src="assets/rhine-reference-roles.js?v=20261103-12"></script>
 <script src="assets/rhine-unit-remodel.js?v=20261103-4"></script>
 <script src="assets/rhine-recoilless.js?v=20261103-13"></script>
-<script src="assets/rhine-soviet-cavalry.js?v=20261103-15"></script>
+<script src="assets/rhine-soviet-cavalry.js?v=20261212-rhine73"></script>
 <script src="assets/afghan-b10-remodel.js?v=20261103-18"></script>
 <script src="assets/infantry-gun-reference.js?v=20261117-overhead-4"></script>
 <script src="assets/rhine-mission-three-targets.js?v=20261104-1"></script>
@@ -13872,7 +13872,7 @@ drawTerrain=function(ctx){
 <script src="assets/infantry-gun-model.js?v=20261104-1"></script>
 <script src="assets/chinese-civil-war-infantry.js?v=20261114-shared"></script>
 <script src="assets/chinese-campaign-equipment.js?v=20261212-ccw-armor"></script>
-<script src="assets/chinese-campaign-environment.js?v=20261104-6"></script>
+<script src="assets/chinese-campaign-environment.js?v=20261212-bridge"></script>
 <script src="assets/skirmish-detailed-personnel.js?v=20261117-overhead"></script>
 <script src="assets/individual-unit-pouches.js?v=20261105-no-pouches"></script>
 <script src="assets/skirmish-role-reference.js?v=20261105-no-pouches"></script>
@@ -13927,14 +13927,15 @@ drawTerrain=function(ctx){
 <script src="assets/missile-directional-impact.js?v=1"></script>
 <script src="assets/headquarters-ui-polish.js?v=20261128-1"></script>
 <script src="assets/headquarters-overhead-infantry.js?v=20261129-17"></script>
-<script src="assets/special-operations-and-floors.js?v=20261212-turn"></script>
+<script src="assets/special-operations-and-floors.js?v=20261212-jam"></script>
 <script src="assets/guard-unit-skills.js?v=20261212-turn"></script>
 <script src="assets/quick-start.js?v=20261206-2"></script>
 <script src="assets/campaign-progress.js?v=20261206-2"></script>
+<script src="assets/rhine-story.js?v=20261212-1"></script>
 <script src="assets/first-battle-tutorial.js?v=20261208-1"></script>
 <script src="assets/engineer-and-forest-rules.js?v=20261208-1"></script>
 <script src="assets/eu-me-battlefield-terrain.js?v=20261212-roads2"></script>
-<script src="assets/campaign-uniform-corrections.js?v=20261208-1"></script>
+<script src="assets/campaign-uniform-corrections.js?v=20261212-korea-roster"></script>
 <script src="assets/korean-map-scenery.js?v=20261208-1"></script>
 <script src="assets/campaign-aerial-personnel.js?v=4"></script>
 <script src="assets/campaign-aerial-heavy.js?v=3"></script>

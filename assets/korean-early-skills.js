@@ -1,8 +1,8 @@
 // 한국전쟁 초기 1·2임무 고유 스킬. 후반 UN군·중공군 편성은 유지.
 const KOREAN_EARLY_STRATEGIES={
- nationalist:[{id:'korean_allied_reinforce',name:'반공주의 정서',kind:'infantryattack',amount:20,cooldown:4,image:'assets/skill-korea-anticommunist-model.svg'},
- {id:'korean_field_support',name:'미 군사고문단',kind:'resupply',amount:100,healing:20,cooldown:4,image:'assets/skill-korea-us-adviser-jeep-v2-model.svg'}],
- people:[{id:'northern_wave',name:'기습 남침',kind:'infantrymove',amount:1,cooldown:4,image:'assets/skill-korea-surprise-invasion-v5.svg',imageSize:'detailed'},
+ nationalist:[{id:'korean_allied_reinforce',name:'반공주의 정서',kind:'infantryattack',amount:20,cooldown:4,image:'assets/skill-korea-plate-kr-resolve.svg'},
+ {id:'korean_field_support',name:'미 군사고문단',kind:'resupply',amount:100,healing:20,cooldown:4,image:'assets/skill-korea-plate-kr-advisers.svg'}],
+ people:[{id:'northern_wave',name:'기습 남침',kind:'infantrymove',amount:1,cooldown:4,image:'assets/skill-korea-plate-kr-border.svg',imageSize:'detailed'},
  {id:'mountain_march',name:'소련의 무기 지원',kind:'infantryattack',amount:20,cooldown:4,image:'assets/skill-korea-china-aid-model.svg'}]
 };
 const koreanEarlyStrategies=getCampaignStrategies;

@@ -26,8 +26,8 @@ function arrangeCampaignChronology(){
   ['.campaign-chronology-entry[data-campaign-card="vietnamWarCampaign"]','CAMPAIGN 03'],
   ['.campaign-chronology-entry[data-campaign-card="slovakSpringCampaign"]','CAMPAIGN 04'],
   ['.extended-campaign-entry[data-campaign="middle_east_1973"]','CAMPAIGN 05 · 1973'],
-  ['.campaign-chronology-entry[data-campaign-card="afghanCampaign"]','CAMPAIGN 06'],
-  ['.extended-campaign-entry[data-campaign="europe_total_war"]','ALTERNATE CAMPAIGN 01 · 1980년대']
+  ['.extended-campaign-entry[data-campaign="europe_total_war"]','대체역사 · 1973년 10월'],
+  ['.campaign-chronology-entry[data-campaign-card="afghanCampaign"]','CAMPAIGN 06']
  ];
  for(const [selector,label]of order){const group=document.querySelector(selector);if(!group)continue;anchor.before(group);const number=group.querySelector('.campaign-number');if(number)number.textContent=label;}
 }

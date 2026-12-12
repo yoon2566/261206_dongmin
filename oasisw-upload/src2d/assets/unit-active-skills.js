@@ -37,7 +37,7 @@ window.unitActiveSkills=[
  {name:'잔해 제거',units:'잔해 제거가 가능한 공병부대',category:'engineer',description:'인접한 전장 잔해를 선택해 제거합니다. 부대별 작업 가능 조건을 따릅니다.'},
  {name:'야전 보급',units:'군수지원대',category:'support',cooldown:2,description:'주변 3×3 범위의 손상 아군 체력을 50 회복합니다. 행동을 종료하며 최대 체력을 넘지 않습니다. 보급 고립 시 회복 제한을 받습니다.'},
  {name:'야전 치료',units:'미국 전투의무병·루마니아 야전의무병',category:'support',description:'인접한 부상 아군 보병 1개를 선택해 30HP 회복합니다. 차량 수리와 구별되는 의무병 행동입니다.'},
- {name:'베트남 야전 치료',units:'베트남 야전 의무대',category:'support',description:'인접 아군의 체력을 50 회복하고 함정으로 인한 이동 불가를 해제합니다. 이동 후 치료 가능, 턴당 1회.'},
+ {name:'베트남 야전 치료',units:'베트남 야전 의무대',category:'support',description:'인접 아군 보병의 체력을 50 회복하고, 인접 아군의 함정으로 인한 이동 불가를 해제합니다. 이동 후 치료 가능, 턴당 1회.'},
  {name:'주변 부대 보급',units:'보급 트럭·보급 헬기 등 이동 보급차량',category:'support',description:'적재된 보급품 1회분으로 범위 안 아군을 보급합니다. 적재량을 소진하면 본부 주변에서 재적재해야 합니다.'},
  {name:'용기를 북돋으라',units:'미국·영국·소련·동독 군악대',category:'support',cooldown:3,description:'주변 2칸 아군 보병이 다음 아군 턴 시작까지 받는 피해 15% 감소. 군악대의 이동·행동 소모. 효과 중첩 불가, 진영당 군악대 1개.'},
  {name:'특공(수류탄)',units:'한국전쟁 국군 대전차 특공대',category:'combat',cooldown:4,description:'한국전쟁 전용. 체력이 20 이상이고 공격 전이면 이동한 뒤에도 쓸 수 있습니다. 인접한 적 전차 중 체력이 가장 높은 유닛 하나에 130 피해를 주고 자신의 현재 체력 절반을 올림해 잃습니다. 사용 후 행동을 마칩니다.'},
@@ -47,7 +47,7 @@ window.unitActiveSkills=[
  {name:'대전차 지뢰 제거',units:'무자헤딘 산악공병대',category:'engineer',description:'인접한 대전차 지뢰를 제거합니다. 공병의 이동·공격 행동을 소모합니다.'},
  {name:'돌다리 설치',units:'무자헤딘 산악공병대',category:'engineer',cost:60,description:'인접 강 칸에 보병·차량이 통과할 수 있는 돌다리를 놓습니다. 이동·공격 행동을 소모합니다.'},
  {name:'함정 설치 / 제거',units:'베트콩 함정 공병·베트남 정부군 전투공병대',category:'engineer',description:'베트남 전쟁 4·5장. 베트콩 공병은 전방 함정·나무 철퇴·대전차 지뢰 중 설치할 종류를 선택합니다. 정부군 전투공병대는 주변 함정 제거를 사용할 수 있습니다.'},
- {name:'자폭 실행',units:'자폭 민병대',category:'combat',description:'자신과 주변 3×3 범위의 전투 유닛을 즉시 파괴합니다. 아군도 피해 대상이며 핵심 시설은 제외됩니다. 이동 후 사용 가능합니다.'},
+ {name:'자폭 실행',units:'자폭 민병대',category:'combat',description:'자신과 주변 3×3 범위의 지상 전투 유닛을 즉시 파괴합니다. 아군도 피해 대상이며 핵심 시설과 항공기는 제외됩니다. 이동 후 사용 가능합니다.'},
  {name:'사격 후 재이동',units:'재이동 가능한 자주포',category:'combat',description:'사격 후 재이동 가능한 상태에서 위치를 변경합니다. 일반 이동과 별도인 자주포의 진지 이탈 행동입니다.'},
  {name:'공중강하 투입',units:'공수대대·공수전차·불가리아 제68 공수정찰대',category:'deploy',description:'구매 시 빈 지상 칸을 선택해 강하합니다. 강하한 턴에는 이동 불가, 공격 가능. 현장 부대를 재강하시키는 기능이 아니라 신규 부대 투입입니다.'}
 ];

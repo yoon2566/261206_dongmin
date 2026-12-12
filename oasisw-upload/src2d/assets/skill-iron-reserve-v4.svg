@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="480" viewBox="0 0 720 480" role="img" aria-label="견고한 무쇠덩어리" stroke-linejoin="round" stroke-linecap="round">
+<title>견고한 무쇠덩어리</title>
+<desc>철도 하역장에 도착한 중형전차 한 대</desc>
+<defs><clipPath id="card"><rect x="7" y="7" width="706" height="466" rx="23"/></clipPath></defs>
+<g clip-path="url(#card)">
+<defs>
+<linearGradient id="steel" x2=".1" y2="1"><stop stop-color="#1b3949"/><stop offset=".37" stop-color="#627d81"/><stop offset=".7" stop-color="#dbad72"/><stop offset="1" stop-color="#664936"/></linearGradient>
+<linearGradient id="green" x2="0" y2="1"><stop stop-color="#9ba476"/><stop offset=".58" stop-color="#667553"/><stop offset="1" stop-color="#3d5243"/></linearGradient>
+<linearGradient id="plating" x2="0.2" y2=".93"><stop stop-color="#77875b"/><stop offset="1" stop-color="#233832"/></linearGradient>
+<linearGradient id="flat" x2="0.3" y2="1"><stop stop-color="#9c6144"/><stop offset=".8" stop-color="#503938"/></linearGradient>
+<radialGradient id="lamp"><stop stop-color="#fffac3"/><stop offset=".16" stop-color="#ffdb86"/><stop offset="1" stop-color="#ffa74d" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="720" height="480" fill="url(#steel)"/>
+<circle cx="563" cy="191" r="123" fill="url(#lamp)" opacity=".54"/>
+<path d="M464 172H612M338 140H502M525 120H706M13 167H144" opacity=".34" stroke="#e3d9b1" stroke-width="5"/>
+<path fill="#415359" d="M-10 241H125V214L176 191L218 211L252 189L321 214V296H387V234H449V220L504 187L559 216L604 184L700 215H724V371H-4Z"/>
+<path d="M168 217V111H189V211M620 204V129H636V216M651 227V109H674V220" fill="#354b51"/>
+<path d="M166 134H190M651 128H674M651 143H674M618 149H636" stroke="#ae8d70" stroke-width="7"/>
+<path d="M192 109Q204 89 260 92H428L356 108L234 115L191 121M668 110L697 92L726 90V114H699Z" fill="#b4b6a1" opacity=".37"/>
+<path d="M45 261V148L151 98L198 150H215M438 311V238L496 208L593 229V310" fill="none" stroke="#243e43" stroke-width="9"/>
+<path d="M65 317V123L640 87V314M66 155L639 113M68 123L114 151L167 117L211 147L251 113L307 136L354 105L401 133L450 100L509 121L555 93L603 116L637 89" fill="none" stroke="#1a3239" stroke-width="8"/>
+<g fill="#233a40"><path d="M-2 290H51V220L79 213V237H241V378H0ZM553 259H722V381H532Z"/></g>
+<path d="M10 277H231M584 303H716" stroke="#e7b870" stroke-width="10" stroke-dasharray="14 12"/>
+<path d="M551 130V172L535 183V191H571V183L558 171V130Z" fill="#172e35"/>
+<circle cx="553" cy="193" r="67" fill="url(#lamp)" opacity=".65"/><ellipse cx="553" cy="193" rx="12" ry="5" fill="#fff0ac"/>
+<path d="M-20 339L713 361L736 480H-4Z" fill="#22383a"/>
+<path d="M390 477L720 411M547 478L720 439" fill="none" stroke="#929688" stroke-width="7"/>
+<g stroke="#102328" stroke-width="5">
+<path d="M-9 425L185 474L682 381L541 347L-30 345Z" fill="#ab9166"/>
+<path d="M-8 413L198 457L686 373V402L202 491L-6 458Z" fill="url(#flat)"/>
+<path d="M194 458V484M300 437V467M425 417V450M549 406V426M649 384V403" stroke="#362c28" stroke-width="8"/>
+<path d="M211 458L668 380" stroke="#e5b570" stroke-width="4"/>
+<path d="M3 424L192 465M218 469L296 456M552 413L635 398" stroke="#edcf98" stroke-width="5" stroke-dasharray="13 9"/>
+<path d="M107 337L219 313L341 366L269 425L156 408Q125 384 107 337Z" fill="#172627"/>
+<path d="M220 344L595 302L629 325L606 372L303 433Q235 436 220 344Z" fill="#22312e" stroke-width="7"/>
+<g fill="#4c5d4b" stroke-width="4">
+<g transform="translate(303 389) scale(1)"><circle r="32"/><circle r="22" fill="#304139" stroke="#8c956c"/><circle r="9" fill="#a4a672"/></g>
+<g transform="translate(358 379.5) scale(0.959)"><circle r="32"/><circle r="22" fill="#304139" stroke="#8c956c"/><circle r="9" fill="#a4a672"/></g>
+<g transform="translate(413 370) scale(0.918)"><circle r="32"/><circle r="22" fill="#304139" stroke="#8c956c"/><circle r="9" fill="#a4a672"/></g>
+<g transform="translate(468 360.5) scale(0.877)"><circle r="32"/><circle r="22" fill="#304139" stroke="#8c956c"/><circle r="9" fill="#a4a672"/></g>
+<g transform="translate(523 351) scale(0.836)"><circle r="32"/><circle r="22" fill="#304139" stroke="#8c956c"/><circle r="9" fill="#a4a672"/></g>
+<g transform="translate(578 341.5) scale(0.7949999999999999)"><circle r="32"/><circle r="22" fill="#304139" stroke="#8c956c"/><circle r="9" fill="#a4a672"/></g>
+</g>
+<path d="M88 306L157 266L490 239L605 264L643 316L238 374L91 345Z" fill="url(#green)"/>
+<path d="M106 313L241 337L603 287L644 316L238 373L91 345Z" fill="#364d40"/>
+<path d="M82 323L223 352L238 387L81 349Z" fill="url(#plating)"/>
+<path d="M250 322L593 278L649 309L246 365L221 335Z" fill="url(#green)"/>
+<path d="M267 347L622 302M122 314L212 330" stroke="#c7c68c" stroke-width="4"/>
+<path d="M119 296L172 257L301 228L525 232L597 278L254 325Z" fill="#86956e"/>
+<path d="M120 300L253 325L296 288L176 269Z" fill="#657759"/>
+<path d="M238 249Q250 186 328 179L388 174Q463 169 500 216L515 250L478 265L309 285L233 268Z" fill="url(#green)"/>
+<path d="M247 231L304 240L331 276L244 263L230 255Z" fill="#455b4c" stroke="none"/>
+<path d="M280 199Q309 181 367 180L428 183L454 194L395 188L324 194Z" fill="#ccca8b" stroke="none"/>
+<path d="M315 185V168L378 162L390 176Z" fill="#68795d"/>
+<path d="M270 231L249 253L50 261L39 243Z" fill="#61745a"/>
+<path d="M43 243L77 242L81 263L43 264Z" fill="#475b4b"/>
+<path d="M96 245L248 238" stroke="#b6bb84" stroke-width="3"/>
+<path d="M387 202L395 219L415 219L400 232L406 251L387 240L369 252L374 232L358 220L380 218Z" stroke="#eed69c" fill="#b54734" stroke-width="3"/>
+<path d="M102 311L123 309L134 326L105 324ZM203 329L221 325L242 337L217 340Z" fill="#f6dd92" stroke-width="4"/>
+<path d="M590 318L605 367M255 366L236 441" stroke="#b1a67c" stroke-width="5"/>
+</g>
+<path d="M24 472L89 438L166 468L195 490H0Z" fill="#1a292c"/>
+<path d="M0 480H720V457L665 455L624 467L550 469L498 480Z" fill="#0f2529"/>
+
+<rect x="0" y="0" width="720" height="81" rx="0" fill="#122b34" stroke="none" stroke-width="2"/>
+<path d="M18 80H702" fill="none" stroke="#cebd83" stroke-width="3"/>
+<rect x="25" y="22" width="7" height="42" rx="2" fill="#dbb96d" stroke="none" stroke-width="2"/>
+<text x="46" y="59" fill="#f6edcf" font-family="Malgun Gothic, Noto Sans KR, sans-serif" font-weight="700" letter-spacing="-1.4" font-size="45">견고한 무쇠덩어리</text>
+<path d="M485 10H712V79H463Z" fill="#253e43" stroke="none" stroke-width="2"/>
+<path d="M489 18L471 71" fill="none" stroke="#dbb96d" stroke-width="3"/>
+<g text-anchor="middle">
+<text x="592" y="58" fill="#ffda88" font-family="Malgun Gothic, Noto Sans KR, sans-serif" font-weight="700" letter-spacing="-0.5" font-size="42">1대 증원</text>
+</g>
+</g>
+<rect x="7" y="7" width="706" height="466" rx="23" fill="none" stroke="#9da888" stroke-width="3"/>
+</svg>

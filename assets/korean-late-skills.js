@@ -1,15 +1,15 @@
 // 한국전쟁 3·4·5임무의 선택형 전략 스킬.
 const KOREAN_LATE_STRATEGIES={
- nationalist:[{id:'korean_allied_reinforce',name:'미합중국의 개입',kind:'resupply',amount:220,healing:35,cooldown:4,image:'assets/skill-korea-us-intervention-model.svg'},
- {id:'korean_field_support',name:'UN 연합군 결성',kind:'summon',category:'infantry',count:2,cooldown:5,image:'assets/skill-korea-un-formation-model.svg'}],
+ nationalist:[{id:'korean_allied_reinforce',name:'미군 군수·의무 지원',kind:'resupply',amount:220,healing:35,cooldown:4,image:'assets/skill-korea-us-intervention-model.svg'},
+ {id:'korean_field_support',name:'유엔군 보병 증원',kind:'summon',category:'infantry',count:2,cooldown:5,image:'assets/skill-korea-un-formation-model.svg'}],
  people:[{id:'northern_wave',name:'전선 예비대 투입',kind:'summon',category:'infantry',count:2,cooldown:4,image:'assets/skill-korea-reserve-wave-model.svg'},
- {id:'mountain_march',name:'포병 집중사격',kind:'korean_artillery',amount:25,cooldown:4,image:'assets/skill-korea-artillery-concentration-model.svg'}]
+ {id:'mountain_march',name:'포병 집중사격',kind:'korean_artillery',amount:25,cooldown:4,image:'assets/skill-korea-plate-kr-fire.svg'}]
 };
 const koreanLateStrategies=getCampaignStrategies;
 getCampaignStrategies=function(owner='player'){
  if(gameMode==='campaign'&&campaignId==='korean_war'&&[3,4,5].includes(campaignMission)){
   const side=owner==='player'?campaignSide:campaignSide==='nationalist'?'people':'nationalist';
-  return KOREAN_LATE_STRATEGIES[side].map(s=>({...s,name:campaignMission===5&&s.id==='northern_wave'?'중공군 포위 예비대':s.name,...(campaignMission!==5&&s.id==='northern_wave'?{image:'assets/skill-korea-frontline-reserves-v2-model.svg',imageSize:'detailed'}:{})}));
+  return KOREAN_LATE_STRATEGIES[side].map(s=>({...s,name:campaignMission===5&&s.id==='northern_wave'?'중공군 포위 예비대':s.name,...(campaignMission!==5&&s.id==='northern_wave'?{image:'assets/skill-korea-plate-kr-reserves.svg',imageSize:'detailed'}:{})}));
  }
  return koreanLateStrategies(owner);
 };
@@ -39,7 +39,7 @@ getEffectiveAtk=function(a,d){const value=koreanLateAttack(a,d);return gameMode=
 const koreanLateFactionMenu=openCampaignFactionSelect;
 openCampaignFactionSelect=function(){
  koreanLateFactionMenu();if(campaignId!=='korean_war'||![3,4,5].includes(selectedCampaignMission))return;
- document.getElementById('campaignNationalistDesc').innerHTML+='<br><br><b>고유 스킬: 미합중국의 개입 / UN 연합군 결성</b>';
+ document.getElementById('campaignNationalistDesc').innerHTML+='<br><br><b>고유 스킬: 미군 군수·의무 지원 / 유엔군 보병 증원</b>';
  document.getElementById('campaignPeopleDesc').innerHTML+='<br><br><b>고유 스킬: '+(selectedCampaignMission===5?'중공군 포위 예비대':'전선 예비대 투입')+' / 포병 집중사격</b>';
 };
 

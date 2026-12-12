@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="480" viewBox="0 0 720 480" role="img" aria-label="예비 경전차 투입" stroke-linecap="round" stroke-linejoin="round">
+<title>예비 경전차 투입</title>
+<desc>1대 증원. 산길에서 경광등을 밝힌 구난차와 뒤따르는 작은 궤도 차량이 먼지를 일으키며 돌아온다.</desc>
+<defs>
+<clipPath id="edge"><rect x="7" y="7" width="706" height="466" rx="23"/></clipPath>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#233f52"/><stop offset="1" stop-color="#bad1b3"/></linearGradient>
+<linearGradient id="rd" x2=".15" y2="1"><stop stop-color="#a0aa95"/><stop offset="1" stop-color="#566965"/></linearGradient>
+<linearGradient id="olive" x2="0" y2="1"><stop stop-color="#b8bf86"/><stop offset="1" stop-color="#687951"/></linearGradient>
+<linearGradient id="deep" x2="0" y2="1"><stop stop-color="#758969"/><stop offset="1" stop-color="#384c41"/></linearGradient>
+<linearGradient id="glass" x2=".3" y2="1"><stop stop-color="#112c3b"/><stop offset=".8" stop-color="#376068"/><stop offset="1" stop-color="#68918c"/></linearGradient>
+<linearGradient id="shade" x2="0" y2="1"><stop stop-color="#14272b" stop-opacity="0"/><stop offset="1" stop-color="#081b28" stop-opacity=".67"/></linearGradient>
+<radialGradient id="halo"><stop stop-color="#fff4b4"/><stop offset=".33" stop-color="#ffbd3b" stop-opacity=".88"/><stop offset="1" stop-color="#ffb337" stop-opacity="0"/></radialGradient>
+<pattern id="etch" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 5L5 0" stroke="#11242a" stroke-opacity=".08" stroke-width="1"/></pattern>
+<path id="pine" d="M0 0L-13 31 -8 29 -21 50 -15 48 -26 70 -4 68 -4 78 4 78 4 68 25 70 14 48 20 51 8 29 13 32Z"/>
+<g id="tyre" stroke="#142829" stroke-width="3">
+ <ellipse cx="9" cy="0" rx="31" ry="38" fill="#112326"/>
+ <ellipse rx="30" ry="38" fill="#2b3c38"/>
+ <ellipse rx="24" ry="31" fill="none" stroke="#58635a" stroke-width="1.5" stroke-dasharray="6 6"/>
+ <ellipse rx="18" ry="23" fill="#91a178"/>
+ <ellipse rx="12" ry="16" fill="#536450"/>
+ <ellipse rx="5" ry="8" fill="#bfbd86" stroke-width="2"/>
+</g>
+<g id="disc"><circle r="13" fill="#708269" stroke="#0f2529" stroke-width="3"/><circle r="6" fill="#334b44" stroke="#acb791" stroke-width="2"/></g>
+</defs>
+<g clip-path="url(#edge)">
+<rect width="720" height="480" fill="#233d42"/>
+<rect y="76" width="720" height="235" fill="url(#sky)"/>
+<circle cx="238" cy="171" r="60" fill="#eee5b3" opacity=".86"/>
+<g fill="#deead5" opacity=".42"><path d="M18 137H173L112 141H24ZM98 123H238L178 126H84ZM217 162H367L332 166H212ZM295 135H531L389 139H321Z"/></g>
+<path d="M0 170L40 154 133 213 190 177 233 205 352 115 420 158 467 138 551 201 642 122 720 154V280H0Z" fill="#55767d"/>
+<path d="M244 197L352 115 416 157 365 141 333 152 341 138 295 176 303 155ZM462 143L467 138 529 185 480 157 466 161ZM567 189L642 122 694 146 643 135 614 165 617 144Z" fill="#b6cdc0"/>
+<path d="M0 132L80 208 104 194 214 239 310 185 389 214 487 178 524 191 585 161 618 173 720 113V330H0Z" fill="#38565d"/>
+<path d="M0 199L185 252 291 224 401 238 520 210 645 219 720 147V340H0Z" fill="#233f44"/>
+<g fill="#203c40"><use href="#pine" x="21" y="151"/><use href="#pine" x="59" y="176"/><use href="#pine" x="90" y="196"/><use href="#pine" x="308" y="189"/><use href="#pine" x="643" y="168"/><use href="#pine" transform="translate(678 126) scale(1.44)"/><use href="#pine" transform="translate(708 102) scale(1.88)"/></g>
+<path d="M0 243Q348 253 720 348V480H0Z" fill="url(#rd)"/>
+<path d="M0 311Q291 387 510 480H0Z" fill="#304747"/>
+<path d="M0 310Q298 387 461 471L417 467Q254 389 0 315Z" fill="#b2b894"/>
+<path d="M21 287L191 328 124 319ZM139 342L371 395 295 389ZM473 420L720 468 681 470ZM615 317L720 342V347Z" fill="#e5ce97" opacity=".62"/>
+<g fill="#c7c396" opacity=".48">
+<path d="M0 252Q20 228 45 246Q65 221 96 259L159 304Q92 311 0 281ZM82 303Q118 291 162 307Q163 290 206 298Q188 260 235 274Q267 246 308 278Q351 277 367 329L351 369Q201 341 82 303Z"/>
+<path d="M78 346Q130 326 184 341Q209 317 244 341Q259 331 307 363L353 394Q209 359 78 346Z"/>
+</g>
+<g fill="#f6de9c" opacity=".75"><circle cx="227" cy="261" r="4"/><circle cx="242" cy="269" r="2"/><circle cx="65" cy="228" r="3"/><circle cx="35" cy="253" r="3"/><circle cx="239" cy="343" r="4"/><circle cx="192" cy="329" r="3"/><circle cx="178" cy="321" r="2"/></g>
+<path d="M37 290L178 281 263 307 197 324 68 309ZM235 368L322 326 701 377 646 431 519 449 301 401Z" fill="#10272a" opacity=".7"/>
+<g stroke="#102729" stroke-width="4">
+<path d="M48 264L171 273 230 282 218 307 176 311 75 300 52 284Z" fill="#192e30"/>
+<path d="M51 260L163 271 174 286 159 309 75 301 51 284Z" fill="#243833"/>
+<use href="#disc" transform="translate(76 282) scale(.86)"/><use href="#disc" x="99" y="286"/><use href="#disc" x="125" y="288"/><use href="#disc" x="151" y="289"/>
+<path d="M80 240L94 213 137 208 172 221 180 247Z" fill="url(#deep)"/>
+<path d="M87 232L96 214 136 210 147 229 143 243Z" fill="url(#olive)"/>
+<path d="M116 210L121 204H143L148 212Z" fill="#7f9566"/>
+<path d="M37 261L60 232 176 242 214 250 241 280 176 287 159 269Z" fill="#566e51"/>
+<path d="M37 261L60 232 143 239 168 272Z" fill="url(#olive)"/>
+<path d="M143 239L214 250 189 256 155 253Z" fill="#bcc99f" stroke-width="2"/>
+<path d="M185 274L229 270" stroke="#d7be6b" stroke-width="6"/>
+<path d="M105 253L117 248 109 264Z" fill="#e8deb9" stroke="none"/>
+<path d="M214 293Q249 321 297 315" fill="none" stroke-width="6"/>
+<path d="M214 291Q249 319 297 313" fill="none" stroke="#f1c362" stroke-width="2"/>
+</g>
+<g stroke="#102629" stroke-width="5">
+<path d="M285 307L521 328 648 329V391L573 414 477 400 308 365Z" fill="#132b2c"/>
+<use href="#tyre" transform="translate(609 371) scale(.95 1.07)"/>
+<path d="M278 233L337 221 404 231 422 299 273 295Z" fill="#364e45"/>
+<path d="M281 232L335 236 344 300 273 295Z" fill="#768d64"/>
+<path d="M281 232L337 221 396 229 335 236Z" fill="#9fad79"/>
+<path d="M306 258L338 184 372 182 404 263 363 273 350 223 338 266Z" fill="#455d4c"/>
+<path d="M300 260L335 184 352 187 373 262 345 260 338 224 322 261Z" fill="#cfa649"/>
+<path d="M280 246L413 263 439 345 277 321 265 313Z" fill="url(#olive)"/>
+<path d="M272 287L421 303 426 337 267 315Z" fill="#4f664c" stroke-width="3"/>
+<path d="M288 255L288 285M316 258L316 286M345 261V290M374 265V295" stroke="#4c5b3d" stroke-width="3"/>
+<path d="M276 298L401 314" stroke="#d9ae52" stroke-width="9"/>
+<path d="M276 298L401 314" stroke="#263533" stroke-width="9" stroke-dasharray="7 12"/>
+<use href="#tyre" transform="translate(306 341) rotate(-4) scale(.87 .89)"/>
+<use href="#tyre" transform="translate(370 352) rotate(-4) scale(.92 .98)"/>
+<path d="M262 322L284 305 391 319 419 349 412 364 385 333 286 319 267 337Z" fill="#677c54"/>
+<path d="M401 337L396 201 429 177 570 174 620 200 638 266 676 304 675 361 526 385 485 361Z" fill="url(#deep)"/>
+<path d="M398 202L429 177 570 174 613 196 507 212Z" fill="#b4bf86"/>
+<path d="M397 202L507 212 532 276 563 320 550 378 488 364 473 320 405 326Z" fill="url(#olive)"/>
+<path d="M396 202L511 211 616 197" stroke="#d2cf91" stroke-width="6"/>
+<path d="M413 215L490 222 511 272 412 261Z" fill="url(#glass)"/>
+<path d="M521 222L609 211 627 266 538 274Z" fill="url(#glass)"/>
+<path d="M420 219L452 222 425 257 418 256ZM465 223L481 225 452 262 437 260ZM534 227L572 221 546 264ZM587 218L606 217 570 266 552 268Z" fill="#88b4ad" stroke="none" opacity=".65"/>
+<path d="M412 270L474 276 476 321 414 314Z" fill="none" stroke="#536649" stroke-width="2.5"/>
+<path d="M422 279L439 281" stroke-width="5"/>
+<path d="M434 294L453 287 462 297 450 308 441 307 449 298Z" fill="#f0dc9d" stroke="none"/>
+<path d="M537 275L636 266 676 303 561 319Z" fill="#a2b382"/>
+<path d="M536 283L568 313 658 302" fill="none" stroke="#cfcd90" stroke-width="3"/>
+<path d="M564 318L677 303V360L565 377Z" fill="#44564a"/>
+<path d="M588 324L651 315V340L589 349Z" fill="#182d2e" stroke-width="3"/>
+<path d="M595 331L644 324M595 340L644 333" stroke="#718372" stroke-width="3"/>
+<path d="M564 329L582 326V342L564 345ZM657 316L673 314V329L657 331Z" fill="#ffe8a4" stroke-width="3"/>
+<path d="M542 358L682 342V364L542 386Z" fill="#263938" stroke-width="4"/>
+<path d="M550 365L673 350" stroke="#edb449" stroke-width="12" stroke-dasharray="14 13"/>
+<use href="#tyre" transform="translate(485 376) rotate(-4) scale(1.14 1.18)"/>
+<path d="M423 348L453 311 512 318 548 357 549 382 532 377 508 339 461 333 430 368Z" fill="#5c7358" stroke-width="4"/>
+<path d="M434 345L457 319 511 325 532 349" fill="none" stroke="#c4c48b" stroke-width="3"/>
+<path d="M460 191V181L526 179 531 191Z" fill="#162c2e" stroke-width="3"/>
+<path d="M468 180V166Q468 160 476 160H512Q520 160 521 167V179Z" fill="#e79521" stroke-width="3"/>
+</g>
+<circle cx="494" cy="169" r="56" fill="url(#halo)"/>
+<rect x="472" y="164" width="44" height="11" rx="4" fill="#fff9b1"/>
+<path d="M434 164L454 166M453 136L467 151M493 124V144M535 135L521 150M536 165L556 162" stroke="#ffda77" stroke-width="4"/>
+<path d="M183 368Q201 337 245 353Q281 321 321 362Q350 340 378 382L428 411Z" fill="#cbb48a" opacity=".36"/>
+<g fill="#d8c297"><circle cx="201" cy="348" r="3"/><circle cx="231" cy="360" r="3"/><circle cx="258" cy="333" r="5"/><circle cx="282" cy="367" r="5"/><circle cx="353" cy="385" r="3.5"/><circle cx="379" cy="394" r="2.5"/></g>
+<path d="M8 371L78 401M191 393L362 470M552 436L670 467M620 413L715 433" stroke="#afaf8e" stroke-width="4"/>
+<rect y="405" width="720" height="70" fill="url(#shade)"/>
+<rect y="80" width="720" height="390" fill="url(#etch)"/>
+<rect width="720" height="81" fill="#122b34"/>
+<path d="M18 80H702" fill="none" stroke="#cebd83" stroke-width="3"/>
+<rect x="25" y="22" width="7" height="42" rx="2" fill="#dbb96d"/>
+<text x="46" y="59" fill="#f6edcf" font-family="Malgun Gothic, Noto Sans KR, sans-serif" font-weight="700" letter-spacing="-1.4" font-size="45">예비 경전차 투입</text>
+<path d="M485 10H712V79H463Z" fill="#253e43"/>
+<path d="M489 18L471 71" fill="none" stroke="#dbb96d" stroke-width="3"/>
+<text x="592" y="58" text-anchor="middle" fill="#ffda88" font-family="Malgun Gothic, Noto Sans KR, sans-serif" font-weight="700" letter-spacing="-0.5" font-size="42">1대 증원</text>
+</g>
+<rect x="7" y="7" width="706" height="466" rx="23" fill="none" stroke="#9da888" stroke-width="3"/>
+</svg>

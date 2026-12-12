@@ -1,12 +1,19 @@
-// 한국전쟁은 별도 편성으로 운영한다. IS-1은 요청에 따른 가상 편성.
+// 한국전쟁 전용 편성. 북한군 OT-34는 게임용 가상 편성이다.
 const KOREAN_ROSTERS = {
     nationalist:['kr_rifle','kr_student','kr_police','kr_at','kr_legacy_armor','kr_recon','kr_medic','kr_mortar'],
-    people:['kp_engineer','kp_rifle','kp_t34','kp_su76','kp_is1','kp_motorcycle']
+    people:['kp_engineer','kp_rifle','kp_t34','kp_su76','kp_ot34','kp_motorcycle']
 };
 const KOREAN_TITLES = {1:'남침 · 초기 방어전',2:'한강 방어선',3:'대구 방어선',4:'평양 점령전',5:'장진호 전투'};
 const KOREAN_UN_ROSTER=['kr_un_rifle','kr_un_bazooka','kr_un_sherman','kr_un_pershing','kr_un_howitzer'];
 const KOREAN_CHINESE_ROSTER=['cp_rifle','cp_assault','cp_captured_at','cp_mortar'];
-function getKoreanRoster(side=campaignSide,mission=campaignMission){if(mission===5&&side==='people')return [...KOREAN_CHINESE_ROSTER];return [...KOREAN_ROSTERS[side],...(side==='nationalist'&&mission>=3?KOREAN_UN_ROSTER:[]),...(side==='nationalist'&&[3,4].includes(mission)?['kr_un_jeep']:[])];}
+function getKoreanRoster(side=campaignSide,mission=campaignMission){
+ if(side==='people')return [...(mission===5?KOREAN_CHINESE_ROSTER:KOREAN_ROSTERS.people)];
+ const roster=KOREAN_ROSTERS.nationalist.filter(type=>
+  !(type==='kr_student'&&mission===1)&&!(type==='kr_police'&&mission>=4));
+ if(mission>=3)roster.push(...KOREAN_UN_ROSTER);
+ if(mission===3||mission===4)roster.push('kr_un_jeep');
+ return roster;
+}
 let koreanScenario = null;
 const koreanUnitData = [
  ['kr_rifle','국군 소총분대','infantry',60,125,48,3,2,'동지를 위해서: 2칸 내 동료가 있으면 공격 +55%'],
@@ -18,20 +25,20 @@ const koreanUnitData = [
  ['kr_medic','국군 야전 의무대','infantry',90,95,0,3,1,'비무장 · 자기 턴 시작에 인접 부상 아군 1개 +40HP · 자신·본부 치료 불가 · 최대 2개'],
  ['kr_mortar','국군 81mm 박격포','artillery',120,80,60,2,4,'120G · 보급과 배치 공간이 있으면 추가 소환 가능'],
  ['kr_un_jeep','미군 지프 정찰대','infantry',95,95,25,6,2,'대구·평양 전용 · 비장갑 지프 · 고속 이동·전장 정찰 · 국군 지휘 혼선 미적용'],
- ['kr_un_rifle','UN 미군 소총분대','infantry',110,150,62,3,2,'1950년 미군 보병 · 국군 지휘 혼선 미적용 · 대구·평양·장진호 전용'],
+ ['kr_un_rifle','UN 미군 소총분대','infantry',110,150,62,3,2,'대구·평양 미군 보병 / 장진호 미 제1해병사단 · 국군 지휘 혼선 미적용'],
  ['kr_un_bazooka','UN M20 바주카 대전차반','infantry',140,115,65,3,2,'3.5인치 M20 · 전차 상대 공격 +50 · 대구·평양·장진호 전용'],
- ['kr_un_sherman','UN M4A3E2 점보 셔먼','tank',290,350,85,2,3,'가상 증원 · 두꺼운 장갑·75mm포 · 높은 생존력 / 낮은 기동·화력 · 대구·평양·장진호 전용'],
+ ['kr_un_sherman','UN M4 셔먼','tank',290,350,85,2,3,'높은 생존력 / 낮은 기동·화력 · 대구·평양·장진호 전용'],
  ['kr_un_pershing','UN M26 퍼싱','tank',320,310,115,2,3,'90mm포 · 강한 기갑 대응 · 대구·평양·장진호 전용'],
  ['kr_un_howitzer','UN 105mm 곡사포대','artillery',190,95,90,1,5,'1950년 미군 견인포 · 최소 사거리 2 · 대구·평양·장진호 전용'],
  ['cp_rifle','중공군 동계 보병중대','infantry',55,160,40,3,2,'장진호 전용 · 저가·높은 체력 · 동계복 보병'],
  ['cp_assault','중공군 돌격중대','infantry',70,195,52,3,1,'장진호 전용 · 근거리 돌격 · 체력이 높은 대규모 편성'],
- ['cp_captured_at','인민군 대전차 화기반','infantry',95,150,35,3,2,'장진호 전용 · 노획 미군 바주카 · 전차 상대 공격 +85 · 보병 상대 낮은 화력'],
+ ['cp_captured_at','중공군 대전차 화기반','infantry',95,150,35,3,2,'장진호 전용 · 노획 미군 바주카 · 전차 상대 공격 +85 · 보병 상대 낮은 화력'],
  ['cp_mortar','중공군 60mm 박격포반','artillery',100,110,65,2,4,'장진호 전용 · 최소 사거리 2 · 저가 화력 지원'],
  ['kp_engineer','인민군 도하 공병대','infantry',120,110,25,3,1,'파괴된 중앙 교량 복구: 인접 1칸 · 35G · 턴당 1구간 · 최대 2개'],
  ['kp_rifle','인민군 보병중대','infantry',70,125,48,3,2,'기갑부대와 함께 전선 압박'],
  ['kp_t34','T-34-85 전차','tank',220,240,85,3,3,'기갑 돌파 · 보병에게 강함'],
  ['kp_su76','SU-76M 자주포','artillery',170,130,90,2,5,'개방형 전투실 · 최소 사거리 2'],
- ['kp_is1','IS-1 중전차 (가상 편성)','tank',330,320,105,2,3,'요청에 따른 가상 편성 · 전장 최대 1개'],
+ ['kp_ot34','OT-34 전차 (가상 편성)','tank',330,320,105,2,3,'한국전쟁 가상 편성 · 전장 최대 1개'],
  ['kp_motorcycle','인민군 오토바이 연대','infantry',100,90,38,5,2,'빠른 우회 · 낮은 생존력']
 ];
 for(const [id,name,category,cost,hp,atk,move,range,atkNote] of koreanUnitData){
@@ -41,7 +48,7 @@ for(const [id,name,category,cost,hp,atk,move,range,atkNote] of koreanUnitData){
 // 산악 기동: 인민군·중공군 보병의 언덕 진입 비용 2 → 1. 강·저수지는 통과 불가.
 function hasKoreanMountainMobility(unit){return gameMode==='campaign'&&campaignId==='korean_war'&&unit?.category==='infantry'&&(unit.type.startsWith('kp_')||unit.type.startsWith('cp_'));}
 for(const [type,data] of Object.entries(UNITS))if(data.category==='infantry'&&(type.startsWith('kp_')||type.startsWith('cp_')))data.atkNote+=' · 산악 기동: 언덕 이동비용 1';
-const KOREAN_UNIT_CAPS={kr_medic:2,kp_engineer:2,kp_is1:1,kp_su76:1};
+const KOREAN_UNIT_CAPS={kr_medic:2,kp_engineer:2,kp_ot34:1,kp_su76:1};
 function applyKoreanMedicalSupport(){
  if(gameMode!=='campaign'||campaignId!=='korean_war'||gameOver)return;
  const treated=new Set();
@@ -86,7 +93,7 @@ function setupKoreanForces(){
   spawnUnit('kr_un_jeep',south,3,11,{purchaseCost:0});
   spawnUnit('kp_t34',north,4,2,{purchaseCost:0});spawnUnit('kp_engineer',north,10,2,{purchaseCost:0});
  }
- for(const [type,x,y] of [['kp_rifle',6,2],['kp_rifle',8,2],['kp_t34',7,1],['kp_t34',9,1],['kp_su76',5,1],['kp_is1',7,0],['kp_motorcycle',2,2],['kp_motorcycle',12,2]])spawnUnit(type,north,x,y,{purchaseCost:0});
+ for(const [type,x,y] of [['kp_rifle',6,2],['kp_rifle',8,2],['kp_t34',7,1],['kp_t34',9,1],['kp_su76',5,1],['kp_ot34',7,0],['kp_motorcycle',2,2],['kp_motorcycle',12,2]])spawnUnit(type,north,x,y,{purchaseCost:0});
 }
 function tickKoreanReinforcements(){
  if(!koreanScenario||koreanScenario.reinforced||turnNum<koreanScenario.delay)return;
@@ -105,7 +112,7 @@ selectCampaignMission=function(mission,id=campaignId||'chinese_civil_war'){
  campaignId=id;selectedCampaignMission=mission;
  document.querySelectorAll('.campaign-card').forEach(el=>el.classList.toggle('selected',el.id==='koreanWarCampaign'));
  document.querySelectorAll('[data-campaign-mission]').forEach(el=>el.classList.toggle('selected',el.dataset.campaignId===id&&Number(el.dataset.campaignMission)===mission));
- document.getElementById('campaignStatus').textContent=`한국전쟁 제${mission}임무 「${KOREAN_TITLES[mission]}」 · ${mission===3?18:mission===1?12:16}턴 본부 방어 · ${mission===3?'국군·UN 미군 기갑·포병 합동 방어':'남한 보병·소수 포병 / 북한 기갑 공세'} · IS-1 가상 편성`;
+ document.getElementById('campaignStatus').textContent=`한국전쟁 제${mission}임무 「${KOREAN_TITLES[mission]}」 · ${mission===3?18:mission===1?12:16}턴 본부 방어 · ${mission===3?'국군·UN 미군 기갑·포병 합동 방어':'남한 보병·소수 포병 / 북한 기갑 공세'} · OT-34 가상 편성`;
  const b=document.getElementById('campaignStartButton');b.disabled=false;b.style.opacity='1';b.style.cursor='pointer';b.textContent='한국전쟁 진영 선택';
 };
 const koreanOriginalOpen=openCampaignFactionSelect;
@@ -113,14 +120,14 @@ openCampaignFactionSelect=function(){
  if(campaignId!=='korean_war')return koreanOriginalOpen();
  document.getElementById('campaignOverlay').classList.remove('show');
  document.getElementById('campaignFactionTitle').textContent=`한국전쟁 · ${KOREAN_TITLES[selectedCampaignMission]}`;
- document.getElementById('campaignFactionDetail').textContent='국군: 보병·의무대·소수 포병 / 북한: 기갑 돌파 · 일본제 구형 장비와 IS-1은 가상 편성';
- for(const [prefix,name,role,desc] of [['Nationalist','대한민국 국군','방어군','지휘 혼선: 1~4턴 공격 -40%, 이동 -1 / 이후 공격 -15%. 2칸 내 동료와 함께 싸우면 「동지를 위해서」 공격 +55%. 일본제 구형 장비를 활용한 가상 특수연대·장갑차 대대와 정찰대·의무대 추가. 의무대는 자기 턴 시작 인접 부상 아군 1개 +40HP.'],['People','북한 인민군','공격군','T-34-85 · SU-76M · IS-1(가상) · 오토바이 연대 · 도하 공병대. 한강 방어선에서 공병이 파괴된 교량을 인접 1칸씩 복구(35G)합니다. 무작위 방향·시점의 우회 증원.']]){
+ document.getElementById('campaignFactionDetail').textContent='국군: 보병·의무대·소수 포병 / 북한: 기갑 돌파 · OT-34는 가상 편성';
+ for(const [prefix,name,role,desc] of [['Nationalist','대한민국 국군','방어군','지휘 혼선: 1~4턴 공격 -40%, 이동 -1 / 이후 공격 -15%. 2칸 내 동료와 함께 싸우면 「동지를 위해서」 공격 +55%. 의무대는 자기 턴 시작 인접 부상 아군 1개 +40HP.'],['People','북한 인민군','공격군','T-34-85 · SU-76M · OT-34(가상) · 오토바이 연대 · 도하 공병대. 한강 방어선에서 공병이 파괴된 교량을 인접 1칸씩 복구(35G)합니다. 무작위 방향·시점의 우회 증원.']]){
   document.getElementById(`campaign${prefix}Name`).textContent=name;
   document.getElementById(`campaign${prefix}Role`).textContent=role;
   document.getElementById(`campaign${prefix}Desc`).textContent=desc;
  }
  document.getElementById('campaignFactionOverlay').classList.add('show');
- if(selectedCampaignMission===3){document.getElementById('campaignFactionDetail').textContent='1950년 8~9월 대구·낙동강 방어를 바탕으로 한 15×15 전장 · 국군·UN군 사령부를 18턴 방어';document.getElementById('campaignNationalistDesc').textContent='UN 미군 보병·M20 바주카·M4A3E2 점보 셔먼·M26 퍼싱·105mm 곡사포 소환 가능. UN군은 국군 지휘 혼선 미적용. 국군 의무대는 UN 부대도 치료합니다.';}
+ if(selectedCampaignMission===3){document.getElementById('campaignFactionDetail').textContent='1950년 8~9월 대구·낙동강 방어를 바탕으로 한 15×15 전장 · 국군·UN군 사령부를 18턴 방어';document.getElementById('campaignNationalistDesc').textContent='UN 미군 보병·M20 바주카·M4 셔먼·M26 퍼싱·105mm 곡사포 소환 가능. UN군은 국군 지휘 혼선 미적용. 국군 의무대는 UN 부대도 치료합니다.';}
 };
 const koreanOriginalStart=startCampaignMission;
 startCampaignMission=function(side){
@@ -227,7 +234,8 @@ chooseAIProduction=function(){
  const side=campaignSide==='nationalist'?'people':'nationalist';
  const priorities=side==='nationalist'?['kr_medic','kr_recon','kr_legacy_armor','kr_at','kr_rifle','kr_police','kr_student','kr_mortar']:KOREAN_ROSTERS[side];
  if(side==='nationalist'&&campaignMission===3)priorities.unshift('kr_un_jeep','kr_un_pershing','kr_un_sherman','kr_un_bazooka','kr_un_howitzer','kr_un_rifle');
- return priorities.find(type=>gold.enemy>=UNITS[type].cost&&units.filter(u=>u.hp>0&&u.owner==='enemy'&&u.type===type).length<(KOREAN_UNIT_CAPS[type]||3))||null;
+ const roster=getKoreanRoster(side);
+ return priorities.find(type=>roster.includes(type)&&gold.enemy>=UNITS[type].cost&&units.filter(u=>u.hp>0&&u.owner==='enemy'&&u.type===type).length<(KOREAN_UNIT_CAPS[type]||3))||null;
 };
 const koreanOriginalVictory=checkVictory;
 checkVictory=function(){
@@ -543,6 +551,7 @@ const koreanLaterName=getCampaignSideName;
 getCampaignSideName=function(side){if(campaignId==='korean_war'&&(gameMode==='campaign'?campaignMission:selectedCampaignMission)>=4)return side==='nationalist'?'국군·UN 연합군':(gameMode==='campaign'?campaignMission:selectedCampaignMission)===5?'중국 인민지원군':'북한 인민군';return koreanLaterName(side);};
 const koreanLaterUnitName=getUnitDisplayName;
 getUnitDisplayName=function(type,owner){
+ if(type==='kr_un_rifle'&&gameMode==='campaign'&&campaignId==='korean_war'&&campaignMission===5)return '미 해병대 소총분대';
  if(type==='kr_legacy_armor'&&gameMode==='campaign'&&campaignId==='korean_war')return '국군 M8 그레이하운드';if(gameMode==='campaign'&&campaignId==='korean_war'&&type==='hq'&&campaignMission>=4)return campaignMission===4?'평양 방어사령부':'장진호 철수기지';return koreanLaterUnitName(type,owner);};
 const koreanLaterSelect=selectCampaignMission;
 selectCampaignMission=function(mission,id=campaignId||'chinese_civil_war'){
@@ -556,10 +565,10 @@ openCampaignFactionSelect=function(){
  document.getElementById('campaignFactionDetail').textContent=chosin?'설원·산악 능선·철수 도로 · 국군·UN군 방어 / 중공군 포위 공세':'대동강 교량과 평양 시가지 · 국군·UN군 공격 / 인민군 방어';
  document.getElementById('campaignNationalistName').textContent='국군·UN 연합군';
  document.getElementById('campaignNationalistRole').textContent=chosin?'철수기지 방어군':'평양 진격군';
- document.getElementById('campaignNationalistDesc').textContent=chosin?'22턴 동안 철수기지를 지키십시오. UN 보병·바주카·셔먼·퍼싱·곡사포와 국군 의무대를 운용할 수 있습니다.':'20턴 안에 강을 건너 북쪽 평양 사령부를 파괴하십시오. UN 기갑·포병으로 도시 방어선을 돌파하세요.';
+ document.getElementById('campaignNationalistDesc').textContent=chosin?'미 제1해병사단을 중심으로 하갈우리 철수기지를 22턴 동안 지키십시오. 미 해병대 소총분대와 M4 셔먼, 국군 의무대가 함께합니다.':'20턴 안에 강을 건너 북쪽 평양 사령부를 파괴하십시오. UN 기갑·포병으로 도시 방어선을 돌파하세요.';
  document.getElementById('campaignPeopleName').textContent=chosin?'중국 인민지원군':'북한 인민군';
  document.getElementById('campaignPeopleRole').textContent=chosin?'포위 공격군':'평양 방어군';
- document.getElementById('campaignPeopleDesc').textContent=chosin?'보병 55G·160HP / 돌격중대 70G·195HP / 노획 바주카 화기반 95G·150HP / 박격포반 100G·110HP. 북한 전차 없이 보병 대전차 화기로 전투합니다. 3·6·9·12턴 동서 산악 증원으로 철수기지를 포위하세요.':'20턴 동안 평양 사령부를 지키십시오. 시가지 엄폐와 교량 병목을 활용하고 T-34·SU-76으로 진격군을 저지하세요.';
+ document.getElementById('campaignPeopleDesc').textContent=chosin?'보병 55G·160HP / 돌격중대 70G·195HP / 중공군 대전차 화기반 95G·150HP / 박격포반 100G·110HP. 북한 전차 없이 보병 대전차 화기로 전투합니다. 3·6·9·12턴 동서 산악 증원으로 철수기지를 포위하세요.':'20턴 동안 평양 사령부를 지키십시오. 시가지 엄폐와 교량 병목을 활용하고 T-34·SU-76으로 진격군을 저지하세요.';
 };
 const koreanLaterAI=chooseAIProduction;
 chooseAIProduction=function(){
@@ -567,7 +576,7 @@ chooseAIProduction=function(){
  const side=campaignSide==='nationalist'?'people':'nationalist';
  const roster=getKoreanRoster(side);
  const priority=campaignMission===5&&side==='people'?['cp_captured_at','cp_rifle','cp_assault','cp_mortar']:side==='nationalist'?(campaignMission===4?['kr_un_jeep','kr_un_rifle','kr_un_bazooka','kr_un_sherman','kr_un_howitzer','kr_medic']:['kr_un_rifle','kr_un_bazooka','kr_un_sherman','kr_un_howitzer','kr_medic']):roster;
- return priority.find(t=>gold.enemy>=UNITS[t].cost&&units.filter(u=>u.hp>0&&u.owner==='enemy'&&u.type===t).length<(KOREAN_UNIT_CAPS[t]||(t.startsWith('cp_')?8:3)))||null;
+ return priority.find(t=>roster.includes(t)&&gold.enemy>=UNITS[t].cost&&units.filter(u=>u.hp>0&&u.owner==='enemy'&&u.type===t).length<(KOREAN_UNIT_CAPS[t]||(t.startsWith('cp_')?8:3)))||null;
 };
 const koreanLaterVictory=checkVictory;
 checkVictory=function(){

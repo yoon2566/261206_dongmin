@@ -25,7 +25,7 @@
  function use(id,targetId){
   const u=getUnitById(id);if(!usable(u)||!ready(u))return false;
   if(u.type==='nato_fr_special'){
-   const targets=units.filter(t=>alive(t)&&t.owner!==u.owner&&isReconUnit(t)&&distance(u,t)<=3&&!isUnitHiddenFromObserver(t,u.owner));
+   const targets=units.filter(t=>alive(t)&&t.owner!==u.owner&&(isReconUnit(t)||t.type==='inf_ddr_border_recon')&&distance(u,t)<=3&&!isUnitHiddenFromObserver(t,u.owner));
    if(!targets.length)return false;
    targets.forEach(t=>{t.reconJammedUntil=turnNum+1;});
    finish(u,'통신 교란: 주변 3칸 적 정찰 행동 봉쇄 · 다음 턴까지');return true;
@@ -82,7 +82,7 @@
    const note=document.createElement('p');note.style.cssText='font-size:12px;line-height:1.6;color:#d3d8bd';
    note.textContent=({nato_fr_special:'통신 교란: 3칸 안 적 정찰 행동을 다음 턴까지 차단.',nato_uk_sas:'유령 분대: 3칸 안 빈 지상 칸에 가짜 표적. 2턴 유지, 적 공격 1회에 소멸. 점령·보급·길막 기능 없음.',shock:'수류탄: 인접 적 보병 1명에게 엄폐 무시 45 피해.'})[u.type]+' 공격 행동 소비 · 재사용 3턴';box.appendChild(note);
    if(u.type==='shock')for(const t of targetList(u))button('수류탄 → '+getUnitDisplayName(t.type,t.owner)+(wait?' · '+wait+'턴 대기':''),!active||wait>0,()=>use(u.id,t.id));
-   else button((u.type==='nato_fr_special'?'통신 교란':'유령 분대')+(wait?' · '+wait+'턴 대기':''),!active||wait>0||(u.type==='nato_fr_special'&&!units.some(t=>alive(t)&&t.owner!==u.owner&&isReconUnit(t)&&distance(u,t)<=3&&!isUnitHiddenFromObserver(t,u.owner)))||(u.type==='nato_uk_sas'&&!!u.ghostTarget&&u.ghostTarget.until>turnNum),()=>use(u.id));
+   else button((u.type==='nato_fr_special'?'통신 교란':'유령 분대')+(wait?' · '+wait+'턴 대기':''),!active||wait>0||(u.type==='nato_fr_special'&&!units.some(t=>alive(t)&&t.owner!==u.owner&&(isReconUnit(t)||t.type==='inf_ddr_border_recon')&&distance(u,t)<=3&&!isUnitHiddenFromObserver(t,u.owner)))||(u.type==='nato_uk_sas'&&!!u.ghostTarget&&u.ghostTarget.until>turnNum),()=>use(u.id));
    if(u.type==='shock'&&!targetList(u).length){const n=document.createElement('small');n.textContent='수류탄: 인접한 적 보병이 필요합니다.';box.appendChild(n);}
   }
   if(city(u)&&u.category==='infantry')button('현재 '+(u.buildingFloor===2?2:1)+'층 · '+(u.buildingFloor===2?'1층으로 내려가기':'2층으로 올라가기 (시야 +1)'),!active||u.hasMoved,()=>changeFloor(u.id));
