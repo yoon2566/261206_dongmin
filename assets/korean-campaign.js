@@ -146,6 +146,29 @@ const koreanOriginalMove=getEffectiveMoveRange;
 const koreanOriginalRecon=isReconUnit;
 isReconUnit=function(u){return u?.type==='kr_recon'||u?.type==='kr_un_jeep'||koreanOriginalRecon(u);};
 function canUseKoreanSkill(u){return !!u&&gameMode==='campaign'&&campaignId==='korean_war'&&!gameOver&&u.hp>0&&!u.transportId&&u.owner===turn&&!u.hasMoved&&(u.attacksUsed||0)===0&&turnNum>=(u.koreanSkillReady||1)&&u.koreanSkillTurn!==turnNum&&(u.type==='kr_legacy_armor'||(u.type==='kr_at'&&!!getKoreanGrenadeTarget(u)));}
+// 특공 모션: 수류탄이 포물선으로 날아가 전차 위에서 터진다(약 0.9초). 판정은 이미 끝난 뒤의 연출이다.
+function playKoreanGrenadeMotion(m){
+ if(typeof requestAnimationFrame!=='function'||typeof CELL==='undefined')return;
+ const start=performance.now(),total=900,fly=.45,sx=m.fx*CELL+CELL/2,sy=m.fy*CELL+CELL/2,ex=m.tx*CELL+CELL/2,ey=m.ty*CELL+CELL/2;
+ const sparks=Array.from({length:14},(_,i)=>({a:i*Math.PI*2/14+(i%3)*.21,r:.55+(i%4)*.16}));
+ function frame(now){
+  const p=Math.min(1,(now-start)/total);render();ctx.save();
+  if(p<fly){
+   const k=p/fly,x=sx+(ex-sx)*k,y=sy+(ey-sy)*k-Math.sin(k*Math.PI)*CELL*.55;
+   ctx.strokeStyle='rgba(255,244,200,.55)';ctx.lineWidth=2;ctx.setLineDash([4,5]);ctx.beginPath();ctx.moveTo(sx,sy);ctx.quadraticCurveTo((sx+x)/2,(sy+y)/2-Math.sin(k*Math.PI)*CELL*.3,x,y);ctx.stroke();ctx.setLineDash([]);
+   ctx.translate(x,y);ctx.rotate(k*Math.PI*4);ctx.fillStyle='#1c261b';ctx.beginPath();ctx.ellipse(0,0,6,8,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#55663f';ctx.beginPath();ctx.ellipse(0,0,4.5,6.5,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#c8bd8f';ctx.fillRect(-2,-11,4,4);
+  }else{
+   const k=(p-fly)/(1-fly),r=CELL*(.25+k*.75),fade=1-k;
+   const g=ctx.createRadialGradient(ex,ey,0,ex,ey,r);g.addColorStop(0,`rgba(255,250,215,${fade})`);g.addColorStop(.35,`rgba(255,180,70,${fade*.95})`);g.addColorStop(.7,`rgba(200,70,30,${fade*.7})`);g.addColorStop(1,'rgba(60,40,30,0)');
+   ctx.fillStyle=g;ctx.beginPath();ctx.arc(ex,ey,r,0,Math.PI*2);ctx.fill();
+   ctx.strokeStyle=`rgba(255,235,170,${fade})`;ctx.lineWidth=3;ctx.beginPath();ctx.arc(ex,ey,r*1.1,0,Math.PI*2);ctx.stroke();
+   ctx.strokeStyle=`rgba(255,215,120,${fade})`;ctx.lineWidth=2;for(const s of sparks){const d=CELL*s.r*(.4+k);ctx.beginPath();ctx.moveTo(ex+Math.cos(s.a)*d*.6,ey+Math.sin(s.a)*d*.6);ctx.lineTo(ex+Math.cos(s.a)*d,ey+Math.sin(s.a)*d);ctx.stroke();}
+   ctx.fillStyle=`rgba(255,246,214,${Math.min(1,fade*1.6)})`;ctx.strokeStyle=`rgba(40,20,10,${Math.min(1,fade*1.6)})`;ctx.lineWidth=4;ctx.font='bold 20px sans-serif';ctx.textAlign='center';ctx.strokeText('특공! -130',ex,ey-CELL*.55-k*14);ctx.fillText('특공! -130',ex,ey-CELL*.55-k*14);
+  }
+  ctx.restore();if(p<1)requestAnimationFrame(frame);else render();
+ }
+ requestAnimationFrame(frame);
+}
 // 대전차 특공대: 바로 옆(상하좌우) 적 전차 가운데 체력이 가장 많은 1대를 노린다.
 function getKoreanGrenadeTarget(u){return units.filter(t=>t.hp>0&&!t.transportId&&t.owner!==u.owner&&t.category==='tank'&&Math.abs(t.x-u.x)+Math.abs(t.y-u.y)===1).sort((a,b)=>b.hp-a.hp)[0]||null;}
 function useKoreanUnitSkill(id){
@@ -155,8 +178,9 @@ function useKoreanUnitSkill(id){
   const t=getKoreanGrenadeTarget(u),loss=Math.min(u.hp-1,Math.ceil(u.hp/2)),targetName=getUnitDisplayName(t.type,t.owner);
   t.hp=Math.max(0,t.hp-130);u.hp-=loss;u.hasMoved=true;consumeAttack(u,true);
   addLog(getUnitDisplayName(u.type,u.owner)+' · 특공: 수류탄으로 '+targetName+'에 130 피해'+(t.hp<=0?' · 격파':'')+' · 특공대 체력 -'+loss,u.owner);
+  const motion={fx:u.x,fy:u.y,tx:t.x,ty:t.y};
   if(t.hp<=0)destroyUnitAndCargo(t);
-  clearSelection();render();updateUI();checkVictory();return true;
+  clearSelection();render();updateUI();checkVictory();playKoreanGrenadeMotion(motion);return true;
  }
  if(u.type==='kr_legacy_armor'){u.koreanCoverActive=true;u.hasMoved=true;consumeAttack(u,true);}
  addLog(getUnitDisplayName(u.type,u.owner)+' · 엄호 태세 발동',u.owner);render();updateUI();return true;

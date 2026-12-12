@@ -332,8 +332,8 @@
    }
    if(french){ellipse(0,-6.4,4.7,4,'#382d29');ellipse(-.7,-6.8,4.3,3.5,'#80594b');line(-4,-5.2,3.3,-5.2,'#b18a68',.55);ellipse(2,-8.1,.6,.6,'#c2b484');}
    if(sas){ellipse(0,-6.3,4.5,4.8,'#243136');ellipse(-1.7,-9,1.25,1,'#111f23');ellipse(1.7,-9,1.25,1,'#111f23');line(-2.5,-9.4,-1.3,-9.4,'#7c9290',.45);line(1,-9.4,2.2,-9.4,'#7c9290',.45);ellipse(0,-10.4,1.3,1.2,'#19272a');ellipse(2.9,-7.2,1.1,1.5,'#59655d');}
-   if(type==='kr_recon'){
-    // 1950년 국군 정찰대: 위장복·무전기 없이 쌍안경과 탄띠만
+   if(type==='kr_recon'||(campaign&&role==='recon')){
+    // 캠페인 정찰대: 위장복·무전기 없이 쌍안경과 탄띠만
     line(-3.4,-2.6,3.4,-2.6,'#5d5a3f',.8);rect(-1.6,-1.6,3.2,2,ink);ellipse(-.8,-.6,.75,.75,'#8fa19a');ellipse(.8,-.6,.75,.75,'#8fa19a');
     for(const gx of [-3,-1.5,1.5,3])rect(gx-.55,4.6,1.1,1.5,'#6f6a49');
    }else if(role==='recon'){
@@ -358,11 +358,28 @@
     rect(-3.5,-9.2,7,1.7,'#1c2e30');line(-2.9,-8.9,2.9,-8.9,'#849c97',.5);
     line(-2,-5,2,-4,'#394e4c',.8);line(-4,-2,4,2,'#3f514a',1.2);
    }
-   if(cover&&role!=='engineer'){if(french||british)nationalWeapon();else if(type==='kr_recon'){
-    // M1 카빈: 짧은 총열, 나무 총몸, 조준경 없음
+   if(cover&&role!=='engineer'){if(french||british)nationalWeapon();else if(type==='kr_recon'||(campaign&&role==='recon')){
+    // 캠페인 정찰대 소총은 전역·진영의 시대에 맞춘다. 조준경 없음.
+    const kinds={chinese_civil_war:['bolt','bolt'],korean_war:['carbine','bolt'],vietnam_war:['m16','ak'],slovak_spring:['vz58','ak'],soviet_afghan:['ak','bolt'],middle_east_1973:['fal','ak']};
+    const kind=type==='kr_recon'?'carbine':(kinds[campaignId]||['m16','ak'])[campaignId==='europe_total_war'?(nato?0:1):(westernSide?0:1)],steel='#2b3a35',wood=kind==='vz58'?'#a07a4a':'#7d5b37';
     ctx.save();ctx.translate(2.5,-10);ctx.rotate(-.07);
-    rect(-1.5,-6.4,3,8.6,ink);rect(-1.1,-6,2.2,8,'#7d5b37');line(-.5,-5.5,-.5,1.5,'#a37a4c',.5);rect(-.9,-3.6,1.8,2.6,'#2b3a35');rect(.9,-2.8,1.5,1.3,'#2b3a35');
-    line(0,-6,0,-12.5,'#2b3a35',1);rect(-.7,-13.2,1.4,1,ink);line(-1.1,-8.2,1.1,-8.2,'#2b3a35',.7);
+    if(kind==='carbine'){
+     rect(-1.5,-6.4,3,8.6,ink);rect(-1.1,-6,2.2,8,wood);line(-.5,-5.5,-.5,1.5,'#a37a4c',.5);rect(-.9,-3.6,1.8,2.6,steel);rect(.9,-2.8,1.5,1.3,steel);
+     line(0,-6,0,-12.5,steel,1);rect(-.7,-13.2,1.4,1,ink);line(-1.1,-8.2,1.1,-8.2,steel,.7);
+    }else if(kind==='bolt'){
+     rect(-1.5,-11.4,3,13.6,ink);rect(-1.1,-11,2.2,13,wood);line(-.5,-10.5,-.5,1.5,'#a37a4c',.5);rect(-.8,-3.4,1.6,2.4,steel);line(.8,-2.4,2.6,-1.6,steel,.9);ellipse(2.7,-1.5,.55,.55,steel);
+     line(0,-11,0,-21.5,steel,1);line(-1.1,-8,1.1,-8,steel,.7);line(-1.1,-11,1.1,-11,steel,.7);rect(-.6,-22.3,1.2,1,ink);
+    }else if(kind==='m16'){
+     rect(-1.6,-12.4,3.2,14.6,ink);rect(-1.2,-5,2.4,7,'#1e2a28');rect(-1.3,-12,2.6,7,'#33413d');for(let k=-11;k<-5.5;k+=1.4)line(-1.3,k,1.3,k,'#1e2a28',.45);
+     rect(-.5,-5.6,1,3.4,'#4a5b55');rect(1.1,-2.8,1.5,2.8,'#1e2a28');line(0,-12,0,-17,steel,1);rect(-.7,-17.8,1.4,1.2,ink);
+    }else if(kind==='fal'){
+     rect(-1.6,-12.4,3.2,14.6,ink);rect(-1.2,-5,2.4,7,steel);rect(-1.3,-12,2.6,7,'#6d5236');line(-.6,-11.5,-.6,-5.5,'#93744d',.5);
+     rect(1.1,-3.2,1.7,3.4,steel);line(0,-12,0,-19.5,steel,1);rect(-.7,-20.3,1.4,1.2,ink);rect(-.5,-13,1,.9,steel);
+    }else{
+     rect(-1.6,-10.9,3.2,13.1,ink);rect(-1.2,-5,2.4,7,steel);rect(-1.3,-10.5,2.6,5.5,wood);line(-.6,-10,-.6,-5.5,'#b48a57',.5);
+     line(0,-10.5,0,-16.5,steel,1);line(.8,-10.5,.8,-14,steel,.6);rect(-.7,-17.2,1.4,1,ink);
+     ctx.strokeStyle=steel;ctx.lineWidth=1.7;ctx.beginPath();ctx.moveTo(1.2,-2.2);ctx.quadraticCurveTo(3.6,-1.4,3.5,1.6);ctx.stroke();
+    }
     ctx.restore();
    }else if(role==='recon'||role==='sniper')sniperWeapon();else aimedWeapon(cover==='m60');}
    if(observer){
@@ -412,10 +429,43 @@
    if(type==='kr_at'){
     rect(3.6,-.6,5.2,6.4,ink);rect(4.1,-.1,4.2,5.4,'#8c8660');line(4.1,1.6,8.3,1.6,'#5f5b40',.6);line(-3.6,-3.2,6,1,'#5f5b40',1);
     for(const gx of [-3,-.9,1.2]){ellipse(gx,5.9,1,1.35,ink);ellipse(gx,5.8,.7,1.05,'#4c5a3c');rect(gx-.3,4.2,.6,.7,'#b9b08a');}
-    line(-5.2,-3.5,-6.8,-9,skin,1.5);ellipse(-6.9,-10.6,1.7,2.1,ink);ellipse(-6.9,-10.6,1.25,1.65,'#4c5a3c');line(-8,-10.6,-5.8,-10.6,'#2f3a28',.45);line(-6.9,-12.1,-6.9,-9.1,'#2f3a28',.45);rect(-7.3,-13.4,.8,1.1,'#c2b88e');
+    // 파인애플형 수류탄: 격자 홈, 신관, 안전 손잡이, 안전핀 고리
+    line(-5.2,-3.5,-7.2,-8.4,skin,1.7);
+    ellipse(-7.4,-12,2.9,3.6,ink);ellipse(-7.4,-12,2.3,3,'#55663f');ellipse(-8,-12.8,1.1,1.6,'#74875a');
+    for(const gy of [-13.6,-12,-10.4])line(-9.6,gy,-5.2,gy,'#2c3823',.5);for(const gx of [-8.5,-7.4,-6.3])line(gx,-14.8,gx,-9.2,'#2c3823',.5);
+    rect(-8.2,-16.4,1.6,1.6,ink);rect(-7.9,-16.1,1,1.1,'#c8bd8f');line(-6.6,-15.8,-4.9,-11.2,'#c8bd8f',.8);
+    ctx.strokeStyle='#d9cf9f';ctx.lineWidth=.5;ctx.beginPath();ctx.arc(-9.5,-16.2,1.1,0,Math.PI*2);ctx.stroke();
    }else if(role==='at'){
-    rect(-7.8,-17,3.8,19,ink);rect(-7.3,-16.5,2.8,18,'#74805b');ellipse(-5.9,-17,1.9,1,ink);rect(-8.4,-11,5,.9,'#acb18c');rect(-8,-5,2,2,metal);
-    if(a>0){rect(-1,1,2,5,'#a3a478');line(0,1,0,6,light,.45);}
+    const atKind=({kr_un_bazooka:'bazooka',cp_captured_at:'bazooka',af_mj_rpg:'rpg',aux_pl_at:'rpg',czech_at_infantry:'recoilless',me_il_at_team:'law',people_at:'satchel',af_su_at_team:'tripod'})[type]||'tube';
+    if(atKind==='bazooka'){
+     // M20 3.5인치 바주카: 가늘고 긴 관, 나팔형 포구, 나무 어깨받이
+     rect(-7.3,-20,2.8,24.5,ink);rect(-6.9,-19.6,2,23.7,type==='cp_captured_at'?'#56604a':'#66734f');line(-6.3,-19,-6.3,3.5,'#93a078',.4);
+     ellipse(-5.9,-20,2.1,1.1,ink);ellipse(-5.9,4.3,2,1,ink);rect(-9,-4.5,1.9,3.4,'#7d5b37');rect(-7.3,-8.3,2.8,.8,'#2b3a35');rect(-4.6,-8,1.3,2.2,metal);
+     if(a>0){rect(-1.1,-.5,2.2,6.5,ink);rect(-.7,-.1,1.4,5.7,'#4a553f');ellipse(0,-.6,.9,1.3,'#4a553f');line(-1.4,5.6,1.4,5.6,'#2b3a35',.8);}
+    }else if(atKind==='rpg'){
+     // RPG-7: 가는 관, 나무 방열 덮개, 뒤 나팔, 앞에 굵은 탄두
+     rect(-7,-12.5,2.2,16,ink);rect(-6.7,-12.2,1.6,15.4,'#4b5347');rect(-7.3,-6.5,2.8,5.2,'#8a5f38');line(-6.6,-6.2,-6.6,-1.6,'#b48a57',.45);
+     ctx.fillStyle=ink;ctx.beginPath();ctx.moveTo(-6.9,3);ctx.lineTo(-4.9,3);ctx.lineTo(-3.9,6.4);ctx.lineTo(-7.9,6.4);ctx.closePath();ctx.fill();
+     ellipse(-5.9,-15.6,2.1,3.7,ink);ellipse(-5.9,-15.6,1.5,3.1,'#5d6a49');ellipse(-6.3,-16.4,.6,1.8,'#8b9870');line(-5.9,-18.8,-5.9,-21,ink,1);rect(-4.6,-5,1.2,2.4,metal);
+     if(a>0){rect(-3.4,.4,6.8,5.8,ink);rect(-2.9,.9,5.8,4.8,'#7c7755');for(const wx of [-1.6,1.6]){ellipse(wx,-.6,1.2,2.2,ink);ellipse(wx,-.6,.8,1.7,'#5d6a49');}}
+    }else if(atKind==='recoilless'){
+     // 체코 82mm 무반동포: 굵고 긴 포신, 뒤 분사구, 앞 두 다리
+     rect(-8.6,-19,5,22.5,ink);rect(-8,-18.5,3.8,21.5,'#6f7a59');line(-7.2,-18,-7.2,2.5,'#9aa57f',.5);ellipse(-6.1,-19,2.5,1.2,ink);ellipse(-6.1,-19,1.5,.7,'#1c2622');
+     ellipse(-6.1,4.4,3.3,1.7,ink);ellipse(-6.1,4.4,2.1,1,'#3a4638');rect(-8.8,-12,5.4,.9,'#aab08a');rect(-8.8,-3.5,5.4,.9,'#aab08a');rect(-3.6,-9,1.6,2.6,metal);
+     line(-7.6,-15,-10.4,-11.5,metal,.9);line(-4.6,-15,-1.8,-11.5,metal,.9);
+     if(a>0){rect(-1.5,-.8,3,7.2,ink);rect(-1,-.3,2,6.2,'#b59a55');ellipse(0,-.9,1.1,1.7,'#59664a');}
+    }else if(atKind==='law'){
+     // M72 LAW: 짧은 일회용 발사관, 양끝 검은 마개
+     rect(-7.7,-13.5,3.4,15,ink);rect(-7.2,-13,2.4,14,'#6d7650');rect(-7.7,-13.5,3.4,1.5,'#1f2925');rect(-7.7,0,3.4,1.5,'#1f2925');rect(-7.4,-7.5,2.8,.8,'#a9ae88');rect(-4.5,-9.5,1.1,2,metal);
+     if(a>0){for(const tx of [-1.6,1.6]){rect(tx-1.1,-.6,2.2,7.2,ink);rect(tx-.7,-.2,1.4,6.4,'#6d7650');rect(tx-1.1,-.6,2.2,1,'#1f2925');}}
+    }else if(atKind==='satchel'){
+     // 폭약 자루와 방망이 수류탄 묶음
+     rect(-8.6,-3.4,5.6,6.2,ink);rect(-8.1,-2.9,4.6,5.2,'#a59468');line(-8.1,-.3,-3.5,-.3,'#5c4f33',.6);line(-5.8,-2.9,-5.8,2.3,'#5c4f33',.6);line(-5.8,-3.4,-4.6,-5.6,'#d8cfa6',.5);
+     line(4.6,-2.5,6.2,-8,skin,1.5);for(const sx of [5.3,6.3,7.3]){line(sx,-8,sx,-3.5,'#9a7445',.9);rect(sx-.75,-11.6,1.5,3.8,ink);rect(sx-.45,-11.3,.9,3.2,'#4f5a44');}line(4.7,-9.4,7.9,-9.4,'#d8cfa6',.5);
+    }else if(atKind==='tube'){
+     rect(-7.8,-17,3.8,19,ink);rect(-7.3,-16.5,2.8,18,'#74805b');ellipse(-5.9,-17,1.9,1,ink);rect(-8.4,-11,5,.9,'#acb18c');rect(-8,-5,2,2,metal);
+     if(a>0){rect(-1,1,2,5,'#a3a478');line(0,1,0,6,light,.45);}
+    }
    }
    if(role==='flame'){
     for(const tx of [-2.3,2.3]){ellipse(tx,1.3,2.2,5.4,ink);ellipse(tx,1.1,1.65,4.8,'#7b8056');ellipse(tx,-3.5,1.5,.8,'#b0b58a');line(tx,-3.5,tx,5,light,.45);}
@@ -435,7 +485,7 @@
    for(const side of [-1,1]){line(side*23,-3,side*22,13,'#9b8253',2);line(side*20,-1,side*19,11,'#605339',1);}
    ctx.save();ctx.beginPath();ctx.rect(-27,-42,54,49);ctx.clip();ctx.translate(0,3);ctx.scale(.94,.94);
   }
-  const crew=ags||role==='mortar'||type==='atgm',carryTeam=role==='mg';
+  const crew=ags||role==='mortar'||type==='atgm'||type==='af_su_at_team',carryTeam=role==='mg';
   if(ags){
    soldier(-12,0,false,inTrench?0:1.1,false,false,'agsGun');
    soldier(12,3,false,inTrench?0:-1.1,false,false,'ammo');
@@ -456,6 +506,9 @@
   }
   if(role==='mortar'){
    ellipse(0,6,5.5,3.5,ink);ellipse(0,6,4.6,2.8,dark);line(0,5,0,-14,metal,3.3);ellipse(0,-14,1.9,1.1,ink);line(0,-4,-6,8,metal,1.1);line(0,-4,6,8,metal,1.1);
+  }else if(type==='af_su_at_team'){
+   // SPG-9형 삼각대 무반동포: 길고 가는 포신, 뒤 분사구
+   line(0,-2,-7,9,metal,1.5);line(0,-2,7,9,metal,1.5);line(0,-2,0,10,metal,1.5);rect(-2,-24,4,27,ink);rect(-1.5,-23.5,3,26,'#69704f');line(-.7,-23,-.7,2,'#98a07b',.45);ellipse(0,-24,2,1,ink);ellipse(0,3.6,3,1.5,ink);ellipse(0,3.6,1.8,.8,'#333d33');rect(2,-9,2.2,3,metal);
   }else if(type==='atgm'){
    line(0,-3,-6,10,metal,1.5);line(0,-3,6,10,metal,1.5);line(0,-3,0,9,metal,1.5);rect(-2.5,-18,5,16,ink);rect(-1.9,-17.5,3.8,15,'#7a815a');ellipse(0,-18,2.5,1.2,ink);rect(3,-7,2.5,3,metal);
   }
