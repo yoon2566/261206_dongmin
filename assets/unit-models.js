@@ -412,7 +412,25 @@ function drawRemodeledTerrainTile(ctx,x,y,c,t,definition,tiles){
  if(t===5){const horizontal=at(-1,0)===5||at(1,0)===5||(![4,5].includes(at(-1,0))&&![4,5].includes(at(1,0))&&[4,5].includes(at(0,-1)));if(horizontal){ctx.translate(64,0);ctx.rotate(Math.PI/2);}const stone=/석조|돌/.test(definition.name);rect(17,0,34,64,'#132b354d');rect(13,0,34,64,stone?'#a59576':'#94815c');for(let b=1;b<64;b+=7){line(15,b,45,b,stone?'#625f51':'#4d4837');if(stone)line(23+(b%2)*9,b,23+(b%2)*9,b+7,'#625f51');}rect(11,0,4,64,stone?'#d0bea0':'#b4b2a0');rect(46,0,4,64,stone?'#d0bea0':'#b4b2a0');for(let b=4;b<64;b+=14){rect(10,b,6,4,'#56605a');rect(45,b,6,4,'#56605a');}if(!stone){line(13,2,13,62,'#d6cfb9');line(48,2,48,62,'#d6cfb9');}}
  if(t===6){oval(34,43,27,15,'#142c2755');poly([[6,24],[17,12],[47,12],[57,24],[53,48],[11,48]],'#4f594d');poly([[6,24],[17,12],[47,12],[57,24]],'#9a9b83');rect(14,24,36,17,'#76816a');rect(22,30,21,5,'#1c302a');line(15,26,48,26,'#b1b29b');for(let i=0;i<6;i++)rect(7+i*8,48,7,5,'#a99b76');}
  if(t===7){poly([[2,30],[14,23],[29,30],[45,23],[62,28],[62,42],[45,37],[29,44],[14,37],[2,43]],'#282e25');for(let i=0;i<8;i++){let a=3+i*8,b=25+(i%2)*5;oval(a,b,5,3,'#b2a17b');line(a-3,b-1,a+3,b-1,'#d4c4a0',.7);oval(a,b+15,5,3,'#8c805d');}for(let a=9;a<61;a+=9)line(a,31,a,37,'#6c6247',2);}
- if(t===8){rect(0,0,64,64,'#777865');const links=[at(0,-1),at(1,0),at(0,1),at(-1,0)].map(v=>[5,7,8].includes(v));if(!links.some(Boolean)){links[0]=true;links[2]=true;}rect(17,17,30,30,'#4e5654');for(let i=0;i<4;i++)if(links[i]){ctx.save();ctx.translate(32,32);ctx.rotate(i*Math.PI/2);rect(-15,-32,30,32,'#4e5654');line(-16,-32,-16,-14,'#b6ae91',1.3);line(16,-32,16,-14,'#b6ae91',1.3);line(0,-28,0,-20,'#cec7a0',1.5);ctx.restore();}line(25,43,30,38,'#303d38');line(30,38,36,40,'#303d38');}
+ if(t===8){
+  // 도로: 칸을 회색으로 채우지 않고 땅 위에 길만 그린다. 꺾이는 곳은 둥글게 돈다.
+  const ground=typeof getTerrainDefinition==='function'?getTerrainDefinition(0).color:'#9B9B4B';rect(0,0,64,64,ground);
+  for(let i=0;i<9;i++){let a=(seed+i*19)%64,b=(seed*3+i*29)%64;line(a,b,a+2,b-1,i%2?'#e3d9b323':'#1c302b22',.7);}
+  const links=[at(0,-1),at(1,0),at(0,1),at(-1,0)].map(v=>[5,7,8].includes(v));if(!links.some(Boolean)){links[0]=true;links[2]=true;}
+  const n=links.filter(Boolean).length,E=[[32,0],[64,32],[32,64],[0,32]],C=[[64,0],[64,64],[0,64],[0,0]];
+  // 조각: 직선(가장자리→가운데) 또는 모서리를 중심으로 도는 사분원
+  const parts=[];
+  const arc=i=>parts.push(c2=>{const [cx,cy]=C[i];c2.arc(cx,cy,32,0,Math.PI*2);});
+  const corner=i=>parts.push(c2=>{const [cx,cy]=C[i],a0=[Math.PI/2,Math.PI,Math.PI*1.5,0][i];c2.arc(cx,cy,32,a0,a0+Math.PI/2);});
+  const straight=i=>parts.push(c2=>{c2.moveTo(E[i][0],E[i][1]);c2.lineTo(32,32);});
+  if(n===2&&!(links[0]&&links[2])&&!(links[1]&&links[3])){for(let i=0;i<4;i++)if(links[i]&&links[(i+1)%4])corner(i);}
+  else if(n===3){const miss=links.indexOf(false),stem=(miss+2)%4;straight((miss+1)%4);straight((miss+3)%4);corner(stem);corner((stem+3)%4);}
+  else for(let i=0;i<4;i++)if(links[i])straight(i);
+  const stroke=(col,w,dash)=>{ctx.strokeStyle=col;ctx.lineWidth=w;ctx.lineCap=n===1?'round':'butt';ctx.setLineDash(dash||[]);for(const part of parts){ctx.beginPath();part(ctx);ctx.stroke();}ctx.setLineDash([]);ctx.lineCap='butt';};
+  stroke('#8a8769',38);stroke('#4e5654',30);
+  if(n!==2||parts.length!==1){ctx.fillStyle='#4e5654';ctx.beginPath();ctx.arc(32,32,15,0,Math.PI*2);ctx.fill();}
+  stroke('#cec7a0',1.5,[7,7]);
+ }
  ctx.restore();
 }
 

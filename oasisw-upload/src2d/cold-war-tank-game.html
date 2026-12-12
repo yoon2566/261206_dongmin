@@ -451,10 +451,13 @@ canvas { display: block; cursor: crosshair; }
 }
 .qr-status { min-height: 30px; margin: 8px 0; color: #a9bad3; font-size: 10px; line-height: 1.45; }
 .play-type-cards { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; margin:18px 0; }
-.play-type-card { width:235px; min-height:150px; padding:20px; border:1px solid #56657a; border-radius:9px; background:linear-gradient(145deg,#172238,#0d1422); color:#dce8fb; cursor:pointer; text-align:left; }
-.play-type-card:hover { border-color:#90b9f0; transform:translateY(-2px); }
-.play-type-card strong { display:block; margin-bottom:10px; color:#fff; font-size:18px; }
-.play-type-card span { color:#9eacc1; font-size:11px; line-height:1.6; }
+.play-type-card { position:relative; width:250px; min-height:150px; padding:22px 20px 18px; border:1px solid #6d6038; border-top:3px solid #c9a24c; border-radius:6px; background:linear-gradient(180deg,#232b22,#141a16); color:#e6dfc8; font:inherit; cursor:pointer; text-align:left; box-shadow:0 6px 18px rgba(0,0,0,.35); transition:transform .12s, border-color .12s, box-shadow .12s; }
+.play-type-card:hover { border-color:#f0d78c; transform:translateY(-2px); box-shadow:0 10px 24px rgba(0,0,0,.45); }
+.play-type-card strong { display:block; margin-bottom:10px; color:#f0d78c; font-size:19px; letter-spacing:.5px; }
+.play-type-card span { color:#b3b59f; font-size:12px; line-height:1.6; }
+.play-share-btn { display:block; width:min(514px,100%); margin:0 auto 14px; padding:11px 16px; border:1px dashed #7c8a6a; border-radius:6px; background:transparent; color:#cfd6bd; font:inherit; font-size:14px; cursor:pointer; transition:background .12s, border-color .12s, color .12s; }
+.play-share-btn:hover { background:#1d261d; border-color:#c9a24c; color:#f0d78c; }
+.play-share-btn small { margin-left:8px; color:#8d937e; font-size:11px; }
 .multiplayer-box { width:560px; max-width:92vw; border-color:#668fc5; }
 .invite-code { margin:12px 0; padding:13px; border:1px solid #6d91c3; border-radius:7px; background:#0a1426; color:#b9dcff; font:bold 19px Consolas,monospace; letter-spacing:2px; text-align:center; user-select:all; }
 .multiplayer-input { width:100%; padding:11px; border:1px solid #536b8d; border-radius:6px; background:#0c1525; color:#e3edff; font:bold 14px Consolas,monospace; text-transform:uppercase; text-align:center; letter-spacing:1px; }
@@ -543,14 +546,14 @@ canvas { display: block; cursor: crosshair; }
 </dialog>
 
 <div class="overlay home-overlay" id="playTypeOverlay">
-    <div class="overlay-box" style="max-width:620px;border-color:#657894;">
-        <div class="result" style="font-size:24px;color:#dbe9ff;">플레이 방식 선택</div>
-        <div class="detail">AI전·초대 코드 대전 또는 친구에게 게임 자체를 공유하세요</div>
+    <div class="overlay-box" style="max-width:620px;border-color:#6d6038;">
+        <div class="result" style="font-size:24px;color:#f0e6c8;">플레이 방식 선택</div>
+        <div class="detail">AI와 싸우거나 초대 코드로 친구와 대전하세요</div>
         <div class="play-type-cards">
             <button class="play-type-card" onclick="startAIFromPlayType()"><strong>▣ AI전</strong><span>기존 본부전과 방어전을 AI를 상대로 플레이합니다.</span></button>
             <button class="play-type-card" onclick="openMultiplayerLobby()"><strong>◈ 멀티플레이</strong><span>방장이 초대 코드를 만들고 상대가 입력하여 15×15 본부전을 시작합니다.</span></button>
-            <button class="play-type-card" onclick="openGameShare()"><strong>⇧ 게임 공유</strong><span>게임 링크·QR 또는 독립 실행 HTML 파일을 친구에게 보내 각자 바로 실행합니다.</span></button>
         </div>
+        <button type="button" class="play-share-btn" onclick="openGameShare()">⇧ 게임 공유<small>링크·QR·HTML 파일로 친구에게 보내기</small></button>
         <button class="home-back-btn" onclick="closePlayTypeMenu()">← 홈으로</button>
     </div>
 </div>

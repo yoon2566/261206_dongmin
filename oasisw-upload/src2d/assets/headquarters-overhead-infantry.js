@@ -28,6 +28,8 @@
    campaign_middle_east_1973_west:['#76805c','#a9b08a','#4a5a40','solid'],campaign_middle_east_1973_east:['#a3966c','#cbbf95','#73694a','solid']
   };
   if(campaign&&type.startsWith('cp_'))uniformProfiles[country]=['#85866f','#c3c6ad','#59604e','solid'];
+  if(type==='kr_student')uniformProfiles[country]=['#2e323b','#5b616d','#16191f','solid'];
+  if(type==='kr_police')uniformProfiles[country]=['#2f3e58','#627593','#1a2437','solid'];
   const profile=uniformProfiles[country]||uniformProfiles[nato?'usa':'ussr'];
   const ink='#24372c',cloth=sas?'#343e43':band?(country==='uk'?'#a34f42':country==='usa'?'#41576b':country==='east_germany'?'#81877b':'#78805a'):profile[0],light=sas?'#758078':profile[1],dark=sas?'#1e2c30':profile[2],metal='#34473e',skin='#bda580';
 
@@ -316,6 +318,9 @@
    if(country==='east_germany'&&!band&&!guard){ellipse(0,-5.5,5.1,2,cloth);line(-4,-5,4,-5,light,.55);}
    if(type==='eu_nato_police'){ellipse(0,-6.8,4.5,3.8,'#536d56');line(-3.5,-5,3.5,-5,'#bbbd8d',.6);}
    if(type==='eu_nato_citizen'){ellipse(0,-6.5,4.4,3.8,'#8b8264');line(-3,-5,3,-5,'#b6ac84',.7);}
+   // 학도대 교모(검은 모자·흰 모표)와 경찰 정모(남색·금색 띠·모표)
+   if(type==='kr_student'){ellipse(0,-6.2,4.5,4.3,ink);ellipse(-.4,-6.6,4.1,3.7,'#23262d');ellipse(0,-9.4,4.2,1.3,'#111318');ellipse(0,-8,.7,.7,'#e8e4d2');line(-3.4,-4.6,3.4,-4.6,'#d9d5c3',.5);}
+   if(type==='kr_police'){ellipse(0,-6.2,4.7,4.4,ink);ellipse(-.4,-6.6,4.3,3.8,'#2b3a54');ellipse(0,-9.5,4.6,1.4,'#141c2b');line(-3.7,-4.7,3.7,-4.7,'#c9b56e',.9);ellipse(0,-8,.8,.8,'#d8c57c');}
    if(italian){
     // Alpini felt hat, broad asymmetric brim and distinctive black feather.
     ellipse(0,-5.9,5.5,3.8,ink);ellipse(-.3,-6.3,5,3.3,'#7c8980');

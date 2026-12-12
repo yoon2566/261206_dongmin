@@ -112,17 +112,20 @@
    if(east)for(let b=17;b<48;b+=5)R(55,b,6,3,'#e7e2c4');
    return;
   }
-  const links=roadLinks(x,y),w=p.winter?24:20,half=w/2;
-  c.save();c.translate(32,32);
-  const arm=(i,fn)=>{c.save();c.rotate(i*Math.PI/2);fn();c.restore();};
-  // 가장자리(눈둑·흙둑) → 노면 → 바퀴자국 순서로 칠해 이음매가 보이지 않게 한다.
-  if(p.winter){for(let i=0;i<4;i++)if(links[i])arm(i,()=>R(-half-4,-33,w+8,33+half+4,'#eef3f3'));R(-half-4,-half-4,w+8,w+8,'#eef3f3');}
-  for(let i=0;i<4;i++)if(links[i])arm(i,()=>R(-half-1.5,-33,w+3,33+half+1.5,p.roadEdge));
-  R(-half-1.5,-half-1.5,w+3,w+3,p.roadEdge);
-  for(let i=0;i<4;i++)if(links[i])arm(i,()=>R(-half,-33,w,33+half,p.road));
-  R(-half,-half,w,w,p.road);
-  for(let i=0;i<4;i++)if(links[i])arm(i,()=>{L(-4,-33,-4,links[(i+2)%4]?0:4,p.rut,1.4);L(4,-33,4,links[(i+2)%4]?0:4,p.rut,1.4);
-   for(let k=0;k<3;k++){const yy=-30+rnd(x,y,200+i*5+k)*26;O(-half+3+rnd(x,y,210+i*5+k)*(w-6),yy,1.6,1,p.winter?'#e9eeee':'#c4b694');}});
+  // 꺾이는 곳은 둥글게 돌고, 가장자리(눈둑·흙둑) → 노면 → 바퀴자국 순서로 칠한다.
+  const links=roadLinks(x,y),w=p.winter?24:20,n=links.filter(Boolean).length;
+  const E=[[32,0],[64,32],[32,64],[0,32]],C=[[64,0],[64,64],[0,64],[0,0]],parts=[];
+  const corner=i=>parts.push(()=>{const a0=[Math.PI/2,Math.PI,Math.PI*1.5,0][i];c.arc(C[i][0],C[i][1],32,a0,a0+Math.PI/2);});
+  const straight=i=>parts.push(()=>{c.moveTo(E[i][0],E[i][1]);c.lineTo(32,32);});
+  if(n===2&&!(links[0]&&links[2])&&!(links[1]&&links[3])){for(let i=0;i<4;i++)if(links[i]&&links[(i+1)%4])corner(i);}
+  else if(n===3){const miss=links.indexOf(false),stem=(miss+2)%4;straight((miss+1)%4);straight((miss+3)%4);corner(stem);corner((stem+3)%4);}
+  else for(let i=0;i<4;i++)if(links[i])straight(i);
+  const curved=parts.length===1;
+  const stroke=(col,width)=>{c.strokeStyle=col;c.lineWidth=width;c.lineCap=n===1?'round':'butt';for(const part of parts){c.beginPath();part();c.stroke();}if(!curved&&n>1)O(32,32,width/2,width/2,col);c.lineCap='butt';};
+  c.save();
+  if(p.winter)stroke('#eef3f3',w+8);
+  stroke(p.roadEdge,w+3);stroke(p.road,w);stroke(p.rut,9.4);stroke(p.road,6.6);
+  for(let k=0;k<4;k++)O(22+rnd(x,y,200+k)*20,22+rnd(x,y,210+k)*20,1.6,1,p.winter?'#e9eeee':'#c4b694');
   c.restore();
  }
  function paintWater(c,x,y,p){

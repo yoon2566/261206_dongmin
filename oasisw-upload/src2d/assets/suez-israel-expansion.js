@@ -45,10 +45,15 @@
  const old=drawExtendedTerrainTile;drawExtendedTerrainTile=function(ctx,x,y,c,t,tiles){
   if(gameMode!=='campaign'||campaignId!=='middle_east_1973'||![1,2,3,4,5].includes(campaignMission)||t!==8)return old(ctx,x,y,c,t,tiles);
   const col=Math.round(x/c),row=Math.round(y/c),directions=[[0,-1],[1,0],[0,1],[-1,0]],links=directions.map(([dx,dy])=>[5,8].includes(tiles?.[row+dy]?.[col+dx]?.terrain));
-  ctx.save();ctx.translate(x,y);ctx.scale(c/64,c/64);ctx.fillStyle='#b3a075';ctx.fillRect(0,0,64,64);
-  const shape=(half,color)=>{ctx.fillStyle=color;ctx.fillRect(32-half,32-half,half*2,half*2);if(links[0])ctx.fillRect(32-half,0,half*2,32);if(links[1])ctx.fillRect(32,32-half,32,half*2);if(links[2])ctx.fillRect(32-half,32,half*2,32);if(links[3])ctx.fillRect(0,32-half,32,half*2);};
-  shape(18,'#d1bd91');shape(15,'#918c73');ctx.strokeStyle='#dfd1a3';ctx.lineWidth=1.4;
-  for(let i=0;i<4;i++)if(links[i]){ctx.save();ctx.translate(32,32);ctx.rotate(i*Math.PI/2);ctx.beginPath();ctx.moveTo(0,-27);ctx.lineTo(0,-19);ctx.stroke();ctx.restore();}
-  if(links.filter(Boolean).length<=2&&((links[0]&&links[2])||(links[1]&&links[3]))){ctx.fillStyle='#c6bc97';if(links[0])ctx.fillRect(31.4,28,1.2,8);else ctx.fillRect(28,31.4,8,1.2);}ctx.restore();
+  // 꺾이는 곳은 둥글게 도는 사막 도로. 골란(임무 3)은 땅 색을 주변과 맞춘다.
+  ctx.save();ctx.translate(x,y);ctx.scale(c/64,c/64);ctx.fillStyle=campaignMission===3?'#7f8060':'#b3a075';ctx.fillRect(0,0,64,64);
+  if(!links.some(Boolean))links[0]=links[2]=true;
+  const n=links.filter(Boolean).length,E=[[32,0],[64,32],[32,64],[0,32]],C=[[64,0],[64,64],[0,64],[0,0]],parts=[];
+  const corner=i=>parts.push(()=>{const a0=[Math.PI/2,Math.PI,Math.PI*1.5,0][i];ctx.arc(C[i][0],C[i][1],32,a0,a0+Math.PI/2);}),straight=i=>parts.push(()=>{ctx.moveTo(E[i][0],E[i][1]);ctx.lineTo(32,32);});
+  if(n===2&&!(links[0]&&links[2])&&!(links[1]&&links[3])){for(let i=0;i<4;i++)if(links[i]&&links[(i+1)%4])corner(i);}
+  else if(n===3){const miss=links.indexOf(false),stem=(miss+2)%4;straight((miss+1)%4);straight((miss+3)%4);corner(stem);corner((stem+3)%4);}
+  else for(let i=0;i<4;i++)if(links[i])straight(i);
+  const stroke=(col,w,dash)=>{ctx.strokeStyle=col;ctx.lineWidth=w;ctx.lineCap=n===1?'round':'butt';ctx.setLineDash(dash||[]);for(const part of parts){ctx.beginPath();part();ctx.stroke();}ctx.setLineDash([]);ctx.lineCap='butt';if(!dash&&parts.length>1){ctx.fillStyle=col;ctx.beginPath();ctx.arc(32,32,w/2,0,Math.PI*2);ctx.fill();}};
+  stroke('#d1bd91',36);stroke('#918c73',30);stroke('#dfd1a3',1.4,[8,8]);ctx.restore();
  };
 })();

@@ -1,6 +1,6 @@
 // 한국전쟁은 별도 편성으로 운영한다. IS-1은 요청에 따른 가상 편성.
 const KOREAN_ROSTERS = {
-    nationalist:['kr_rifle','kr_at','kr_legacy_special','kr_legacy_armor','kr_recon','kr_medic','kr_mortar','kr_howitzer'],
+    nationalist:['kr_rifle','kr_student','kr_police','kr_at','kr_legacy_armor','kr_recon','kr_medic','kr_mortar','kr_howitzer'],
     people:['kp_engineer','kp_rifle','kp_t34','kp_su76','kp_is1','kp_motorcycle']
 };
 const KOREAN_TITLES = {1:'남침 · 초기 방어전',2:'한강 방어선',3:'대구 방어선',4:'평양 점령전',5:'장진호 전투'};
@@ -10,8 +10,9 @@ function getKoreanRoster(side=campaignSide,mission=campaignMission){if(mission==
 let koreanScenario = null;
 const koreanUnitData = [
  ['kr_rifle','국군 소총분대','infantry',60,125,48,3,2,'동지를 위해서: 2칸 내 동료가 있으면 공격 +55%'],
- ['kr_at','국군 대전차 보병','infantry',100,110,65,2,2,'전차 상대 공격 +35 · 지휘 혼선 적용'],
- ['kr_legacy_special','국군 구형장비 특수연대','infantry',130,145,60,3,2,'일본제 구형 소총·기관총 활용 · 가상 편성 · 결사 결속: 이번 턴 지휘 혼선 무시·공격 +30%'],
+ ['kr_student','비상 학도대','infantry',40,85,34,3,2,'교복 차림의 학도의용군 · 저가 편성 · 동지를 위해서: 2칸 내 동료가 있으면 공격 +55%'],
+ ['kr_police','서울시 경찰국 대원','infantry',55,105,42,3,2,'정복 차림의 경찰 전투대 · 카빈 소총 · 동지를 위해서: 2칸 내 동료가 있으면 공격 +55%'],
+ ['kr_at','국군 대전차 특공대','infantry',100,110,65,2,2,'전차 상대 공격 +35 · 특공: 바로 옆 적 전차 1대에 수류탄 육탄 공격(피해 130) · 자신도 체력 절반 손실 · 재사용 4턴'],
  ['kr_legacy_armor','국군 M8 그레이하운드','tank',155,165,48,4,2,'M8 그레이하운드 · 6륜 경장갑차 · 37mm포 · 엄호 태세: 다음 자기 턴까지 일반 공격 피해 -35%'],
  ['kr_recon','국군 정찰대','infantry',75,90,30,5,2,'전장 정찰: 숨은 적 2턴 공개 · 재사용 4턴'],
  ['kr_medic','국군 야전 의무대','infantry',90,95,0,3,1,'비무장 · 자기 턴 시작에 인접 부상 아군 1개 +40HP · 자신·본부 치료 불가 · 최대 2개'],
@@ -80,7 +81,7 @@ function setupKoreanForces(){
  spawnUnit('hq',south,7,13,{hp:hqHp,maxHp:hqHp,koreanObjective:true});
  for(const [type,x,y] of [['kr_rifle',5,10],['kr_rifle',9,10],['kr_rifle',7,11],['kr_at',7,10],['kr_mortar',6,12],['kr_howitzer',8,12]])spawnUnit(type,south,x,y,{purchaseCost:0});
  spawnUnit('kr_medic',south,6,11,{purchaseCost:0});
- if(campaignMission===2){spawnUnit('kr_legacy_special',south,9,11,{purchaseCost:0});spawnUnit('kp_engineer',north,10,2,{purchaseCost:0});}
+ if(campaignMission===2){spawnUnit('kr_police',south,9,11,{purchaseCost:0});spawnUnit('kp_engineer',north,10,2,{purchaseCost:0});}
  if(campaignMission===3){
   for(const [type,x,y] of [['kr_un_rifle',8,10],['kr_un_sherman',4,11],['kr_un_pershing',10,11],['kr_un_howitzer',4,12]])spawnUnit(type,south,x,y,{purchaseCost:0});
   spawnUnit('kr_un_jeep',south,3,11,{purchaseCost:0});
@@ -140,21 +141,30 @@ getEffectiveAtk=function(a,d){
  if(gameMode!=='campaign'||campaignId!=='korean_war'||!a.type.startsWith('kr_'))return value;
  if(a.type==='kr_at'&&d.category==='tank')value+=35;
  const comrades=units.some(u=>u.hp>0&&!u.transportId&&u.id!==a.id&&u.owner===a.owner&&u.type.startsWith('kr_')&&Math.abs(u.x-a.x)+Math.abs(u.y-a.y)<=2);
- return Math.max(1,Math.round(value*(a.koreanSkillTurn===turnNum&&a.type==='kr_legacy_special'?1.3:(turnNum<=4?.6:.85))*(comrades?1.55:1)));
+ return Math.max(1,Math.round(value*(turnNum<=4?.6:.85)*(comrades?1.55:1)));
 };
 const koreanOriginalMove=getEffectiveMoveRange;
 const koreanOriginalRecon=isReconUnit;
 isReconUnit=function(u){return u?.type==='kr_recon'||u?.type==='kr_un_jeep'||koreanOriginalRecon(u);};
-function canUseKoreanSkill(u){return !!u&&gameMode==='campaign'&&campaignId==='korean_war'&&!gameOver&&u.hp>0&&!u.transportId&&u.owner===turn&&!u.hasMoved&&(u.attacksUsed||0)===0&&turnNum>=(u.koreanSkillReady||1)&&u.koreanSkillTurn!==turnNum&&['kr_legacy_special','kr_legacy_armor'].includes(u.type);}
+function canUseKoreanSkill(u){return !!u&&gameMode==='campaign'&&campaignId==='korean_war'&&!gameOver&&u.hp>0&&!u.transportId&&u.owner===turn&&!u.hasMoved&&(u.attacksUsed||0)===0&&turnNum>=(u.koreanSkillReady||1)&&u.koreanSkillTurn!==turnNum&&(u.type==='kr_legacy_armor'||(u.type==='kr_at'&&!!getKoreanGrenadeTarget(u)));}
+// 대전차 특공대: 바로 옆(상하좌우) 적 전차 가운데 체력이 가장 많은 1대를 노린다.
+function getKoreanGrenadeTarget(u){return units.filter(t=>t.hp>0&&!t.transportId&&t.owner!==u.owner&&t.category==='tank'&&Math.abs(t.x-u.x)+Math.abs(t.y-u.y)===1).sort((a,b)=>b.hp-a.hp)[0]||null;}
 function useKoreanUnitSkill(id){
  const u=getUnitById(id);if(!canUseKoreanSkill(u))return false;
  u.koreanSkillTurn=turnNum;u.koreanSkillReady=turnNum+4;
+ if(u.type==='kr_at'){
+  const t=getKoreanGrenadeTarget(u),loss=Math.min(u.hp-1,Math.ceil(u.hp/2)),targetName=getUnitDisplayName(t.type,t.owner);
+  t.hp=Math.max(0,t.hp-130);u.hp-=loss;u.hasMoved=true;consumeAttack(u,true);
+  addLog(getUnitDisplayName(u.type,u.owner)+' · 특공: 수류탄으로 '+targetName+'에 130 피해'+(t.hp<=0?' · 격파':'')+' · 특공대 체력 -'+loss,u.owner);
+  if(t.hp<=0)destroyUnitAndCargo(t);
+  clearSelection();render();updateUI();checkVictory();return true;
+ }
  if(u.type==='kr_legacy_armor'){u.koreanCoverActive=true;u.hasMoved=true;consumeAttack(u,true);}
- addLog(getUnitDisplayName(u.type,u.owner)+' · '+(u.type==='kr_legacy_special'?'결사 결속 발동':'엄호 태세 발동'),u.owner);render();updateUI();return true;
+ addLog(getUnitDisplayName(u.type,u.owner)+' · 엄호 태세 발동',u.owner);render();updateUI();return true;
 }
 const koreanOriginalDamage=getNormalAttackDamage;
 getNormalAttackDamage=function(a,d){const damage=koreanOriginalDamage(a,d);return gameMode==='campaign'&&campaignId==='korean_war'&&d.type==='kr_legacy_armor'&&d.koreanCoverActive&&damage>0?Math.max(1,Math.round(damage*.65)):damage;};
-getEffectiveMoveRange=function(u){return Math.max(0,koreanOriginalMove(u)-(gameMode==='campaign'&&campaignId==='korean_war'&&u.type.startsWith('kr_')&&!u.type.startsWith('kr_un_')&&turnNum<=4&&!(u.type==='kr_legacy_special'&&u.koreanSkillTurn===turnNum)?1:0));};
+getEffectiveMoveRange=function(u){return Math.max(0,koreanOriginalMove(u)-(gameMode==='campaign'&&campaignId==='korean_war'&&u.type.startsWith('kr_')&&!u.type.startsWith('kr_un_')&&turnNum<=4?1:0));};
 const koreanOriginalAvailable=isUnitTypeAvailableToFaction;
 isUnitTypeAvailableToFaction=function(type,faction){
  if(type.startsWith('kr_')||type.startsWith('kp_')||type.startsWith('cp_'))return gameMode==='campaign'&&campaignId==='korean_war'&&getCampaignRoster().includes(type)&&(!KOREAN_UNIT_CAPS[type]||units.filter(u=>u.hp>0&&u.owner==='player'&&u.type===type).length<KOREAN_UNIT_CAPS[type]);
@@ -169,7 +179,7 @@ buyUnit=function(type){
 chooseAIProduction=function(){
  if(gameMode!=='campaign'||campaignId!=='korean_war')return koreanOriginalAI();
  const side=campaignSide==='nationalist'?'people':'nationalist';
- const priorities=side==='nationalist'?['kr_medic','kr_recon','kr_legacy_special','kr_legacy_armor','kr_at','kr_rifle','kr_mortar','kr_howitzer']:KOREAN_ROSTERS[side];
+ const priorities=side==='nationalist'?['kr_medic','kr_recon','kr_legacy_armor','kr_at','kr_rifle','kr_police','kr_student','kr_mortar','kr_howitzer']:KOREAN_ROSTERS[side];
  if(side==='nationalist'&&campaignMission===3)priorities.unshift('kr_un_jeep','kr_un_pershing','kr_un_sherman','kr_un_bazooka','kr_un_howitzer','kr_un_rifle');
  return priorities.find(type=>gold.enemy>=UNITS[type].cost&&units.filter(u=>u.hp>0&&u.owner==='enemy'&&u.type===type).length<(KOREAN_UNIT_CAPS[type]||3))||null;
 };
@@ -189,8 +199,8 @@ updateUI=function(){
  if(gameMode==='campaign'&&campaignId==='korean_war'){
   document.getElementById('modeDisplay').textContent=`한국전쟁 ${campaignMission}/5 · ${KOREAN_TITLES[campaignMission]} · ${campaignTurnsElapsed}/${getCampaignTurnLimit()}턴 · 국군 지휘 혼선 ${turnNum<=4?'-40% / 이동 -1':'-15%'} · 동료 2칸 이내 공격 +55%${campaignMission===3?' · UN군 소환 가능 / 지휘 혼선 면제':''}`;
   const u=getUnitById(selectedUnitId);
-  if(u&&u.owner==='player'&&['kr_legacy_special','kr_legacy_armor'].includes(u.type)){
-   const button=document.createElement('button');button.className='unit-action-btn';button.textContent=(u.type==='kr_legacy_special'?'결사 결속':'엄호 태세')+(turnNum<(u.koreanSkillReady||1)?` · ${u.koreanSkillReady-turnNum}턴 대기`:' 사용');button.disabled=!canUseKoreanSkill(u);button.setAttribute('onclick',`useKoreanUnitSkill(${u.id})`);
+  if(u&&u.owner==='player'&&['kr_at','kr_legacy_armor'].includes(u.type)){
+   const button=document.createElement('button');button.className='unit-action-btn';button.textContent=(u.type==='kr_at'?'특공(수류탄)':'엄호 태세')+(turnNum<(u.koreanSkillReady||1)?` · ${u.koreanSkillReady-turnNum}턴 대기`:u.type==='kr_at'&&!getKoreanGrenadeTarget(u)?' · 옆 칸에 적 전차 필요':' 사용');button.disabled=!canUseKoreanSkill(u);button.setAttribute('onclick',`useKoreanUnitSkill(${u.id})`);
    (document.getElementById('unitInfo').querySelector('.unit-quick-actions')||document.getElementById('unitInfo')).appendChild(button);
   }
  }
