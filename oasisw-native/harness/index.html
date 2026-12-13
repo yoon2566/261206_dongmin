@@ -1,0 +1,70 @@
+<!doctype html>
+<!-- Local stand-in for the OasisW launch page. harness/engine/playcanvas.min.js is not kept in the repo:
+     copy it from node_modules/playcanvas/build/playcanvas.min.js (npm install) before opening this page. -->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cold War native build — local launch simulator</title>
+<style>
+/* same shape as the OasisW launch page */
+html, body { margin: 0; }
+body { overflow: hidden; background: rgb(28, 28, 34); }
+.launch-page { position: relative; overflow: hidden; background: #000; display: flex; width: 100vw; height: 100vh; }
+.launch-canvas { display: block; }
+</style>
+</head>
+<body>
+<div id="root"><div class="launch-page"><canvas class="launch-canvas"></canvas></div></div>
+<script src="engine/playcanvas.min.js"></script>
+<script>
+// Local stand-in for the OasisW launcher: engine app first, then every script asset in order,
+// then the scene (BattleCamera + Battlefield with the cwBattleView script), then start.
+(function () {
+    window.CW_FORCE = true;
+    var q = new URLSearchParams(location.search);
+    var DIR = q.get('b') === '1' ? '../dist/bundled/' : '../dist/';
+    var SCRIPTS = q.get('b') === '1' ? '../dist/bundled/' : '../dist/scripts/';
+    if (q.get('seed')) {   // repeatable runs for comparing two builds
+        var seed = Number(q.get('seed')) || 1;
+        Math.random = function () { seed = (seed + 0x6D2B79F5) | 0; var z = Math.imul(seed ^ (seed >>> 15), 1 | seed); z = (z + Math.imul(z ^ (z >>> 7), 61 | z)) ^ z; return ((z ^ (z >>> 14)) >>> 0) / 4294967296; };
+    }
+    window.ow = window.pc;
+    var canvas = document.querySelector('.launch-canvas');
+    var app = new pc.Application(canvas, { mouse: new pc.Mouse(canvas), touch: new pc.TouchDevice(canvas), keyboard: new pc.Keyboard(window) });
+    app.setCanvasFillMode(pc.FILLMODE_FILL_WINDOW);
+    app.setCanvasResolution(pc.RESOLUTION_AUTO);
+    window.addEventListener('resize', function () { app.resizeCanvas(); });
+    window.__harness = { app: app, errors: [], loaded: 0 };
+    window.addEventListener('error', function (e) { window.__harness.errors.push((e.message || 'error') + ' @ ' + (e.filename || '').split('/').pop() + ':' + e.lineno); });
+
+    fetch(DIR + 'manifest.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (manifest) {
+        var files = manifest.scripts.map(function (s) { return s.file; });
+        var left = files.length;
+        function done() {
+            if (--left > 0) return;
+            var cam = new pc.Entity('BattleCamera');
+            cam.addComponent('camera', { projection: pc.PROJECTION_ORTHOGRAPHIC, clearColor: new pc.Color(0.1, 0.1, 0.18, 1) });
+            cam.setLocalPosition(0, 100, 0); cam.setLocalEulerAngles(-90, 0, 0);
+            app.root.addChild(cam);
+            var field = new pc.Entity('Battlefield');
+            ['Ground', 'Units', 'Selection', 'Effects'].forEach(function (n) { field.addChild(new pc.Entity(n)); });
+            field.addComponent('script');
+            field.script.create('cwBattleView');
+            app.root.addChild(field);
+            app.start();
+            window.__harness.started = true;
+        }
+        files.forEach(function (f) {
+            var s = document.createElement('script');
+            s.async = false;
+            s.src = SCRIPTS + f + '?t=' + Date.now();
+            s.onload = function () { window.__harness.loaded++; done(); };
+            s.onerror = function () { window.__harness.errors.push('load failed ' + f); done(); };
+            document.head.appendChild(s);
+        });
+    });
+})();
+</script>
+</body>
+</html>
