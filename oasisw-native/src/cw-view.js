@@ -549,13 +549,23 @@
         var gw = logicalW / CELL, gh = logicalH / CELL;
         var x0 = (l - rc.left) / rc.width * gw, x1 = (r - rc.left) / rc.width * gw;
         var z0 = (t - rc.top) / rc.height * gh, z1 = (b - rc.top) / rc.height * gh;
-        var key = l + ',' + t + ',' + r + ',' + b + ',' + er.width + ',' + er.height + ',' + x0 + ',' + z0 + ',' + x1 + ',' + z1;
+        var dw = device.width, dh = device.height;
+        var key = l + ',' + t + ',' + r + ',' + b + ',' + er.width + ',' + er.height + ',' + dw + ',' + dh + ',' + x0 + ',' + z0 + ',' + x1 + ',' + z1;
         if (key !== lastRect) {
             lastRect = key;
             var cam = cameraEntity.camera;
-            var vx = (l - er.left) / er.width, vw = (r - l) / er.width, vh = (b - t) / er.height, vy = 1 - (b - er.top) / er.height;
+            // The engine turns the camera rectangle into whole pixels by rounding down, so the rectangle is
+            // given as whole pixels plus a quarter: 28.99999 must not become 28 and move the picture by a pixel.
+            var sx = dw / er.width, sy = dh / er.height;
+            var pl = Math.round((l - er.left) * sx), pr = Math.round((r - er.left) * sx);
+            var pt = Math.round((t - er.top) * sy), pb = Math.round((b - er.top) * sy);
+            if (pr - pl < 1 || pb - pt < 1) { hideView(); lastRect = ''; return; }
+            var vx = (pl + 0.25) / dw, vy = (dh - pb + 0.25) / dh, vw = (pr - pl + 0.25) / dw, vh = (pb - pt + 0.25) / dh;
             cam.rect = new pc.Vec4(vx, vy, vw, vh);
             cam.scissorRect = new pc.Vec4(vx, vy, vw, vh);
+            // ...and the camera looks at exactly the part of the battlefield that those pixels cover.
+            x0 = (er.left + pl / sx - rc.left) / rc.width * gw; x1 = (er.left + pr / sx - rc.left) / rc.width * gw;
+            z0 = (er.top + pt / sy - rc.top) / rc.height * gh; z1 = (er.top + pb / sy - rc.top) / rc.height * gh;
             cam.orthoHeight = (z1 - z0) / 2;
             cameraEntity.setLocalPosition((x0 + x1) / 2, 100, (z0 + z1) / 2);
             setClip('inset(' + (t - er.top) + 'px ' + (er.right - r) + 'px ' + (er.bottom - b) + 'px ' + (l - er.left) + 'px)');

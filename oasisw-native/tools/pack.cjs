@@ -8,7 +8,7 @@
 //   node tools/pack.cjs --separate      the file-by-file build (dist/scripts) instead of dist/bundled
 const fs = require('fs'), path = require('path');
 const args = process.argv.slice(2);
-const dist = path.join(__dirname, '..', 'dist');
+const dist = path.join(__dirname, '..', process.env.CW_DIST || 'dist');   // CW_DIST=<folder>: a trial build
 const out = path.join(dist, 'packs');
 const scriptDir = args.includes('--separate') ? path.join(dist, 'scripts') : path.join(dist, 'bundled');
 const manifest = JSON.parse(fs.readFileSync(args.includes('--separate') ? path.join(dist, 'manifest.json') : path.join(scriptDir, 'manifest.json'), 'utf8'));

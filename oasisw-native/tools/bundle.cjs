@@ -14,7 +14,8 @@
  */
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const acorn = require('acorn'), walk = require('acorn-walk');
-const root = path.join(__dirname, '..'), dist = path.join(root, 'dist'), out = path.join(dist, 'bundled');
+// CW_DIST=<folder> works on another output folder (a trial build next to the current one).
+const root = path.join(__dirname, '..'), dist = path.join(root, process.env.CW_DIST || 'dist'), out = path.join(dist, 'bundled');
 const args = process.argv.slice(2);
 const maxBytes = (Number(args[args.indexOf('--max-kb') + 1]) || 450) * 1024;
 const GATE = 'if(!window.CW_ENABLED)throw new Error("cw-native: inactive in this scene");';

@@ -67,6 +67,18 @@
     Element.prototype.setAttribute = function (k, v) {
         return nativeSetAttribute.call(this, k, /^(src|href)$/i.test(k) ? resolve(v) : v);
     };
+    // Markup written as text: fix the paths before the browser starts loading them.
+    var dInner = Object.getOwnPropertyDescriptor(Element.prototype, 'innerHTML');
+    if (dInner && dInner.set) {
+        Object.defineProperty(Element.prototype, 'innerHTML', {
+            configurable: true, enumerable: dInner.enumerable, get: dInner.get,
+            set: function (v) { dInner.set.call(this, typeof v === 'string' && v.indexOf('assets/') >= 0 ? resolveMarkup(v) : v); }
+        });
+    }
+    var nativeInsertHTML = Element.prototype.insertAdjacentHTML;
+    Element.prototype.insertAdjacentHTML = function (where, html) {
+        return nativeInsertHTML.call(this, where, typeof html === 'string' && html.indexOf('assets/') >= 0 ? resolveMarkup(html) : html);
+    };
     function fixNode(n) {
         if (n.nodeType !== 1) return;
         var tag = n.tagName;
@@ -129,6 +141,15 @@
     if (attrs['class']) String(attrs['class']).split(/\s+/).forEach(function (c) { if (c) document.body.classList.add(c); });
     document.body.insertAdjacentHTML('beforeend', resolveMarkup(B.markup || ''));
     window.PORTABLE_PAGES = B.pages || {};
+    // This build has no single-file version to hand out: the share dialog offers the game address and the QR code.
+    (function () {
+        var q = function (s) { return document.querySelector(s); };
+        var save = q('button.share-action[onclick="downloadStandaloneGame()"]'); if (save) save.remove();
+        var note = q('#gameShareOverlay .share-note'); if (note) note.remove();
+        var hint = q('.play-share-btn small'); if (hint) hint.textContent = '링크·QR로 친구에게 보내기';
+        var how = q('button.share-action[onclick="shareGameNative()"] span'); if (how) how.textContent = '기기의 공유 메뉴로 게임 주소를 바로 전송합니다.';
+        var intro = q('#gameShareOverlay .detail'); if (intro) intro.textContent = '게임 주소를 카카오톡·디스코드·이메일 등으로 보내세요.';
+    })();
 
     // Libraries the original page loaded from a CDN (multiplayer). The game checks for them at use time.
     (B.externalScripts || []).forEach(function (url) {
@@ -195,23 +216,62 @@
         '#cwLoading .t2{font-size:15px;letter-spacing:.5em;color:#c8a45a;margin:4px 0 26px}' +
         '#cwLoading .bar{height:6px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden}' +
         '#cwLoading .bar i{display:block;height:100%;width:4%;background:linear-gradient(90deg,#b9933f,#f3e3b0);transition:width .25s}' +
-        '#cwLoading .msg{margin-top:14px;font-size:13px;color:#aeb8ae}');
+        '#cwLoading .msg{margin-top:14px;font-size:13px;line-height:1.6;color:#aeb8ae}' +
+        '#cwLoading .row{display:flex;gap:10px;justify-content:center;margin-top:16px}' +
+        '#cwLoading button{font:700 13px "Malgun Gothic","Apple SD Gothic Neo",sans-serif;padding:9px 18px;border-radius:4px;border:1px solid #c8a45a;background:#c8a45a;color:#1b1708;cursor:pointer}' +
+        '#cwLoading button.ghost{background:transparent;color:#e9dfc0;border-color:rgba(233,223,192,.45)}');
     var loading = document.createElement('div');
     loading.id = 'cwLoading';
     loading.innerHTML = '<div class="box"><div class="t1">COLD WAR</div><div class="t2">IRON FRONT</div><div class="bar"><i></i></div><div class="msg">전장을 준비하는 중…</div></div>';
     document.body.appendChild(loading);
     var bar = loading.querySelector('i'), msg = loading.querySelector('.msg'), loadStart = Date.now();
+    var RETRY_KEY = 'cwNativeRetried', buttons = null;
+    function store(op, value) {
+        try { return op === 'get' ? sessionStorage.getItem(RETRY_KEY) : op === 'set' ? sessionStorage.setItem(RETRY_KEY, value) : sessionStorage.removeItem(RETRY_KEY); }
+        catch (e) { return op === 'get' ? '1' : null; }
+    }
+    function offer(canStart) {
+        if (buttons) return;
+        buttons = document.createElement('div');
+        buttons.className = 'row';
+        var again = document.createElement('button');
+        again.type = 'button'; again.textContent = '다시 불러오기';
+        again.onclick = function () { location.reload(); };
+        buttons.appendChild(again);
+        if (canStart) {
+            var go = document.createElement('button');
+            go.type = 'button'; go.className = 'ghost'; go.textContent = '그대로 시작';
+            go.onclick = function () { window.CW_GAME_READY = true; };
+            buttons.appendChild(go);
+        }
+        loading.querySelector('.box').appendChild(buttons);
+    }
     var loadTimer = setInterval(function () {
         if (window.CW_GAME_READY) {
             clearInterval(loadTimer);
+            store('remove');
             bar.style.width = '100%';
             loading.classList.add('done');
             setTimeout(function () { loading.remove(); }, 450);
             return;
         }
+        // The last game script found that some game files did not run (see cw-start.js).
+        var failed = window.CW_LOAD_FAILED;
+        if (failed) {
+            if (!store('get')) {            // once per visit: load the page again by itself
+                store('set', '1');
+                clearInterval(loadTimer);
+                msg.textContent = '게임 파일을 다시 불러옵니다…';
+                setTimeout(function () { location.reload(); }, 700);
+                return;
+            }
+            msg.textContent = '게임 파일 일부를 불러오지 못했습니다 (' + failed.loaded + ' / ' + failed.total + '). 인터넷 연결을 확인하고 다시 불러와 주세요.';
+            offer(failed.canStart === true);
+            return;
+        }
         var total = window.CW_TOTAL || 0, done = window.CW_LOADED || 0;
         if (total) { bar.style.width = Math.max(4, Math.round(done / total * 100)) + '%'; msg.textContent = '전장을 준비하는 중… ' + done + ' / ' + total; }
-        if (Date.now() - loadStart > 90000) msg.textContent = '불러오는 데 시간이 걸리고 있습니다. 새로고침(F5)해 보세요.';
+        if (Date.now() - loadStart > 60000) { msg.textContent = '불러오는 데 시간이 걸리고 있습니다. 조금 더 기다리거나 다시 불러와 주세요.'; offer(false); }
     }, 120);
 
     window.CWBoot = { sceneId: sceneId, host: host, engineCanvas: pcCanvas, startedAt: Date.now(), showPage: showPage };
